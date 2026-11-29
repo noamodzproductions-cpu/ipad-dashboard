@@ -1,14 +1,9 @@
 {
- "updated": "samedi 28 nov. à 19h55",
- "trello": "samedi 28 nov. à 19h55",
- "whatsapp": "samedi 28 nov. à 19h55",
+ "updated": "dimanche 29 nov. à 7h54",
+ "trello": "dimanche 29 nov. à 7h54",
+ "whatsapp": "dimanche 29 nov. à 7h54",
  "auto": true,
  "days": [
-  {
-   "date": "2026-11-28",
-   "jour": "Samedi 28 novembre",
-   "tasks": []
-  },
   {
    "date": "2026-11-29",
    "jour": "Dimanche 29 novembre",
@@ -492,6 +487,11 @@
   {
    "date": "2026-12-05",
    "jour": "Samedi 5 décembre",
+   "tasks": []
+  },
+  {
+   "date": "2026-12-06",
+   "jour": "Dimanche 6 décembre",
    "tasks": []
   }
  ],
