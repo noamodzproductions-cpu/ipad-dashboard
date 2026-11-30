@@ -1,8 +1,8 @@
 {
- "updated": "lundi 30 nov. à 10h41",
- "trello": "lundi 30 nov. à 7h51",
- "whatsapp": "lundi 30 nov. à 10h41",
- "auto": false,
+ "updated": "lundi 30 nov. à 12h54",
+ "trello": "lundi 30 nov. à 12h54",
+ "whatsapp": "lundi 30 nov. à 12h54",
+ "auto": true,
  "days": [
   {
    "date": "2026-11-30",
@@ -136,13 +136,13 @@
     {
      "id": "laduree-cm-dec-trello",
      "client": "Ladurée",
-     "text": "Ladurée CM : créer la carte Trello du shooting de mardi",
-     "done": false
+     "text": "Ladurée Pavillon Gravelle (décembre) : créer la carte Trello du shooting de mardi",
+     "done": true
     },
     {
      "id": "laduree-cm-dec-agenda",
      "client": "Ladurée",
-     "text": "Ladurée CM : ajouter le shooting de mardi au calendrier",
+     "text": "Ladurée Pavillon Gravelle (décembre) : ajouter le shooting de mardi au calendrier",
      "done": false
     },
     {
@@ -376,14 +376,14 @@
     {
      "id": "laduree-cm-dec-tournage",
      "client": "Ladurée",
-     "text": "Ladurée CM : shooting Noël",
+     "text": "Ladurée Pavillon Gravelle (décembre) : shooting Noël",
      "done": false,
-     "notes": "Point global avec Ladurée mardi"
+     "notes": "Déco, coffrets, cadeaux, goûter"
     },
     {
      "id": "laduree-cm-dec-tournage-ssd",
      "client": "Ladurée",
-     "text": "Ladurée CM : rushs + photos → SSD",
+     "text": "Ladurée Pavillon Gravelle (décembre) : rushs + photos → SSD",
      "done": false
     },
     {
@@ -484,6 +484,13 @@
       "benito-appart-tournage-ssd",
       "benito-agenda-tournage"
      ]
+    },
+    {
+     "id": "laduree-dec-v1",
+     "client": "Ladurée",
+     "text": "Ladurée Pavillon Gravelle (décembre) : faire la V1",
+     "done": false,
+     "deadline": "2026-12-08"
     }
    ]
   },

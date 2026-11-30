@@ -1,7 +1,26 @@
 {
  "lu_le": "2026-11-23",
- "trello_vu": "2026-11-30T07:51",
+ "trello_vu": "2026-11-30T12:54",
  "projets": [
+  {
+   "carte_id": "6b0d485bd1eb11bd515f49eb",
+   "projet": "Ladurée Gravelle Décembre",
+   "nom": "Ladurée Gravelle · Décembre - ?€",
+   "montant": 0,
+   "facture_a": "ZENJI",
+   "liste": "🎥 À tourner",
+   "etiquettes": [],
+   "tournage": "2026-12-01",
+   "heure": "",
+   "deadline": "",
+   "modif": "2026-11-30T09:58:35.428Z",
+   "videos": [
+    {
+     "nom": "vidéo",
+     "etat": "à faire"
+    }
+   ]
+  },
   {
    "carte_id": "6b0cc9206af4c5cd391045a4",
    "projet": "Ensemble Central Chapel",
@@ -133,7 +152,7 @@
    "etiquettes": [],
    "tournage": "2026-10-23",
    "deadline": "",
-   "modif": "2026-11-27T17:15:03.157Z",
+   "modif": "2026-11-30T09:58:36.688Z",
    "videos": [
     {
      "nom": "stop motion club",
@@ -266,7 +285,7 @@
    "etiquettes": [],
    "tournage": "2026-11-12",
    "deadline": "",
-   "modif": "2026-11-27T16:41:48.394Z",
+   "modif": "2026-11-30T09:58:45.168Z",
    "videos": [
     {
      "nom": "Lieu 1",
