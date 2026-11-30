@@ -1,5 +1,5 @@
 {
- "updated": "lundi 30 nov. à 19h33",
+ "updated": "lundi 30 nov. à 22h15",
  "source": "facture.net",
  "factures": [
   {
@@ -8,7 +8,14 @@
    "brut": 400,
    "reste": 400,
    "entree": "2026-10-21",
-   "detail": "Clip « Onlyfan » · Ogynae"
+   "detail": "Clip « Onlyfan » · Ogynae",
+   "lignes": [
+    {
+     "d": "Clip « Onlyfan » · Ogynae",
+     "q": 1,
+     "m": 400
+    }
+   ]
   },
   {
    "id": "F2600046",
@@ -16,7 +23,14 @@
    "brut": 250,
    "reste": 250,
    "entree": "2026-11-05",
-   "detail": "Marla · 3 vidéos verticales"
+   "detail": "Marla · 3 vidéos verticales",
+   "lignes": [
+    {
+     "d": "Marla · 3 vidéos verticales",
+     "q": 1,
+     "m": 250
+    }
+   ]
   },
   {
    "id": "F2600048",
@@ -24,7 +38,54 @@
    "brut": 6200,
    "reste": 6200,
    "entree": "2026-11-30",
-   "detail": "Marie Claire · Ladurée · Michalak · Nuance"
+   "detail": "Marie Claire · Ladurée · Michalak · Nuance",
+   "lignes": [
+    {
+     "d": "Marie Claire · Beauté & Bien-être",
+     "q": 1,
+     "m": 800
+    },
+    {
+     "d": "Marie Claire · Lifestyle",
+     "q": 1,
+     "m": 800
+    },
+    {
+     "d": "Marie Claire · Évasion, Food",
+     "q": 1,
+     "m": 800
+    },
+    {
+     "d": "Ladurée · Octobre (Halloween)",
+     "q": 1,
+     "m": 500
+    },
+    {
+     "d": "Ladurée · Novembre",
+     "q": 1,
+     "m": 500
+    },
+    {
+     "d": "Michalak · tournage 30 oct.",
+     "q": 1,
+     "m": 1200
+    },
+    {
+     "d": "Michalak · forfait novembre",
+     "q": 1,
+     "m": 700
+    },
+    {
+     "d": "Nuance Audio × Sophie Davant",
+     "q": 1,
+     "m": 650
+    },
+    {
+     "d": "Astotel Lorette · tournage",
+     "q": 1,
+     "m": 250
+    }
+   ]
   }
  ],
  "encaisses": [
@@ -33,21 +94,42 @@
    "projet": "COMMUNE DE BOURG LA REINE",
    "montant": 450,
    "date": "2026-11-26",
-   "detail": "Mika · Maison de santé"
+   "detail": "Mika · Maison de santé",
+   "lignes": [
+    {
+     "d": "Maison de santé · inauguration",
+     "q": 1,
+     "m": 450
+    }
+   ]
   },
   {
    "id": "F2600047",
    "projet": "PKM",
    "montant": 150,
    "date": "2026-11-24",
-   "detail": "Le Barranco"
+   "detail": "Le Barranco",
+   "lignes": [
+    {
+     "d": "Le Barranco · tournage + montage",
+     "q": 1,
+     "m": 150
+    }
+   ]
   },
   {
    "id": "F2600044",
    "projet": "LIBRE Maxime",
    "montant": 200,
    "date": "2026-11-02",
-   "detail": "Luna in da club × Turn Uppers"
+   "detail": "Luna in da club × Turn Uppers",
+   "lignes": [
+    {
+     "d": "Luna in da club × Turn Uppers",
+     "q": 1,
+     "m": 200
+    }
+   ]
   },
   {
    "id": "F2600034",
