@@ -1,7 +1,7 @@
 {
- "updated": "lundi 30 nov. à 19h30",
- "trello": "lundi 30 nov. à 19h30",
- "whatsapp": "lundi 30 nov. à 14h51",
+ "updated": "lundi 30 nov. à 19h54",
+ "trello": "lundi 30 nov. à 19h54",
+ "whatsapp": "lundi 30 nov. à 19h54",
  "auto": true,
  "days": [
   {
@@ -19,7 +19,7 @@
       {
        "id": "mich-19nov-v1-nounours",
        "text": "Dégustation nounours",
-       "done": false
+       "done": true
       },
       {
        "id": "mich-19nov-v1-fastcurious",
@@ -129,7 +129,7 @@
       {
        "id": "s4",
        "text": "Rungis (si Céline veut)",
-       "done": false
+       "done": true
       }
      ]
     },
@@ -371,7 +371,7 @@
      "id": "mich-dispo-barnett-14dec",
      "client": "Michalak",
      "text": "Michalak : confirmer dispo shooting Barnett 14/12",
-     "done": false
+     "done": true
     }
    ]
   },
@@ -382,7 +382,7 @@
     {
      "id": "laduree-cm-dec-tournage",
      "client": "Ladurée",
-     "text": "Ladurée Pavillon Gravelle (décembre) : shooting Noël",
+     "text": "10h30 · Ladurée Pavillon Gravelle (décembre) : shooting Noël",
      "done": false,
      "notes": "Déco, coffrets, cadeaux, goûter"
     },
