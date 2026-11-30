@@ -312,6 +312,32 @@
      "at": 1795385893928
     },
     {
+     "id": "noam-vincent-evasion-envois",
+     "client": "Marie Claire",
+     "text": "Café MC Evasion : envoyer à Vincent",
+     "done": false,
+     "notes": "Demandé vendredi sur WhatsApp",
+     "deadline": "2026-11-30",
+     "sous": [
+      {
+       "id": "cmc-evasion-maj-officielle",
+       "text": "MAJ de la vidéo officielle",
+       "done": false
+      },
+      {
+       "id": "cmc-evasion-v1-pornic",
+       "text": "Rush Destination Pornic",
+       "done": false
+      },
+      {
+       "id": "cmc-evasion-sous-titres-v2",
+       "text": "Sous-titres manquants sur la V2",
+       "done": false
+      }
+     ],
+     "perso": true
+    },
+    {
      "id": "astotel-lorette-v1",
      "client": "Astotel",
      "text": "Astotel - Lorette : faire la V1",
@@ -370,23 +396,8 @@
        "done": false
       },
       {
-       "id": "cmc-evasion-v1-pornic",
-       "text": "Uploader rush Destination Pornic (Vincent)",
-       "done": false
-      },
-      {
        "id": "cmc-evasion-retours-vincent",
        "text": "Retours Vincent sur Frame à traiter",
-       "done": false
-      },
-      {
-       "id": "cmc-evasion-maj-officielle",
-       "text": "Envoyer MAJ vidéo officielle (Vincent)",
-       "done": false
-      },
-      {
-       "id": "cmc-evasion-sous-titres-v2",
-       "text": "Ajouter sous-titres manquants sur la V2",
        "done": false
       }
      ],
