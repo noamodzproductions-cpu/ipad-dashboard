@@ -63,7 +63,7 @@ Avant toute modif visuelle, respecter le style de accueil-bento.html et les cont
 - Un bloc « Week-end » daté du samedi compte comme aujourd'hui le dimanche (`dayDate()`) ; la routine ne doit plus grouper le week-end.
 - Week-end = repos : aucune tâche samedi/dimanche (sauf date fixe ou mise par Noam) ; les reports vont au prochain jour ouvré. Sur l'iPad, le week-end : « Week-end · repos ✓ » et PAS de tâches « En avance ».
 - WhatsApp le week-end : samedi, dimanche et lundi, la lecture (routine + bouton W) repart toujours du vendredi 00:00, sans doublons (règle RATTRAPAGE WEEK-END dans mac/lire-whatsapp.md et la routine).
-- Demandes WhatsApp du vendredi / week-end pas faites → une tâche À PART par demande sur le lundi, en tête, au texte PRÉCIS (verbe + quoi + vidéo + version, ex. « Café MC Evasion : envoyer à Vincent le rush brut Destination Pornic »).
+- Demandes WhatsApp du vendredi / week-end pas faites → sur le LUNDI, en tête : la demande va en ligne de "sous" dans le BLOC de son projet (une tâche par projet, ex. « Café MC Évasion, Food & Expérience » ≠ « Café MC Beauté & Bien-être »), et tout le bloc passe lundi. Lignes de "sous" PRÉCISES (verbe + quoi + vidéo + version, ex. « Envoyer à Vincent le rush brut Destination Pornic »).
 - La routine planning-semaine met TOUJOURS aujourd'hui → +7 jours (même vides) + chaque jour plus lointain qui a une tâche.
 
 ## Analyse à la demande (« fais une analyse de X »)
