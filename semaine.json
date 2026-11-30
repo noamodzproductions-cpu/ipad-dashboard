@@ -1,7 +1,7 @@
 {
- "updated": "lundi 30 nov. à 12h54",
- "trello": "lundi 30 nov. à 12h54",
- "whatsapp": "lundi 30 nov. à 12h54",
+ "updated": "lundi 30 nov. à 14h51",
+ "trello": "lundi 30 nov. à 14h51",
+ "whatsapp": "lundi 30 nov. à 14h51",
  "auto": true,
  "days": [
   {
@@ -366,6 +366,12 @@
      "deadline": "2026-11-17",
      "perso": true,
      "at": 1795385893928
+    },
+    {
+     "id": "mich-dispo-barnett-14dec",
+     "client": "Michalak",
+     "text": "Michalak : confirmer dispo shooting Barnett 14/12",
+     "done": false
     }
    ]
   },
