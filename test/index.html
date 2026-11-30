@@ -373,6 +373,13 @@ textarea{height:auto;font-size:15px;font-weight:400;padding:12px;width:100%;font
 .pcard button + button{margin-top:10px}
 .ok{background:rgba(74,222,128,.22);border-color:rgba(74,222,128,.5);color:#4ade80}
 .ko{background:rgba(167,139,250,.22);border-color:rgba(167,139,250,.5);color:#cbb8ff}
+.ptots .tot{margin-left:12px}
+.ptots .tot:first-child{margin-left:0;flex:0 0 250px}
+.tcli{position:relative}
+.tcli .tot-v{font-size:26px}
+.tcli-b{position:absolute;left:16px;right:70px;bottom:16px;height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+.tcli-b i{display:block;height:6px;border-radius:3px;background:#A78BFA}
+.tcli-p{position:absolute;right:16px;bottom:8px;font-size:18px;font-weight:600;color:rgba(255,255,255,.6)}
 .tots{height:96px;margin-top:14px;flex-shrink:0}
 .tot{flex:1;min-width:0;height:96px;padding:12px 16px;border-radius:24px}
 .tot-l{font-size:15px;font-weight:600;color:rgba(255,255,255,.65);text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
@@ -1231,6 +1238,22 @@ function pipeItems(){
   }
   return out;
 }
+/* qui paie : « Facturé à » de la carte (ZENJI = Zac, qui regroupe Paris Select, Marie Claire, Michalak, Ladurée…), sinon le client du nom de carte */
+var PAYEURS = {zenji:'Zac', zac:'Zac', zack:'Zac', 'paris select':'Zac', 'marie claire':'Zac', michalak:'Zac', 'ladurée':'Zac', laduree:'Zac'};
+function payeurOf(fa, client){ var a = String(fa || '').trim(), c = String(client || '').trim(); return PAYEURS[a.toLowerCase()] || PAYEURS[c.toLowerCase()] || a || c || 'Autre'; }
+/* « Pas encore touché » par client : [{nom, v, pct}], du plus gros au plus petit ; au-delà de 3, le reste va dans « Autres » */
+function pipeParClient(){
+  var it = pipeItems(), m = {}, L = [], tot = 0, i, k, r = facRows();
+  function add(n, v){ if (!v) return; m[n] = (m[n] || 0) + v; tot += v; }
+  for (i = 0; i < it.length; i++) if (!it[i].paye_tout) add(payeurOf(it[i].paye, it[i].client), it[i].montant);
+  for (i = 0; i < r.length; i++) if (!r[i].paye) add(payeurOf('', r[i].projet), r[i].reste);
+  for (k in m) if (m.hasOwnProperty(k)) L.push({nom:k, v:m[k]});
+  L.sort(function(a, b){ return b.v - a.v; });
+  if (L.length > 4){ var o = 0; for (i = 3; i < L.length; i++) o += L[i].v; L = L.slice(0, 3); L.push({nom:'Autres', v:o}); }
+  for (i = 0; i < L.length; i++) L[i].pct = tot ? Math.round(L[i].v * 100 / tot) : 0;
+  return L;
+}
+function totClient(c){ return '<div class="glass tot tcli"><div class="tot-l">' + esc(c.nom) + '</div><div class="tot-v num">' + eur(c.v) + '</div><div class="tcli-b"><i style="width:' + c.pct + '%"></i></div><div class="tcli-p num">' + c.pct + ' %</div></div>'; }
 /* tout l'argent pas encore touché : projets Trello (pause comprise, hors « Paiement reçu ») + factures envoyées non payées */
 function pipeTotal(){ var s = pipeSums(); return s.fact + s.cours + s.pause + facTotals(facRows()).tot; }
 function pipeSums(){ var it = pipeItems(), s = {fact:0, cours:0, pause:0, npause:0}, i; for (i = 0; i < it.length; i++){ if (it[i].paye_tout){ if (it[i].col === 'pause') s.npause++; continue; } if (it[i].col === 'fact') s.fact += it[i].montant; else if (it[i].col === 'pause'){ s.pause += it[i].montant; s.npause++; } else s.cours += it[i].montant; } return s; }
@@ -1268,7 +1291,8 @@ function renderPipeline(){
   var lt = lectOf('trello'), ltBusy = lt.st === 'wait' || lt.st === 'run';
   var upd = ltBusy ? 'Lecture de Trello…' : '';
   var relT = '<button class="rbtn fbtnF" data-act="flire" data-arg="trello" aria-label="Relire Trello"' + (ltBusy ? ' style="opacity:.35"' : '') + '>T</button>';
-  h = hdr('Pipeline', upd, relT) + '<div class="tots row">' + tot('Pas encore touché', pipeTotal()) + '</div><div class="content pcols" style="margin-top:16px">';
+  var pc = pipeParClient(), pch = ''; for (i = 0; i < pc.length; i++) pch += totClient(pc[i]);
+  h = hdr('Pipeline', upd, relT) + '<div class="tots ptots row">' + tot('Pas encore touché', pipeTotal()) + pch + '</div><div class="content pcols" style="margin-top:16px">';
   for (c = 0; c < PIPE_COLS.length; c++){
     rows = ''; n = 0; sum = 0;
     for (i = 0; i < it.length; i++){
