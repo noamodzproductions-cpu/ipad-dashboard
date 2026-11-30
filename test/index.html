@@ -1889,7 +1889,8 @@ function applyOp(w, op){
   } else if (op.op === 'ren'){
     tk = null;
     for (var i = 0; i < w.days.length && !tk; i++) for (var t = 0; t < w.days[i].tasks.length; t++) if (w.days[i].tasks[t].id === op.id) tk = w.days[i].tasks[t];
-    if (tk) setTaskText(tk, op.v);
+    /* tâche réécrite depuis (champ "at" plus récent dans semaine.json) : l'ancien renommage de l'iPad ne compte plus */
+    if (tk && !(op.at && num(tk.at) > op.at)) setTaskText(tk, op.v);
   } else if (op.op === 'mov'){
     var to = findDay(w, op.v);
     if (!to) return;
@@ -1951,7 +1952,7 @@ function applyEdits(w){
   /* suppression locale ignorée si Claude a remis la tâche depuis (champ "at" plus récent dans semaine.json) */
   for (k in e.del) if (e.del.hasOwnProperty(k) && !(num(taskAt(w, k)) > num(e.del[k].at))) while (pullTask(w, k)) {}
   if (w.supprimes instanceof Array) for (var i = 0; i < w.supprimes.length; i++) while (pullTask(w, w.supprimes[i])) {}
-  for (k in e.ren) if (e.ren.hasOwnProperty(k)) applyOp(w, {op:'ren', id:k, v:e.ren[k].v});
+  for (k in e.ren) if (e.ren.hasOwnProperty(k)) applyOp(w, {op:'ren', id:k, v:e.ren[k].v, at:e.ren[k].at});
   for (k in e.mov) if (e.mov.hasOwnProperty(k)) applyOp(w, {op:'mov', id:k, v:e.mov[k].v, at:e.mov[k].at});
   for (k in e.ord) if (e.ord.hasOwnProperty(k)) applyOp(w, {op:'ord', day:k, ids:e.ord[k].v});
   rollOver(w);
