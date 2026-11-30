@@ -1,24 +1,9 @@
 {
- "updated": "dimanche 29 nov. à 19h51",
- "trello": "dimanche 29 nov. à 19h51",
+ "updated": "lundi 30 nov. à 7h53",
+ "trello": "lundi 30 nov. à 7h51",
  "whatsapp": "dimanche 29 nov. à 14h51",
  "auto": true,
  "days": [
-  {
-   "date": "2026-11-29",
-   "jour": "Dimanche 29 novembre",
-   "tasks": [
-    {
-     "id": "noam-1795606990999",
-     "client": "Astotel",
-     "text": "Astotel - Lorette : faire la V2",
-     "done": true,
-     "deadline": "2026-11-29",
-     "perso": true,
-     "at": 1795606990999
-    }
-   ]
-  },
   {
    "date": "2026-11-30",
    "jour": "Lundi 30 novembre",
@@ -461,13 +446,27 @@
        "done": false
       }
      ]
+    },
+    {
+     "id": "central-chapel-ssd",
+     "client": "Ensemble",
+     "text": "Ensemble Central Chapel : rushs → SSD",
+     "done": false
     }
    ]
   },
   {
    "date": "2026-12-01",
    "jour": "Mardi 1 décembre",
-   "tasks": []
+   "tasks": [
+    {
+     "id": "central-chapel-v1",
+     "client": "Ensemble",
+     "text": "Ensemble Central Chapel : faire la V1",
+     "done": false,
+     "deadline": "2026-12-07"
+    }
+   ]
   },
   {
    "date": "2026-12-02",
@@ -492,6 +491,11 @@
   {
    "date": "2026-12-06",
    "jour": "Dimanche 6 décembre",
+   "tasks": []
+  },
+  {
+   "date": "2026-12-07",
+   "jour": "Lundi 7 décembre",
    "tasks": []
   }
  ],
