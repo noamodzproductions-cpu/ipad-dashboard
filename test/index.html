@@ -142,6 +142,16 @@ textarea{height:auto;font-size:15px;font-weight:400;padding:12px;width:100%;font
 .fcard.open .fc-in{-webkit-transform:translate3d(-230px,0,0);transform:translate3d(-230px,0,0)}
 /* glisser une facture à gauche : Annuler / Délai */
 .fi-b{margin-bottom:18px}
+.fd-p{font-size:22px;margin:-6px 0 10px}
+.fd-top{display:flex;align-items:baseline;margin:6px 0 16px}
+.fd-v{font-size:40px;font-weight:700;flex-shrink:0}
+.fd-s{font-size:20px;color:rgba(255,255,255,.55);margin-left:18px}
+.fd-x{max-height:340px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.fd-l{display:flex;align-items:baseline;padding:12px 0;border-top:1px solid rgba(255,255,255,.08);font-size:22px}
+.fd-l .grow{padding-right:16px}
+.fd-l b{font-weight:600;flex-shrink:0}
+.fd-q{color:rgba(255,255,255,.55)}
+.fd-no{font-size:20px;padding:12px 0;border-top:1px solid rgba(255,255,255,.08)}
 .fi-big{font-size:34px;font-weight:700;margin-top:2px}
 .fi-s{font-size:20px;margin-top:2px}
 .fi-l{font-size:24px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}
@@ -1084,15 +1094,33 @@ function facPaye(id, on){
   if (on) showToast(r.projet + ' · payé', function(){ facPaye(id, false); });
 }
 function agoTxt(n){ return n === 0 ? 'aujourd’hui' : (n === 1 ? 'hier' : 'il y a ' + n + ' j'); }
+/* fiche d'une facture (à toucher ou payée) : montant + UNE ligne d'état + le détail des lignes (lu sur facture.net par le bouton F) */
 function facOpen(id){
-  var r = facRow(id); if (!r) return;
-  var today = dayStart(new Date()), env = Math.round((today - dayStart(new Date(r.entree))) / 86400000), nx = new Date(r.due);
-  function dl(ms){ return cap(JOURS[new Date(ms).getDay()]) + ' ' + dCourt(ms); }
-  function blk(l, big, small){ return '<div class="fi-b"><div class="dh">' + l + '</div><div class="fi-big num">' + big + '</div>' + (small ? '<div class="muted fi-s">' + small + '</div>' : '') + '</div>'; }
-  var h = '<div class="mtitle">' + esc(r.projet) + '</div>' + (r.detail ? '<div class="muted" style="font-size:22px;margin:-6px 0 14px">' + esc(r.detail) + '</div>' : '') +
-    blk('Facture envoyée', cap(agoTxt(env)), dl(r.entree)) +
-    blk('Dernière relance', r.last ? cap(agoTxt(Math.round((today - dayStart(new Date(r.last))) / 86400000))) : 'Jamais', r.last ? dl(r.last) : '') +
-    blk('Prochaine relance', r.left <= 0 ? '<span style="color:#cbb8ff">Maintenant</span>' : 'Dans ' + r.left + ' j', r.left <= 0 ? '' : dl(r.due)) +
+  var C = data.facCache || {}, raw = null, L = (C.factures || []).concat(C.encaisses || []), i;
+  for (i = 0; i < L.length; i++) if (L[i].id === id){ raw = L[i]; break; }
+  if (!raw) return;
+  var r = facRow(id), etat, v;
+  if (r){
+    var today = dayStart(new Date()), env = Math.round((today - dayStart(new Date(r.entree))) / 86400000), when;
+    var pz = (data.facEtat.promis || {})[id], pd = pz && parseIso(pz.d), pl = -1;
+    if (pd){ pd.setDate(pd.getDate() + num(pz.w) * 7); pl = Math.round((dayStart(pd) - today) / 86400000); }
+    if (pl > 0) when = 'paiement prévu dans ' + pl + ' j';
+    else if (pl === 0) when = 'paiement prévu aujourd’hui';
+    else if (r.left <= 0) when = '<span style="color:#cbb8ff">à relancer</span>';
+    else when = 'relance dans ' + r.left + ' j';
+    etat = 'Envoyée ' + agoTxt(env) + ' · ' + when + (r.nrel ? ' · relancée ×' + r.nrel : '');
+    v = r.reste;
+  } else {
+    var pdt = parseIso(raw.date);
+    etat = '<span style="color:#4ade80">Payée' + (pdt ? ' le ' + dCourt(pdt.getTime()) : '') + '</span>';
+    v = num(raw.montant);
+  }
+  var lg = raw.lignes instanceof Array ? raw.lignes : [], rows = '';
+  for (i = 0; i < lg.length; i++)
+    rows += '<div class="fd-l"><div class="grow">' + esc(lg[i].d || '') + (num(lg[i].q) > 1 ? '<span class="fd-q"> ×' + num(lg[i].q) + '</span>' : '') + '</div><b class="num">' + eur(num(lg[i].m)) + '</b></div>';
+  var h = '<div class="mtitle">' + esc(raw.projet) + '</div>' + (raw.detail ? '<div class="muted fd-p">' + esc(raw.detail) + '</div>' : '') +
+    '<div class="fd-top"><div class="fd-v num">' + eur(v) + '</div><div class="fd-s num">' + etat + '</div></div>' +
+    (rows ? '<div class="fd-x">' + rows + '</div>' : '<div class="muted fd-no">Détail pas encore lu : appuie sur F</div>') +
     '<div class="row mbtns" style="margin-top:22px"><button class="white" data-act="mclose">OK</button></div>';
   openModal({kind:'fac', id:id}, h);
 }
@@ -1163,7 +1191,7 @@ function renderFactures(){
   for (i = 0; i < encL.length; i++){
     var e = encL[i], ed = parseIso(e.date);
     if (e.masque || String(e.date || '').slice(0, 7) !== moisC || !ed) continue; /* masque = payé avant (acompte…), retiré par Noam */
-    h += paidHead() + '<div class="glass fcard paid"><div class="fc-in">' +
+    h += paidHead() + '<div class="glass fcard paid"><div class="fc-in" data-act="facopen" data-arg="' + esc(e.id) + '">' +
       '<div class="fc-top"><div class="grow fc-nw"><div class="fc-n">' + esc(e.projet) + '</div>' + (e.detail ? '<div class="fc-p">' + esc(e.detail) + '</div>' : '') + '</div><div class="fc-v num">' + eur(num(e.montant)) + '</div></div>' +
       '<div class="fbar"><i style="width:100%"></i></div>' +
       '<div class="fc-bot"><div class="grow"><div class="fc-when num">Payé le ' + dCourt(ed.getTime()) + '</div></div></div></div></div>';
@@ -1237,6 +1265,8 @@ function pipeItems(){
   var P = (data.pipeCache && data.pipeCache.projets) || [], out = [], i, p, nm, m, k;
   for (i = 0; i < P.length; i++){
     p = P[i]; nm = String(p.nom || p.projet || '');
+    /* « 🧾 Solde en attente » / « ✅ Payé & Archivé » : facture déjà envoyée, comptée par facture.net (sinon compté 2 fois, bug du 30/11) */
+    if (/solde|payé|paye|archiv/i.test(p.liste || '')) continue;
     k = nm.indexOf(' > ');
     m = /\s*-\s*[\d\s.,]+\s*€\s*$/.exec(nm); if (m) nm = nm.slice(0, m.index);
     out.push({id:p.carte_id, col:pipeCol(p.liste), client:k > 0 ? nm.slice(0, k) : '', titre:k > 0 ? nm.slice(k + 3) : nm, montant:num(p.montant), paye:p.facture_a || '',
