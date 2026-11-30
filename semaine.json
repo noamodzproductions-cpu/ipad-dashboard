@@ -205,47 +205,32 @@
      "at": 1795385893928
     },
     {
-     "id": "cmc-evasion",
+     "id": "cmc-evasion-vincent",
      "client": "Marie Claire",
      "text": "Café MC Évasion, Food & Expérience",
      "done": false,
-     "prio": 3,
+     "notes": "Demandes de Vincent de vendredi",
      "deadline": "2026-11-30",
+     "perso": true,
+     "prio": 3,
+     "at": 1796034213275,
      "sous": [
       {
-       "id": "cmc-evasion-maj-officielle",
+       "id": "cmc-evv-maj",
        "text": "Envoyer à Vincent la MAJ de la vidéo officielle",
        "done": false
       },
       {
-       "id": "cmc-evasion-v1-pornic",
+       "id": "cmc-evv-pornic",
        "text": "Envoyer à Vincent le rush brut Destination Pornic",
        "done": false
       },
       {
-       "id": "cmc-evasion-sous-titres-v2",
+       "id": "cmc-evv-soustitres",
        "text": "Mettre les sous-titres manquants sur la V2",
        "done": false
-      },
-      {
-       "id": "cmc-evasion-retours-vincent",
-       "text": "Traiter les retours de Vincent sur Frame",
-       "done": false
-      },
-      {
-       "id": "cmc-evasion-v1-interviews",
-       "text": "Monter les interviews (V1)",
-       "done": false
-      },
-      {
-       "id": "cmc-evasion-v1",
-       "text": "Récap",
-       "done": true
       }
-     ],
-     "perso": true,
-     "at": 1796033811060,
-     "notes": "Demandes de Vincent de vendredi"
+     ]
     },
     {
      "id": "cmc-beaute",
@@ -578,6 +563,7 @@
   "noam-vincent-soustitres",
   "cmc-beaute-oraya",
   "cmc-beaute-v2-miye",
-  "cmc-beaute-v2-kj"
+  "cmc-beaute-v2-kj",
+  "cmc-evasion"
  ]
 }
