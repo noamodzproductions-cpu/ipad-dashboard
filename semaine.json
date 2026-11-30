@@ -9,58 +9,6 @@
    "jour": "Lundi 30 novembre",
    "tasks": [
     {
-     "id": "cmc-evasion",
-     "client": "Marie Claire",
-     "text": "Café Marie Claire Evasion : V1",
-     "done": false,
-     "prio": 3,
-     "deadline": "2026-11-25",
-     "sous": [
-      {
-       "id": "cmc-evasion-v1",
-       "text": "Récap",
-       "done": true
-      },
-      {
-       "id": "cmc-evasion-v1-interviews",
-       "text": "Interviews",
-       "done": false
-      },
-      {
-       "id": "cmc-evasion-v1-pornic",
-       "text": "Uploader rush Destination Pornic (Vincent)",
-       "done": false
-      },
-      {
-       "id": "cmc-evasion-retours-vincent",
-       "text": "Retours Vincent sur Frame à traiter",
-       "done": false
-      },
-      {
-       "id": "cmc-evasion-maj-officielle",
-       "text": "Envoyer MAJ vidéo officielle (Vincent)",
-       "done": false
-      },
-      {
-       "id": "cmc-evasion-sous-titres-v2",
-       "text": "Ajouter sous-titres manquants sur la V2",
-       "done": false
-      }
-     ],
-     "perso": true,
-     "at": 1795521903000
-    },
-    {
-     "id": "curve-photos-toutes",
-     "client": "Kurv Studio",
-     "text": "Kurv Studio : envoyer toutes les photos",
-     "done": false,
-     "notes": "Email à Noélie + Nathalie",
-     "prio": 3,
-     "perso": true,
-     "at": 1795521903000
-    },
-    {
      "id": "mich-19nov-v1",
      "client": "Michalak",
      "text": "Michalak : V1 des vidéos",
@@ -124,7 +72,58 @@
        "done": false
       }
      ],
-     "deadline": "2026-11-26"
+     "deadline": "2026-11-26",
+     "perso": true
+    },
+    {
+     "id": "mich-damien-buches",
+     "client": "Michalak",
+     "text": "Michalak : vidéo de Damien + bûches de Noël",
+     "done": false,
+     "deadline": "2026-11-25",
+     "notes": "Demandé par Noélie",
+     "prio": 2,
+     "perso": true,
+     "at": 1795543800050,
+     "sous": [
+      {
+       "id": "s1",
+       "text": "Reel du chef (bûche) sur Frame.io pour l'équipe Michalak",
+       "done": false
+      },
+      {
+       "id": "s2",
+       "text": "Modérer réponse itw Damien (classiques revisités)",
+       "done": false
+      }
+     ]
+    },
+    {
+     "id": "mich-noel-v1",
+     "client": "Michalak",
+     "text": "Michalak : faire la V1 collection de Noël",
+     "done": false,
+     "notes": "Deadline demandée dim. 29",
+     "at": 1795385893928,
+     "perso": true,
+     "deadline": "2026-12-03",
+     "sous": [
+      {
+       "id": "s1",
+       "text": "Autre proposition avec plus de gros plans (si Céline demande)",
+       "done": false
+      }
+     ]
+    },
+    {
+     "id": "mich-mail-damien",
+     "client": "Michalak",
+     "text": "Michalak : répondre au mail de Damien",
+     "done": false,
+     "notes": "Questions + inspis, avant 10h",
+     "prio": 1,
+     "perso": true,
+     "at": 1795521903000
     },
     {
      "id": "laduree-gravelle",
@@ -159,45 +158,180 @@
      "at": 1795385893928
     },
     {
-     "id": "nuance-v1",
-     "client": "Zack",
-     "text": "Nuance Audio : faire la V1",
+     "id": "mich-noel-tournage",
+     "client": "Michalak",
+     "text": "Michalak : tournage collection de Noël",
      "done": false,
-     "deadline": "2026-11-25",
-     "notes": "Raccourcir, garder la musique",
-     "prio": 2,
-     "perso": true,
-     "at": 1795543959902,
-     "sous": [
-      {
-       "id": "nuance-v1-musique",
-       "text": "Ajouter la musique",
-       "done": false
-      }
-     ]
+     "notes": "Bûches, pâtisserie, plaquette chocolat",
+     "perso": true
     },
     {
-     "id": "mich-damien-buches",
+     "id": "mich-noel-tournage-ssd",
      "client": "Michalak",
-     "text": "Michalak : vidéo de Damien + bûches de Noël",
+     "text": "Michalak : rushs + photos → SSD",
      "done": false,
-     "deadline": "2026-11-25",
-     "notes": "Demandé par Noélie",
-     "prio": 2,
-     "perso": true,
-     "at": 1795543800050,
      "sous": [
       {
        "id": "s1",
-       "text": "Reel du chef (bûche) sur Frame.io pour l'équipe Michalak",
+       "text": "Envoyer aussi → Drive (demande Zac)",
+       "done": false
+      }
+     ],
+     "perso": true
+    },
+    {
+     "id": "mich-masterclass-tournage-ssd",
+     "client": "Michalak",
+     "text": "Michalak : rushs + photos → SSD",
+     "done": false,
+     "perso": true,
+     "at": 1795521903000
+    },
+    {
+     "id": "nuance-tournage-ssd",
+     "client": "Zack",
+     "text": "Nuance Audio : rushs + photos → SSD",
+     "done": false,
+     "notes": "Décalé du 17",
+     "perso": true
+    },
+    {
+     "id": "central-chapel-ssd",
+     "client": "Ensemble",
+     "text": "Ensemble Central Chapel : rushs → SSD",
+     "done": false,
+     "perso": true
+    },
+    {
+     "id": "curve-photos-toutes",
+     "client": "Kurv Studio",
+     "text": "Kurv Studio : envoyer toutes les photos",
+     "done": false,
+     "notes": "Email à Noélie + Nathalie",
+     "prio": 3,
+     "perso": true,
+     "at": 1795521903000
+    },
+    {
+     "id": "cmc-lifestyle-lien",
+     "client": "Marie Claire",
+     "text": "Café Marie Claire Lifestyle : renvoyer le lien des vidéos",
+     "done": false,
+     "notes": "Vidéos du 13/10 introuvables",
+     "prio": 1,
+     "perso": true,
+     "at": 1795521903000,
+     "deadline": "2026-11-23"
+    },
+    {
+     "id": "cmc-food-liens",
+     "client": "Marie Claire",
+     "text": "Café MC : liens des vidéos dans le tableau de suivi",
+     "done": false,
+     "notes": "Demandé par Gam · respecter la nomenclature des noms",
+     "perso": true,
+     "at": 1795521903000
+    },
+    {
+     "id": "laduree-halloween",
+     "client": "Ladurée",
+     "text": "Ladurée Halloween (octobre) : V1 des vidéos",
+     "done": true,
+     "prio": 3,
+     "deadline": "2026-10-30",
+     "sous": [
+      {
+       "id": "laduree-halloween-v1-stopmotion",
+       "text": "Stop motion club",
+       "done": true
+      },
+      {
+       "id": "laduree-halloween-v1-macarons",
+       "text": "Duplicat macarons",
+       "done": true
+      },
+      {
+       "id": "laduree-halloween-v1-carte",
+       "text": "Carte mode Halloween",
+       "done": true
+      },
+      {
+       "id": "laduree-halloween-3",
+       "text": "Marie-Antoinette plan large",
+       "done": true
+      }
+     ],
+     "perso": true,
+     "at": 1795385893928
+    },
+    {
+     "id": "astotel-lorette-v1",
+     "client": "Astotel",
+     "text": "Astotel - Lorette : faire la V1",
+     "done": true,
+     "prio": 2,
+     "deadline": "2026-11-17",
+     "perso": true,
+     "at": 1795385893928
+    }
+   ]
+  },
+  {
+   "date": "2026-12-01",
+   "jour": "Mardi 1 décembre",
+   "tasks": [
+    {
+     "id": "ensemble-solum-v1",
+     "client": "Ensemble",
+     "text": "Ensemble Solum : faire la V1",
+     "done": false,
+     "prio": 2,
+     "deadline": "2026-11-20",
+     "notes": "En pause (attente client)",
+     "perso": true,
+     "at": 1795385893928
+    },
+    {
+     "id": "cmc-evasion",
+     "client": "Marie Claire",
+     "text": "Café Marie Claire Evasion : V1",
+     "done": false,
+     "prio": 3,
+     "deadline": "2026-11-25",
+     "sous": [
+      {
+       "id": "cmc-evasion-v1",
+       "text": "Récap",
+       "done": true
+      },
+      {
+       "id": "cmc-evasion-v1-interviews",
+       "text": "Interviews",
        "done": false
       },
       {
-       "id": "s2",
-       "text": "Modérer réponse itw Damien (classiques revisités)",
+       "id": "cmc-evasion-v1-pornic",
+       "text": "Uploader rush Destination Pornic (Vincent)",
+       "done": false
+      },
+      {
+       "id": "cmc-evasion-retours-vincent",
+       "text": "Retours Vincent sur Frame à traiter",
+       "done": false
+      },
+      {
+       "id": "cmc-evasion-maj-officielle",
+       "text": "Envoyer MAJ vidéo officielle (Vincent)",
+       "done": false
+      },
+      {
+       "id": "cmc-evasion-sous-titres-v2",
+       "text": "Ajouter sous-titres manquants sur la V2",
        "done": false
       }
-     ]
+     ],
+     "perso": true,
+     "at": 1795521903000
     },
     {
      "id": "cmc-beaute-v2-miye",
@@ -235,18 +369,43 @@
      "done": false,
      "prio": 2,
      "notes": "Retours de mardi, rappel Vincent",
-     "deadline": "2026-11-27"
+     "deadline": "2026-11-27",
+     "perso": true
+    }
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "jour": "Mercredi 2 décembre",
+   "tasks": [
+    {
+     "id": "citadium-v1",
+     "client": "Ensemble",
+     "text": "Ensemble Pop up Citadium : faire la V1",
+     "done": false,
+     "prio": 3,
+     "deadline": "2026-11-23",
+     "notes": "En pause (attente client)",
+     "perso": true,
+     "at": 1795385893928
     },
     {
-     "id": "cmc-lifestyle-lien",
-     "client": "Marie Claire",
-     "text": "Café Marie Claire Lifestyle : renvoyer le lien des vidéos",
+     "id": "nuance-v1",
+     "client": "Zack",
+     "text": "Nuance Audio : faire la V1",
      "done": false,
-     "notes": "Vidéos du 13/10 introuvables",
-     "prio": 1,
+     "deadline": "2026-11-25",
+     "notes": "Raccourcir, garder la musique",
+     "prio": 2,
      "perso": true,
-     "at": 1795521903000,
-     "deadline": "2026-11-23"
+     "at": 1795543959902,
+     "sous": [
+      {
+       "id": "nuance-v1-musique",
+       "text": "Ajouter la musique",
+       "done": false
+      }
+     ]
     },
     {
      "id": "benito-appart-v1",
@@ -300,83 +459,13 @@
       "benito-appart-tournage-ssd",
       "benito-agenda-tournage"
      ]
-    },
-    {
-     "id": "mich-mail-damien",
-     "client": "Michalak",
-     "text": "Michalak : répondre au mail de Damien",
-     "done": false,
-     "notes": "Questions + inspis, avant 10h",
-     "prio": 1,
-     "perso": true,
-     "at": 1795521903000
-    },
-    {
-     "id": "mich-noel-tournage",
-     "client": "Michalak",
-     "text": "Michalak : tournage collection de Noël",
-     "done": false,
-     "notes": "Bûches, pâtisserie, plaquette chocolat"
-    },
-    {
-     "id": "mich-noel-tournage-ssd",
-     "client": "Michalak",
-     "text": "Michalak : rushs + photos → SSD",
-     "done": false,
-     "sous": [
-      {
-       "id": "s1",
-       "text": "Envoyer aussi → Drive (demande Zac)",
-       "done": false
-      }
-     ]
-    },
-    {
-     "id": "mich-masterclass-tournage-ssd",
-     "client": "Michalak",
-     "text": "Michalak : rushs + photos → SSD",
-     "done": false,
-     "perso": true,
-     "at": 1795521903000
-    },
-    {
-     "id": "nuance-tournage-ssd",
-     "client": "Zack",
-     "text": "Nuance Audio : rushs + photos → SSD",
-     "done": false,
-     "notes": "Décalé du 17"
-    },
-    {
-     "id": "cmc-food-liens",
-     "client": "Marie Claire",
-     "text": "Café MC : liens des vidéos dans le tableau de suivi",
-     "done": false,
-     "notes": "Demandé par Gam · respecter la nomenclature des noms",
-     "perso": true,
-     "at": 1795521903000
-    },
-    {
-     "id": "ensemble-solum-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Solum : faire la V1",
-     "done": false,
-     "prio": 2,
-     "deadline": "2026-11-20",
-     "notes": "En pause (attente client)",
-     "perso": true,
-     "at": 1795385893928
-    },
-    {
-     "id": "citadium-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Pop up Citadium : faire la V1",
-     "done": false,
-     "prio": 3,
-     "deadline": "2026-11-23",
-     "notes": "En pause (attente client)",
-     "perso": true,
-     "at": 1795385893928
-    },
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "jour": "Jeudi 3 décembre",
+   "tasks": [
     {
      "id": "kermes-v1",
      "client": "Ensemble",
@@ -387,101 +476,22 @@
      "notes": "En pause (attente client)",
      "perso": true,
      "at": 1795385893928
-    },
-    {
-     "id": "laduree-halloween",
-     "client": "Ladurée",
-     "text": "Ladurée Halloween (octobre) : V1 des vidéos",
-     "done": true,
-     "prio": 3,
-     "deadline": "2026-10-30",
-     "sous": [
-      {
-       "id": "laduree-halloween-v1-stopmotion",
-       "text": "Stop motion club",
-       "done": true
-      },
-      {
-       "id": "laduree-halloween-v1-macarons",
-       "text": "Duplicat macarons",
-       "done": true
-      },
-      {
-       "id": "laduree-halloween-v1-carte",
-       "text": "Carte mode Halloween",
-       "done": true
-      },
-      {
-       "id": "laduree-halloween-3",
-       "text": "Marie-Antoinette plan large",
-       "done": true
-      }
-     ],
-     "perso": true,
-     "at": 1795385893928
-    },
-    {
-     "id": "astotel-lorette-v1",
-     "client": "Astotel",
-     "text": "Astotel - Lorette : faire la V1",
-     "done": true,
-     "prio": 2,
-     "deadline": "2026-11-17",
-     "perso": true,
-     "at": 1795385893928
-    },
-    {
-     "id": "mich-noel-v1",
-     "client": "Michalak",
-     "text": "Michalak : faire la V1 collection de Noël",
-     "done": false,
-     "notes": "Deadline demandée dim. 29",
-     "at": 1795385893928,
-     "perso": true,
-     "deadline": "2026-12-03",
-     "sous": [
-      {
-       "id": "s1",
-       "text": "Autre proposition avec plus de gros plans (si Céline demande)",
-       "done": false
-      }
-     ]
-    },
-    {
-     "id": "central-chapel-ssd",
-     "client": "Ensemble",
-     "text": "Ensemble Central Chapel : rushs → SSD",
-     "done": false
     }
    ]
   },
   {
-   "date": "2026-12-01",
-   "jour": "Mardi 1 décembre",
+   "date": "2026-12-04",
+   "jour": "Vendredi 4 décembre",
    "tasks": [
     {
      "id": "central-chapel-v1",
      "client": "Ensemble",
      "text": "Ensemble Central Chapel : faire la V1",
      "done": false,
-     "deadline": "2026-12-07"
+     "deadline": "2026-12-07",
+     "perso": true
     }
    ]
-  },
-  {
-   "date": "2026-12-02",
-   "jour": "Mercredi 2 décembre",
-   "tasks": []
-  },
-  {
-   "date": "2026-12-03",
-   "jour": "Jeudi 3 décembre",
-   "tasks": []
-  },
-  {
-   "date": "2026-12-04",
-   "jour": "Vendredi 4 décembre",
-   "tasks": []
   },
   {
    "date": "2026-12-05",
