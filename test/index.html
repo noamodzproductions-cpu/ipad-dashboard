@@ -425,6 +425,11 @@ textarea{height:auto;font-size:15px;font-weight:400;padding:12px;width:100%;font
 .task.lift{z-index:5;border-color:#A78BFA}
 .toast{position:fixed;left:50%;bottom:30px;width:620px;margin-left:-310px;display:flex;align-items:center;padding:10px 10px 10px 32px;border-radius:9999px;background:#fff;color:#111;font-size:26px;font-weight:600;z-index:60;opacity:0;transform:translateY(30px);transition:opacity .2s,transform .2s;pointer-events:none}
 .toast.show{opacity:1;transform:none;pointer-events:auto}
+/* barre de chargement (actions longues) : seuls transform et opacity bougent, mise à jour en JS (pas d'animation en boucle) */
+.busy{position:fixed;top:20px;left:0;right:0;height:6px;z-index:70;opacity:0;transition:opacity .3s;pointer-events:none}
+.busy.on{opacity:1}
+.busy i{position:absolute;left:0;top:0;bottom:0;width:100%;background:#A78BFA;border-radius:0 3px 3px 0;-webkit-transform-origin:0 0;transform-origin:0 0;-webkit-transform:scaleX(0);transform:scaleX(0);transition:transform .6s linear}
+.busy span{position:absolute;top:12px;left:50%;-webkit-transform:translateX(-50%);transform:translateX(-50%);white-space:nowrap;padding:6px 18px;border-radius:9999px;background:#2c2c2e;color:#cbb8ff;font-size:20px;font-weight:600}
 .toast span{flex:1}
 .toast button{background:#111;border-color:#111;color:#A78BFA}
 .tchk{flex-shrink:0;width:64px;height:64px;line-height:58px;text-align:center;border-radius:20px;border:3px solid rgba(255,255,255,.4);margin-right:22px;font-size:34px;font-weight:700;color:#111}
@@ -536,6 +541,7 @@ textarea{height:auto;font-size:15px;font-weight:400;padding:12px;width:100%;font
 
 <div id="modal" class="overlay"></div>
 <div id="toast" class="toast"><span id="toast-t"></span><button data-act="tundo">Annuler</button></div>
+<div id="busy" class="busy"><i id="busy-f"></i><span id="busy-t" style="display:none"></span></div>
 <div id="confirm" class="overlay">
   <div class="cbox2">
     <div id="cf-msg" class="cmsg"></div>
@@ -860,8 +866,8 @@ function go(name){
   for (var i = 0; i < ids.length; i++) $('s-' + ids[i]).className = 'screen' + (ids[i] === name ? ' active' : '');
   if (name === 'home') renderHome();
   if (name === 'devis') renderDevis();
-  if (name === 'factures'){ renderFactures(); loadFactures(); }
-  if (name === 'pipeline'){ renderPipeline(); loadPipe(); loadFactures(); }
+  if (name === 'factures'){ renderFactures(); loadFactures(true); }
+  if (name === 'pipeline'){ renderPipeline(); loadPipe(true); loadFactures(); }
   if (name === 'materiel'){ matEdit = false; renderMateriel(); }
   if (name === 'listes') renderListes();
   if (name === 'planning'){ renderPlanning(); loadTasks(function(){ if (current === 'planning') renderPlanning(); }); }
@@ -946,28 +952,25 @@ function setHomePage(n){
    (clé GitHub). La routine lit ce fichier : elle déplace les cartes payées dans « ✅ Payé & Archivé » et ajoute
    une tâche « relancer le paiement » (id relance-<6 derniers car. de l'id>-<AAAAMMJJ de l'échéance>) le jour venu.
    Relance due 15 jours après l'entrée dans la liste ou après la dernière relance. */
-var facLireT = null, FAC_URL = '../data/factures.json', FAC_ETAT = 'data/factures-etat.json', facLoadedAt = 0, RELANCE_J = 15, facPushT = null, facBusy = false;
+var lireT = {}, FAC_URL = '../data/factures.json', FAC_ETAT = 'data/factures-etat.json', facLoadedAt = 0, RELANCE_J = 15, facPushT = null, facBusy = false;
 function dayStart(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); }
 function parseIso(s){ var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
 var MOIS_C = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
 function dCourt(ms){ var d = new Date(ms); return d.getDate() + ' ' + MOIS_C[d.getMonth()]; }
 function ymd(ms){ var d = new Date(ms); return '' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); }
-function loadFactures(){
+function loadFactures(vis){
   facLoadedAt = Date.now();
-  try {
-    var x = new XMLHttpRequest();
-    x.open('GET', FAC_URL + '?t=' + Date.now(), true);
-    x.onload = function(){
-      if (x.status !== 200) return;
-      try {
-        var j = JSON.parse(x.responseText);
-        if (!j || !(j.factures instanceof Array)) return;
-        data.facCache = j;
-        facPurge(); save(); renderFactures(); pipeWidget(); if (current === 'pipeline') renderPipeline();
-      } catch(e){}
-    };
-    x.send();
-  } catch(e){}
+  if (vis) busyOn('fac', '', 2500);
+  freshGet('data/factures.json', FAC_URL, function(txt){
+    busyOff('fac');
+    if (!txt) return;
+    try {
+      var j = JSON.parse(txt);
+      if (!j || !(j.factures instanceof Array)) return;
+      data.facCache = j;
+      facPurge(); save(); renderFactures(); pipeWidget(); if (current === 'pipeline') renderPipeline();
+    } catch(e){}
+  });
   facPull();
 }
 /* Encaissé du mois = cartes passées dans « ✅ Payé & Archivé » ce mois-ci (liste "encaisses" de factures.json,
@@ -1261,17 +1264,14 @@ function totClient(c){ return '<div class="glass tot tcli"><div class="tot-l">' 
 /* tout l'argent pas encore touché : projets Trello (pause comprise, hors « Paiement reçu ») + factures envoyées non payées */
 function pipeTotal(){ var s = pipeSums(); return s.fact + s.cours + s.pause + facTotals(facRows()).tot; }
 function pipeSums(){ var it = pipeItems(), s = {fact:0, cours:0, pause:0, npause:0}, i; for (i = 0; i < it.length; i++){ if (it[i].paye_tout){ if (it[i].col === 'pause') s.npause++; continue; } if (it[i].col === 'fact') s.fact += it[i].montant; else if (it[i].col === 'pause'){ s.pause += it[i].montant; s.npause++; } else s.cours += it[i].montant; } return s; }
-function loadPipe(){
+function loadPipe(vis){
   pipeLoadedAt = Date.now();
-  try {
-    var x = new XMLHttpRequest();
-    x.open('GET', PIPE_URL + '?t=' + Date.now(), true);
-    x.onload = function(){
-      if (x.status !== 200) return;
-      try { var j = JSON.parse(x.responseText); if (!j || !(j.projets instanceof Array)) return; data.pipeCache = j; save(); pipeWidget(); if (current === 'pipeline') renderPipeline(); } catch(e){}
-    };
-    x.send();
-  } catch(e){}
+  if (vis) busyOn('pipe', '', 2500);
+  freshGet('data/production.json', PIPE_URL, function(txt){
+    busyOff('pipe');
+    if (!txt) return;
+    try { var j = JSON.parse(txt); if (!j || !(j.projets instanceof Array)) return; data.pipeCache = j; save(); pipeWidget(); if (current === 'pipeline') renderPipeline(); } catch(e){}
+  });
 }
 /* widget de l'accueil : nombre de projets à chaque étape */
 function pipeWidget(){
@@ -1320,7 +1320,7 @@ function renderPipeline(){
       '<div class="pc-n">' + esc(x.titre) + '</div>' + pipeTags(x.tags) + '<div class="pc-b"><div class="pc-v num">' + (x.montant ? eur(x.montant) : '—') + '</div><div class="pc-p num">' + esc(prog) + '</div></div></div>';
   }
   for (c = 0; c < cols.length; c++)
-    h += '<div class="pcol"><div class="pcol-h"><div class="pcol-t">' + esc(cols[c].nom) + '</div>' + (cols[c].af ? '<div class="pcol-af num">📝 ' + eur(cols[c].af) + '</div>' : '') + '</div>' +
+    h += '<div class="pcol"><div class="pcol-h" data-act="pcli" data-arg="' + esc(cols[c].nom) + '"><div class="pcol-t">' + esc(cols[c].nom) + '</div>' + (cols[c].af ? '<div class="pcol-af num">📝 ' + eur(cols[c].af) + '</div>' : '') + '</div>' +
       '<div class="pcol-l">' + (cols[c].rows || '<div class="ppempty">Rien</div>') + '</div></div>';
   h += '</div>';
   $('s-pipeline').innerHTML = h;
@@ -1339,6 +1339,23 @@ function pipeOpen(id){
     r('Tournage', d ? cap(JOURS[d.getDay()]) + ' ' + dCourt(d.getTime()) : '') + r('Deadline', dl ? cap(JOURS[dl.getDay()]) + ' ' + dCourt(dl.getTime()) : '') + r('Vidéos', vids) +
     '<div class="row mbtns" style="margin-top:22px"><button class="white" data-act="mclose">OK</button></div>';
   openModal({kind:'pipe', id:id}, h);
+}
+/* toucher un client (titre de colonne ou case du haut) = toutes ses factures à faire (📝) + ses factures envoyées pas payées (🧾) */
+function pipeClient(nom){
+  var pc = pipeParClient(), top = {}, it = pipeItems(), fr = facRows(), i, p, rows = '', env = '', tAf = 0, tEnv = 0;
+  for (i = 0; i < pc.length; i++) top[pc[i].nom] = 1;
+  function mine(p){ return nom === 'Autres' ? !top.hasOwnProperty(p) : p === nom; }
+  function line(a, b, v){ return '<div class="pi-r"><span>' + esc(a) + '</span><div class="grow">' + esc(b) + '</div><b class="num">' + eur(v) + '</b></div>'; }
+  for (i = 0; i < it.length; i++){
+    p = payeurOf(it[i].paye, it[i].client);
+    if (it[i].col === 'fact' && !it[i].paye_tout && mine(p)){ rows += line(it[i].client, it[i].titre, it[i].montant); tAf += it[i].montant; }
+  }
+  for (i = 0; i < fr.length; i++) if (!fr[i].paye && mine(payeurOf('', fr[i].projet))){ env += line(fr[i].projet, fr[i].detail || fr[i].id, fr[i].reste); tEnv += fr[i].reste; }
+  var h = '<div class="mtitle" style="margin-bottom:16px">' + esc(nom) + '</div>' +
+    '<div class="ppc-c" style="font-size:18px;color:#cbb8ff">📝 À facturer · <span class="num">' + eur(tAf) + '</span></div>' + (rows || '<div class="muted" style="margin:10px 0">Rien à facturer</div>') +
+    (env ? '<div class="ppc-c" style="font-size:18px;margin-top:18px;color:#4ade80">🧾 Envoyées, pas payées · <span class="num">' + eur(tEnv) + '</span></div>' + env : '') +
+    '<div class="row mbtns" style="margin-top:22px"><button class="white" data-act="mclose">OK</button></div>';
+  openModal({kind:'pipecli', id:nom}, h);
 }
 
 /* ---------- Matériel : une carte par appareil, sa checklist d'accessoires (gardé sur l'iPad) ---------- */
@@ -1734,17 +1751,39 @@ function ghReqAt(path, method, body, cb){
     x.send(body ? JSON.stringify(body) : null);
   } catch(e){ cb(false, null, 0); }
 }
+/* lecture « fraîche » d'un fichier du dépôt : API GitHub (à jour dès le push du Mac), sinon GitHub Pages en secours.
+   GitHub Pages garde les fichiers jusqu'à 10 min en cache et IGNORE le « ?t= » : bug du 30/11/2026, après « Lire Trello »
+   le Pipeline montrait encore 2 cartes « Facture à faire » au lieu de 9. Sans clé GitHub : API publique (60 lectures / h). */
+function freshGet(path, pagesUrl, cb){
+  var done = false;
+  function fin(t){ if (!done){ done = true; cb(t); } }
+  function pages(){
+    try {
+      var y = new XMLHttpRequest();
+      y.open('GET', pagesUrl + '?t=' + Date.now(), true);
+      y.onload = function(){ fin(y.status === 200 ? y.responseText : null); };
+      y.onerror = function(){ fin(null); };
+      y.send();
+    } catch(e){ fin(null); }
+  }
+  try {
+    var x = new XMLHttpRequest(), tk = ghToken();
+    x.open('GET', 'https://api.github.com/repos/' + GH.owner + '/' + GH.repo + '/contents/' + path + '?ref=main&t=' + Date.now(), true);
+    if (tk) x.setRequestHeader('Authorization', 'token ' + tk);
+    x.setRequestHeader('Accept', 'application/vnd.github.v3.raw');
+    x.timeout = 12000;
+    x.onload = function(){ if (x.status === 200) fin(x.responseText); else pages(); };
+    x.onerror = function(){ pages(); };
+    x.ontimeout = function(){ pages(); };
+    x.send();
+  } catch(e){ pages(); }
+}
 function gotWeek(w, cb){ data.tasksCache = applyEdits(w); save(); if (cb) cb(); pushPending(); }
 function loadPages(cb){
-  try {
-    var x = new XMLHttpRequest();
-    x.open('GET', TASKS_URL + '?t=' + Date.now(), true);
-    x.onload = function(){
-      if (x.status !== 200) return;
-      try { var j = JSON.parse(x.responseText); if (j && j.days) gotWeek(j, cb); } catch(e){}
-    };
-    x.send();
-  } catch(e){}
+  freshGet('semaine.json', TASKS_URL, function(txt){
+    if (!txt) return;
+    try { var j = JSON.parse(txt); if (j && j.days) gotWeek(j, cb); } catch(e){}
+  });
 }
 function loadTasks(cb){
   tasksLoadedAt = Date.now();
@@ -2535,12 +2574,14 @@ function lectSet(k, st, msg){
   if (!data.lect) data.lect = {};
   var o = data.lect[k] || {};
   if (st === 'wait') o = { t0: Date.now() };
+  if (st === 'ok' && o.t0){ if (!data.lectDur) data.lectDur = {}; data.lectDur[k] = Date.now() - o.t0; }
   o.st = st; o.msg = msg || ''; o.t = Date.now(); data.lect[k] = o; save();
+  if (st === 'wait' || st === 'run') busyOn('lect-' + k, 'Lecture ' + LIRE_NOMS[k], lectDurOf(k), o.t0); else busyOff('lect-' + k);
   if (st === 'ok' || st === 'err'){
     showToast((k === 'trello' ? 'Trello' : (k === 'frameio' ? 'Frame.io' : (k === 'facturenet' ? 'facture.net' : 'WhatsApp'))) + (st === 'ok' ? ' lu ✓' + (msg ? ' · ' + msg : '') : ' : ' + msg), null);
     /* facture.net : le fichier met ~1 min à arriver sur GitHub Pages → on relit plusieurs fois */
-    if (st === 'ok' && k === 'facturenet'){ loadFactures(); setTimeout(loadFactures, 30000); setTimeout(loadFactures, 75000); setTimeout(loadFactures, 150000); }
-    if (st === 'ok' && k === 'trello'){ loadPipe(); setTimeout(loadPipe, 30000); setTimeout(loadPipe, 75000); setTimeout(loadPipe, 150000); }
+    if (st === 'ok' && k === 'facturenet'){ loadFactures(true); setTimeout(loadFactures, 30000); setTimeout(loadFactures, 75000); setTimeout(loadFactures, 150000); }
+    if (st === 'ok' && k === 'trello'){ loadPipe(true); setTimeout(loadPipe, 30000); setTimeout(loadPipe, 75000); setTimeout(loadPipe, 150000); }
     if (st === 'ok' && k !== 'facturenet'){ var rl = function(){ loadTasks(function(){ if (current === 'reglages') renderReglages(); if (current === 'taches') renderTaches(); }); }; rl(); setTimeout(rl, 75000); }
   }
   if (current === 'reglages') renderReglages();
@@ -2588,6 +2629,37 @@ function lectCheck(){
 }
 
 var LIRE_NOMS = {facturenet:'facture.net', trello:'Trello', whatsapp:'WhatsApp', frameio:'Frame.io'};
+/* durée d'une lecture = la dernière mesurée sur cet iPad (appui → « ok »), sinon une valeur typique */
+var LECT_DUR = {trello:55000, whatsapp:60000, frameio:90000, facturenet:90000};
+function lectDurOf(k){ var d = (data.lectDur || {})[k]; return d > 5000 && d < 900000 ? d : (LECT_DUR[k] || 60000); }
+/* au démarrage : une lecture déjà en cours (page rechargée) garde sa barre */
+function lectBusyRestore(){ for (var k in LIRE_NOMS) if (LIRE_NOMS.hasOwnProperty(k)){ var o = lectOf(k); if ((o.st === 'wait' || o.st === 'run') && o.t0) busyOn('lect-' + k, 'Lecture ' + LIRE_NOMS[k], lectDurOf(k), o.t0); } }
+
+/* ---------- Barre de chargement : en haut de l'écran, violette, + « Lecture Trello · 23 s / ~55 s » pour les lectures ----------
+   Remplissage = temps écoulé / durée attendue (90 % à la durée attendue, puis ralentit sans jamais finir) ; pleine puis disparaît à la fin. */
+var BUSY = {}, busyTm = null, busyHideTm = null;
+function busyOn(k, lab, ms, t0){ BUSY[k] = {lab:lab || '', ms:ms || 3000, t0:t0 || Date.now()}; busyTick(); }
+function busyOff(k){ if (!BUSY.hasOwnProperty(k)) return; delete BUSY[k]; busyTick(); }
+function busyAny(){ for (var k in BUSY) if (BUSY.hasOwnProperty(k)) return true; return false; }
+function busySet(f, p){ f.style.webkitTransform = f.style.transform = 'scaleX(' + p + ')'; }
+function busyTick(){
+  clearTimeout(busyTm);
+  var el = $('busy'), f = $('busy-f'), t = $('busy-t'), b = null, k;
+  if (!el) return;
+  for (k in BUSY) if (BUSY.hasOwnProperty(k) && (!b || (BUSY[k].lab && !b.lab))) b = BUSY[k];
+  if (!b){
+    if (el.className !== 'busy on') return;
+    busySet(f, 1); clearTimeout(busyHideTm);
+    busyHideTm = setTimeout(function(){ if (busyAny()) return; el.className = 'busy'; setTimeout(function(){ if (!busyAny()) busySet(f, 0); }, 350); }, 500);
+    return;
+  }
+  clearTimeout(busyHideTm);
+  var e = Math.max(0, Date.now() - b.t0), p = e < b.ms ? .9 * e / b.ms : .9 + .08 * (1 - Math.exp(-(e - b.ms) / b.ms));
+  el.className = 'busy on'; busySet(f, p.toFixed(3));
+  t.textContent = b.lab ? b.lab + ' · ' + Math.round(e / 1000) + ' s' + (e < b.ms ? ' / ~' + Math.round(b.ms / 1000) + ' s' : '') : '';
+  t.style.display = b.lab ? '' : 'none';
+  busyTm = setTimeout(busyTick, 500);
+}
 
 /* bouton de lecture nommé (barre du bas de Projets) : logo + nom + heure de la dernière lecture */
 function lirePill(k, icon, quand){
@@ -2612,15 +2684,16 @@ function handle(act, arg){
           '<div class="row mbtns"><button data-act="mclose">Continuer</button><button class="white" data-act="fstop" data-arg="' + fk + '">Arrêter</button></div>');
         return;
       }
-      if (facLireT) return;
-      facLireT = setTimeout(function(){ facLireT = null; hideToast(); handle('lire', 'lire-' + fk); }, 5000);
-      showToast('Lecture de ' + fnm + ' dans 5 s', function(){ clearTimeout(facLireT); facLireT = null; });
+      if (lireT[fk]){ showToast('Lecture de ' + fnm + ' dans un instant', function(){ clearTimeout(lireT[fk]); lireT[fk] = null; busyOff('cd-' + fk); }); return; }
+      lireT[fk] = setTimeout(function(){ lireT[fk] = null; busyOff('cd-' + fk); hideToast(); handle('lire', 'lire-' + fk); }, 5000);
+      busyOn('cd-' + fk, '', 5000);
+      showToast('Lecture de ' + fnm + ' dans 5 s', function(){ clearTimeout(lireT[fk]); lireT[fk] = null; busyOff('cd-' + fk); });
       return;
     case 'fstop':
       closeModal();
       var sk = LIRE_NOMS[arg] ? arg : 'facturenet';
       var sx = new XMLHttpRequest(); sx.open('POST', MUSIC_RELAY, true); sx.send('stop-' + sk);
-      data.lect[sk] = {st:'stop', t:Date.now()}; save();
+      data.lect[sk] = {st:'stop', t:Date.now()}; save(); busyOff('lect-' + sk);
       if (current === 'factures') renderFactures(); if (current === 'pipeline') renderPipeline(); if (current === 'taches') renderTaches();
       showToast('Lecture de ' + LIRE_NOMS[sk] + ' arrêtée', null); return;
     case 'lire':
@@ -2635,6 +2708,7 @@ function handle(act, arg){
       lx.send(arg); return;
     case 'reload':
       try { window.localStorage.setItem('noamdash-reopen', current); } catch(e){}
+      busyOn('reload', '', 3000);
       location.replace(location.pathname + '?v=' + Date.now()); return;
     case 'link': closeModal(); window.open(arg, '_blank'); return;
     case 'music': playMusic(); return;
@@ -2763,6 +2837,7 @@ function handle(act, arg){
     case 'fpaye': closeModal(); var fp = facRow(arg); facPaye(arg, !(fp && fp.paye)); return;
     case 'facopen': facOpen(arg); return;
     case 'popen': pipeOpen(arg); return;
+    case 'pcli': pipeClient(arg); return;
     case 'fundo': facUndo(arg); return;
     case 'fdelai': facDelai(arg); return;
     case 'fla':
@@ -3136,6 +3211,7 @@ go(['taches','reglages','factures','materiel','devis','planning','listes','pipel
 loadTasks(null);
 loadFactures();
 setInterval(tick, 500);
+lectBusyRestore();
 lectPoll();
 if ('serviceWorker' in navigator && location.protocol === 'https:'){
   try { navigator.serviceWorker.register('sw.js'); } catch(e){}
