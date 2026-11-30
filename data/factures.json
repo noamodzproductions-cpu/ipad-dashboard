@@ -1,5 +1,5 @@
 {
- "updated": "vendredi 27 nov. à 17h25",
+ "updated": "lundi 30 nov. à 19h33",
  "source": "facture.net",
  "factures": [
   {
@@ -17,6 +17,14 @@
    "reste": 250,
    "entree": "2026-11-05",
    "detail": "Marla · 3 vidéos verticales"
+  },
+  {
+   "id": "F2600048",
+   "projet": "ZENJI",
+   "brut": 6200,
+   "reste": 6200,
+   "entree": "2026-11-30",
+   "detail": "Marie Claire · Ladurée · Michalak · Nuance"
   }
  ],
  "encaisses": [
