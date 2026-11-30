@@ -205,29 +205,40 @@
      "at": 1795385893928
     },
     {
-     "id": "noam-vincent-evasion-envois",
+     "id": "noam-vincent-maj",
      "client": "Marie Claire",
-     "text": "Café MC Evasion : envoyer à Vincent",
+     "text": "Café MC Evasion : envoyer à Vincent la MAJ de la vidéo officielle",
      "done": false,
-     "notes": "Demandé vendredi sur WhatsApp",
+     "notes": "Vincent, vendredi",
      "deadline": "2026-11-30",
-     "sous": [
-      {
-       "id": "cmc-evasion-maj-officielle",
-       "text": "MAJ de la vidéo officielle",
-       "done": false
-      },
-      {
-       "id": "cmc-evasion-v1-pornic",
-       "text": "Rush Destination Pornic",
-       "done": false
-      },
-      {
-       "id": "cmc-evasion-sous-titres-v2",
-       "text": "Sous-titres manquants sur la V2",
-       "done": false
-      }
-     ],
+     "perso": true
+    },
+    {
+     "id": "noam-vincent-pornic",
+     "client": "Marie Claire",
+     "text": "Café MC Evasion : envoyer à Vincent le rush brut Destination Pornic",
+     "done": false,
+     "notes": "Vincent, vendredi",
+     "deadline": "2026-11-30",
+     "perso": true
+    },
+    {
+     "id": "noam-vincent-soustitres",
+     "client": "Marie Claire",
+     "text": "Café MC Evasion : mettre les sous-titres manquants sur la V2",
+     "done": false,
+     "notes": "Vincent, vendredi",
+     "deadline": "2026-11-30",
+     "perso": true
+    },
+    {
+     "id": "cmc-beaute-oraya",
+     "client": "Marie Claire",
+     "text": "Grand Café Beauté : faire la V2 Oraya (retours de Vincent de mardi)",
+     "done": false,
+     "prio": 2,
+     "notes": "Relancé par Vincent vendredi",
+     "deadline": "2026-11-30",
      "perso": true
     },
     {
@@ -432,16 +443,6 @@
      "at": 1795521903000,
      "notes": "Début coupé, fin en hook",
      "deadline": "2026-11-23"
-    },
-    {
-     "id": "cmc-beaute-oraya",
-     "client": "Marie Claire",
-     "text": "Grand Café Beauté : vidéos Oraya, retours Vincent",
-     "done": false,
-     "prio": 2,
-     "notes": "Retours de mardi, rappel Vincent",
-     "deadline": "2026-11-27",
-     "perso": true
     }
    ]
   },
