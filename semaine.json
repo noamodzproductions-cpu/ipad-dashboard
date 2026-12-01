@@ -246,7 +246,7 @@
      "deadline": "2026-11-30",
      "perso": true,
      "prio": 3,
-     "at": 1796034213275,
+     "at": 1796161565968,
      "sous": [
       {
        "id": "cmc-evv-maj",
@@ -261,6 +261,31 @@
       {
        "id": "cmc-evv-soustitres",
        "text": "Mettre les sous-titres manquants sur la V2",
+       "done": false
+      },
+      {
+       "id": "cmc-evv-v3-coco",
+       "text": "Maison du Coco V3",
+       "done": false
+      },
+      {
+       "id": "cmc-evv-v3-fougueyrat",
+       "text": "Domaine du Fougueyrat V3",
+       "done": false
+      },
+      {
+       "id": "cmc-evv-v3-charbon",
+       "text": "Le Charbon Actif Français V3",
+       "done": false
+      },
+      {
+       "id": "cmc-evv-v3-evaneos",
+       "text": "Evaneos V3",
+       "done": false
+      },
+      {
+       "id": "cmc-evv-v3-maceo",
+       "text": "Macéo V3",
        "done": false
       }
      ]
