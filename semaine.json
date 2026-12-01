@@ -533,6 +533,13 @@
       }
      ],
      "at": 1796165506258
+    },
+    {
+     "id": "laduree-dec-retours-v1",
+     "client": "Ladurée",
+     "text": "Ladurée Pavillon Gravelle (décembre) : attendre les retours V1",
+     "done": false,
+     "at": 1796165735647
     }
    ]
   },
