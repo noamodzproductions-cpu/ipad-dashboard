@@ -1,5 +1,5 @@
 {
- "updated": "lundi 30 nov. à 22h15",
+ "updated": "mardi 1 déc. à 20h47",
  "source": "facture.net",
  "factures": [
   {
@@ -10,26 +10,7 @@
    "entree": "2026-10-21",
    "detail": "Clip « Onlyfan » · Ogynae",
    "lignes": [
-    {
-     "d": "Clip « Onlyfan » · Ogynae",
-     "q": 1,
-     "m": 400
-    }
-   ]
-  },
-  {
-   "id": "F2600046",
-   "projet": "RYL",
-   "brut": 250,
-   "reste": 250,
-   "entree": "2026-11-05",
-   "detail": "Marla · 3 vidéos verticales",
-   "lignes": [
-    {
-     "d": "Marla · 3 vidéos verticales",
-     "q": 1,
-     "m": 250
-    }
+    {"d": "Clip « Onlyfan » · Ogynae", "q": 1, "m": 400}
    ]
   },
   {
@@ -40,55 +21,29 @@
    "entree": "2026-11-30",
    "detail": "Marie Claire · Ladurée · Michalak · Nuance",
    "lignes": [
-    {
-     "d": "Marie Claire · Beauté & Bien-être",
-     "q": 1,
-     "m": 800
-    },
-    {
-     "d": "Marie Claire · Lifestyle",
-     "q": 1,
-     "m": 800
-    },
-    {
-     "d": "Marie Claire · Évasion, Food",
-     "q": 1,
-     "m": 800
-    },
-    {
-     "d": "Ladurée · Octobre (Halloween)",
-     "q": 1,
-     "m": 500
-    },
-    {
-     "d": "Ladurée · Novembre",
-     "q": 1,
-     "m": 500
-    },
-    {
-     "d": "Michalak · tournage 30 oct.",
-     "q": 1,
-     "m": 1200
-    },
-    {
-     "d": "Michalak · forfait novembre",
-     "q": 1,
-     "m": 700
-    },
-    {
-     "d": "Nuance Audio × Sophie Davant",
-     "q": 1,
-     "m": 650
-    },
-    {
-     "d": "Astotel Lorette · tournage",
-     "q": 1,
-     "m": 250
-    }
+    {"d": "Marie Claire · Beauté & Bien-être", "q": 1, "m": 800},
+    {"d": "Marie Claire · Lifestyle", "q": 1, "m": 800},
+    {"d": "Marie Claire · Évasion, Food", "q": 1, "m": 800},
+    {"d": "Ladurée · Octobre (Halloween)", "q": 1, "m": 500},
+    {"d": "Ladurée · Novembre", "q": 1, "m": 500},
+    {"d": "Michalak · tournage 30 oct.", "q": 1, "m": 1200},
+    {"d": "Michalak · forfait novembre", "q": 1, "m": 700},
+    {"d": "Nuance Audio × Sophie Davant", "q": 1, "m": 650},
+    {"d": "Astotel Lorette · tournage", "q": 1, "m": 250}
    ]
   }
  ],
  "encaisses": [
+  {
+   "id": "F2600046",
+   "projet": "RYL",
+   "montant": 250,
+   "date": "2026-12-01",
+   "detail": "Marla · 3 vidéos verticales",
+   "lignes": [
+    {"d": "Marla · 3 vidéos verticales", "q": 1, "m": 250}
+   ]
+  },
   {
    "id": "F2600045",
    "projet": "COMMUNE DE BOURG LA REINE",
@@ -96,11 +51,7 @@
    "date": "2026-11-26",
    "detail": "Mika · Maison de santé",
    "lignes": [
-    {
-     "d": "Maison de santé · inauguration",
-     "q": 1,
-     "m": 450
-    }
+    {"d": "Maison de santé · inauguration", "q": 1, "m": 450}
    ]
   },
   {
@@ -110,11 +61,7 @@
    "date": "2026-11-24",
    "detail": "Le Barranco",
    "lignes": [
-    {
-     "d": "Le Barranco · tournage + montage",
-     "q": 1,
-     "m": 150
-    }
+    {"d": "Le Barranco · tournage + montage", "q": 1, "m": 150}
    ]
   },
   {
@@ -124,42 +71,8 @@
    "date": "2026-11-02",
    "detail": "Luna in da club × Turn Uppers",
    "lignes": [
-    {
-     "d": "Luna in da club × Turn Uppers",
-     "q": 1,
-     "m": 200
-    }
+    {"d": "Luna in da club × Turn Uppers", "q": 1, "m": 200}
    ]
-  },
-  {
-   "id": "F2600034",
-   "projet": "ASSOCIATION MOADON LOISIRS",
-   "montant": 800,
-   "date": "2026-10-30"
-  },
-  {
-   "id": "F2600042",
-   "projet": "LP3B",
-   "montant": 500,
-   "date": "2026-10-21"
-  },
-  {
-   "id": "F2600041",
-   "projet": "ZENJI",
-   "montant": 3800,
-   "date": "2026-10-07"
-  },
-  {
-   "id": "F2600040",
-   "projet": "ENSEMBLE EXPERIENCE",
-   "montant": 400,
-   "date": "2026-10-07"
-  },
-  {
-   "id": "F2600038",
-   "projet": "ENSEMBLE EXPERIENCE",
-   "montant": 100,
-   "date": "2026-10-07"
   }
  ]
 }
