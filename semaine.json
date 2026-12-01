@@ -1,13 +1,35 @@
 {
- "updated": "lundi 30 nov. à 19h54",
+ "updated": "mardi 1 déc. à 14h25",
  "trello": "lundi 30 nov. à 19h54",
- "whatsapp": "lundi 30 nov. à 19h54",
- "auto": true,
+ "whatsapp": "mardi 1 déc. à 14h25",
+ "auto": false,
  "days": [
   {
-   "date": "2026-11-30",
-   "jour": "Lundi 30 novembre",
+   "date": "2026-12-01",
+   "jour": "Mardi 1 décembre",
    "tasks": [
+    {
+     "id": "laduree-cm-dec-tournage",
+     "client": "Ladurée",
+     "text": "10h30 · Ladurée Pavillon Gravelle (décembre) : shooting Noël",
+     "done": false,
+     "notes": "Déco Noël + coffrets (pas de goûter)"
+    },
+    {
+     "id": "laduree-cm-dec-tournage-ssd",
+     "client": "Ladurée",
+     "text": "Ladurée Pavillon Gravelle (décembre) : rushs + photos → SSD",
+     "done": false
+    },
+    {
+     "id": "ryl-marla-devis",
+     "client": "RYL",
+     "text": "RYL Marla : faire le devis 3 vidéos 16:9",
+     "done": false,
+     "deadline": "2026-12-01",
+     "prio": 1,
+     "notes": "Promis aujourd'hui · budget serré, son à part"
+    },
     {
      "id": "mich-19nov-v1",
      "client": "Michalak",
@@ -100,6 +122,11 @@
        "id": "s3",
        "text": "Envoyer les autres vidéos du dernier tournage",
        "done": false
+      },
+      {
+       "id": "s4",
+       "text": "Prévenir le groupe CREATEAM à chaque vidéo mise sur Frame (demande Noélie)",
+       "done": false
       }
      ]
     },
@@ -132,12 +159,6 @@
        "done": true
       }
      ]
-    },
-    {
-     "id": "laduree-cm-dec-trello",
-     "client": "Ladurée",
-     "text": "Ladurée Pavillon Gravelle (décembre) : créer la carte Trello du shooting de mardi",
-     "done": true
     },
     {
      "id": "laduree-cm-dec-agenda",
@@ -209,7 +230,7 @@
      "client": "Marie Claire",
      "text": "Café MC Évasion, Food & Expérience",
      "done": false,
-     "notes": "Demandes de Vincent de vendredi",
+     "notes": "Promis à Vincent aujourd'hui",
      "deadline": "2026-11-30",
      "perso": true,
      "prio": 3,
@@ -237,7 +258,7 @@
      "client": "Marie Claire",
      "text": "Café MC Beauté & Bien-être",
      "done": false,
-     "notes": "Oraya relancé par Vincent vendredi",
+     "notes": "1 Oraya sur Frame · l'autre promise aujourd'hui",
      "deadline": "2026-11-30",
      "perso": true,
      "prio": 3,
@@ -245,6 +266,11 @@
       {
        "id": "cmc-beaute-s-oraya",
        "text": "Faire la V2 Oraya (retours de Vincent de mardi)",
+       "done": false
+      },
+      {
+       "id": "cmc-beaute-s-oraya2",
+       "text": "Mettre la 2e vidéo Oraya sur Frame.io (promise à Vincent aujourd'hui)",
        "done": false
       }
      ],
@@ -326,73 +352,6 @@
      "at": 1795521903000
     },
     {
-     "id": "laduree-halloween",
-     "client": "Ladurée",
-     "text": "Ladurée Halloween (octobre) : V1 des vidéos",
-     "done": true,
-     "prio": 3,
-     "deadline": "2026-10-30",
-     "sous": [
-      {
-       "id": "laduree-halloween-v1-stopmotion",
-       "text": "Stop motion club",
-       "done": true
-      },
-      {
-       "id": "laduree-halloween-v1-macarons",
-       "text": "Duplicat macarons",
-       "done": true
-      },
-      {
-       "id": "laduree-halloween-v1-carte",
-       "text": "Carte mode Halloween",
-       "done": true
-      },
-      {
-       "id": "laduree-halloween-3",
-       "text": "Marie-Antoinette plan large",
-       "done": true
-      }
-     ],
-     "perso": true,
-     "at": 1795385893928
-    },
-    {
-     "id": "astotel-lorette-v1",
-     "client": "Astotel",
-     "text": "Astotel - Lorette : faire la V1",
-     "done": true,
-     "prio": 2,
-     "deadline": "2026-11-17",
-     "perso": true,
-     "at": 1795385893928
-    },
-    {
-     "id": "mich-dispo-barnett-14dec",
-     "client": "Michalak",
-     "text": "Michalak : confirmer dispo shooting Barnett 14/12",
-     "done": true
-    }
-   ]
-  },
-  {
-   "date": "2026-12-01",
-   "jour": "Mardi 1 décembre",
-   "tasks": [
-    {
-     "id": "laduree-cm-dec-tournage",
-     "client": "Ladurée",
-     "text": "10h30 · Ladurée Pavillon Gravelle (décembre) : shooting Noël",
-     "done": false,
-     "notes": "Déco, coffrets, cadeaux, goûter"
-    },
-    {
-     "id": "laduree-cm-dec-tournage-ssd",
-     "client": "Ladurée",
-     "text": "Ladurée Pavillon Gravelle (décembre) : rushs + photos → SSD",
-     "done": false
-    },
-    {
      "id": "ensemble-solum-v1",
      "client": "Ensemble",
      "text": "Ensemble Solum : faire la V1",
@@ -402,6 +361,18 @@
      "notes": "En pause (attente client)",
      "perso": true,
      "at": 1795385893928
+    },
+    {
+     "id": "mich-50min-trello",
+     "client": "Michalak",
+     "text": "Michalak 50 min Inside : créer la carte Trello",
+     "done": false
+    },
+    {
+     "id": "mich-50min-agenda",
+     "client": "Michalak",
+     "text": "Michalak 50 min Inside : ajouter le tournage au calendrier",
+     "done": false
     }
    ]
   },
@@ -521,6 +492,19 @@
    "date": "2026-12-04",
    "jour": "Vendredi 4 décembre",
    "tasks": [
+    {
+     "id": "mich-50min-tournage",
+     "client": "Michalak",
+     "text": "Michalak 50 min Inside : tournage à Rungis",
+     "done": false,
+     "notes": "Heure à confirmer · Céline veut Noam"
+    },
+    {
+     "id": "mich-50min-tournage-ssd",
+     "client": "Michalak",
+     "text": "Michalak 50 min Inside : rushs → SSD",
+     "done": false
+    },
     {
      "id": "central-chapel-v1",
      "client": "Ensemble",
