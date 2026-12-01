@@ -502,9 +502,37 @@
     {
      "id": "laduree-dec-v1",
      "client": "Ladurée",
-     "text": "Ladurée Pavillon Gravelle (décembre) : faire la V1",
+     "text": "Ladurée Pavillon Gravelle (décembre) : V1 des vidéos",
      "done": false,
-     "deadline": "2026-12-08"
+     "deadline": "2026-12-08",
+     "sous": [
+      {
+       "id": "laduree-dec-v1-swing",
+       "text": "Swing Into Christmas",
+       "done": false
+      },
+      {
+       "id": "laduree-dec-v1-girls",
+       "text": "Girls at Gravelle",
+       "done": false
+      },
+      {
+       "id": "laduree-dec-v1-sleigh",
+       "text": "Sleigh Ride",
+       "done": false
+      },
+      {
+       "id": "laduree-dec-v1-tree",
+       "text": "Under the Tree",
+       "done": false
+      },
+      {
+       "id": "laduree-dec-v1-deck",
+       "text": "Deck the Tree",
+       "done": false
+      }
+     ],
+     "at": 1796163915645
     }
    ]
   },
