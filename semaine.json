@@ -1,8 +1,8 @@
 {
- "updated": "mardi 1 déc. à 14h25",
- "trello": "lundi 30 nov. à 19h54",
+ "updated": "mardi 1 déc. à 14h30",
+ "trello": "mardi 1 déc. à 14h30",
  "whatsapp": "mardi 1 déc. à 14h25",
- "auto": false,
+ "auto": true,
  "days": [
   {
    "date": "2026-12-01",
@@ -20,6 +20,13 @@
      "client": "Ladurée",
      "text": "Ladurée Pavillon Gravelle (décembre) : rushs + photos → SSD",
      "done": false
+    },
+    {
+     "id": "lea-call",
+     "client": "Léa",
+     "text": "16h · Léa : call projet salon coiffure",
+     "done": false,
+     "notes": "Photos + vidéo backstage"
     },
     {
      "id": "ryl-marla-devis",
@@ -157,6 +164,11 @@
        "id": "s4",
        "text": "Rungis (si Céline veut)",
        "done": true
+      },
+      {
+       "id": "s5",
+       "text": "Caler Rungis avec Damien (prochains jours)",
+       "done": false
       }
      ]
     },
@@ -395,9 +407,9 @@
      "id": "nuance-v1",
      "client": "Zack",
      "text": "Nuance Audio : faire la V1",
-     "done": false,
+     "done": true,
      "deadline": "2026-11-25",
-     "notes": "Raccourcir, garder la musique",
+     "notes": "V1 envoyée au client (confirmé par Zac)",
      "prio": 2,
      "perso": true,
      "at": 1795543959902,
@@ -405,7 +417,7 @@
       {
        "id": "nuance-v1-musique",
        "text": "Ajouter la musique",
-       "done": false
+       "done": true
       }
      ]
     },
@@ -528,6 +540,11 @@
   {
    "date": "2026-12-07",
    "jour": "Lundi 7 décembre",
+   "tasks": []
+  },
+  {
+   "date": "2026-12-08",
+   "jour": "Mardi 8 décembre",
    "tasks": []
   }
  ],

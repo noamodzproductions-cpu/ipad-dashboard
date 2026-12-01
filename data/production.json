@@ -1,6 +1,6 @@
 {
- "lu_le": "2026-11-23",
- "trello_vu": "2026-11-30T19:54",
+ "lu_le": "2026-12-01",
+ "trello_vu": "2026-12-01T14:21",
  "projets": [
   {
    "carte_id": "6b0d485bd1eb11bd515f49eb",
@@ -302,6 +302,49 @@
     {
      "nom": "Plats 2",
      "etat": "à faire"
+    }
+   ]
+  },
+  {
+   "carte_id": "6af4814df900b80e9327309b",
+   "projet": "Marla 3 vidéos verticales",
+   "nom": "Marla > 3 vidéos verticales - 250€",
+   "montant": 250,
+   "facture_a": "RYL",
+   "liste": "🧾 Solde en attente",
+   "etiquettes": [
+    "Facture envoyée"
+   ],
+   "tournage": "",
+   "heure": "",
+   "deadline": "",
+   "modif": "2026-11-29T20:33:06.727Z",
+   "videos": [
+    {
+     "nom": "3 vidéos verticales",
+     "etat": "livrée"
+    }
+   ]
+  },
+  {
+   "carte_id": "6aa7e25a40bb3b1f54c98267",
+   "projet": "Ogynae Clip Onlyfan",
+   "nom": "Ogynae > Clip Onlyfan - 700€",
+   "montant": 700,
+   "facture_a": "",
+   "liste": "🧾 Solde en attente",
+   "etiquettes": [
+    "Facture envoyée",
+    "Avance reçu"
+   ],
+   "tournage": "",
+   "heure": "",
+   "deadline": "",
+   "modif": "2026-11-27T16:49:19.908Z",
+   "videos": [
+    {
+     "nom": "clip",
+     "etat": "livrée"
     }
    ]
   },
