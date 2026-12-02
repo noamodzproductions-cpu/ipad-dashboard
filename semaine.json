@@ -59,13 +59,13 @@
      ]
     },
     {
-     "id": "maison-delano-maj",
+     "id": "nuance-maj-frame",
      "client": "Zac",
-     "text": "Maison Delano : mettre à jour la vidéo sur Frame",
+     "text": "Nuance Audio : mettre à jour la vidéo sur Frame",
      "done": false,
      "prio": 1,
      "deadline": "2026-12-02",
-     "notes": "Demandé par Zac",
+     "notes": "Demandé par Zac (« Maison Delano » sur WhatsApp)",
      "perso": true
     },
     {
@@ -693,6 +693,7 @@
   "cmc-beaute-oraya",
   "cmc-beaute-v2-miye",
   "cmc-beaute-v2-kj",
-  "cmc-evasion"
+  "cmc-evasion",
+  "maison-delano-maj"
  ]
 }
