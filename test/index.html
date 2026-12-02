@@ -597,6 +597,9 @@ textarea{height:auto;font-size:15px;font-weight:400;padding:12px;width:100%;font
 .svseg button{flex:1;min-width:0;height:70px;margin:0;border:0;border-radius:14px;background:transparent;color:rgba(255,255,255,.6);font-size:22px;font-weight:600}
 .svseg button.on{background:#3a3a3c;color:#fff}.svseg button.s.on{background:#fbbf24;color:#111}.svseg button.v.on{background:#4ade80;color:#111}
 .svlnk.svall{color:#4ade80}
+.svsep{font-size:18px;font-weight:700;color:#4ade80;text-transform:uppercase;letter-spacing:.5px;margin:26px 4px 12px}
+.svl.lift{background:#2c2c2e;position:relative;z-index:5}
+.svl.mv{transition:transform .18s}
 
 </style>
 </head>
@@ -1569,8 +1572,10 @@ function svProjects(){
     if ((!n && /^ssd:/.test(pr.key)) || (pr.fini && !(stv && num(stv.at) > Date.now() - 86400000)) || (pr.pause && !svHasTask(pr))){ out.splice(i, 1); i--; continue; }
     if (!pr.quand && pr.ssd) pr.quand = svSsdDate(pr.ssd);
   }
-  /* du plus ancien au plus récent (date de tournage), Noam 02/12/2026 */
-  out.sort(function(x, y){ var a = x.quand || '9999', b = y.quand || '9999'; return a < b ? -1 : a > b ? 1 : (x.client.localeCompare(y.client, 'fr') || x.titre.localeCompare(y.titre, 'fr')); });
+  /* ordre rangé à la main (appui long + glisser) d'abord ; les autres après, du plus ancien au plus récent (date de tournage) */
+  var ord = data.svOrd || [];
+  out.sort(function(x, y){ var ix = ord.indexOf(x.key), iy = ord.indexOf(y.key); if (ix >= 0 || iy >= 0) return (ix < 0 ? 1e6 : ix) - (iy < 0 ? 1e6 : iy);
+    var a = x.quand || '9999', b = y.quand || '9999'; return a < b ? -1 : a > b ? 1 : (x.client.localeCompare(y.client, 'fr') || x.titre.localeCompare(y.titre, 'fr')); });
   return out;
 }
 /* vidéos d'un projet = celles du SSD (sinon celles de la carte Trello) + ce que Noam a changé à la main (data.vers) :
@@ -1643,7 +1648,7 @@ function renderSuivi(){
   h = hdr('Avancée', '', '<button class="svssd" data-act="flire" data-arg="ssd"' + (lsb ? ' style="opacity:.35"' : '') + '>SSD</button>') + '<div class="content mat"><div class="mat-l svcol">';
   if (!L.length) h += '<div class="mhint">Rien en cours.</div>';
   for (i = 0; i < L.length; i++)
-    h += '<button class="svl' + (L[i] === sel ? ' on' : '') + '" data-act="svsel" data-arg="' + esc(L[i].key) + '">' +
+    h += '<button class="svl' + (L[i] === sel ? ' on' : '') + '" data-svk="' + esc(L[i].key) + '" data-act="svsel" data-arg="' + esc(L[i].key) + '">' +
       '<span class="svl-t">' + (L[i].client ? '<i>' + esc(L[i].client) + '</i> ' : '') + esc(L[i].titre) + '</span>' +
       (L[i].vids.length ? '<span class="svl-p num' + (L[i].fini ? ' ok' : '') + '">' + (L[i].fini ? '✓' : L[i].pct + '%') + '</span>' : '') + '</button>';
   h += '<button class="svlnk" data-act="svpnew">+ Projet</button></div><div class="mat-r svcol">';
@@ -1665,8 +1670,12 @@ function svProj(p){
     '<div class="svh-p num" style="color:' + svCol(p.pct) + '">' + p.pct + '%</div></div>' +
     '<div class="svbar"><i style="background:' + svCol(p.pct) + ';-webkit-transform:scaleX(' + (p.pct / 100) + ');transform:scaleX(' + (p.pct / 100) + ')"></i></div>';
   /* une carte par vidéo : nom + état en dessous ; à droite la version et LE bouton de l'étape suivante */
-  for (i = 0; i < p.vids.length; i++){
-    v = p.vids[i]; a = k + '|' + esc(v.id);
+  /* d'abord ce qui reste à faire (à envoyer, puis en attente), les validées en bas sous « Validées » */
+  var VS = p.vids.slice(), rk = function(x){ return x.ok ? 2 : x.sent ? 1 : 0; }, nOk = 0;
+  VS.sort(function(x, y){ return (rk(x) - rk(y)) || (p.vids.indexOf(x) - p.vids.indexOf(y)); });
+  for (i = 0; i < VS.length; i++){
+    v = VS[i]; a = k + '|' + esc(v.id);
+    if (v.ok && !nOk++) h += '<div class="svsep">Validées</div>';
     if (v.ok){ st = '<span class="g">V' + v.v + ' validée</span>'; btn = '<button class="svb ok" data-act="svun" data-arg="' + a + '" aria-label="Validée">' + SV_IC.ok + '</button>'; }
     else if (v.sent){ st = '<span class="o">V' + v.v + ' envoyée · en attente</span>';
       btn = '<button class="svb ret" data-act="svret" data-arg="' + a + '" aria-label="Retours">' + SV_IC.ret + '</button><button class="svb val" data-act="svok" data-arg="' + a + '" aria-label="Valider">' + SV_IC.ok + '</button>'; }
@@ -1782,6 +1791,49 @@ function ssdAuto(tk, text){
   }
   return false;
 }
+/* Avancée : appui long sur un projet à gauche = il suit le doigt, on le pose où on veut (ordre gardé dans data.svOrd) */
+var svd = null;
+function svdStart(target, x, y){
+  if (current !== 'suivi' || modal) return;
+  var el = closestAttr(target, 'data-svk'); if (!el) return;
+  var d = svd = {el:el, x:x, y:y, on:false};
+  d.tm = setTimeout(function(){
+    if (svd !== d) return; d.on = true; el.classList.add('lift');
+    var rows = document.querySelectorAll('#s-suivi .svl'), i, r; d.rows = []; d.mids = [];
+    for (i = 0; i < rows.length; i++){ r = rows[i].getBoundingClientRect(); d.rows.push(rows[i]); d.mids.push(r.top + r.height / 2); if (rows[i] === el){ d.i = i; d.h = r.height + 4; } }
+    d.to = d.i; d.box = document.querySelector('#s-suivi .mat-l'); d.st0 = d.box ? d.box.scrollTop : 0;
+  }, 450);
+}
+function svdMove(x, y, e){
+  var d = svd; if (!d) return;
+  if (!d.on){ if (Math.abs(x - d.x) > 12 || Math.abs(y - d.y) > 12){ clearTimeout(d.tm); svd = null; } return; }
+  if (e && e.cancelable) e.preventDefault();
+  if (d.box){ var r = d.box.getBoundingClientRect(); if (y < r.top + 70) d.box.scrollTop -= 12; else if (y > r.bottom - 70) d.box.scrollTop += 12; }
+  var sc = d.box ? d.box.scrollTop - d.st0 : 0, dy = y - d.y + sc, my = d.mids[d.i] + dy, to = d.i, i, off;
+  d.el.style.webkitTransform = d.el.style.transform = 'translate3d(0,' + dy + 'px,0) scale(1.02)';
+  for (i = 0; i < d.mids.length; i++){ if (i < d.i && my < d.mids[i] && to === d.i) to = i; if (i > d.i && my > d.mids[i]) to = i; }
+  d.to = to;
+  for (i = 0; i < d.rows.length; i++){
+    if (i === d.i) continue;
+    off = (i >= to && i < d.i) ? d.h : (i <= to && i > d.i) ? -d.h : 0;
+    d.rows[i].classList.add('mv'); d.rows[i].style.webkitTransform = d.rows[i].style.transform = off ? 'translate3d(0,' + off + 'px,0)' : '';
+  }
+}
+function svdEnd(){
+  var d = svd; svd = null; if (!d) return; clearTimeout(d.tm); if (!d.on) return;
+  lpSwallowUntil = Date.now() + 500;
+  var ks = [], i; for (i = 0; i < d.rows.length; i++) ks.push(d.rows[i].getAttribute('data-svk'));
+  var m = ks.splice(d.i, 1)[0]; ks.splice(d.to, 0, m);
+  data.svOrd = ks; save(); renderSuivi();
+}
+document.addEventListener('touchstart', function(e){ if (e.touches.length === 1){ var t = e.touches[0]; svdStart(e.target, t.clientX, t.clientY); } }, {passive:true});
+document.addEventListener('touchmove', function(e){ var t = e.touches[0]; svdMove(t.clientX, t.clientY, e); }, {passive:false});
+document.addEventListener('touchend', svdEnd, {passive:true});
+document.addEventListener('touchcancel', svdEnd, {passive:true});
+document.addEventListener('mousedown', function(e){ svdStart(e.target, e.clientX, e.clientY); });
+document.addEventListener('mousemove', function(e){ if (e.buttons) svdMove(e.clientX, e.clientY, e); });
+document.addEventListener('mouseup', svdEnd);
+
 /* ---------- Matériel : une carte par appareil, sa checklist d'accessoires (gardé sur l'iPad) ---------- */
 function uid(){ return Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36); }
 function matFind(id){ for (var i = 0; i < data.materiel.length; i++) if (data.materiel[i].id === id) return i; return -1; }
