@@ -38,6 +38,24 @@
        "text": "Envoyer à Garance quelques photos de la déco",
        "done": false
       }
+     ],
+     "perso": true
+    },
+    {
+     "id": "mich-0212-envois",
+     "client": "Michalak",
+     "text": "Michalak : à envoyer aujourd'hui",
+     "done": false,
+     "prio": 1,
+     "perso": true,
+     "deadline": "2026-12-02",
+     "notes": "Publi demain",
+     "sous": [
+      {
+       "id": "mich-0212-degustation",
+       "text": "Envoyer au groupe la vidéo Dégustation à l'aveugle (Damien)",
+       "done": false
+      }
      ]
     },
     {
@@ -47,96 +65,112 @@
      "done": false,
      "prio": 1,
      "deadline": "2026-12-02",
-     "notes": "Demandé par Zac"
+     "notes": "Demandé par Zac",
+     "perso": true
     },
     {
      "id": "marla-devis",
      "client": "Marla",
      "text": "Marla : faire le devis 3 vidéos 16:9",
      "done": false,
-     "deadline": "2026-12-01",
-     "notes": "Promis hier · budget serré, prise de son à part"
-    },
-    {
-     "id": "kermes-scarface",
-     "client": "Ensemble",
-     "text": "Ensemble Kermes : finir le Scarface",
-     "done": false,
-     "notes": "Demandé par Ultrains"
+     "deadline": "2026-12-02",
+     "notes": "Promis hier · budget serré, prise de son à part",
+     "perso": true
     },
     {
      "id": "lea-call",
      "client": "Léa",
      "text": "16h · Léa : call projet salon coiffure",
      "done": false,
-     "notes": "Photos + vidéo backstage"
+     "notes": "Photos + vidéo backstage",
+     "perso": true
     },
     {
-     "id": "mich-19nov-v1",
-     "client": "Michalak",
-     "text": "Michalak : V1 des vidéos",
-     "done": false,
+     "id": "nuance-v1",
+     "client": "Zack",
+     "text": "Nuance Audio : faire la V1",
+     "done": true,
+     "deadline": "2026-11-25",
+     "notes": "V1 envoyée au client (confirmé par Zac)",
      "prio": 2,
-     "notes": "Demandé par Noélie",
+     "perso": true,
+     "at": 1795543959902,
      "sous": [
       {
-       "id": "mich-19nov-v1-nounours",
-       "text": "Dégustation nounours",
+       "id": "nuance-v1-musique",
+       "text": "Ajouter la musique",
+       "done": true
+      }
+     ]
+    },
+    {
+     "id": "laduree-dec-v1",
+     "client": "Ladurée",
+     "text": "Ladurée Pavillon Gravelle (décembre) : V1 des vidéos",
+     "done": true,
+     "deadline": "2026-12-08",
+     "sous": [
+      {
+       "id": "laduree-dec-v1-swing",
+       "text": "Swing Into Christmas V1",
        "done": true
       },
       {
-       "id": "mich-19nov-v1-fastcurious",
-       "text": "Fast and Curious",
-       "done": false
-      },
-      {
-       "id": "mich-19nov-v1-pov",
-       "text": "POV lunettes",
-       "done": false
-      },
-      {
-       "id": "mich-19nov-v1-eclair",
-       "text": "Éclair caméra",
-       "done": false
-      },
-      {
-       "id": "mich-19nov-v1-voile",
-       "text": "Voile",
+       "id": "laduree-dec-v1-girls",
+       "text": "Girls at Gravelle V1",
        "done": true
       },
       {
-       "id": "mich-19nov-v1-nuage",
-       "text": "Nuage",
-       "done": false
-      },
-      {
-       "id": "mich-19nov-v1-cam",
-       "text": "Caméra de surveillance",
-       "done": false
-      },
-      {
-       "id": "mich-19nov-v1-fastcurious-plan2",
-       "text": "Fast and Curious : plan plus rapproché (avis Céline)",
-       "done": false
-      },
-      {
-       "id": "mich-19nov-v1-voile-recadrer",
-       "text": "Voile : recadrer plus zoomé",
+       "id": "laduree-dec-v1-sleigh",
+       "text": "Sleigh Ride V1",
        "done": true
       },
       {
-       "id": "mich-19nov-v1-nounours-forme",
-       "text": "Nounours : forme A, visage B",
-       "done": false
+       "id": "laduree-dec-v1-tree",
+       "text": "Under the Tree V1",
+       "done": true
       },
       {
-       "id": "mich-19nov-v1-musique-celine",
-       "text": "Répondre à Zac : musiques choisies par Céline ?",
-       "done": false
+       "id": "laduree-dec-v1-deck",
+       "text": "Deck the Tree V1",
+       "done": true
       }
      ],
-     "deadline": "2026-11-26",
+     "at": 1796165506258,
      "perso": true
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "jour": "Jeudi 3 décembre",
+   "tasks": [
+    {
+     "id": "mich-noel-v1",
+     "client": "Michalak",
+     "text": "Michalak : faire la V1 collection de Noël",
+     "done": false,
+     "notes": "Deadline demandée dim. 29",
+     "at": 1795385893928,
+     "perso": true,
+     "deadline": "2026-12-03",
+     "sous": [
+      {
+       "id": "s1",
+       "text": "Autre proposition avec plus de gros plans (si Céline demande)",
+       "done": false
+      }
+     ]
+    },
+    {
+     "id": "mich-mail-damien",
+     "client": "Michalak",
+     "text": "Michalak : répondre au mail de Damien",
+     "done": false,
+     "notes": "Questions + inspis, avant 10h",
+     "prio": 1,
+     "perso": true,
+     "at": 1795521903000
     },
     {
      "id": "mich-damien-buches",
@@ -167,11 +201,6 @@
       {
        "id": "s4",
        "text": "Prévenir le groupe CREATEAM à chaque vidéo mise sur Frame (demande Noélie)",
-       "done": false
-      },
-      {
-       "id": "s5",
-       "text": "Envoyer sur le groupe la vidéo Dégustation à l'aveugle (Damien, publi demain)",
        "done": false
       }
      ]
@@ -210,73 +239,108 @@
        "text": "Caler Rungis avec Damien (prochains jours)",
        "done": false
       }
+     ],
+     "perso": true
+    },
+    {
+     "id": "benito-appart-v1",
+     "client": "Benito",
+     "text": "Benito : faire la V1 appartement",
+     "done": false,
+     "deadline": "2026-11-25",
+     "at": 1795521903000,
+     "perso": true,
+     "prio": 1,
+     "notes": "Benito presse, promis aujourd'hui",
+     "sous": [
+      {
+       "id": "s1",
+       "text": "Retours Frame.io à intégrer",
+       "done": false
+      },
+      {
+       "id": "s2",
+       "text": "Photo salle de bain : retirer le scotch",
+       "done": false
+      },
+      {
+       "id": "s3",
+       "text": "Autre photo salle de bain : tiroir fermé",
+       "done": false
+      },
+      {
+       "id": "s4",
+       "text": "Photo : montrer aussi le sol",
+       "done": false
+      },
+      {
+       "id": "s5",
+       "text": "Vidéo de l'après seule (lien Frame.io envoyé)",
+       "done": false
+      },
+      {
+       "id": "s6",
+       "text": "Mieux montrer les volumes/dimensions",
+       "done": false
+      },
+      {
+       "id": "s7",
+       "text": "Vidéo suivante : chambre bien visible (vertical)",
+       "done": true
+      }
+     ],
+     "subFrom": [
+      "benito-appart-tournage",
+      "benito-appart-tournage-ssd",
+      "benito-agenda-tournage"
      ]
+    },
+    {
+     "id": "kermes-scarface",
+     "client": "Ensemble",
+     "text": "Ensemble Kermes : finir le Scarface",
+     "done": false,
+     "notes": "Demandé par Ultrains",
+     "perso": true
+    },
+    {
+     "id": "mich-50min-trello",
+     "client": "Michalak",
+     "text": "Michalak 50 min Inside : créer la carte Trello",
+     "done": false,
+     "perso": true
+    },
+    {
+     "id": "mich-50min-agenda",
+     "client": "Michalak",
+     "text": "Michalak 50 min Inside : ajouter le tournage au calendrier",
+     "done": false,
+     "perso": true
     },
     {
      "id": "laduree-cm-dec-agenda",
      "client": "Ladurée",
      "text": "Ladurée Pavillon Gravelle (décembre) : ajouter le shooting de mardi au calendrier",
-     "done": false
-    },
-    {
-     "id": "mich-noel-v1",
-     "client": "Michalak",
-     "text": "Michalak : faire la V1 collection de Noël",
      "done": false,
-     "notes": "Deadline demandée dim. 29",
-     "at": 1795385893928,
-     "perso": true,
-     "deadline": "2026-12-03",
-     "sous": [
-      {
-       "id": "s1",
-       "text": "Autre proposition avec plus de gros plans (si Céline demande)",
-       "done": false
-      }
-     ]
+     "perso": true
     },
     {
-     "id": "mich-mail-damien",
-     "client": "Michalak",
-     "text": "Michalak : répondre au mail de Damien",
-     "done": false,
-     "notes": "Questions + inspis, avant 10h",
-     "prio": 1,
-     "perso": true,
-     "at": 1795521903000
-    },
-    {
-     "id": "laduree-gravelle",
-     "client": "Ladurée",
-     "text": "Ladurée Pavillon Gravelle (novembre) : V1 des vidéos",
+     "id": "kermes-v1",
+     "client": "Ensemble",
+     "text": "Ensemble Kermes : faire la V1 the last race",
      "done": false,
      "prio": 3,
-     "deadline": "2026-11-27",
-     "sous": [
-      {
-       "id": "laduree-gravelle-v1",
-       "text": "Le Pavillon (lieu)",
-       "done": false
-      },
-      {
-       "id": "laduree-gravelle-v1-lieu2",
-       "text": "La salle en détails",
-       "done": false
-      },
-      {
-       "id": "laduree-gravelle-v1-plats1",
-       "text": "The Most Difficult Choice",
-       "done": false
-      },
-      {
-       "id": "laduree-gravelle-v1-plats2",
-       "text": "Le dressage d'un plat",
-       "done": false
-      }
-     ],
+     "deadline": "2026-11-16",
+     "notes": "En pause (attente client)",
      "perso": true,
      "at": 1795385893928
-    },
+    }
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "jour": "Vendredi 4 décembre",
+   "tasks": [
     {
      "id": "cmc-evasion-vincent",
      "client": "Marie Claire",
@@ -354,6 +418,162 @@
      "at": 1796033811060
     },
     {
+     "id": "cmc-lifestyle-lien",
+     "client": "Marie Claire",
+     "text": "Café Marie Claire Lifestyle : renvoyer le lien des vidéos",
+     "done": false,
+     "notes": "Vidéos du 13/10 introuvables",
+     "prio": 1,
+     "perso": true,
+     "at": 1795521903000,
+     "deadline": "2026-11-23"
+    },
+    {
+     "id": "cmc-food-liens",
+     "client": "Marie Claire",
+     "text": "Café MC : liens des vidéos dans le tableau de suivi",
+     "done": false,
+     "notes": "Demandé par Gam · respecter la nomenclature des noms",
+     "perso": true,
+     "at": 1795521903000
+    },
+    {
+     "id": "mich-50min-tournage",
+     "client": "Michalak",
+     "text": "Michalak 50 min Inside : tournage à Rungis",
+     "done": false,
+     "notes": "Heure à confirmer · Céline veut Noam"
+    },
+    {
+     "id": "mich-50min-tournage-ssd",
+     "client": "Michalak",
+     "text": "Michalak 50 min Inside : rushs → SSD",
+     "done": false
+    },
+    {
+     "id": "central-chapel-v1",
+     "client": "Ensemble",
+     "text": "Ensemble Central Chapel : faire la V1",
+     "done": false,
+     "deadline": "2026-12-07",
+     "perso": true
+    }
+   ]
+  },
+  {
+   "date": "2026-12-05",
+   "jour": "Samedi 5 décembre",
+   "tasks": []
+  },
+  {
+   "date": "2026-12-06",
+   "jour": "Dimanche 6 décembre",
+   "tasks": []
+  },
+  {
+   "date": "2026-12-07",
+   "jour": "Lundi 7 décembre",
+   "tasks": [
+    {
+     "id": "mich-19nov-v1",
+     "client": "Michalak",
+     "text": "Michalak : V1 des vidéos",
+     "done": false,
+     "prio": 2,
+     "notes": "Demandé par Noélie",
+     "sous": [
+      {
+       "id": "mich-19nov-v1-nounours",
+       "text": "Dégustation nounours",
+       "done": true
+      },
+      {
+       "id": "mich-19nov-v1-fastcurious",
+       "text": "Fast and Curious",
+       "done": false
+      },
+      {
+       "id": "mich-19nov-v1-pov",
+       "text": "POV lunettes",
+       "done": false
+      },
+      {
+       "id": "mich-19nov-v1-eclair",
+       "text": "Éclair caméra",
+       "done": false
+      },
+      {
+       "id": "mich-19nov-v1-voile",
+       "text": "Voile",
+       "done": true
+      },
+      {
+       "id": "mich-19nov-v1-nuage",
+       "text": "Nuage",
+       "done": false
+      },
+      {
+       "id": "mich-19nov-v1-cam",
+       "text": "Caméra de surveillance",
+       "done": false
+      },
+      {
+       "id": "mich-19nov-v1-fastcurious-plan2",
+       "text": "Fast and Curious : plan plus rapproché (avis Céline)",
+       "done": false
+      },
+      {
+       "id": "mich-19nov-v1-voile-recadrer",
+       "text": "Voile : recadrer plus zoomé",
+       "done": true
+      },
+      {
+       "id": "mich-19nov-v1-nounours-forme",
+       "text": "Nounours : forme A, visage B",
+       "done": false
+      },
+      {
+       "id": "mich-19nov-v1-musique-celine",
+       "text": "Répondre à Zac : musiques choisies par Céline ?",
+       "done": false
+      }
+     ],
+     "deadline": "2026-11-26",
+     "perso": true
+    },
+    {
+     "id": "laduree-gravelle",
+     "client": "Ladurée",
+     "text": "Ladurée Pavillon Gravelle (novembre) : V1 des vidéos",
+     "done": false,
+     "prio": 3,
+     "deadline": "2026-11-27",
+     "sous": [
+      {
+       "id": "laduree-gravelle-v1",
+       "text": "Le Pavillon (lieu)",
+       "done": false
+      },
+      {
+       "id": "laduree-gravelle-v1-lieu2",
+       "text": "La salle en détails",
+       "done": false
+      },
+      {
+       "id": "laduree-gravelle-v1-plats1",
+       "text": "The Most Difficult Choice",
+       "done": false
+      },
+      {
+       "id": "laduree-gravelle-v1-plats2",
+       "text": "Le dressage d'un plat",
+       "done": false
+      }
+     ],
+     "perso": true,
+     "at": 1795385893928
+    },
+    {
      "id": "mich-noel-tournage",
      "client": "Michalak",
      "text": "Michalak : tournage collection de Noël",
@@ -401,24 +621,12 @@
      "at": 1795521903000
     },
     {
-     "id": "cmc-lifestyle-lien",
-     "client": "Marie Claire",
-     "text": "Café Marie Claire Lifestyle : renvoyer le lien des vidéos",
+     "id": "laduree-dec-retours-v1",
+     "client": "Ladurée",
+     "text": "Ladurée Pavillon Gravelle (décembre) : attendre les retours V1",
      "done": false,
-     "notes": "Vidéos du 13/10 introuvables",
-     "prio": 1,
-     "perso": true,
-     "at": 1795521903000,
-     "deadline": "2026-11-23"
-    },
-    {
-     "id": "cmc-food-liens",
-     "client": "Marie Claire",
-     "text": "Café MC : liens des vidéos dans le tableau de suivi",
-     "done": false,
-     "notes": "Demandé par Gam · respecter la nomenclature des noms",
-     "perso": true,
-     "at": 1795521903000
+     "at": 1796165735647,
+     "perso": true
     },
     {
      "id": "ensemble-solum-v1",
@@ -432,18 +640,6 @@
      "at": 1795385893928
     },
     {
-     "id": "mich-50min-trello",
-     "client": "Michalak",
-     "text": "Michalak 50 min Inside : créer la carte Trello",
-     "done": false
-    },
-    {
-     "id": "mich-50min-agenda",
-     "client": "Michalak",
-     "text": "Michalak 50 min Inside : ajouter le tournage au calendrier",
-     "done": false
-    },
-    {
      "id": "citadium-v1",
      "client": "Ensemble",
      "text": "Ensemble Pop up Citadium : faire la V1",
@@ -453,180 +649,8 @@
      "notes": "En pause (attente client)",
      "perso": true,
      "at": 1795385893928
-    },
-    {
-     "id": "nuance-v1",
-     "client": "Zack",
-     "text": "Nuance Audio : faire la V1",
-     "done": true,
-     "deadline": "2026-11-25",
-     "notes": "V1 envoyée au client (confirmé par Zac)",
-     "prio": 2,
-     "perso": true,
-     "at": 1795543959902,
-     "sous": [
-      {
-       "id": "nuance-v1-musique",
-       "text": "Ajouter la musique",
-       "done": true
-      }
-     ]
-    },
-    {
-     "id": "benito-appart-v1",
-     "client": "Benito",
-     "text": "Benito : faire la V1 appartement",
-     "done": false,
-     "deadline": "2026-11-25",
-     "at": 1795521903000,
-     "perso": true,
-     "prio": 1,
-     "notes": "Benito presse, promis aujourd'hui",
-     "sous": [
-      {
-       "id": "s1",
-       "text": "Retours Frame.io à intégrer",
-       "done": false
-      },
-      {
-       "id": "s2",
-       "text": "Photo salle de bain : retirer le scotch",
-       "done": false
-      },
-      {
-       "id": "s3",
-       "text": "Autre photo salle de bain : tiroir fermé",
-       "done": false
-      },
-      {
-       "id": "s4",
-       "text": "Photo : montrer aussi le sol",
-       "done": false
-      },
-      {
-       "id": "s5",
-       "text": "Vidéo de l'après seule (lien Frame.io envoyé)",
-       "done": false
-      },
-      {
-       "id": "s6",
-       "text": "Mieux montrer les volumes/dimensions",
-       "done": false
-      },
-      {
-       "id": "s7",
-       "text": "Vidéo suivante : chambre bien visible (vertical)",
-       "done": true
-      }
-     ],
-     "subFrom": [
-      "benito-appart-tournage",
-      "benito-appart-tournage-ssd",
-      "benito-agenda-tournage"
-     ]
-    },
-    {
-     "id": "laduree-dec-v1",
-     "client": "Ladurée",
-     "text": "Ladurée Pavillon Gravelle (décembre) : V1 des vidéos",
-     "done": true,
-     "deadline": "2026-12-08",
-     "sous": [
-      {
-       "id": "laduree-dec-v1-swing",
-       "text": "Swing Into Christmas V1",
-       "done": true
-      },
-      {
-       "id": "laduree-dec-v1-girls",
-       "text": "Girls at Gravelle V1",
-       "done": true
-      },
-      {
-       "id": "laduree-dec-v1-sleigh",
-       "text": "Sleigh Ride V1",
-       "done": true
-      },
-      {
-       "id": "laduree-dec-v1-tree",
-       "text": "Under the Tree V1",
-       "done": true
-      },
-      {
-       "id": "laduree-dec-v1-deck",
-       "text": "Deck the Tree V1",
-       "done": true
-      }
-     ],
-     "at": 1796165506258
-    },
-    {
-     "id": "laduree-dec-retours-v1",
-     "client": "Ladurée",
-     "text": "Ladurée Pavillon Gravelle (décembre) : attendre les retours V1",
-     "done": false,
-     "at": 1796165735647
     }
    ]
-  },
-  {
-   "date": "2026-12-03",
-   "jour": "Jeudi 3 décembre",
-   "tasks": [
-    {
-     "id": "kermes-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Kermes : faire la V1 the last race",
-     "done": false,
-     "prio": 3,
-     "deadline": "2026-11-16",
-     "notes": "En pause (attente client)",
-     "perso": true,
-     "at": 1795385893928
-    }
-   ]
-  },
-  {
-   "date": "2026-12-04",
-   "jour": "Vendredi 4 décembre",
-   "tasks": [
-    {
-     "id": "mich-50min-tournage",
-     "client": "Michalak",
-     "text": "Michalak 50 min Inside : tournage à Rungis",
-     "done": false,
-     "notes": "Heure à confirmer · Céline veut Noam"
-    },
-    {
-     "id": "mich-50min-tournage-ssd",
-     "client": "Michalak",
-     "text": "Michalak 50 min Inside : rushs → SSD",
-     "done": false
-    },
-    {
-     "id": "central-chapel-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Central Chapel : faire la V1",
-     "done": false,
-     "deadline": "2026-12-07",
-     "perso": true
-    }
-   ]
-  },
-  {
-   "date": "2026-12-05",
-   "jour": "Samedi 5 décembre",
-   "tasks": []
-  },
-  {
-   "date": "2026-12-06",
-   "jour": "Dimanche 6 décembre",
-   "tasks": []
-  },
-  {
-   "date": "2026-12-07",
-   "jour": "Lundi 7 décembre",
-   "tasks": []
   },
   {
    "date": "2026-12-08",
