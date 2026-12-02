@@ -72,7 +72,13 @@ SSD_SCRIPT = DOSSIER + "/mac/lire-ssd.py"
 def ssd_inventaire(*args):
     r = subprocess.run(["/usr/bin/python3", SSD_SCRIPT] + list(args), capture_output=True, text=True, timeout=120)
     lignes = [l for l in (r.stdout or "").strip().splitlines() if l.strip()]
-    return lignes[-1] if lignes else "ERREUR : inventaire du SSD impossible"
+    if not lignes:
+        err = [l for l in (r.stderr or "").strip().splitlines() if l.strip()]
+        print("SSD inventaire -> erreur :", (r.stderr or "")[-600:], flush=True)
+        if any("Operation not permitted" in l or "PermissionError" in l for l in err):
+            return "ERREUR : le Mac n'a pas le droit de lire le SSD (Réglages › Confidentialité › Volumes amovibles)"
+        return "ERREUR : inventaire du SSD impossible" + (" (" + err[-1][:80] + ")" if err else "")
+    return lignes[-1]
 
 
 def ssd_auto():
