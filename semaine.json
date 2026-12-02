@@ -1,5 +1,5 @@
 {
- "updated": "mercredi 2 déc. à 12h00",
+ "updated": "mercredi 2 déc. à 12h17",
  "trello": "mercredi 2 déc. à 11h56",
  "whatsapp": "mercredi 2 déc. à 12h00",
  "auto": false,
@@ -16,7 +16,7 @@
      "prio": 1,
      "deadline": "2026-12-02",
      "notes": "Garance envoie à Ladurée après modifs",
-     "at": 1796205420000,
+     "at": 1796210240344,
      "sous": [
       {
        "id": "laduree-dec-v2-fin",
@@ -56,7 +56,8 @@
        "text": "Envoyer au groupe la vidéo Dégustation à l'aveugle (Damien)",
        "done": false
       }
-     ]
+     ],
+     "at": 1796210240344
     },
     {
      "id": "nuance-maj-frame",
@@ -66,7 +67,8 @@
      "prio": 1,
      "deadline": "2026-12-02",
      "notes": "Demandé par Zac (« Maison Delano » sur WhatsApp)",
-     "perso": true
+     "perso": true,
+     "at": 1796210240344
     },
     {
      "id": "marla-devis",
@@ -75,7 +77,8 @@
      "done": false,
      "deadline": "2026-12-02",
      "notes": "Promis hier · budget serré, prise de son à part",
-     "perso": true
+     "perso": true,
+     "at": 1796210240344
     },
     {
      "id": "lea-call",
@@ -83,7 +86,8 @@
      "text": "16h · Léa : call projet salon coiffure",
      "done": false,
      "notes": "Photos + vidéo backstage",
-     "perso": true
+     "perso": true,
+     "at": 1796210240344
     },
     {
      "id": "nuance-v1",
@@ -151,7 +155,7 @@
      "text": "Michalak : faire la V1 collection de Noël",
      "done": false,
      "notes": "Deadline demandée dim. 29",
-     "at": 1795385893928,
+     "at": 1796210240344,
      "perso": true,
      "deadline": "2026-12-03",
      "sous": [
@@ -170,7 +174,7 @@
      "notes": "Questions + inspis, avant 10h",
      "prio": 1,
      "perso": true,
-     "at": 1795521903000
+     "at": 1796210240344
     },
     {
      "id": "mich-damien-buches",
@@ -181,7 +185,7 @@
      "notes": "Demandé par Noélie",
      "prio": 2,
      "perso": true,
-     "at": 1795543800050,
+     "at": 1796210240344,
      "sous": [
       {
        "id": "s1",
@@ -240,7 +244,8 @@
        "done": false
       }
      ],
-     "perso": true
+     "perso": true,
+     "at": 1796210240344
     },
     {
      "id": "benito-appart-v1",
@@ -248,7 +253,7 @@
      "text": "Benito : faire la V1 appartement",
      "done": false,
      "deadline": "2026-11-25",
-     "at": 1795521903000,
+     "at": 1796210240344,
      "perso": true,
      "prio": 1,
      "notes": "Benito presse, promis aujourd'hui",
@@ -301,28 +306,32 @@
      "text": "Ensemble Kermes : finir le Scarface",
      "done": false,
      "notes": "Demandé par Ultrains",
-     "perso": true
+     "perso": true,
+     "at": 1796210240344
     },
     {
      "id": "mich-50min-trello",
      "client": "Michalak",
      "text": "Michalak 50 min Inside : créer la carte Trello",
      "done": false,
-     "perso": true
+     "perso": true,
+     "at": 1796210240344
     },
     {
      "id": "mich-50min-agenda",
      "client": "Michalak",
      "text": "Michalak 50 min Inside : ajouter le tournage au calendrier",
      "done": false,
-     "perso": true
+     "perso": true,
+     "at": 1796210240344
     },
     {
      "id": "laduree-cm-dec-agenda",
      "client": "Ladurée",
      "text": "Ladurée Pavillon Gravelle (décembre) : ajouter le shooting de mardi au calendrier",
      "done": false,
-     "perso": true
+     "perso": true,
+     "at": 1796210240344
     },
     {
      "id": "kermes-v1",
@@ -333,7 +342,7 @@
      "deadline": "2026-11-16",
      "notes": "En pause (attente client)",
      "perso": true,
-     "at": 1795385893928
+     "at": 1796210240344
     }
    ]
   },
@@ -350,7 +359,7 @@
      "deadline": "2026-11-30",
      "perso": true,
      "prio": 3,
-     "at": 1796161565968,
+     "at": 1796210240344,
      "sous": [
       {
        "id": "cmc-evv-maj",
@@ -415,7 +424,7 @@
        "done": false
       }
      ],
-     "at": 1796033811060
+     "at": 1796210240344
     },
     {
      "id": "cmc-lifestyle-lien",
@@ -425,7 +434,7 @@
      "notes": "Vidéos du 13/10 introuvables",
      "prio": 1,
      "perso": true,
-     "at": 1795521903000,
+     "at": 1796210240344,
      "deadline": "2026-11-23"
     },
     {
@@ -435,7 +444,7 @@
      "done": false,
      "notes": "Demandé par Gam · respecter la nomenclature des noms",
      "perso": true,
-     "at": 1795521903000
+     "at": 1796210240344
     },
     {
      "id": "mich-50min-tournage",
@@ -456,7 +465,8 @@
      "text": "Ensemble Central Chapel : faire la V1",
      "done": false,
      "deadline": "2026-12-07",
-     "perso": true
+     "perso": true,
+     "at": 1796210240344
     }
    ]
   },
@@ -539,7 +549,8 @@
       }
      ],
      "deadline": "2026-11-26",
-     "perso": true
+     "perso": true,
+     "at": 1796210240344
     },
     {
      "id": "laduree-gravelle",
@@ -571,7 +582,7 @@
       }
      ],
      "perso": true,
-     "at": 1795385893928
+     "at": 1796210240344
     },
     {
      "id": "mich-noel-tournage",
@@ -579,7 +590,8 @@
      "text": "Michalak : tournage collection de Noël",
      "done": false,
      "notes": "Bûches, pâtisserie, plaquette chocolat",
-     "perso": true
+     "perso": true,
+     "at": 1796210240344
     },
     {
      "id": "mich-noel-tournage-ssd",
@@ -593,7 +605,8 @@
        "done": false
       }
      ],
-     "perso": true
+     "perso": true,
+     "at": 1796210240344
     },
     {
      "id": "mich-masterclass-tournage-ssd",
@@ -601,14 +614,15 @@
      "text": "Michalak : rushs + photos → SSD",
      "done": false,
      "perso": true,
-     "at": 1795521903000
+     "at": 1796210240344
     },
     {
      "id": "central-chapel-ssd",
      "client": "Ensemble",
      "text": "Ensemble Central Chapel : rushs → SSD",
      "done": false,
-     "perso": true
+     "perso": true,
+     "at": 1796210240344
     },
     {
      "id": "curve-photos-toutes",
@@ -618,14 +632,14 @@
      "notes": "Email à Noélie + Nathalie",
      "prio": 3,
      "perso": true,
-     "at": 1795521903000
+     "at": 1796210240344
     },
     {
      "id": "laduree-dec-retours-v1",
      "client": "Ladurée",
      "text": "Ladurée Pavillon Gravelle (décembre) : attendre les retours V1",
      "done": false,
-     "at": 1796165735647,
+     "at": 1796210240344,
      "perso": true
     },
     {
@@ -637,7 +651,7 @@
      "deadline": "2026-11-20",
      "notes": "En pause (attente client)",
      "perso": true,
-     "at": 1795385893928
+     "at": 1796210240344
     },
     {
      "id": "citadium-v1",
@@ -648,7 +662,7 @@
      "deadline": "2026-11-23",
      "notes": "En pause (attente client)",
      "perso": true,
-     "at": 1795385893928
+     "at": 1796210240344
     }
    ]
   },
