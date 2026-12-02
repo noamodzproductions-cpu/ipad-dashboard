@@ -1,6 +1,6 @@
 {
  "lu_le": "2026-12-01",
- "trello_vu": "2026-12-02T11:56",
+ "trello_vu": "2026-12-02T18:40",
  "projets": [
   {
    "carte_id": "6b0d485bd1eb11bd515f49eb",
@@ -182,7 +182,7 @@
    "etiquettes": [],
    "tournage": "2026-11-19",
    "deadline": "",
-   "modif": "2026-11-30T18:26:38.780Z",
+   "modif": "2026-12-02T17:04:08.130Z",
    "videos": [
     {
      "nom": "Dégustation à l'aveugle de nounours",
@@ -385,6 +385,86 @@
     {
      "nom": "vidéo",
      "etat": "V1 envoyée"
+    }
+   ]
+  },
+  {
+   "carte_id": "6b1064fdf59cb690e8a17eb4",
+   "projet": "Astotel Barnette",
+   "nom": "Paris Select > Astotel Barnette - 250€",
+   "montant": 250,
+   "facture_a": "ZENJI (sur facture.net)",
+   "liste": "🎥 À tourner",
+   "etiquettes": [],
+   "tournage": "2026-12-14",
+   "heure": "14:30",
+   "deadline": "",
+   "modif": "2026-12-02T18:35:49.952Z",
+   "videos": [
+    {
+     "nom": "vidéo",
+     "etat": "à faire"
+    }
+   ]
+  },
+  {
+   "carte_id": "6b104f90d3264b506d7edc8a",
+   "projet": "Michalak 50 min Inside",
+   "nom": "Michalak > 50 min Inside · Rungis - 0€",
+   "montant": 0,
+   "facture_a": "ZENJI",
+   "liste": "🎥 À tourner",
+   "etiquettes": [],
+   "tournage": "2026-12-04",
+   "heure": "",
+   "deadline": "",
+   "modif": "2026-12-02T17:05:01.460Z",
+   "videos": [
+    {
+     "nom": "vidéo",
+     "etat": "à faire"
+    }
+   ]
+  },
+  {
+   "carte_id": "6b104f8eadd28dc88fa925af",
+   "projet": "Michalak Collection de Noël",
+   "nom": "Michalak > Collection de Noël - 0€",
+   "montant": 0,
+   "facture_a": "ZENJI",
+   "liste": "🎥 À tourner",
+   "etiquettes": [],
+   "tournage": "",
+   "heure": "",
+   "deadline": "2026-11-29",
+   "modif": "2026-12-02T17:04:57.631Z",
+   "videos": [
+    {
+     "nom": "vidéo",
+     "etat": "à faire"
+    }
+   ]
+  },
+  {
+   "carte_id": "6b104f93549e3b87255bf303",
+   "projet": "Michalak Damien + bûches",
+   "nom": "Michalak > Damien + bûches de Noël - 0€",
+   "montant": 0,
+   "facture_a": "ZENJI",
+   "liste": "🎬 En production",
+   "etiquettes": [],
+   "tournage": "2026-11-19",
+   "heure": "",
+   "deadline": "2026-11-25",
+   "modif": "2026-12-02T17:05:11.422Z",
+   "videos": [
+    {
+     "nom": "Reel du chef (bûche)",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Interview Damien",
+     "etat": "à faire"
     }
    ]
   }

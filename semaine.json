@@ -1,6 +1,6 @@
 {
- "updated": "mercredi 2 déc. à 19h05",
- "trello": "mercredi 2 déc. à 11h56",
+ "updated": "mercredi 2 déc. à 19h40",
+ "trello": "mercredi 2 déc. à 19h40",
  "whatsapp": "mercredi 2 déc. à 19h05",
  "auto": false,
  "days": [
@@ -116,7 +116,7 @@
      "id": "astotel-barnett-trello",
      "client": "Astotel",
      "text": "Astotel Barnett : créer la carte Trello",
-     "done": false
+     "done": true
     },
     {
      "id": "astotel-barnett-agenda",
@@ -357,7 +357,7 @@
      "id": "mich-50min-trello",
      "client": "Michalak",
      "text": "Michalak 50 min Inside : créer la carte Trello",
-     "done": false,
+     "done": true,
      "perso": true,
      "at": 1796210240344
     },
