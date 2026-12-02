@@ -561,29 +561,35 @@ textarea{height:auto;font-size:15px;font-weight:400;padding:12px;width:100%;font
 .cbox2{background:#1c1c1e;border:1px solid rgba(255,255,255,.24);border-radius:28px;max-width:680px;margin:200px auto 0;padding:36px}
 .cbox2 .cmsg{font-size:34px;font-weight:600;margin-bottom:30px;text-align:center}
 
-/* Avancée : un client à gauche, ses projets à droite (étapes + tâches du planning), sans argent */
+/* Avancée : un projet par ligne à gauche, ses vidéos et leurs versions à droite (à la main) */
 .widget.p2-suivi{height:100%}
-.sv-cli .svp{float:right;font-size:22px;font-weight:700}
-.svproj{padding:20px 22px 12px;margin-bottom:16px;border-radius:24px}
-.svproj.fin{opacity:.45}
-.svh{display:flex;align-items:baseline}
-.svh .grow{font-size:27px;font-weight:700;line-height:1.2}
-.svh b{font-size:30px;font-weight:700;margin-left:16px}
-.svh b small{font-size:18px;font-weight:600;opacity:.8}
-.svv{display:flex;align-items:center;min-height:64px;border-top:1px solid rgba(255,255,255,.08)}
-.svv .grow{font-size:23px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.svv.ok .grow{color:rgba(255,255,255,.5)}
-.svver{flex-shrink:0;margin-left:12px;white-space:nowrap}
-.vc{display:inline-block;min-width:44px;height:34px;line-height:34px;padding:0 8px;margin-left:6px;border-radius:10px;font-size:17px;font-weight:700;text-align:center;color:rgba(255,255,255,.35);background:rgba(255,255,255,.06)}
-.vc.cur{color:#fff;background:#A78BFA}
-.vc.ok{color:#111;background:#4ade80}
-.svs{flex-shrink:0;width:130px;margin-left:14px;font-size:19px;font-weight:600;text-align:right;color:rgba(255,255,255,.45)}
-.svs.g{color:#4ade80}.svs.o{color:#fb923c}
-.svt{display:flex;align-items:center;min-height:70px;padding:8px 0;border-top:1px solid rgba(255,255,255,.08)}
-.svt .grow{font-size:22px;line-height:1.25}
-.svt .svd{font-size:18px;color:rgba(255,255,255,.5);margin-left:14px;white-space:nowrap}
-.svt .svd.late{color:#fb923c}
-.svt .tcount{position:static;margin-left:14px}
+.svl{display:block;position:relative;width:100%;text-align:left;min-height:84px;height:auto;padding:12px 110px 12px 18px;border-radius:20px;margin-bottom:10px;background:transparent;border-color:rgba(255,255,255,.12)}
+.svl.on{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3)}
+.svl.dim{opacity:.45}
+.svl-c{display:block;font-size:15px;font-weight:600;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svl-t{display:block;font-size:23px;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svl-p{position:absolute;right:18px;top:50%;margin-top:-15px;font-size:24px;font-weight:700}
+.svl-add{text-align:center;color:#cbb8ff;padding:0 18px}
+.svh{display:flex;align-items:center;padding:8px 4px 0}
+.svh-c{font-size:17px;font-weight:600;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.5px}
+.svh-t{font-size:32px;font-weight:700;line-height:1.15}
+.svh-p{font-size:56px;font-weight:700;margin-left:18px}
+.svh-p small{font-size:28px}
+.svbar{position:relative;height:12px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;margin:12px 4px 8px}
+.svbar i{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:6px;-webkit-transform-origin:0 0;transform-origin:0 0;transition:transform .6s cubic-bezier(.32,.72,0,1)}
+.svsub{font-size:19px;color:rgba(255,255,255,.5);margin:0 4px 16px}
+.svv{padding:14px 16px;margin-bottom:12px;border-radius:22px}
+.svv.ok{border-color:rgba(74,222,128,.45)}
+.svv-n{font-size:24px;font-weight:600;padding:4px 4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svv-r{display:flex;align-items:center;flex-wrap:wrap}
+.vc{min-width:70px;min-height:70px;height:70px;padding:0 10px;margin:0 8px 0 0;border-radius:18px;font-size:22px;font-weight:700;color:rgba(255,255,255,.45);background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+.vc.cur{color:#fff;background:#A78BFA;border-color:#A78BFA}
+.vc.ok{color:#111;background:#4ade80;border-color:#4ade80}
+.vc.plus{color:#cbb8ff;font-size:30px;background:transparent}
+.svok{height:70px;padding:0 24px;font-size:22px;background:#fff;color:#111;border-color:#fff}
+.svok.on{background:rgba(74,222,128,.18);color:#4ade80;border-color:rgba(74,222,128,.5)}
+.svwait{font-size:19px;color:rgba(255,255,255,.4)}
+.svadd{width:100%;margin:4px 0 20px;color:#cbb8ff;background:transparent;border-style:dashed}
 
 </style>
 </head>
@@ -946,7 +952,7 @@ function go(name){
   if (name === 'listes') renderListes();
   if (name === 'planning'){ renderPlanning(); loadTasks(function(){ if (current === 'planning') renderPlanning(); }); }
   if (name === 'projets') renderProjets();
-  if (name === 'suivi'){ renderSuivi(); loadPipe(); loadVersions(); loadTasks(function(){ if (current === 'suivi') renderSuivi(); }); }
+  if (name === 'suivi'){ renderSuivi(); loadPipe(); loadVersions(); }
   if (name === 'reglages') renderReglages();
   if (name === 'taches'){ tView = isoDate(new Date()); renderTaches(); loadTasks(function(){ if (current === 'taches') renderTaches(); }); }
   tick();
@@ -1449,148 +1455,160 @@ function pipeOpen(id){
     '<div class="row mbtns" style="margin-top:22px"><button class="white" data-act="mclose">OK</button></div>';
   openModal({kind:'pipe', id:id}, h);
 }
-/* ---------- Avancée : versions des vidéos, projet par projet, client par client (02/12/2026, demandé par Noam ; PAS d'argent,
-   PAS d'étapes tournage/montage : seulement où en est chaque vidéo — V1, V2, V3…, retours, validée).
-   Projets = cartes Trello (data.pipeCache, hors « Payé & Archivé ») + éditions Frame.io (data/versions.json, lecture Frame.io)
-   + projets du planning. UN PROJET PAR MOIS : « Ladurée Décembre » et « Ladurée Novembre » restent séparés (une tâche qui
-   cite un autre mois ne va jamais dans la carte). Vidéos : data/versions.json si l'édition y est, sinon "etat" de production.json
-   (« à faire », « V2 envoyée », « retours V2 », « validée », « VDEF envoyée », « livrée »). */
-var SV_STOP = {tournage:1, video:1, videos:1, avec:1, pour:1, dans:1, plus:1, faire:1, envoyer:1, envoyee:1, toutes:1, autres:1};
-var SV_MOIS = ['janvier', 'fevrier', 'mars', 'avril', 'mai', 'juin', 'juillet', 'aout', 'septembre', 'octobre', 'novembre', 'decembre'];
+/* ---------- Avancée : les versions de chaque vidéo, projet par projet, À LA MAIN (02/12/2026, demandé par Noam) ----------
+   À gauche UN PROJET PAR LIGNE (« Ensemble · Kermes The Last Race », « Michalak · Tournage 19 novembre », « Ladurée · Gravelle · Décembre »…),
+   à droite ses vidéos : V1 V2 V3… (toucher une version = c'est la version en cours, « + » = version suivante), « Valider » = « V3 validée ».
+   % du projet = vidéos validées / vidéos. PAS d'argent, PAS d'étapes tournage/montage, PAS de lien avec Frame.io (Noam valide à la main).
+   Projets = cartes Trello (data.pipeCache, hors « Payé & Archivé ») + projets ajoutés sur l'iPad (« + Projet »).
+   Vidéos de départ = "videos" de la carte (« interviews (A, B) » → « Interview A », « Interview B ») ; dès que Noam touche un projet,
+   sa liste est gardée dans data.vers[clé] et, avec la clé GitHub, dans data/versions.json (écrit UNIQUEMENT par l'iPad). */
+var VER_PATH = 'data/versions.json', verPushT = null, verBusy = false, verLoadedAt = 0;
 function svNorm(s){ return String(s || '').toLowerCase().replace(/[àâä]/g, 'a').replace(/[éèêë]/g, 'e').replace(/[îï]/g, 'i').replace(/[ôö]/g, 'o').replace(/[ùûü]/g, 'u').replace(/ç/g, 'c'); }
-function svWords(s){ var w = svNorm(s).split(/[^a-z0-9]+/), o = [], i; for (i = 0; i < w.length; i++) if (w[i].length >= 4 && !SV_STOP[w[i]] && o.indexOf(w[i]) < 0) o.push(w[i]); return o; }
-function svMois(s){ var w = svNorm(s).split(/[^a-z]+/), i; for (i = 0; i < w.length; i++) if (SV_MOIS.indexOf(w[i]) >= 0) return w[i]; return ''; }
-/* une vidéo : n = dernière version (0 = pas encore envoyée), ok = validée, ret = retours reçus sur la version n */
-function svVid(nom, etat){
-  var e = svNorm(etat), m = /v\s*(\d+)/.exec(e), ok = /livr|vdef|valid|def\b/.test(e);
-  return {nom:nom, n:m ? +m[1] : (ok ? 1 : 0), ok:ok, ret:!ok && /retour/.test(e)};
-}
-var verLoadedAt = 0;
-function loadVersions(){
-  verLoadedAt = Date.now();
-  freshGet('data/versions.json', '../data/versions.json', function(txt){
-    if (!txt) return;
-    try { var j = JSON.parse(txt); if (j && j.editions instanceof Array){ data.verCache = j; save(); if (current === 'suivi') renderSuivi(); } } catch(e){}
-  });
-}
-function svData(){
-  var P = (data.pipeCache && data.pipeCache.projets) || [], D = (data.tasksCache && data.tasksCache.days) || [], E = (data.verCache && data.verCache.editions) || [];
-  var cl = {}, order = [], today = isoDate(new Date()), i, j, k, p, nm, m, c, pr, q, sc, w;
-  var known = knownClients(); known.sort(function(x, y){ return y.length - x.length; });
-  var SV_ALIAS = {zack:'zac'};
-  function cli(n){ var kk = svNorm(n).trim() || 'autres'; kk = SV_ALIAS[kk] || kk; if (!cl[kk]){ cl[kk] = {nom:n || 'Autres', proj:[], key:kk}; order.push(kk); } return cl[kk]; }
-  /* « Ladurée Gravelle · Novembre » (carte « Paris Select > … » ou sans client) → client Ladurée, projet « Gravelle · Novembre » */
-  function brand(t){ for (var b = 0; b < known.length; b++) if (svNorm(t).indexOf(svNorm(known[b]) + ' ') === 0) return {c:known[b], t:t.slice(known[b].length).replace(/^[\s·>–-]+/, '')}; return null; }
-  function best(c, txt, mois, cid){
-    var bp = null, bs = 0;
-    for (q = 0; q < c.proj.length; q++){
-      pr = c.proj[q]; if (!pr.trello) continue;
-      if (cid && cid === pr.id) return pr;
-      if (mois && pr.mois && mois !== pr.mois) continue;
-      for (sc = 0, w = 0; w < pr.words.length; w++) if (txt.indexOf(pr.words[w]) >= 0) sc++;
-      if (sc > bs){ bs = sc; bp = pr; }
-    }
-    return bp;
+function verStore(){ if (!data.vers || typeof data.vers !== 'object') data.vers = {}; return data.vers; }
+/* vidéos tirées de la carte Trello (état « V2 envoyée », « validée », « livrée »…) */
+function svSeed(p){
+  var out = [], v = p.videos || [], i, j, e, m, ok, n, nm, inner;
+  for (i = 0; i < v.length; i++){
+    e = svNorm(v[i].etat); m = /v\s*(\d+)/.exec(e); ok = /livr|vdef|valid/.test(e); n = m ? +m[1] : (ok ? 1 : 0);
+    nm = String(v[i].nom || 'vidéo');
+    inner = /^(.*?)\s*\((.+)\)\s*$/.exec(nm);
+    if (inner && inner[2].indexOf(',') > 0){
+      var parts = inner[2].split(','), base = inner[1].replace(/s$/i, '');
+      for (j = 0; j < parts.length; j++) out.push({id:'s' + i + '-' + j, nom:cap(base) + ' ' + parts[j].replace(/^\s+|\s+$/g, ''), v:n, ok:ok});
+    } else out.push({id:'s' + i, nom:cap(nm), v:n, ok:ok});
   }
-  for (i = 0; i < P.length; i++){
-    p = P[i]; if (/archiv/i.test(p.liste || '')) continue;
-    nm = String(p.nom || p.projet || ''); m = /\s*-?\s*[\d\s.,]+\s*€\s*$/.exec(nm); if (m) nm = nm.slice(0, m.index);
-    k = nm.indexOf(' > ');
-    var cn = k > 0 ? nm.slice(0, k) : '', ti = k > 0 ? nm.slice(k + 3) : nm, br = brand(ti);
-    if (br && br.t){ cn = br.c; ti = br.t; } else if (!cn){ br = brand(nm); if (br){ cn = br.c; ti = br.t; } }
-    var vids = [], vw = [];
-    for (j = 0; j < (p.videos || []).length; j++){ vids.push(svVid(p.videos[j].nom, p.videos[j].etat)); vw = vw.concat(svWords(p.videos[j].nom)); }
-    cli(cn || p.projet || 'Autres').proj.push({id:p.carte_id, titre:ti, mois:svMois(ti), pause:/pause/i.test(p.liste || ''), vids:vids,
-      words:svWords(ti).concat(vw), tasks:[], trello:true, fin:/factur|solde|paye/i.test(p.liste || '')});
-  }
-  /* Frame.io : une édition = un projet ; ses vidéos remplacent celles de la carte */
-  for (i = 0; i < E.length; i++){
-    var ed = E[i], ev = [];
-    c = cli(ed.client || 'Autres');
-    for (j = 0; j < (ed.videos || []).length; j++){ var x = ed.videos[j]; ev.push({nom:x.nom, n:num(x.version), ok:!!x.validee, ret:!x.validee && !!x.retours}); }
-    pr = best(c, svWords(ed.edition).join(' '), svMois(ed.edition), ed.carte_id);
-    if (pr && (ed.carte_id || pr.words.length)) pr.vids = ev;
-    else c.proj.push({id:'f:' + ed.edition, titre:ed.edition, mois:svMois(ed.edition), vids:ev, words:svWords(ed.edition), tasks:[], trello:true});
-  }
-  for (i = 0; i < D.length; i++) for (k = 0; k < D[i].tasks.length; k++){
-    var tk = D[i].tasks[k], done = isDoneTask(tk), sp = splitTask(tk);
-    if (done && D[i].date < today) continue;
-    c = cli(tk.client || (sp.proj ? sp.proj.split(' ')[0] : 'Autres'));
-    var subs = subsOf(tk), txt = svWords((tk.text || '') + ' ' + (tk.notes || '') + ' ' + subs.map(function(x){ return x.text; }).join(' ')).join(' ');
-    var bp = best(c, txt, svMois(tk.text), tk.projet);
-    if (!bp){
-      /* « Ladurée Pavillon Gravelle (novembre) : … » → projet « Pavillon Gravelle (novembre) » ; « Michalak : … » → Autres tâches */
-      var pn = sp.proj; if (svNorm(pn).indexOf(svNorm(c.nom)) === 0) pn = pn.slice(c.nom.length).replace(/^[\s·>–-]+/, '');
-      pn = pn.replace(/^\d{1,2}h\d{0,2}\s*·\s*/, '') || 'Autres tâches';
-      for (q = 0; q < c.proj.length; q++) if (!c.proj[q].trello && c.proj[q].titre === pn) bp = c.proj[q];
-      if (!bp){ bp = {id:'p:' + pn, titre:pn, mois:svMois(pn), vids:[], words:[], tasks:[], trello:false}; c.proj.push(bp); }
-    }
-    bp.tasks.push({tk:tk, day:D[i].date, done:done});
-    /* tâche « retours Frame.io » : ses lignes « Saskia Paris V3 » = retours sur cette vidéo */
-    if (/^frameio-/.test(tk.id) && !done) for (j = 0; j < subs.length; j++) if (!subs[j].done){
-      var mv = /^(.*?)\s+v(\d+)\s*$/i.exec(subs[j].text); if (!mv) continue;
-      for (q = 0; q < bp.vids.length; q++) if (svNorm(bp.vids[q].nom) === svNorm(mv[1])){ bp.vids[q].ret = true; bp.vids[q].n = Math.max(bp.vids[q].n, +mv[2]); }
-    }
-  }
-  var out = [];
-  for (i = 0; i < order.length; i++){
-    c = cl[order[i]]; var vt = 0, vo = 0, act = 0;
-    for (k = 0; k < c.proj.length; k++){
-      pr = c.proj[k]; var nv = pr.vids.length, no = 0, nt = pr.tasks.length, nd = 0;
-      for (q = 0; q < nv; q++) if (pr.vids[q].ok) no++;
-      for (q = 0; q < nt; q++) if (pr.tasks[q].done) nd++;
-      pr.nok = no; pr.left = nt - nd;
-      pr.pct = nv ? Math.round(no * 100 / nv) : (nt ? Math.round(nd * 100 / nt) : (pr.fin ? 100 : 0));
-      pr.fini = !pr.left && (nv ? no === nv : !!pr.fin || (nt > 0));
-      if (!pr.fini){ act++; vt += nv; vo += no; }
-    }
-    c.proj.sort(function(x, y){ return (x.fini - y.fini) || (x.titre === 'Autres tâches') - (y.titre === 'Autres tâches') || (y.vids.length - y.nok) - (x.vids.length - x.nok) || y.left - x.left; });
-    c.actifs = act; c.vt = vt; c.vo = vo;
-    if (c.proj.length) out.push(c);
-  }
-  out.sort(function(x, y){ return (y.actifs > 0) - (x.actifs > 0) || y.actifs - x.actifs || x.nom.localeCompare(y.nom, 'fr'); });
   return out;
 }
-function svCol(p){ return 'hsl(' + Math.round(Math.max(0, Math.min(100, p)) * 1.35) + ',80%,58%)'; }
-function svDay(iso){
-  var t = isoDate(new Date()), d = parseIso(iso); if (!d) return '';
-  if (iso === t) return 'aujourd’hui';
-  var dm = Math.round((d.getTime() - parseIso(t).getTime()) / 86400000);
-  if (dm === 1) return 'demain'; if (dm < 0) return 'en retard';
-  return JOURS[d.getDay()].slice(0, 3) + '. ' + d.getDate();
+function svProjects(){
+  var P = (data.pipeCache && data.pipeCache.projets) || [], V = verStore(), out = [], seen = {}, i, j, p, nm, m, k, cn, ti, br;
+  var known = knownClients(); known.sort(function(x, y){ return y.length - x.length; });
+  /* « Paris Select > Ladurée Gravelle · Novembre » → Ladurée · Gravelle · Novembre */
+  function brand(t){ for (var b = 0; b < known.length; b++) if (svNorm(t).indexOf(svNorm(known[b]) + ' ') === 0) return {c:known[b], t:t.slice(known[b].length).replace(/^[\s·>–-]+/, '')}; return null; }
+  for (i = 0; i < P.length; i++){
+    p = P[i]; if (/archiv/i.test(p.liste || '') || !p.carte_id) continue;
+    nm = String(p.nom || p.projet || ''); m = /\s*-?\s*[\d\s.,]+\s*€\s*$/.exec(nm); if (m) nm = nm.slice(0, m.index);
+    k = nm.indexOf(' > '); cn = k > 0 ? nm.slice(0, k) : ''; ti = k > 0 ? nm.slice(k + 3) : nm;
+    br = brand(ti); if (br && br.t){ cn = br.c; ti = br.t; } else if (!cn){ br = brand(nm); if (br){ cn = br.c; ti = br.t; } }
+    seen[p.carte_id] = 1;
+    out.push({key:p.carte_id, client:cn, titre:ti, vids:V[p.carte_id] ? V[p.carte_id].vids : svSeed(p), pause:/pause/i.test(p.liste || ''), livre:/factur|solde|paye/i.test(p.liste || '')});
+  }
+  for (k in V) if (V.hasOwnProperty(k) && !seen[k] && /^m:/.test(k) && !V[k].del) out.push({key:k, client:V[k].client || '', titre:V[k].titre || 'Projet', vids:V[k].vids || []});
+  for (i = 0; i < out.length; i++){
+    var n = out[i].vids.length, ok = 0;
+    for (j = 0; j < n; j++) if (out[i].vids[j].ok) ok++;
+    out[i].nok = ok; out[i].pct = n ? Math.round(ok * 100 / n) : 0; out[i].fini = n > 0 ? ok === n : !!out[i].livre;
+  }
+  out.sort(function(x, y){ return (x.fini - y.fini) || (x.pause ? 1 : 0) - (y.pause ? 1 : 0) || x.client.localeCompare(y.client, 'fr') || x.titre.localeCompare(y.titre, 'fr'); });
+  return out;
 }
+function svFind(key){ var L = svProjects(); for (var i = 0; i < L.length; i++) if (L[i].key === key) return L[i]; return null; }
+/* toute modif : la liste du projet est copiée dans data.vers puis envoyée */
+function svEdit(key, fn){
+  var p = svFind(key), V = verStore(); if (!p) return;
+  if (!V[key]) V[key] = {client:p.client, titre:p.titre, vids:JSON.parse(JSON.stringify(p.vids))};
+  fn(V[key].vids); V[key].at = Date.now();
+  verSchedule(); renderSuivi();
+}
+function svVidIdx(l, id){ for (var i = 0; i < l.length; i++) if (l[i].id === id) return i; return -1; }
+function verSchedule(){ data.verDirty = true; save(); clearTimeout(verPushT); verPushT = setTimeout(verPush, 1500); }
+function verPush(){
+  if (verBusy || !ghToken() || !data.verDirty) return;
+  verBusy = true;
+  ghReqAt(VER_PATH, 'GET', null, function(ok, j, st){
+    if (!ok && st !== 404){ verBusy = false; return; }
+    var sent = JSON.stringify(verStore());
+    var body = {message:'iPad · Versions', content:b64enc(JSON.stringify({projets:verStore()}, null, 1) + '\n'), branch:'main'};
+    if (ok && j && j.sha) body.sha = j.sha;
+    ghReqAt(VER_PATH, 'PUT', body, function(ok2, j2, st2){
+      verBusy = false;
+      if (ok2){ if (JSON.stringify(verStore()) === sent){ data.verDirty = false; save(); } else verSchedule(); }
+      else if (st2 === 409) setTimeout(verPush, 1500);
+    });
+  });
+}
+/* reprend ce qui est enregistré sur GitHub (sauf si des changements de l'iPad attendent d'être envoyés) */
+function loadVersions(){
+  verLoadedAt = Date.now();
+  if (data.verDirty){ verPush(); return; }
+  freshGet(VER_PATH, '../' + VER_PATH, function(txt){
+    if (!txt || data.verDirty) return;
+    try { var j = JSON.parse(txt); if (j && j.projets && typeof j.projets === 'object'){ data.vers = j.projets; save(); if (current === 'suivi') renderSuivi(); } } catch(e){}
+  });
+}
+function svCol(p){ return 'hsl(' + Math.round(Math.max(0, Math.min(100, p)) * 1.35) + ',80%,58%)'; }
 function renderSuivi(){
-  var L = svData(), sel = null, i, k, h;
+  var L = svProjects(), sel = null, i, h;
   for (i = 0; i < L.length; i++) if (L[i].key === data.suiviCli) sel = L[i];
+  if (!sel){ for (i = 0; i < L.length; i++) if (!L[i].fini){ sel = L[i]; break; } }
   if (!sel && L.length) sel = L[0];
   h = hdr('Avancée', '', '') + '<div class="content mat"><div class="glass mat-l">';
-  if (!L.length) h += '<div class="mhint">Pas encore de projets.<br>Ouvre Projets ou lis Trello.</div>';
+  if (!L.length) h += '<div class="mhint">Pas encore de projets.<br>Lis Trello ou touche « + Projet ».</div>';
   for (i = 0; i < L.length; i++)
-    h += '<button class="msel sv-cli' + (L[i] === sel ? ' on' : '') + '" data-act="scli" data-arg="' + esc(L[i].key) + '"' + (L[i].actifs ? '' : ' style="opacity:.45"') + '>' + esc(L[i].nom) +
-      (!L[i].actifs ? '<span class="svp">✓</span>' : L[i].vt ? '<span class="svp num" style="color:' + svCol(L[i].vo * 100 / L[i].vt) + '">' + L[i].vo + '/' + L[i].vt + '</span>' : '') + '</button>';
-  h += '</div><div class="mat-r">';
-  if (sel) for (k = 0; k < sel.proj.length; k++) h += svProj(sel.proj[k]);
+    h += '<button class="svl' + (L[i] === sel ? ' on' : '') + (L[i].fini || L[i].pause ? ' dim' : '') + '" data-act="svsel" data-arg="' + esc(L[i].key) + '"><span class="svl-p num" style="color:' + svCol(L[i].pct) + '">' + (L[i].fini ? '✓' : L[i].vids.length ? L[i].pct + ' %' : '') + '</span>' +
+      (L[i].client ? '<span class="svl-c">' + esc(L[i].client) + '</span>' : '') + '<span class="svl-t">' + esc(L[i].titre) + '</span></button>';
+  h += '<button class="svl svl-add" data-act="svpnew">+ Projet</button></div><div class="mat-r">';
+  if (sel) h += svProj(sel);
   $('s-suivi').innerHTML = h + '</div></div>';
 }
 function svProj(p){
-  var nv = p.vids.length, h, i, t, d, late, v, vh;
-  h = '<div class="glass svproj' + (p.fini ? ' fin' : '') + '"><div class="svh"><div class="grow">' + esc(p.titre) + (p.pause ? ' <span class="muted" style="font-size:20px">· en pause</span>' : '') + '</div>' +
-    (nv ? '<b class="num" style="color:' + svCol(p.pct) + '">' + (p.fini ? '✓' : p.nok + '/' + nv + ' <small>validées</small>') + '</b>' : (p.fini ? '<b style="color:#4ade80">✓</b>' : '')) + '</div>';
-  /* une ligne par vidéo : nom · V1 V2 V3 (la dernière en avant) · état */
-  for (i = 0; i < nv; i++){
-    v = p.vids[i]; vh = '';
-    for (var k = Math.max(1, v.n - 3); k <= v.n; k++) vh += '<span class="vc' + (k === v.n && !v.ok ? ' cur' : '') + (k === v.n && v.ok ? ' ok' : '') + '">V' + k + '</span>';
-    h += '<div class="svv' + (v.ok ? ' ok' : '') + '"><div class="grow">' + esc(v.nom) + '</div><div class="svver">' + vh + '</div>' +
-      '<div class="svs ' + (v.ok ? 'g' : v.ret ? 'o' : '') + '">' + (v.ok ? '✓ Validée' : v.ret ? 'Retours' : v.n ? 'Envoyée' : 'À faire') + '</div></div>';
+  var k = esc(p.key), h, i, j, v, a;
+  h = '<div class="svh">' + '<div class="grow">' + (p.client ? '<div class="svh-c">' + esc(p.client) + '</div>' : '') + '<div class="svh-t">' + esc(p.titre) + '</div></div>' +
+    '<div class="svh-p num" style="color:' + svCol(p.pct) + '">' + p.pct + '<small>%</small></div></div>' +
+    '<div class="svbar"><i style="background:' + svCol(p.pct) + ';-webkit-transform:scaleX(' + (p.pct / 100) + ');transform:scaleX(' + (p.pct / 100) + ')"></i></div>' +
+    '<div class="svsub">' + p.nok + ' / ' + p.vids.length + ' vidéo' + (p.vids.length > 1 ? 's' : '') + ' validée' + (p.nok > 1 ? 's' : '') + '</div>';
+  for (i = 0; i < p.vids.length; i++){
+    v = p.vids[i]; a = k + '|' + esc(v.id);
+    h += '<div class="glass svv' + (v.ok ? ' ok' : '') + '"><div class="svv-n tap" data-act="svvid" data-arg="' + a + '">' + esc(v.nom) + '</div><div class="svv-r">';
+    for (j = 1; j <= v.v; j++) h += '<button class="vc' + (j === v.v ? (v.ok ? ' ok' : ' cur') : '') + '" data-act="svver" data-arg="' + a + '|' + j + '">V' + j + '</button>';
+    if (!v.ok) h += '<button class="vc plus" data-act="svplus" data-arg="' + a + '">+</button>';
+    h += '<div class="grow"></div>' + (v.v ? '<button class="svok' + (v.ok ? ' on' : '') + '" data-act="svok" data-arg="' + a + '">' + (v.ok ? '✓ V' + v.v + ' validée' : 'Valider V' + v.v) + '</button>' : '<span class="svwait">Pas encore de V1</span>') + '</div></div>';
   }
-  var todo = p.tasks.filter(function(x){ return !x.done; });
-  todo.sort(function(x, y){ return x.day < y.day ? -1 : x.day > y.day ? 1 : 0; });
-  for (i = 0; i < todo.length; i++){
-    t = todo[i].tk; d = svDay(todo[i].day); late = d === 'en retard' || num(t.prio) >= 2;
-    h += '<div class="svt tap" data-act="stask" data-arg="' + esc(t.id) + '"><div class="grow">' + esc(cap(splitTask(t).act)) + '</div>' + subCount(t) +
-      '<div class="svd' + (late ? ' late' : '') + '">' + esc(d) + '</div></div>';
+  h += '<button class="svadd" data-act="svvid" data-arg="' + k + '|">+ Vidéo</button>';
+  return h;
+}
+/* fenêtre façon iOS : nom de la vidéo (nouvelle ou à renommer / supprimer) */
+function svVidSheet(key, id){
+  var p = svFind(key); if (!p) return;
+  var x = id ? p.vids[svVidIdx(p.vids, id)] : null;
+  openModal({kind:'svvid', key:key, id:id || ''},
+    '<div class="row esh"><button class="lnk" data-act="mclose">Annuler</button><div class="grow esh-t">' + (x ? 'Modifier' : 'Nouvelle vidéo') + '</div><button class="lnk b" data-act="svvok">OK</button></div>' +
+    '<input type="text" id="sv-n" value="' + esc(x ? x.nom : '') + '" placeholder="Nom de la vidéo (ex. Interview Oraya)" autocomplete="off" style="width:100%">' +
+    (x ? '<button class="vio" data-act="svvdel" style="width:100%;margin-top:26px">Supprimer la vidéo</button>' : ''));
+  if (!x) try { $('sv-n').focus(); } catch(e){}
+}
+function svProjSheet(){
+  openModal({kind:'svproj'},
+    '<div class="row esh"><button class="lnk" data-act="mclose">Annuler</button><div class="grow esh-t">Nouveau projet</div><button class="lnk b" data-act="svpok">OK</button></div>' +
+    '<input type="text" id="sv-c" placeholder="Client (ex. Marie Claire)" autocomplete="off" style="width:100%">' +
+    '<input type="text" id="sv-t" placeholder="Projet (ex. Grand Café · Décembre)" autocomplete="off" style="width:100%;margin-top:18px">');
+  try { $('sv-c').focus(); } catch(e){}
+}
+function svHandle(act, arg){
+  var a = String(arg || '').split('|'), key = a[0], id = a[1], t;
+  switch (act){
+    case 'svsel': data.suiviCli = key; save(); renderSuivi(); var sr = document.querySelector('#s-suivi .mat-r'); if (sr) sr.scrollTop = 0; return true;
+    case 'svver': svEdit(key, function(l){ var i = svVidIdx(l, id); if (i < 0) return; var n = +a[2]; if (l[i].v === n && !l[i].ok) return; l[i].v = n; l[i].ok = false; }); return true;
+    case 'svplus': svEdit(key, function(l){ var i = svVidIdx(l, id); if (i >= 0){ l[i].v = (l[i].v || 0) + 1; l[i].ok = false; } }); return true;
+    case 'svok': svEdit(key, function(l){ var i = svVidIdx(l, id); if (i >= 0 && l[i].v) l[i].ok = !l[i].ok; }); return true;
+    case 'svvid': svVidSheet(key, id); return true;
+    case 'svvok':
+      if (!modal || modal.kind !== 'svvid') return true;
+      t = trimV('sv-n'); if (!t){ $('sv-n').style.borderColor = '#A78BFA'; return true; }
+      var m = modal; closeModal();
+      svEdit(m.key, function(l){ var i = m.id ? svVidIdx(l, m.id) : -1; if (i >= 0) l[i].nom = t; else l.push({id:uid(), nom:t, v:0, ok:false}); });
+      return true;
+    case 'svvdel':
+      if (!modal || modal.kind !== 'svvid') return true;
+      var md = modal; closeModal();
+      svEdit(md.key, function(l){ var i = svVidIdx(l, md.id); if (i >= 0) l.splice(i, 1); });
+      return true;
+    case 'svpnew': svProjSheet(); return true;
+    case 'svpok':
+      var c = trimV('sv-c'), ti = trimV('sv-t'); if (!ti){ $('sv-t').style.borderColor = '#A78BFA'; return true; }
+      var nk = 'm:' + uid(); verStore()[nk] = {client:c, titre:ti, vids:[], at:Date.now()}; data.suiviCli = nk;
+      closeModal(); verSchedule(); renderSuivi(); return true;
   }
-  return h + '</div>';
+  return false;
 }
 /* ---------- Matériel : une carte par appareil, sa checklist d'accessoires (gardé sur l'iPad) ---------- */
 function uid(){ return Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36); }
@@ -3102,8 +3120,7 @@ function handle(act, arg){
     case 'popen': pipeOpen(arg); return;
     case 'pcli': pipeCli = arg; renderPipeline(); var pcc = document.querySelector('#s-pipeline .content'); if (pcc) pcc.scrollTop = 0; return;
     case 'pback': pipeCli = null; renderPipeline(); return;
-    case 'scli': data.suiviCli = arg; save(); renderSuivi(); var sr = document.querySelector('#s-suivi .mat-r'); if (sr) sr.scrollTop = 0; return;
-    case 'stask': openTaskDetail(arg); return;
+    case 'svsel': case 'svver': case 'svplus': case 'svok': case 'svvid': case 'svvok': case 'svvdel': case 'svpnew': case 'svpok': svHandle(act, arg); return;
     case 'fundo': facUndo(arg); return;
     case 'fdelai': facDelai(arg); return;
     case 'fla':
@@ -3384,6 +3401,7 @@ document.addEventListener('contextmenu', function(e){ if (closestAttr(e.target, 
 document.addEventListener('keydown', markActivity);
 document.addEventListener('keydown', function(e){ if (e.keyCode === 13 && e.target && e.target.id === 'm-ttxt' && modal && modal.kind === 'tadd'){ e.preventDefault(); handle('tasave', ''); } });
 document.addEventListener('keydown', function(e){ if (e.keyCode === 13 && e.target && (e.target.id === 'li-t' || e.target.id === 'li-p') && modal && modal.kind === 'litem'){ e.preventDefault(); if (e.target.id === 'li-t' && $('li-p') && !trimV('li-p')) $('li-p').focus(); else handle('litok', ''); } });
+document.addEventListener('keydown', function(e){ if (e.keyCode !== 13 || !e.target || !modal) return; var t = e.target.id; if (t === 'sv-n' && modal.kind === 'svvid'){ e.preventDefault(); handle('svvok', ''); } else if (t === 'sv-c' && modal.kind === 'svproj'){ e.preventDefault(); $('sv-t').focus(); } else if (t === 'sv-t' && modal.kind === 'svproj'){ e.preventDefault(); handle('svpok', ''); } });
 document.addEventListener('keydown', function(e){ if (e.keyCode === 13 && e.target && e.target.id === 'm-music'){ e.preventDefault(); e.target.blur(); handle('musave', ''); } });
 document.addEventListener('change', function(e){ if (e.target && e.target.id === 'm-music') handle('musave', ''); });
 document.addEventListener('change', function(e){ if (e.target && e.target.id === 'm-tbrand' && $('m-tbnew')){ var nw = e.target.value === '__new'; $('m-tbnew').style.display = nw ? 'block' : 'none'; if (nw) try { $('m-tbnew').focus(); } catch(er){} } });

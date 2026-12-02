@@ -9,6 +9,4 @@ Règles complètes du planning (format, textes courts, une tâche par vidéo, pr
 5. Mets "trello_vu" = maintenant (AAAA-MM-JJTHH:MM, UTC) dans data/production.json et, dans semaine.json, "updated" ET "trello" au format « dimanche 15 nov. à 1h20 » (heure de Paris) — même si rien n'a changé. Ne change PAS "whatsapp".
 6. `git -C /Users/noamoudiz/ipad-dashboard add semaine.json data/production.json`, `commit -m "Planning : lecture Trello (iPad)"`, `push` (si le push est refusé : pull --no-rebase puis push).
 7. Réponds en une seule ligne, la toute dernière : « OK : <ce qui a changé, très court> ». Si une étape a échoué (outil inaccessible, pas d'accès au Trello, push refusé…), ne fais rien de plus et réponds « ERREUR : <raison très courte, en français simple> ».
-
-PROJET DES TÂCHES : quand tu crées ou modifies une tâche de semaine.json qui concerne une carte Trello de data/production.json, mets-lui `"projet": "<carte_id>"` (sert à l'écran Avancée de l'iPad).
 VERSIONS DES VIDÉOS : dans data/production.json, "videos":[{nom, etat}] suit la checklist « 🎬 Suivi de production » de la carte, une entrée par vidéo. "etat" UNIQUEMENT parmi : « à faire », « V<n> envoyée » (dernière version envoyée), « retours V<n> » (retours reçus sur la V<n>, V<n+1> pas encore envoyée), « validée ». Pas d'état tournage/montage (Noam ne suit que les versions).

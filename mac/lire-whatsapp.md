@@ -18,5 +18,3 @@ Règles complètes du planning et de WhatsApp (lecture seule, ignorer le perso e
 5. Ferme tout ce que tu as ouvert (onglet et groupe Claude) : rien ne doit rester dans la barre d'onglets ni les favoris. Écris l'heure actuelle (AAAA-MM-JJ HH:MM, Paris) dans derniere-lecture-whatsapp.txt, et dans semaine.json mets "whatsapp" et "updated" au format « dimanche 15 nov. à 1h20 » et "auto": false (lecture lancée à la main depuis l'iPad).
 6. `git -C /Users/noamoudiz/ipad-dashboard add semaine.json derniere-lecture-whatsapp.txt`, `commit -m "Planning : lecture WhatsApp (iPad)"`, `push` (si le push est refusé : pull --no-rebase puis push).
 7. Réponds en une seule ligne, la toute dernière : « OK : <N demandes → tâches, ce qui a changé, très court> ». Si une étape a échoué (outil inaccessible, Chrome injoignable / WhatsApp pas connecté, push refusé…), ne fais rien de plus et réponds « ERREUR : <raison très courte, en français simple> ».
-
-PROJET DES TÂCHES : quand tu crées ou modifies une tâche de semaine.json qui concerne une carte Trello de data/production.json, mets-lui `"projet": "<carte_id>"` (sert à l'écran Avancée de l'iPad).
