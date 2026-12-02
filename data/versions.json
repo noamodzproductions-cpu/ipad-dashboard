@@ -1,0 +1,335 @@
+{
+ "bilan": 1796243498644,
+ "projets": {
+  "6ace3ee61137e1dafd173449": {
+   "client": "Marie Claire",
+   "titre": "Grand Café · Lifestyle",
+   "vids": [
+    {
+     "id": "s0",
+     "src": "s0",
+     "v": 1,
+     "sentv": 1,
+     "ok": true,
+     "okv": 1
+    },
+    {
+     "id": "s1",
+     "src": "s1",
+     "v": 1,
+     "sentv": 1,
+     "ok": true,
+     "okv": 1
+    }
+   ],
+   "at": 1795984298644
+  },
+  "6ae9e0634f253187fbde2950": {
+   "client": "Marie Claire",
+   "titre": "Grand Café · Évasion, Food & Expérience",
+   "vids": [
+    {
+     "id": "s0",
+     "src": "s0",
+     "v": 1,
+     "sentv": 1,
+     "ok": true,
+     "okv": 1
+    },
+    {
+     "id": "s1",
+     "src": "s1",
+     "v": 1,
+     "sentv": 1,
+     "ok": true,
+     "okv": 1
+    },
+    {
+     "id": "s2",
+     "src": "s2",
+     "v": 1,
+     "sentv": 1,
+     "ok": true,
+     "okv": 1
+    }
+   ],
+   "at": 1795984298644
+  },
+  "6ac4e90addd9a4ba5ccb0d0d": {
+   "client": "Marie Claire",
+   "titre": "Grand Café · Beauté & Bien-être",
+   "vids": [
+    {
+     "id": "f:bloomie paris",
+     "src": "f:bloomie paris",
+     "v": 2,
+     "sentv": 2,
+     "ok": true,
+     "okv": 2
+    },
+    {
+     "id": "f:boumy paris",
+     "src": "f:boumy paris",
+     "v": 3,
+     "sentv": 3,
+     "ok": true,
+     "okv": 3
+    },
+    {
+     "id": "f:claire interview",
+     "src": "f:claire interview",
+     "v": 2,
+     "sentv": 2,
+     "ok": true,
+     "okv": 2
+    },
+    {
+     "id": "f:cloud nineteen",
+     "src": "f:cloud nineteen",
+     "v": 3,
+     "sentv": 3,
+     "ok": true,
+     "okv": 3
+    },
+    {
+     "id": "f:comptoir des huiles",
+     "src": "f:comptoir des huiles",
+     "v": 2,
+     "sentv": 2,
+     "ok": true,
+     "okv": 2
+    },
+    {
+     "id": "f:inolab",
+     "src": "f:inolab",
+     "v": 2,
+     "sentv": 2,
+     "ok": true,
+     "okv": 2
+    },
+    {
+     "id": "f:kj locks",
+     "src": "f:kj locks",
+     "v": 3,
+     "sentv": 3,
+     "ok": true,
+     "okv": 3
+    },
+    {
+     "id": "f:lgc beaute et bien-etre",
+     "src": "f:lgc beaute et bien-etre",
+     "v": 5,
+     "sentv": 5,
+     "ok": true,
+     "okv": 5
+    },
+    {
+     "id": "f:miye",
+     "src": "f:miye",
+     "v": 5,
+     "sentv": 5,
+     "ok": true,
+     "okv": 5
+    },
+    {
+     "id": "f:ojjon",
+     "src": "f:ojjon",
+     "v": 2,
+     "sentv": 2,
+     "ok": true,
+     "okv": 2
+    },
+    {
+     "id": "f:oraya marque",
+     "src": "f:oraya marque",
+     "v": 1,
+     "sentv": 0,
+     "ok": false,
+     "okv": 0
+    },
+    {
+     "id": "f:oraya questions",
+     "src": "f:oraya questions",
+     "v": 3,
+     "sentv": 2,
+     "ok": false,
+     "okv": 0
+    },
+    {
+     "id": "f:sanex",
+     "src": "f:sanex",
+     "v": 2,
+     "sentv": 2,
+     "ok": true,
+     "okv": 2
+    }
+   ],
+   "at": 1795984298644,
+   "del": {
+    "f:lgc deco et design": 1
+   }
+  },
+  "6af61713d978ea9b8b120b89": {
+   "client": "Ladurée",
+   "titre": "Gravelle · Novembre",
+   "vids": [
+    {
+     "id": "b1",
+     "nom": "Le Pavillon",
+     "v": 2,
+     "sentv": 2
+    },
+    {
+     "id": "b2",
+     "nom": "La salle en détails",
+     "v": 2,
+     "sentv": 2
+    },
+    {
+     "id": "b3",
+     "nom": "The Most Difficult Choice",
+     "v": 2,
+     "sentv": 2
+    },
+    {
+     "id": "b4",
+     "nom": "Dressage d'un plat",
+     "v": 1,
+     "sentv": 1
+    }
+   ],
+   "del": {
+    "s0": 1,
+    "s1": 1,
+    "s2": 1,
+    "s3": 1
+   },
+   "at": 1795984298644
+  },
+  "6b0d485bd1eb11bd515f49eb": {
+   "client": "Ladurée",
+   "titre": "Gravelle · Décembre",
+   "vids": [
+    {
+     "id": "f:deck the tree",
+     "src": "f:deck the tree",
+     "v": 1,
+     "sentv": 1
+    },
+    {
+     "id": "f:girls at gravelle",
+     "src": "f:girls at gravelle",
+     "v": 2,
+     "sentv": 2
+    },
+    {
+     "id": "f:sleigh ride",
+     "src": "f:sleigh ride",
+     "v": 1,
+     "sentv": 1
+    },
+    {
+     "id": "f:swing into christmas",
+     "src": "f:swing into christmas",
+     "v": 1,
+     "sentv": 1
+    },
+    {
+     "id": "f:under the tree",
+     "src": "f:under the tree",
+     "v": 1,
+     "sentv": 1
+    }
+   ],
+   "at": 1795984298644
+  },
+  "6af4885301a3831f33aea6d8": {
+   "client": "Astotel",
+   "titre": "Lorette",
+   "vids": [
+    {
+     "id": "s1",
+     "src": "s1",
+     "v": 2,
+     "sentv": 2
+    }
+   ],
+   "at": 1795984298644
+  },
+  "6aedf942b19fe58afdb7b249": {
+   "client": "Zack",
+   "titre": "Nuance Audio x Sophie Davant",
+   "vids": [
+    {
+     "id": "f:nuance audio x sophie davant",
+     "src": "f:nuance audio x sophie davant",
+     "v": 2,
+     "sentv": 2
+    }
+   ],
+   "at": 1795984298644
+  },
+  "6ac8e8a850802b8c01c54736": {
+   "client": "Paris Select",
+   "titre": "Astair",
+   "vids": [
+    {
+     "id": "s0",
+     "src": "s0",
+     "v": 1,
+     "sentv": 1
+    }
+   ],
+   "at": 1795984298644
+  },
+  "6aff6f7b4c4a2afaea94b88d": {
+   "client": "Michalak",
+   "titre": "Tournage 19 novembre",
+   "vids": [
+    {
+     "id": "f:camera de surveillance",
+     "src": "f:camera de surveillance",
+     "v": 2,
+     "sentv": 2
+    },
+    {
+     "id": "f:degustation a l'aveugle de nounours",
+     "src": "f:degustation a l'aveugle de nounours",
+     "v": 1,
+     "sentv": 1
+    },
+    {
+     "id": "f:la voile",
+     "src": "f:la voile",
+     "v": 3,
+     "sentv": 3
+    },
+    {
+     "id": "f:le nuage",
+     "src": "f:le nuage",
+     "v": 1,
+     "sentv": 1
+    },
+    {
+     "id": "b5",
+     "nom": "Fast and Curious",
+     "v": 1,
+     "sentv": 1
+    },
+    {
+     "id": "b6",
+     "nom": "POV lunettes",
+     "v": 1,
+     "sentv": 0
+    },
+    {
+     "id": "b7",
+     "nom": "Éclair caméra",
+     "v": 1,
+     "sentv": 0
+    }
+   ],
+   "at": 1795984298644
+  }
+ }
+}

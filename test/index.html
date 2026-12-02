@@ -599,6 +599,7 @@ textarea{height:auto;font-size:15px;font-weight:400;padding:12px;width:100%;font
 .svlnk.svall{color:#4ade80}
 .svwh{display:flex;align-items:center;width:100%;height:70px;margin-top:14px;padding:0 16px;border:none;border-top:1px solid rgba(255,255,255,.1);border-radius:0;background:transparent;color:#fbbf24;font-size:20px;font-weight:700;text-align:left}
 .svwc{font-size:22px;color:rgba(251,191,36,.7)}
+.svwh.pt{margin-top:0;color:rgba(255,255,255,.5)}.svwh.pt .svwc{color:rgba(255,255,255,.4)}
 .svw{display:flex;align-items:center}.svw .svl{flex:1;min-width:0;width:auto;margin-bottom:0}.svw .svl-t{font-size:20px}.svw .svb{margin-left:6px}
 .svsep{font-size:18px;font-weight:700;color:#4ade80;text-transform:uppercase;letter-spacing:.5px;margin:26px 4px 12px}
 .svl.lift{background:#2c2c2e;position:relative;z-index:5}
@@ -1379,7 +1380,7 @@ function loadPipe(vis){
   freshGet('data/production.json', PIPE_URL, function(txt){
     busyOff('pipe');
     if (!txt) return;
-    try { var j = JSON.parse(txt); if (!j || !(j.projets instanceof Array)) return; data.pipeCache = j; save(); pipeWidget(); if (current === 'pipeline') renderPipeline(); if (current === 'suivi') renderSuivi(); } catch(e){}
+    try { var j = JSON.parse(txt); if (!j || !(j.projets instanceof Array)) return; data.pipeCache = j; save(); pipeWidget(); if (current === 'pipeline') renderPipeline(); svRefresh(); } catch(e){}
   });
 }
 /* widget de l'accueil : nombre de projets à chaque étape */
@@ -1496,6 +1497,8 @@ function svSeed(p, ti){
   }
   /* « vidéo », « clip »… ne veulent rien dire : la vidéo prend le nom du projet (« Central Chapel », « Central Chapel 2 ») */
   var gen = 0, g = 0;
+  /* « récap » n'est pas un nom (Noam) : la vidéo récap prend le nom du projet (« Lifestyle », « Lifestyle vertical ») */
+  for (i = 0; i < out.length; i++){ var rc = /^(la )?(video )?recap(itulatif)?\b\s*(.*)$/.exec(svNorm(out[i].nom)); if (rc) out[i].nom = (ti || svTitre(p)) + (rc[4] ? ' ' + rc[4] : ''); }
   for (i = 0; i < out.length; i++) if (/^(la |une )?(video|videos|clip|film|montage)$/.test(svNorm(out[i].nom))) gen++;
   for (i = 0; i < out.length; i++) if (/^(la |une )?(video|videos|clip|film|montage)$/.test(svNorm(out[i].nom))){ g++; out[i].nom = (ti || svTitre(p)) + (gen > 1 ? ' ' + g : ''); }
   return out;
@@ -1508,9 +1511,10 @@ function loadSsd(){
   ssdLoadedAt = Date.now();
   freshGet('data/ssd.json', '../data/ssd.json', function(txt){
     if (!txt) return;
-    try { var j = JSON.parse(txt); if (j && j.projets instanceof Array){ var ch = !data.ssdCache || data.ssdCache.lu !== j.lu; data.ssdCache = j; ssdIdxC = null; save(); if (ch){ if (current === 'suivi') renderSuivi(); if (current === 'taches') renderTaches(); if (current === 'planning') renderPlanning(); } } } catch(e){}
+    try { var j = JSON.parse(txt); if (j && j.projets instanceof Array){ var ch = !data.ssdCache || data.ssdCache.lu !== j.lu; data.ssdCache = j; ssdIdxC = null; save(); if (ch){ svRefresh(); if (current === 'taches') renderTaches(); if (current === 'planning') renderPlanning(); } } } catch(e){}
   });
 }
+function svToday(){ var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
 /* date d'un projet pour le tri : id Trello / uid → date de création ; dossier SSD « (19 novembre 2026) » → 2026-11-19 */
 function svIdDate(id){ id = String(id || ''); if (/^[0-9a-f]{24}$/.test(id)){ var d = new Date(parseInt(id.slice(0, 8), 16) * 1000); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); } return ''; }
 function svSsdDate(sp){
@@ -1540,7 +1544,9 @@ function svProjects(){
     br = brand(ti); if (br && br.t){ cn = br.c; ti = br.t; } else if (!cn){ br = brand(nm); if (br){ cn = br.c; ti = br.t; } }
     seen[p.carte_id] = 1;
     out.push({key:p.carte_id, client:cn, titre:ti, seeds:svSeed(p, ti), pause:/pause/i.test(p.liste || ''), livre:/factur|solde|paye/i.test(p.liste || ''),
-      words:svWords(nm), mois:svMois(nm), quand:String(p.tournage || '') || svIdDate(p.carte_id)});
+      words:svWords(nm), mois:svMois(nm), quand:String(p.tournage || '') || svIdDate(p.carte_id),
+      /* pas tourné : carte « À tourner » sans date ou avec une date pas encore passée */
+      pt:/tourner/i.test(p.liste || '') && (!p.tournage || String(p.tournage) >= svToday())});
   }
   /* chaque projet du SSD va sur la carte qui lui ressemble le plus (mêmes mots, même mois), sinon c'est un projet à part */
   for (i = 0; i < S.length; i++){
@@ -1574,6 +1580,7 @@ function svProjects(){
     /* en pause (grisé) : retiré (Noam : « enlève-moi les trucs grisés »), sauf s'il a une tâche pas faite au planning (Kermes) */
     if ((!n && /^ssd:/.test(pr.key)) || (pr.fini && !(stv && num(stv.at) > Date.now() - 86400000)) || (pr.pause && !svHasTask(pr))){ out.splice(i, 1); i--; continue; }
     if (!pr.quand && pr.ssd) pr.quand = svSsdDate(pr.ssd);
+    if (pr.pt){ for (j = 0; j < n; j++) if (pr.vids[j].sent || pr.vids[j].ok) pr.pt = false; if (pr.ssd && pr.ssd.videos && pr.ssd.videos.length) pr.pt = false; }
   }
   /* ordre rangé à la main (appui long + glisser) d'abord ; les autres après, du plus ancien au plus récent (date de tournage) */
   var ord = data.svOrd || [];
@@ -1622,7 +1629,7 @@ function verPush(){
   ghReqAt(VER_PATH, 'GET', null, function(ok, j, st){
     if (!ok && st !== 404){ verBusy = false; return; }
     var sent = JSON.stringify(verStore());
-    var body = {message:'iPad · Versions', content:b64enc(JSON.stringify({projets:verStore()}, null, 1) + '\n'), branch:'main'};
+    var body = {message:'iPad · Versions', content:b64enc(JSON.stringify({bilan:num(data.verBilan), projets:verStore()}, null, 1) + '\n'), branch:'main'};
     if (ok && j && j.sha) body.sha = j.sha;
     ghReqAt(VER_PATH, 'PUT', body, function(ok2, j2, st2){
       verBusy = false;
@@ -1634,21 +1641,37 @@ function verPush(){
 /* reprend ce qui est enregistré sur GitHub (sauf si des changements de l'iPad attendent d'être envoyés) */
 function loadVersions(){
   verLoadedAt = Date.now();
-  if (data.verDirty){ verPush(); return; }
   freshGet(VER_PATH, '../' + VER_PATH, function(txt){
-    if (!txt || data.verDirty) return;
-    try { var j = JSON.parse(txt); if (j && j.projets && typeof j.projets === 'object'){ data.vers = j.projets; save(); if (current === 'suivi') renderSuivi(); } } catch(e){}
+    var j = null; try { j = JSON.parse(txt); } catch(e){}
+    /* bilan fait avec Claude (« bilan » plus récent que le dernier vu) : il remplace l'état de l'iPad, une seule fois */
+    if (j && j.projets && num(j.bilan) > num(data.verBilan)){ data.verBilan = num(j.bilan); data.vers = j.projets; data.verDirty = false; save(); svRefresh(); return; }
+    if (data.verDirty){ verPush(); return; }
+    if (!txt) return;
+    try { if (j && j.projets && typeof j.projets === 'object'){ data.vers = j.projets; save(); svRefresh(); } } catch(e){}
   });
 }
 function svCol(p){ return 'hsl(' + Math.round(Math.max(0, Math.min(100, p)) * 1.35) + ',80%,58%)'; }
+var svTouch = false, svScrollAt = 0, svRT = null;
+document.addEventListener('touchstart', function(){ svTouch = true; }, {passive:true});
+document.addEventListener('touchend', function(){ svTouch = false; }, {passive:true});
+document.addEventListener('touchcancel', function(){ svTouch = false; }, {passive:true});
+document.addEventListener('scroll', function(e){ if (e.target && e.target.className && /svcol/.test(e.target.className)) svScrollAt = Date.now(); }, true);
+/* mises à jour de fond (Trello, SSD, planning, versions) : jamais pendant que le doigt est posé ou que la liste défile encore (bug « je descends, ça remonte ») */
+function svRefresh(){
+  clearTimeout(svRT);
+  if (current !== 'suivi') return;
+  if (svTouch || Date.now() - svScrollAt < 900 || svd){ svRT = setTimeout(svRefresh, 600); return; }
+  renderSuivi();
+}
 function renderSuivi(){
   var L = svProjects(), sel = null, i, h, box = $('s-suivi');
   /* garde la position de défilement des 2 colonnes (sinon chaque rechargement remonte tout en haut) */
   var ol = box.querySelector('.mat-l'), or_ = box.querySelector('.mat-r'), tl = ol ? ol.scrollTop : 0, tr = or_ ? or_.scrollTop : 0, same = box.__sel;
   for (i = 0; i < L.length; i++) if (L[i].key === data.suiviCli) sel = L[i];
   /* en attente = tout est envoyé (rien « à envoyer »), pas encore tout validé : rangé à part, replié (Noam : « je veux pas le revoir, que ça prenne pas de place ») */
-  var C = [], W = [];
-  for (i = 0; i < L.length; i++){ L[i].att = svAtt(L[i]); (L[i].att ? W : C).push(L[i]); }
+  /* 3 parties (Noam 02/12) : EN COURS en haut ; ENVOYÉ (toutes les vidéos du projet envoyées) ; PAS TOURNÉ tout en bas. Les 2 dernières repliées. */
+  var C = [], W = [], T = [];
+  for (i = 0; i < L.length; i++){ L[i].att = svAtt(L[i]); (L[i].pt ? T : L[i].att ? W : C).push(L[i]); }
   if (!sel){ for (i = 0; i < C.length; i++) if (!C[i].fini){ sel = C[i]; break; } }
   if (!sel && L.length) sel = C[0] || L[0];
   var ls = lectOf('ssd'), lsb = ls.st === 'wait' || ls.st === 'run';
@@ -1659,12 +1682,7 @@ function renderSuivi(){
       '<span class="svl-t">' + (C[i].client ? '<i>' + esc(C[i].client) + '</i> ' : '') + esc(C[i].titre) + '</span>' +
       (C[i].vids.length ? '<span class="svl-p num' + (C[i].fini ? ' ok' : '') + '">' + (C[i].fini ? '✓' : C[i].pct + '%') + '</span>' : '') + '</button>';
   h += '<button class="svlnk" data-act="svpnew">+ Projet</button>';
-  if (W.length){
-    h += '<button class="svwh" data-act="svwt"><span class="grow">En attente · ' + W.length + '</span><span class="svwc">' + (data.svWait ? '▾' : '▸') + '</span></button>';
-    if (data.svWait) for (i = 0; i < W.length; i++)
-      h += '<div class="svw"><button class="svl' + (W[i] === sel ? ' on' : '') + '" data-act="svsel" data-arg="' + esc(W[i].key) + '"><span class="svl-t">' + (W[i].client ? '<i>' + esc(W[i].client) + '</i> ' : '') + esc(W[i].titre) + '</span></button>' +
-        '<button class="svb ret" data-act="svback" data-arg="' + esc(W[i].key) + '" aria-label="Retours">' + SV_IC.ret + '</button></div>';
-  }
+  h += svGroup('Envoyé', W, sel, data.svWait, 'svwt', true) + svGroup('Pas tourné', T, sel, data.svPt, 'svptt', false);
   h += '</div><div class="mat-r svcol">';
   if (sel) h += svProj(sel);
   box.innerHTML = h + '</div></div>';
@@ -1672,6 +1690,14 @@ function renderSuivi(){
   var nl = box.querySelector('.mat-l'), nr = box.querySelector('.mat-r');
   if (nl) nl.scrollTop = tl;
   if (nr && same === box.__sel) nr.scrollTop = tr;
+}
+function svGroup(lab, A, sel, open, act, ret){
+  if (!A.length) return '';
+  var h = '<button class="svwh' + (ret ? '' : ' pt') + '" data-act="' + act + '"><span class="grow">' + lab + ' · ' + A.length + '</span><span class="svwc">' + (open ? '▾' : '▸') + '</span></button>', i;
+  if (open) for (i = 0; i < A.length; i++)
+    h += '<div class="svw"><button class="svl' + (A[i] === sel ? ' on' : '') + '" data-act="svsel" data-arg="' + esc(A[i].key) + '"><span class="svl-t">' + (A[i].client ? '<i>' + esc(A[i].client) + '</i> ' : '') + esc(A[i].titre) + '</span></button>' +
+      (ret ? '<button class="svb ret" data-act="svback" data-arg="' + esc(A[i].key) + '" aria-label="Retours">' + SV_IC.ret + '</button>' : '') + '</div>';
+  return h;
 }
 function svAtt(p){ var i, s = 0; if (!p.vids.length || p.fini) return false; for (i = 0; i < p.vids.length; i++){ if (!p.vids[i].sent && !p.vids[i].ok) return false; if (p.vids[i].sent && !p.vids[i].ok) s++; } return s > 0; }
 var SV_IC = {
@@ -1745,6 +1771,7 @@ function svHandle(act, arg){
     case 'svvid': svVidSheet(key, id); return true;
     case 'svvm': if (modal && modal.kind === 'svvid'){ modal.v = Math.max(1, Math.min(30, modal.v + (+arg))); $('sv-v').textContent = 'V' + modal.v; } return true;
     case 'svwt': data.svWait = !data.svWait; save(); renderSuivi(); return true;
+    case 'svptt': data.svPt = !data.svPt; save(); renderSuivi(); return true;
     /* ↺ sur un projet en attente = retours reçus : chaque vidéo envoyée passe en V+1 à envoyer, le projet revient en cours (Annuler 5 s) */
     case 'svback':
       var pb = svFind(key), Vb = verStore(), oldb, q3; if (!pb) return true;
@@ -2594,7 +2621,7 @@ function pushEdits(){
     });
   });
 }
-function refreshTasks(){ data.tasksCache = applyEdits(data.tasksCache); save(); renderTaches(); if (current === 'planning') renderPlanning(); if (current === 'suivi') renderSuivi(); }
+function refreshTasks(){ data.tasksCache = applyEdits(data.tasksCache); save(); renderTaches(); if (current === 'planning') renderPlanning(); svRefresh(); }
 function nextDayOf(date){
   var d = (data.tasksCache && data.tasksCache.days) || [], best = null;
   for (var i = 0; i < d.length; i++) if (d[i].date > date && (!best || d[i].date < best.date)) best = d[i];
@@ -3369,7 +3396,7 @@ function handle(act, arg){
     case 'popen': pipeOpen(arg); return;
     case 'pcli': pipeCli = arg; renderPipeline(); var pcc = document.querySelector('#s-pipeline .content'); if (pcc) pcc.scrollTop = 0; return;
     case 'pback': pipeCli = null; renderPipeline(); return;
-    case 'svsel': case 'svsend': case 'svret': case 'svun': case 'svok': case 'svvid': case 'svvok': case 'svvm': case 'svwt': case 'svback': case 'svvst': case 'svall': case 'svvdel': case 'svpnew': case 'svpok': svHandle(act, arg); return;
+    case 'svsel': case 'svsend': case 'svret': case 'svun': case 'svok': case 'svvid': case 'svvok': case 'svvm': case 'svwt': case 'svptt': case 'svback': case 'svvst': case 'svall': case 'svvdel': case 'svpnew': case 'svpok': svHandle(act, arg); return;
     case 'fundo': facUndo(arg); return;
     case 'fdelai': facDelai(arg); return;
     case 'fla':
