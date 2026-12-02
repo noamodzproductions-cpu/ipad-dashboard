@@ -63,6 +63,39 @@ LECTURES = {
                         "mcp__claude-in-chrome__navigate,mcp__claude-in-chrome__get_page_text,mcp__claude-in-chrome__find,"
                         "mcp__claude-in-chrome__read_page,mcp__claude-in-chrome__computer", True),
 }
+# bouton « SSD » de l'écran Avancée (et toutes les 30 min) : script Python, pas de Claude
+SSD_SCRIPT = DOSSIER + "/mac/lire-ssd.py"
+ssd_verrou = threading.Lock()
+
+
+def lecture_ssd(auto=False):
+    """Lit les versions des vidéos sur le SSD (mac/lire-ssd.py) ; auto = passage toutes les 30 min, sans prévenir l'iPad."""
+    if not ssd_verrou.acquire(blocking=False):
+        return
+    try:
+        if not auto:
+            etat("lire-ssd", "en cours")
+        r = subprocess.run(["/usr/bin/python3", SSD_SCRIPT], capture_output=True, text=True, timeout=300)
+        lignes = [l for l in (r.stdout or "").strip().splitlines() if l.strip()]
+        fin = lignes[-1] if lignes else "ERREUR : pas de réponse du script"
+        st = "erreur" if fin.startswith("ERREUR") or r.returncode != 0 else "ok"
+        msg = re.sub(r"^(OK|ERREUR)\s*:?\s*", "", fin)
+        if not auto:
+            etat("lire-ssd", st, msg)
+        print("SSD%s -> %s : %s" % (" (auto)" if auto else "", st, msg), flush=True)
+    except Exception as e:
+        if not auto:
+            etat("lire-ssd", "erreur", "Problème sur le Mac : %s" % e)
+    finally:
+        ssd_verrou.release()
+
+
+def ssd_auto():
+    while True:
+        time.sleep(1800)
+        lecture_ssd(auto=True)
+
+
 en_cours = threading.Lock()
 procs = {}        # lecture en cours -> processus claude (pour « stop-… » depuis l'iPad)
 annulees = set()  # lectures arrêtées depuis l'iPad
@@ -216,6 +249,8 @@ def ecouter_relais():
                             p.kill()
                             etat(nom, "erreur", "Lecture annulée")
                         print("relais ->", msg, "->", "arrêtée" if p else "rien à arrêter", flush=True)
+                    elif msg == "lire-ssd":
+                        threading.Thread(target=lecture_ssd, daemon=True).start()
                     elif msg in LECTURES:
                         print("relais ->", msg, "-> lancée", flush=True)
                         threading.Thread(target=lecture, args=(msg,), daemon=True).start()
@@ -233,4 +268,5 @@ def ecouter_relais():
 
 if __name__ == "__main__":
     threading.Thread(target=ecouter_relais, daemon=True).start()
+    threading.Thread(target=ssd_auto, daemon=True).start()
     HTTPServer(("0.0.0.0", PORT), H).serve_forever()

@@ -563,6 +563,7 @@ textarea{height:auto;font-size:15px;font-weight:400;padding:12px;width:100%;font
 
 /* Avancée : un projet par ligne à gauche, ses vidéos et leurs versions à droite (à la main) */
 .widget.p2-suivi{height:100%}
+.svssd{font-size:22px;padding:0 20px}
 .svl{display:block;position:relative;width:100%;text-align:left;min-height:84px;height:auto;padding:12px 110px 12px 18px;border-radius:20px;margin-bottom:10px;background:transparent;border-color:rgba(255,255,255,.12)}
 .svl.on{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3)}
 .svl.dim{opacity:.45}
@@ -948,7 +949,7 @@ function go(name){
   if (name === 'listes') renderListes();
   if (name === 'planning'){ renderPlanning(); loadTasks(function(){ if (current === 'planning') renderPlanning(); }); }
   if (name === 'projets') renderProjets();
-  if (name === 'suivi'){ renderSuivi(); loadPipe(); loadVersions(); }
+  if (name === 'suivi'){ renderSuivi(); loadPipe(); loadVersions(); loadSsd(); }
   if (name === 'reglages') renderReglages();
   if (name === 'taches'){ tView = isoDate(new Date()); renderTaches(); loadTasks(function(){ if (current === 'taches') renderTaches(); }); }
   tick();
@@ -1459,7 +1460,11 @@ function pipeOpen(id){
    Vidéos de départ = "videos" de la carte (« interviews (A, B) » → « Interview A », « Interview B ») ; dès que Noam touche un projet,
    sa liste est gardée dans data.vers[clé] et, avec la clé GitHub, dans data/versions.json (écrit UNIQUEMENT par l'iPad). */
 var VER_PATH = 'data/versions.json', verPushT = null, verBusy = false, verLoadedAt = 0;
-function svNorm(s){ return String(s || '').toLowerCase().replace(/[àâä]/g, 'a').replace(/[éèêë]/g, 'e').replace(/[îï]/g, 'i').replace(/[ôö]/g, 'o').replace(/[ùûü]/g, 'u').replace(/ç/g, 'c'); }
+function svNorm(s){ s = String(s || ''); if (s.normalize) s = s.normalize('NFC'); return s.toLowerCase().replace(/[àâä]/g, 'a').replace(/[éèêë]/g, 'e').replace(/[îï]/g, 'i').replace(/[ôö]/g, 'o').replace(/[ùûü]/g, 'u').replace(/ç/g, 'c'); }
+var SV_STOP = {tournage:1, video:1, videos:1, avec:1, pour:1, dans:1, plus:1, faire:1, envoyer:1, envoyee:1, toutes:1, autres:1, des:1, les:1, the:1};
+var SV_MOIS = ['janvier', 'fevrier', 'mars', 'avril', 'mai', 'juin', 'juillet', 'aout', 'septembre', 'octobre', 'novembre', 'decembre'];
+function svWords(s){ var w = svNorm(s).split(/[^a-z0-9]+/), o = [], i; for (i = 0; i < w.length; i++) if (w[i].length >= 4 && !SV_STOP[w[i]] && o.indexOf(w[i]) < 0) o.push(w[i]); return o; }
+function svMois(s){ var w = svNorm(s).split(/[^a-z]+/), i; for (i = 0; i < w.length; i++) if (SV_MOIS.indexOf(w[i]) >= 0) return w[i]; return ''; }
 function verStore(){ if (!data.vers || typeof data.vers !== 'object') data.vers = {}; return data.vers; }
 /* vidéos tirées de la carte Trello (état « V2 envoyée », « validée », « livrée »…) */
 function svSeed(p, ti){
@@ -1480,8 +1485,18 @@ function svSeed(p, ti){
   return out;
 }
 function svTitre(p){ var nm = String(p.nom || p.projet || ''), m = /\s*-?\s*[\d\s.,]+\s*€\s*$/.exec(nm), k; if (m) nm = nm.slice(0, m.index); k = nm.indexOf(' > '); return k > 0 ? nm.slice(k + 3) : nm; }
+/* SSD (data/ssd.json, écrit par mac/lire-ssd.py : bouton SSD + toutes les 30 min) : les vidéos et leur dernière version
+   sont lues dans « 99 - Exports/V1, V2… » ; VDEF = validée. Noam ne refait rien à la main : il valide seulement. */
+var ssdLoadedAt = 0;
+function loadSsd(){
+  ssdLoadedAt = Date.now();
+  freshGet('data/ssd.json', '../data/ssd.json', function(txt){
+    if (!txt) return;
+    try { var j = JSON.parse(txt); if (j && j.projets instanceof Array){ var ch = !data.ssdCache || data.ssdCache.lu !== j.lu; data.ssdCache = j; ssdIdxC = null; save(); if (ch){ if (current === 'suivi') renderSuivi(); if (current === 'taches') renderTaches(); if (current === 'planning') renderPlanning(); } } } catch(e){}
+  });
+}
 function svProjects(){
-  var P = (data.pipeCache && data.pipeCache.projets) || [], V = verStore(), out = [], seen = {}, i, j, p, nm, m, k, cn, ti, br;
+  var P = (data.pipeCache && data.pipeCache.projets) || [], S = (data.ssdCache && data.ssdCache.projets) || [], V = verStore(), out = [], seen = {}, i, j, p, nm, m, k, cn, ti, br;
   var known = knownClients(); known.sort(function(x, y){ return y.length - x.length; });
   /* « Paris Select > Ladurée Gravelle · Novembre » → Ladurée · Gravelle · Novembre */
   function brand(t){ for (var b = 0; b < known.length; b++) if (svNorm(t).indexOf(svNorm(known[b]) + ' ') === 0) return {c:known[b], t:t.slice(known[b].length).replace(/^[\s·>–-]+/, '')}; return null; }
@@ -1491,25 +1506,69 @@ function svProjects(){
     k = nm.indexOf(' > '); cn = k > 0 ? nm.slice(0, k) : ''; ti = k > 0 ? nm.slice(k + 3) : nm;
     br = brand(ti); if (br && br.t){ cn = br.c; ti = br.t; } else if (!cn){ br = brand(nm); if (br){ cn = br.c; ti = br.t; } }
     seen[p.carte_id] = 1;
-    out.push({key:p.carte_id, client:cn, titre:ti, vids:V[p.carte_id] ? V[p.carte_id].vids : svSeed(p, ti), pause:/pause/i.test(p.liste || ''), livre:/factur|solde|paye/i.test(p.liste || '')});
+    out.push({key:p.carte_id, client:cn, titre:ti, seeds:svSeed(p, ti), pause:/pause/i.test(p.liste || ''), livre:/factur|solde|paye/i.test(p.liste || ''),
+      words:svWords(nm), mois:svMois(nm)});
   }
-  for (k in V) if (V.hasOwnProperty(k) && !seen[k] && /^m:/.test(k) && !V[k].del) out.push({key:k, client:V[k].client || '', titre:V[k].titre || 'Projet', vids:V[k].vids || []});
+  /* chaque projet du SSD va sur la carte qui lui ressemble le plus (mêmes mots, même mois), sinon c'est un projet à part */
+  for (i = 0; i < S.length; i++){
+    var sp = S[i], sw = svWords(sp.nom), sm = svMois(sp.nom) || svMois(sp.date), best = null, bs = 0, sc, w;
+    for (j = 0; j < out.length; j++){
+      if (out[j].ssd || !out[j].words) continue;
+      if (sm && out[j].mois && sm !== out[j].mois) continue;
+      for (sc = 0, w = 0; w < sw.length; w++) if (out[j].words.indexOf(sw[w]) >= 0) sc++;
+      if (sc > bs){ bs = sc; best = out[j]; }
+    }
+    if (best && bs >= 2) best.ssd = sp;
+    else {
+      var dash = sp.nom.indexOf(' - '), sc2 = dash > 0 ? sp.nom.slice(0, dash) : '', st2 = dash > 0 ? sp.nom.slice(dash + 3) : sp.nom;
+      if (!sc2){ br = brand(sp.nom); if (br){ sc2 = br.c; st2 = br.t; } }
+      out.push({key:'ssd:' + sp.dossier, client:sc2, titre:st2, seeds:[], ssd:sp});
+    }
+  }
+  for (k in V) if (V.hasOwnProperty(k) && !seen[k] && /^m:/.test(k) && !V[k].del) out.push({key:k, client:V[k].client || '', titre:V[k].titre || 'Projet', seeds:[]});
   for (i = 0; i < out.length; i++){
-    var n = out[i].vids.length, ok = 0;
-    for (j = 0; j < n; j++) if (out[i].vids[j].ok) ok++;
-    out[i].nok = ok; out[i].pct = n ? Math.round(ok * 100 / n) : 0; out[i].fini = n > 0 ? ok === n : !!out[i].livre;
+    var pr = out[i];
+    pr.vids = svMerge(pr, V[pr.key]);
+    var n = pr.vids.length, ok = 0;
+    for (j = 0; j < n; j++) if (pr.vids[j].ok) ok++;
+    pr.nok = ok; pr.pct = n ? Math.round(ok * 100 / n) : 0; pr.fini = n > 0 ? ok === n : !!pr.livre;
+    /* rien sur le SSD, pas de carte active, pas de vidéo : on ne l'affiche pas */
+    if (!n && /^ssd:/.test(pr.key)){ out.splice(i, 1); i--; }
   }
   out.sort(function(x, y){ return (x.fini - y.fini) || (x.pause ? 1 : 0) - (y.pause ? 1 : 0) || x.client.localeCompare(y.client, 'fr') || x.titre.localeCompare(y.titre, 'fr'); });
   return out;
 }
-function svFind(key){ var L = svProjects(); for (var i = 0; i < L.length; i++) if (L[i].key === key) return L[i]; return null; }
-/* toute modif : la liste du projet est copiée dans data.vers puis envoyée */
-function svEdit(key, fn){
-  var p = svFind(key), V = verStore(); if (!p) return;
-  if (!V[key]) V[key] = {client:p.client, titre:p.titre, vids:JSON.parse(JSON.stringify(p.vids))};
-  fn(V[key].vids); V[key].at = Date.now();
-  verSchedule(); renderSuivi();
+/* vidéos d'un projet = celles du SSD (sinon celles de la carte Trello) + ce que Noam a changé à la main (data.vers) :
+   version = la plus haute des deux ; validée = VDEF sur le SSD, ou validée sur l'iPad pour une version ≥ celle du SSD
+   (une nouvelle version exportée après la validation la remet « à valider »). */
+function svMerge(pr, st){
+  var E = (st && st.vids) || [], del = (st && st.del) || {}, base = [], out = [], used = {}, i, j, b, e;
+  if (pr.ssd && pr.ssd.videos && pr.ssd.videos.length){
+    for (i = 0; i < pr.ssd.videos.length; i++){ b = pr.ssd.videos[i]; base.push({src:'f:' + svNorm(b.nom), nom:b.nom, v:num(b.v), def:!!b.def}); }
+  } else for (i = 0; i < pr.seeds.length; i++){ b = pr.seeds[i]; base.push({src:b.id, nom:b.nom, v:num(b.v), def:!!b.ok}); }
+  for (i = 0; i < base.length; i++){
+    b = base[i]; if (del[b.src]) continue;
+    e = null; for (j = 0; j < E.length; j++) if ((E[j].src || E[j].id) === b.src){ e = E[j]; used[j] = 1; }
+    var v = Math.max(1, b.v, e ? num(e.v) : 0), okv = e && e.ok ? (num(e.okv) || num(e.v) || v) : 0;
+    out.push({id:b.src, nom:(e && e.nom) || b.nom, v:v, ok:b.def || (okv > 0 && okv >= v), ssd:!!pr.ssd});
+  }
+  /* vidéos ajoutées à la main (pas les vieilles copies de la carte Trello) */
+  for (j = 0; j < E.length; j++) if (!used[j] && !E[j].src && !/^s\d/.test(E[j].id)) out.push({id:E[j].id, nom:E[j].nom, v:Math.max(1, num(E[j].v)), ok:!!E[j].ok});
+  return out;
 }
+function svFind(key){ var L = svProjects(); for (var i = 0; i < L.length; i++) if (L[i].key === key) return L[i]; return null; }
+/* toute modif d'une vidéo passe par sa ligne dans data.vers[clé] (créée au besoin), puis envoi */
+function svEntry(key, id){
+  var p = svFind(key), V = verStore(), st, i;
+  if (!p) return null;
+  st = V[key] || (V[key] = {client:p.client, titre:p.titre, vids:[]});
+  if (!st.vids) st.vids = [];
+  for (i = 0; i < st.vids.length; i++) if ((st.vids[i].src || st.vids[i].id) === id) return {p:p, st:st, e:st.vids[i]};
+  for (i = 0; i < p.vids.length; i++) if (p.vids[i].id === id){ var e = {id:id, src:id, v:p.vids[i].v}; st.vids.push(e); return {p:p, st:st, e:e}; }
+  return null;
+}
+function svCur(p, id){ for (var i = 0; i < p.vids.length; i++) if (p.vids[i].id === id) return p.vids[i]; return null; }
+function svSave(){ var V = verStore(); for (var k in V) if (V.hasOwnProperty(k)) V[k].at = V[k].at || Date.now(); verSchedule(); renderSuivi(); }
 function svVidIdx(l, id){ for (var i = 0; i < l.length; i++) if (l[i].id === id) return i; return -1; }
 function verSchedule(){ data.verDirty = true; save(); clearTimeout(verPushT); verPushT = setTimeout(verPush, 1500); }
 function verPush(){
@@ -1542,7 +1601,8 @@ function renderSuivi(){
   for (i = 0; i < L.length; i++) if (L[i].key === data.suiviCli) sel = L[i];
   if (!sel){ for (i = 0; i < L.length; i++) if (!L[i].fini){ sel = L[i]; break; } }
   if (!sel && L.length) sel = L[0];
-  h = hdr('Avancée', '', '') + '<div class="content mat"><div class="glass mat-l">';
+  var ls = lectOf('ssd'), lsb = ls.st === 'wait' || ls.st === 'run';
+  h = hdr('Avancée', lsb ? 'Lecture du SSD…' : '', '<button class="rbtn fbtnF svssd" data-act="flire" data-arg="ssd" aria-label="Lire le SSD"' + (lsb ? ' style="opacity:.35"' : '') + '>SSD</button>') + '<div class="content mat"><div class="glass mat-l">';
   if (!L.length) h += '<div class="mhint">Pas encore de projets.<br>Lis Trello ou touche « + Projet ».</div>';
   for (i = 0; i < L.length; i++)
     h += '<button class="svl' + (L[i] === sel ? ' on' : '') + (L[i].fini || L[i].pause ? ' dim' : '') + '" data-act="svsel" data-arg="' + esc(L[i].key) + '"><span class="svl-p num" style="color:' + svCol(L[i].pct) + '">' + (L[i].fini ? '✓' : L[i].vids.length ? L[i].pct + ' %' : '') + '</span>' +
@@ -1586,36 +1646,70 @@ function svProjSheet(){
   try { $('sv-c').focus(); } catch(e){}
 }
 function svHandle(act, arg){
-  var a = String(arg || '').split('|'), key = a[0], id = a[1], t;
+  var a = String(arg || '').split('|'), key = a[0], id = a[1], t, r, c;
   switch (act){
     case 'svsel': data.suiviCli = key; save(); renderSuivi(); var sr = document.querySelector('#s-suivi .mat-r'); if (sr) sr.scrollTop = 0; return true;
-    case 'svver': svEdit(key, function(l){ var i = svVidIdx(l, id); if (i < 0) return; var n = +a[2]; if (l[i].v === n && !l[i].ok) return; l[i].v = n; l[i].ok = false; }); return true;
     case 'svplus':
-      var pv = svFind(key), pi = pv ? svVidIdx(pv.vids, id) : -1; if (pi < 0) return true;
-      var old = {v:pv.vids[pi].v, ok:pv.vids[pi].ok};
-      if (old.ok) return true;
-      svEdit(key, function(l){ var i = svVidIdx(l, id); if (i >= 0) l[i].v = Math.max(1, l[i].v || 0) + 1; });
-      showToast('V' + (Math.max(1, old.v || 0) + 1), function(){ svEdit(key, function(l){ var i = svVidIdx(l, id); if (i >= 0){ l[i].v = old.v; l[i].ok = old.ok; } }); });
+      r = svEntry(key, id); if (!r) return true; c = svCur(r.p, id); if (!c || c.ok) return true;
+      var old = JSON.stringify(r.e), cur = c.v;
+      r.e.v = cur + 1; r.e.ok = false; svSave();
+      showToast('V' + (cur + 1), function(){ var r2 = svEntry(key, id); if (!r2) return; var o = JSON.parse(old), q; for (q in r2.e) if (r2.e.hasOwnProperty(q)) delete r2.e[q]; for (q in o) if (o.hasOwnProperty(q)) r2.e[q] = o[q]; svSave(); });
       return true;
-    case 'svok': svEdit(key, function(l){ var i = svVidIdx(l, id); if (i >= 0){ l[i].v = Math.max(1, l[i].v || 0); l[i].ok = !l[i].ok; } }); return true;
+    case 'svok':
+      r = svEntry(key, id); if (!r) return true; c = svCur(r.p, id); if (!c) return true;
+      if (c.ok){ r.e.ok = false; } else { r.e.ok = true; r.e.okv = c.v; r.e.v = Math.max(num(r.e.v), c.v); }
+      svSave(); return true;
     case 'svvid': svVidSheet(key, id); return true;
+    case 'svvm': if (modal && modal.kind === 'svvid'){ modal.v = Math.max(1, Math.min(30, modal.v + (+arg))); $('sv-v').textContent = 'V' + modal.v; } return true;
     case 'svvok':
       if (!modal || modal.kind !== 'svvid') return true;
       t = trimV('sv-n'); if (!t){ $('sv-n').style.borderColor = '#A78BFA'; return true; }
       var m = modal; closeModal();
-      svEdit(m.key, function(l){ var i = m.id ? svVidIdx(l, m.id) : -1; if (i >= 0){ l[i].nom = t; if (l[i].v !== m.v){ l[i].v = m.v; l[i].ok = false; } } else l.push({id:uid(), nom:t, v:1, ok:false}); });
-      return true;
+      if (m.id){ r = svEntry(m.key, m.id); if (!r) return true; c = svCur(r.p, m.id); r.e.nom = t; if (c && m.v !== c.v){ r.e.v = m.v; r.e.ok = false; } }
+      else { var pp = svFind(m.key), V = verStore(); if (!pp) return true; if (!V[m.key]) V[m.key] = {client:pp.client, titre:pp.titre, vids:[]}; V[m.key].vids.push({id:uid(), nom:t, v:1}); }
+      svSave(); return true;
     case 'svvdel':
       if (!modal || modal.kind !== 'svvid') return true;
-      var md = modal; closeModal();
-      svEdit(md.key, function(l){ var i = svVidIdx(l, md.id); if (i >= 0) l.splice(i, 1); });
-      return true;
-    case 'svvm': if (modal && modal.kind === 'svvid'){ modal.v = Math.max(1, Math.min(30, modal.v + (+arg))); $('sv-v').textContent = 'V' + modal.v; } return true;
+      var md = modal; closeModal(); r = svEntry(md.key, md.id); if (!r) return true;
+      if (r.e.src){ if (!r.st.del) r.st.del = {}; r.st.del[r.e.src] = 1; }
+      r.st.vids.splice(r.st.vids.indexOf(r.e), 1);
+      svSave(); return true;
     case 'svpnew': svProjSheet(); return true;
     case 'svpok':
-      var c = trimV('sv-c'), ti = trimV('sv-t'); if (!ti){ $('sv-t').style.borderColor = '#A78BFA'; return true; }
+      c = trimV('sv-c'); var ti = trimV('sv-t'); if (!ti){ $('sv-t').style.borderColor = '#A78BFA'; return true; }
       var nk = 'm:' + uid(); verStore()[nk] = {client:c, titre:ti, vids:[], at:Date.now()}; data.suiviCli = nk;
       closeModal(); verSchedule(); renderSuivi(); return true;
+  }
+  return false;
+}
+/* ---------- Lien SSD → Projets / Planning : une ligne de tâche « Caméra de surveillance » dans « Michalak : V1 des vidéos »
+   se coche toute seule quand la V1 (ou plus) de cette vidéo est exportée sur le SSD (Noam ne coche pas 2 fois).
+   Seulement si la ligne ne contient QUE le nom de la vidéo (pas « Fast and Curious : plan plus rapproché »), et jamais
+   contre un choix de Noam (une case qu'il a décochée reste décochée). */
+var ssdIdxC = null;
+function ssdIdx(){
+  if (ssdIdxC) return ssdIdxC;
+  var S = (data.ssdCache && data.ssdCache.projets) || [], out = [], i, j;
+  for (i = 0; i < S.length; i++){
+    var vs = [];
+    for (j = 0; j < (S[i].videos || []).length; j++) vs.push({w:svWords(S[i].videos[j].nom), v:num(S[i].videos[j].v), def:!!S[i].videos[j].def});
+    out.push({w:svWords(S[i].nom), mois:svMois(S[i].nom) || svMois(S[i].date), vids:vs});
+  }
+  return (ssdIdxC = out);
+}
+function ssdAuto(tk, text){
+  if (!data.ssdCache) return false;
+  var I = ssdIdx(), cw = svWords(tk.client || splitTask(tk).proj.split(' ')[0]), tm = svMois(tk.text), mv = /\bv\s?(\d{1,2})\b/i.exec(text) || /\bv\s?(\d{1,2})\b/i.exec(tk.text || '');
+  if (!cw.length || !mv) return false;
+  var need = +mv[1], words = svWords(String(text).replace(/\bv\s?\d{1,2}\b/ig, '')), i, j, k, ok;
+  if (!words.length) return false;
+  for (i = 0; i < I.length; i++){
+    for (ok = true, k = 0; k < cw.length; k++) if (I[i].w.indexOf(cw[k]) < 0) ok = false;
+    if (!ok || (tm && I[i].mois && tm !== I[i].mois)) continue;
+    for (j = 0; j < I[i].vids.length; j++){
+      for (ok = true, k = 0; k < words.length; k++) if (I[i].vids[j].w.indexOf(words[k]) < 0) ok = false;
+      if (ok && (I[i].vids[j].def || I[i].vids[j].v >= need)) return true;
+    }
   }
   return false;
 }
@@ -2407,7 +2501,7 @@ function openWeek(){
 function tSubOf(id){ var s = data.tSub[id] || (data.tSub[id] = {add:[], chk:{}}); if (!s.add) s.add = []; if (!s.chk) s.chk = {}; return s; }
 function subsOf(tk){
   var out = [], s = data.tSub[tk.id] || {add:[], chk:{}}, i, x, l = tk.sous instanceof Array ? tk.sous : [], tx = s.txt || {};
-  for (i = 0; i < l.length; i++){ x = l[i]; out.push({id:x.id || ('s' + i), text:tx[x.id || ('s' + i)] || x.text || x.t || '', done:(s.chk || {}).hasOwnProperty(x.id || ('s' + i)) ? !!s.chk[x.id || ('s' + i)] : !!x.done, mine:false}); }
+  for (i = 0; i < l.length; i++){ x = l[i]; out.push({id:x.id || ('s' + i), text:tx[x.id || ('s' + i)] || x.text || x.t || '', done:(s.chk || {}).hasOwnProperty(x.id || ('s' + i)) ? !!s.chk[x.id || ('s' + i)] : (!!x.done || ssdAuto(tk, tx[x.id || ('s' + i)] || x.text || x.t || '')), mine:false}); }
   for (i = 0; i < (s.add || []).length; i++){ x = s.add[i]; out.push({id:x.id, text:x.text, done:!!(s.chk || {})[x.id], mine:true}); }
   var del = s.del || {}, ord = s.ord || [], res = [];
   for (i = 0; i < out.length; i++) if (!del[out[i].id]){ out[i].k = ord.indexOf(out[i].id) < 0 ? 1e3 + i : ord.indexOf(out[i].id); res.push(out[i]); }
@@ -2868,11 +2962,12 @@ function lectSet(k, st, msg){
   o.st = st; o.msg = msg || ''; o.t = Date.now(); data.lect[k] = o; save();
   if (st === 'wait' || st === 'run') busyOn('lect-' + k, 'Lecture ' + LIRE_NOMS[k], lectDurOf(k), o.t0); else busyOff('lect-' + k);
   if (st === 'ok' || st === 'err'){
-    showToast((k === 'trello' ? 'Trello' : (k === 'frameio' ? 'Frame.io' : (k === 'facturenet' ? 'facture.net' : 'WhatsApp'))) + (st === 'ok' ? ' lu ✓' + (msg ? ' · ' + msg : '') : ' : ' + msg), null);
+    showToast((LIRE_NOMS[k] || k) + (st === 'ok' ? ' lu ✓' + (msg ? ' · ' + msg : '') : ' : ' + msg), null);
     /* facture.net : le fichier met ~1 min à arriver sur GitHub Pages → on relit plusieurs fois */
     if (st === 'ok' && k === 'facturenet'){ loadFactures(true); setTimeout(loadFactures, 30000); setTimeout(loadFactures, 75000); setTimeout(loadFactures, 150000); }
     if (st === 'ok' && k === 'trello'){ loadPipe(true); setTimeout(loadPipe, 30000); setTimeout(loadPipe, 75000); setTimeout(loadPipe, 150000); }
-    if (st === 'ok' && k !== 'facturenet'){ var rl = function(){ loadTasks(function(){ if (current === 'reglages') renderReglages(); if (current === 'taches') renderTaches(); }); }; rl(); setTimeout(rl, 75000); }
+    if (st === 'ok' && k === 'ssd'){ loadSsd(); setTimeout(loadSsd, 30000); setTimeout(loadSsd, 75000); }
+    if (st === 'ok' && k !== 'facturenet' && k !== 'ssd'){ var rl = function(){ loadTasks(function(){ if (current === 'reglages') renderReglages(); if (current === 'taches') renderTaches(); }); }; rl(); setTimeout(rl, 75000); }
   }
   if (current === 'reglages') renderReglages();
   if (current === 'factures') renderFactures();
@@ -2888,7 +2983,7 @@ function lectLine(k, last){
 }
 function lectPoll(){
   clearTimeout(lectTimer);
-  var ks = ['trello', 'whatsapp', 'frameio', 'facturenet'], since = 0, busy = false, i, o;
+  var ks = ['trello', 'whatsapp', 'frameio', 'facturenet', 'ssd'], since = 0, busy = false, i, o;
   for (i = 0; i < ks.length; i++){ o = lectOf(ks[i]); if (o.st === 'wait' || o.st === 'run'){ busy = true; if (!since || o.t0 < since) since = o.t0; } }
   if (!busy) return;
   var x = new XMLHttpRequest();
@@ -2910,7 +3005,7 @@ function lectPoll(){
   x.send();
 }
 function lectCheck(){
-  var ks = ['trello', 'whatsapp', 'frameio', 'facturenet'], i, o, now = Date.now();
+  var ks = ['trello', 'whatsapp', 'frameio', 'facturenet', 'ssd'], i, o, now = Date.now();
   for (i = 0; i < ks.length; i++){
     o = lectOf(ks[i]);
     if (o.st === 'wait' && now - o.t0 > 45000) lectSet(ks[i], 'err', 'Le Mac ne répond pas (éteint ou en veille ?)');
@@ -2918,9 +3013,9 @@ function lectCheck(){
   }
 }
 
-var LIRE_NOMS = {facturenet:'facture.net', trello:'Trello', whatsapp:'WhatsApp', frameio:'Frame.io'};
+var LIRE_NOMS = {facturenet:'facture.net', trello:'Trello', whatsapp:'WhatsApp', frameio:'Frame.io', ssd:'SSD'};
 /* durée d'une lecture = la dernière mesurée sur cet iPad (appui → « ok »), sinon une valeur typique */
-var LECT_DUR = {trello:55000, whatsapp:60000, frameio:90000, facturenet:90000};
+var LECT_DUR = {trello:55000, whatsapp:60000, frameio:90000, facturenet:90000, ssd:12000};
 function lectDurOf(k){ var d = (data.lectDur || {})[k]; return d > 5000 && d < 900000 ? d : (LECT_DUR[k] || 60000); }
 /* au démarrage : une lecture déjà en cours (page rechargée) garde sa barre */
 function lectBusyRestore(){ for (var k in LIRE_NOMS) if (LIRE_NOMS.hasOwnProperty(k)){ var o = lectOf(k); if ((o.st === 'wait' || o.st === 'run') && o.t0) busyOn('lect-' + k, 'Lecture ' + LIRE_NOMS[k], lectDurOf(k), o.t0); } }
@@ -2987,7 +3082,7 @@ function handle(act, arg){
       if (current === 'factures') renderFactures(); if (current === 'pipeline') renderPipeline(); if (current === 'taches') renderTaches();
       showToast('Lecture de ' + LIRE_NOMS[sk] + ' arrêtée', null); return;
     case 'lire':
-      if (arg !== 'lire-trello' && arg !== 'lire-whatsapp' && arg !== 'lire-frameio' && arg !== 'lire-facturenet') return;
+      if (arg !== 'lire-trello' && arg !== 'lire-whatsapp' && arg !== 'lire-frameio' && arg !== 'lire-facturenet' && arg !== 'lire-ssd') return;
       var lk = arg.replace('lire-', ''), lc = lectOf(lk);
       if (lc.st === 'wait' || lc.st === 'run') return;
       lectSet(lk, 'wait', 'Demande envoyée au Mac…');
