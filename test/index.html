@@ -597,6 +597,9 @@ textarea{height:auto;font-size:15px;font-weight:400;padding:12px;width:100%;font
 .svseg button{flex:1;min-width:0;height:70px;margin:0;border:0;border-radius:14px;background:transparent;color:rgba(255,255,255,.6);font-size:22px;font-weight:600}
 .svseg button.on{background:#3a3a3c;color:#fff}.svseg button.s.on{background:#fbbf24;color:#111}.svseg button.v.on{background:#4ade80;color:#111}
 .svlnk.svall{color:#4ade80}
+.svwh{display:flex;align-items:center;width:100%;height:70px;margin-top:14px;padding:0 16px;border:none;border-top:1px solid rgba(255,255,255,.1);border-radius:0;background:transparent;color:#fbbf24;font-size:20px;font-weight:700;text-align:left}
+.svwc{font-size:22px;color:rgba(251,191,36,.7)}
+.svw{display:flex;align-items:center}.svw .svl{flex:1;min-width:0;width:auto;margin-bottom:0}.svw .svl-t{font-size:20px}.svw .svb{margin-left:6px}
 .svsep{font-size:18px;font-weight:700;color:#4ade80;text-transform:uppercase;letter-spacing:.5px;margin:26px 4px 12px}
 .svl.lift{background:#2c2c2e;position:relative;z-index:5}
 .svl.mv{transition:transform .18s}
@@ -1643,16 +1646,26 @@ function renderSuivi(){
   /* garde la position de défilement des 2 colonnes (sinon chaque rechargement remonte tout en haut) */
   var ol = box.querySelector('.mat-l'), or_ = box.querySelector('.mat-r'), tl = ol ? ol.scrollTop : 0, tr = or_ ? or_.scrollTop : 0, same = box.__sel;
   for (i = 0; i < L.length; i++) if (L[i].key === data.suiviCli) sel = L[i];
-  if (!sel){ for (i = 0; i < L.length; i++) if (!L[i].fini){ sel = L[i]; break; } }
-  if (!sel && L.length) sel = L[0];
+  /* en attente = tout est envoyé (rien « à envoyer »), pas encore tout validé : rangé à part, replié (Noam : « je veux pas le revoir, que ça prenne pas de place ») */
+  var C = [], W = [];
+  for (i = 0; i < L.length; i++){ L[i].att = svAtt(L[i]); (L[i].att ? W : C).push(L[i]); }
+  if (!sel){ for (i = 0; i < C.length; i++) if (!C[i].fini){ sel = C[i]; break; } }
+  if (!sel && L.length) sel = C[0] || L[0];
   var ls = lectOf('ssd'), lsb = ls.st === 'wait' || ls.st === 'run';
   h = hdr('Avancée', '', '<button class="svssd" data-act="flire" data-arg="ssd"' + (lsb ? ' style="opacity:.35"' : '') + '>SSD</button>') + '<div class="content mat"><div class="mat-l svcol">';
-  if (!L.length) h += '<div class="mhint">Rien en cours.</div>';
-  for (i = 0; i < L.length; i++)
-    h += '<button class="svl' + (L[i] === sel ? ' on' : '') + '" data-svk="' + esc(L[i].key) + '" data-act="svsel" data-arg="' + esc(L[i].key) + '">' +
-      '<span class="svl-t">' + (L[i].client ? '<i>' + esc(L[i].client) + '</i> ' : '') + esc(L[i].titre) + '</span>' +
-      (L[i].vids.length ? '<span class="svl-p num' + (L[i].fini ? ' ok' : '') + '">' + (L[i].fini ? '✓' : L[i].pct + '%') + '</span>' : '') + '</button>';
-  h += '<button class="svlnk" data-act="svpnew">+ Projet</button></div><div class="mat-r svcol">';
+  if (!C.length) h += '<div class="mhint">Rien en cours.</div>';
+  for (i = 0; i < C.length; i++)
+    h += '<button class="svl' + (C[i] === sel ? ' on' : '') + '" data-svk="' + esc(C[i].key) + '" data-act="svsel" data-arg="' + esc(C[i].key) + '">' +
+      '<span class="svl-t">' + (C[i].client ? '<i>' + esc(C[i].client) + '</i> ' : '') + esc(C[i].titre) + '</span>' +
+      (C[i].vids.length ? '<span class="svl-p num' + (C[i].fini ? ' ok' : '') + '">' + (C[i].fini ? '✓' : C[i].pct + '%') + '</span>' : '') + '</button>';
+  h += '<button class="svlnk" data-act="svpnew">+ Projet</button>';
+  if (W.length){
+    h += '<button class="svwh" data-act="svwt"><span class="grow">En attente · ' + W.length + '</span><span class="svwc">' + (data.svWait ? '▾' : '▸') + '</span></button>';
+    if (data.svWait) for (i = 0; i < W.length; i++)
+      h += '<div class="svw"><button class="svl' + (W[i] === sel ? ' on' : '') + '" data-act="svsel" data-arg="' + esc(W[i].key) + '"><span class="svl-t">' + (W[i].client ? '<i>' + esc(W[i].client) + '</i> ' : '') + esc(W[i].titre) + '</span></button>' +
+        '<button class="svb ret" data-act="svback" data-arg="' + esc(W[i].key) + '" aria-label="Retours">' + SV_IC.ret + '</button></div>';
+  }
+  h += '</div><div class="mat-r svcol">';
   if (sel) h += svProj(sel);
   box.innerHTML = h + '</div></div>';
   box.__sel = sel ? sel.key : '';
@@ -1660,6 +1673,7 @@ function renderSuivi(){
   if (nl) nl.scrollTop = tl;
   if (nr && same === box.__sel) nr.scrollTop = tr;
 }
+function svAtt(p){ var i, s = 0; if (!p.vids.length || p.fini) return false; for (i = 0; i < p.vids.length; i++){ if (!p.vids[i].sent && !p.vids[i].ok) return false; if (p.vids[i].sent && !p.vids[i].ok) s++; } return s > 0; }
 var SV_IC = {
   send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
   ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
@@ -1730,6 +1744,15 @@ function svHandle(act, arg){
       return true;
     case 'svvid': svVidSheet(key, id); return true;
     case 'svvm': if (modal && modal.kind === 'svvid'){ modal.v = Math.max(1, Math.min(30, modal.v + (+arg))); $('sv-v').textContent = 'V' + modal.v; } return true;
+    case 'svwt': data.svWait = !data.svWait; save(); renderSuivi(); return true;
+    /* ↺ sur un projet en attente = retours reçus : chaque vidéo envoyée passe en V+1 à envoyer, le projet revient en cours (Annuler 5 s) */
+    case 'svback':
+      var pb = svFind(key), Vb = verStore(), oldb, q3; if (!pb) return true;
+      oldb = Vb[key] ? JSON.stringify(Vb[key]) : '';
+      for (q3 = 0; q3 < pb.vids.length; q3++){ if (!pb.vids[q3].sent || pb.vids[q3].ok) continue; r = svEntry(key, pb.vids[q3].id); if (!r) continue; r.e.v = pb.vids[q3].v + 1; r.e.ok = false; }
+      data.suiviCli = key; svSave();
+      showToast('Retours : remis en cours', function(){ var V3 = verStore(); if (oldb) V3[key] = JSON.parse(oldb); else delete V3[key]; svSave(); });
+      return true;
     case 'svvst': if (modal && modal.kind === 'svvid'){ modal.st = arg; $('sv-st').innerHTML = svSeg(arg); } return true;
     /* « Tout est validé » : toutes les vidéos du projet validées dans leur version actuelle (Annuler 5 s) */
     case 'svall':
@@ -3346,7 +3369,7 @@ function handle(act, arg){
     case 'popen': pipeOpen(arg); return;
     case 'pcli': pipeCli = arg; renderPipeline(); var pcc = document.querySelector('#s-pipeline .content'); if (pcc) pcc.scrollTop = 0; return;
     case 'pback': pipeCli = null; renderPipeline(); return;
-    case 'svsel': case 'svsend': case 'svret': case 'svun': case 'svok': case 'svvid': case 'svvok': case 'svvm': case 'svvst': case 'svall': case 'svvdel': case 'svpnew': case 'svpok': svHandle(act, arg); return;
+    case 'svsel': case 'svsend': case 'svret': case 'svun': case 'svok': case 'svvid': case 'svvok': case 'svvm': case 'svwt': case 'svback': case 'svvst': case 'svall': case 'svvdel': case 'svpnew': case 'svpok': svHandle(act, arg); return;
     case 'fundo': facUndo(arg); return;
     case 'fdelai': facDelai(arg); return;
     case 'fla':
