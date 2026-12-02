@@ -575,16 +575,24 @@ textarea{height:auto;font-size:15px;font-weight:400;padding:12px;width:100%;font
 .svl-p{margin-left:12px;font-size:20px;color:rgba(255,255,255,.45)}
 .svl-p.ok,.svh-p.ok{color:#4ade80}
 .svlnk{display:block;background:transparent;border:none;color:rgba(255,255,255,.4);font-size:21px;font-weight:600;padding:0 16px;height:70px;text-align:left}
-.svh{display:flex;align-items:baseline;padding:6px 0 14px}
-.svh-t{font-size:34px;font-weight:700;line-height:1.15}
-.svh-p{font-size:34px;font-weight:700;margin-left:16px;color:rgba(255,255,255,.6)}
-.svv{display:flex;align-items:center;height:84px;border-top:1px solid rgba(255,255,255,.08)}
-.svv-n{flex:1;min-width:0;font-size:25px;font-weight:600;line-height:84px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vc{flex-shrink:0;min-width:84px;height:64px;padding:0 10px;margin-left:12px;border-radius:16px;font-size:24px;font-weight:700;color:#A78BFA;background:transparent;border:none}
-.svok{flex-shrink:0;width:64px;height:64px;min-width:0;min-height:0;padding:0;margin-left:6px;border-radius:32px;font-size:28px;color:rgba(255,255,255,.25);background:transparent;border:2px solid rgba(255,255,255,.18)}
-.svv.ok .svv-n{color:rgba(255,255,255,.4)}
-.svv.ok .vc{color:#4ade80}
-.svv.ok .svok{color:#111;background:#4ade80;border-color:#4ade80}
+.svh{display:flex;align-items:flex-end;padding:4px 2px 0}
+.svh-c{font-size:16px;font-weight:600;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.5px}
+.svh-t{font-size:32px;font-weight:700;line-height:1.15}
+.svh-p{font-size:40px;font-weight:700;margin-left:16px}
+.svbar{position:relative;height:8px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden;margin:12px 2px 18px}
+.svbar i{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:4px;-webkit-transform-origin:0 0;transform-origin:0 0;transition:transform .6s cubic-bezier(.32,.72,0,1)}
+.svv{display:flex;align-items:center;min-height:96px;padding:0 12px 0 22px;margin-bottom:10px;border-radius:22px;background:#1c1c1e;border:1px solid rgba(255,255,255,.1)}
+.svv.ok{background:rgba(74,222,128,.07);border-color:rgba(74,222,128,.28)}
+.svv-x{flex:1;min-width:0;padding:14px 0}
+.svv-n{font-size:25px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svv-s{font-size:19px;color:rgba(255,255,255,.5);margin-top:4px}
+.svv-s .o{color:#fbbf24}.svv-s .g{color:#4ade80}
+.svb{flex-shrink:0;width:70px;height:70px;min-width:0;padding:0;margin-left:10px;border-radius:35px}
+.svb svg{display:block;width:30px;height:30px;margin:auto}
+.svb.snd{background:#A78BFA;border-color:#A78BFA;color:#fff}
+.svb.val{background:#fff;border-color:#fff;color:#111}
+.svb.ret{background:transparent;border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.7)}
+.svb.ok{background:#4ade80;border-color:#4ade80;color:#111}
 
 </style>
 </head>
@@ -1530,9 +1538,9 @@ function svProjects(){
   for (i = 0; i < out.length; i++){
     var pr = out[i];
     pr.vids = svMerge(pr, V[pr.key]);
-    var n = pr.vids.length, ok = 0;
-    for (j = 0; j < n; j++) if (pr.vids[j].ok) ok++;
-    pr.nok = ok; pr.pct = n ? Math.round(ok * 100 / n) : 0; pr.fini = n > 0 ? ok === n : !!pr.livre;
+    var n = pr.vids.length, ok = 0, pts = 0;
+    for (j = 0; j < n; j++){ if (pr.vids[j].ok){ ok++; pts += 1; } else if (pr.vids[j].sent) pts += 0.5; }
+    pr.nok = ok; pr.pct = n ? Math.round(pts * 100 / n) : 0; pr.fini = n > 0 ? ok === n : !!pr.livre;
     /* rien sur le SSD, pas de carte active, pas de vidéo : on ne l'affiche pas ; projet fini : retiré (Noam), sauf s'il vient
        d'être validé sur l'iPad (24 h, pour pouvoir annuler) */
     var stv = V[pr.key];
@@ -1552,11 +1560,11 @@ function svMerge(pr, st){
   for (i = 0; i < base.length; i++){
     b = base[i]; if (del[b.src]) continue;
     e = null; for (j = 0; j < E.length; j++) if ((E[j].src || E[j].id) === b.src){ e = E[j]; used[j] = 1; }
-    var v = Math.max(1, b.v, e ? num(e.v) : 0), okv = e && e.ok ? (num(e.okv) || num(e.v) || v) : 0;
-    out.push({id:b.src, nom:(e && e.nom) || b.nom, v:v, ok:b.def || (okv > 0 && okv >= v), ssd:!!pr.ssd});
+    var v = Math.max(1, b.v, e ? num(e.v) : 0), okv = e && e.ok ? (num(e.okv) || num(e.v) || v) : 0, ok = b.def || (okv > 0 && okv >= v);
+    out.push({id:b.src, nom:(e && e.nom) || b.nom, v:v, ok:ok, sent:ok || (e && num(e.sentv) >= v), ssd:!!pr.ssd});
   }
   /* vidéos ajoutées à la main (pas les vieilles copies de la carte Trello) */
-  for (j = 0; j < E.length; j++) if (!used[j] && !E[j].src && !/^s\d/.test(E[j].id)) out.push({id:E[j].id, nom:E[j].nom, v:Math.max(1, num(E[j].v)), ok:!!E[j].ok});
+  for (j = 0; j < E.length; j++) if (!used[j] && !E[j].src && !/^s\d/.test(E[j].id)) { var mv = Math.max(1, num(E[j].v)), mok = !!E[j].ok && (num(E[j].okv) || mv) >= mv; out.push({id:E[j].id, nom:E[j].nom, v:mv, ok:mok, sent:mok || num(E[j].sentv) >= mv}); }
   return out;
 }
 function svFind(key){ var L = svProjects(); for (var i = 0; i < L.length; i++) if (L[i].key === key) return L[i]; return null; }
@@ -1622,15 +1630,24 @@ function renderSuivi(){
   if (nl) nl.scrollTop = tl;
   if (nr && same === box.__sel) nr.scrollTop = tr;
 }
+var SV_IC = {
+  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
+  ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  ret:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>'
+};
 function svProj(p){
-  var k = esc(p.key), h, i, v, a, n;
-  /* le moins d'infos possible : nom du projet + %, puis une ligne par vidéo (nom · version · ✓) */
-  h = '<div class="svh"><div class="svh-t grow">' + esc(p.titre) + '</div><div class="svh-p num' + (p.fini ? ' ok' : '') + '">' + p.pct + '%</div></div>';
+  var k = esc(p.key), h, i, v, a, st, btn;
+  h = '<div class="svh"><div class="grow">' + (p.client ? '<div class="svh-c">' + esc(p.client) + '</div>' : '') + '<div class="svh-t">' + esc(p.titre) + '</div></div>' +
+    '<div class="svh-p num" style="color:' + svCol(p.pct) + '">' + p.pct + '%</div></div>' +
+    '<div class="svbar"><i style="background:' + svCol(p.pct) + ';-webkit-transform:scaleX(' + (p.pct / 100) + ');transform:scaleX(' + (p.pct / 100) + ')"></i></div>';
+  /* une carte par vidéo : nom + état en dessous ; à droite la version et LE bouton de l'étape suivante */
   for (i = 0; i < p.vids.length; i++){
-    v = p.vids[i]; a = k + '|' + esc(v.id); n = Math.max(1, v.v || 0);
-    h += '<div class="svv' + (v.ok ? ' ok' : '') + '"><div class="svv-n tap" data-act="svvid" data-arg="' + a + '">' + esc(v.nom) + '</div>' +
-      '<button class="vc" data-act="svplus" data-arg="' + a + '">V' + n + '</button>' +
-      '<button class="svok" data-act="svok" data-arg="' + a + '" aria-label="Validée">✓</button></div>';
+    v = p.vids[i]; a = k + '|' + esc(v.id);
+    if (v.ok){ st = '<span class="g">V' + v.v + ' validée</span>'; btn = '<button class="svb ok" data-act="svun" data-arg="' + a + '" aria-label="Validée">' + SV_IC.ok + '</button>'; }
+    else if (v.sent){ st = '<span class="o">V' + v.v + ' envoyée · en attente</span>';
+      btn = '<button class="svb ret" data-act="svret" data-arg="' + a + '" aria-label="Retours">' + SV_IC.ret + '</button><button class="svb val" data-act="svok" data-arg="' + a + '" aria-label="Valider">' + SV_IC.ok + '</button>'; }
+    else { st = 'V' + v.v + ' à envoyer'; btn = '<button class="svb snd" data-act="svsend" data-arg="' + a + '" aria-label="Envoyée">' + SV_IC.send + '</button>'; }
+    h += '<div class="svv' + (v.ok ? ' ok' : '') + '"><div class="svv-x tap" data-act="svvid" data-arg="' + a + '"><div class="svv-n">' + esc(v.nom) + '</div><div class="svv-s">' + st + '</div></div>' + btn + '</div>';
   }
   h += '<button class="svlnk" data-act="svvid" data-arg="' + k + '|">+ Vidéo</button>';
   return h;
@@ -1658,23 +1675,24 @@ function svHandle(act, arg){
   var a = String(arg || '').split('|'), key = a[0], id = a[1], t, r, c;
   switch (act){
     case 'svsel': data.suiviCli = key; save(); renderSuivi(); var sr = document.querySelector('#s-suivi .mat-r'); if (sr) sr.scrollTop = 0; return true;
-    case 'svplus':
-      r = svEntry(key, id); if (!r) return true; c = svCur(r.p, id); if (!c || c.ok) return true;
-      var old = JSON.stringify(r.e), cur = c.v;
-      r.e.v = cur + 1; r.e.ok = false; svSave();
-      showToast('V' + (cur + 1), function(){ var r2 = svEntry(key, id); if (!r2) return; var o = JSON.parse(old), q; for (q in r2.e) if (r2.e.hasOwnProperty(q)) delete r2.e[q]; for (q in o) if (o.hasOwnProperty(q)) r2.e[q] = o[q]; svSave(); });
-      return true;
-    case 'svok':
+    /* envoyer (avion) → « V2 envoyée · en attente » ; puis ✓ = validée ou ↺ = retours (V3 à envoyer) ; tout s'annule 5 s */
+    case 'svsend': case 'svok': case 'svret': case 'svun':
       r = svEntry(key, id); if (!r) return true; c = svCur(r.p, id); if (!c) return true;
-      if (c.ok){ r.e.ok = false; } else { r.e.ok = true; r.e.okv = c.v; r.e.v = Math.max(num(r.e.v), c.v); }
-      svSave(); return true;
+      var old = JSON.stringify(r.e), lab;
+      if (act === 'svsend'){ r.e.v = c.v; r.e.sentv = c.v; lab = 'V' + c.v + ' envoyée'; }
+      else if (act === 'svok'){ r.e.v = c.v; r.e.sentv = c.v; r.e.ok = true; r.e.okv = c.v; lab = 'V' + c.v + ' validée'; }
+      else if (act === 'svret'){ r.e.v = c.v + 1; r.e.ok = false; lab = 'Retours : V' + (c.v + 1) + ' à envoyer'; }
+      else { r.e.ok = false; r.e.okv = 0; lab = 'V' + c.v + ' plus validée'; }
+      svSave();
+      showToast(lab, function(){ var r2 = svEntry(key, id); if (!r2) return; var o = JSON.parse(old), q; for (q in r2.e) if (r2.e.hasOwnProperty(q)) delete r2.e[q]; for (q in o) if (o.hasOwnProperty(q)) r2.e[q] = o[q]; svSave(); });
+      return true;
     case 'svvid': svVidSheet(key, id); return true;
     case 'svvm': if (modal && modal.kind === 'svvid'){ modal.v = Math.max(1, Math.min(30, modal.v + (+arg))); $('sv-v').textContent = 'V' + modal.v; } return true;
     case 'svvok':
       if (!modal || modal.kind !== 'svvid') return true;
       t = trimV('sv-n'); if (!t){ $('sv-n').style.borderColor = '#A78BFA'; return true; }
       var m = modal; closeModal();
-      if (m.id){ r = svEntry(m.key, m.id); if (!r) return true; c = svCur(r.p, m.id); r.e.nom = t; if (c && m.v !== c.v){ r.e.v = m.v; r.e.ok = false; } }
+      if (m.id){ r = svEntry(m.key, m.id); if (!r) return true; c = svCur(r.p, m.id); r.e.nom = t; if (c && m.v !== c.v){ r.e.v = m.v; r.e.ok = false; r.e.sentv = 0; } }
       else { var pp = svFind(m.key), V = verStore(); if (!pp) return true; if (!V[m.key]) V[m.key] = {client:pp.client, titre:pp.titre, vids:[]}; V[m.key].vids.push({id:uid(), nom:t, v:1}); }
       svSave(); return true;
     case 'svvdel':
@@ -3233,7 +3251,7 @@ function handle(act, arg){
     case 'popen': pipeOpen(arg); return;
     case 'pcli': pipeCli = arg; renderPipeline(); var pcc = document.querySelector('#s-pipeline .content'); if (pcc) pcc.scrollTop = 0; return;
     case 'pback': pipeCli = null; renderPipeline(); return;
-    case 'svsel': case 'svver': case 'svplus': case 'svok': case 'svvid': case 'svvok': case 'svvm': case 'svvdel': case 'svpnew': case 'svpok': svHandle(act, arg); return;
+    case 'svsel': case 'svsend': case 'svret': case 'svun': case 'svok': case 'svvid': case 'svvok': case 'svvm': case 'svvdel': case 'svpnew': case 'svpok': svHandle(act, arg); return;
     case 'fundo': facUndo(arg); return;
     case 'fdelai': facDelai(arg); return;
     case 'fla':
