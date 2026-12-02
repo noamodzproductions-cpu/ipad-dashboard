@@ -136,6 +136,17 @@ textarea{height:auto;font-size:15px;font-weight:400;padding:12px;width:100%;font
 .fw-sub b{color:#cbb8ff}
 .fw-name{font-size:38px;font-weight:600;margin-top:18px;white-space:nowrap}
 .ftots{margin:0 0 8px}
+.tots.ftots{height:128px}
+.ftots .tot{height:128px}
+.fmois{flex:2.4;padding:12px 22px}
+.fdue{margin-left:14px;padding:14px 20px}
+.fm-h{font-size:17px;font-weight:700;color:rgba(255,255,255,.85)}
+.fm-r{display:flex;align-items:flex-end;margin-top:12px}
+.fm-c{flex:1;min-width:0}
+.fm-s{font-size:30px;font-weight:300;color:rgba(255,255,255,.4);padding:0 14px 2px}
+.fm-u{color:#cbb8ff}
+.fm-n{color:#4ade80}
+.fm-a{font-size:17px;color:rgba(255,255,255,.55);margin-top:8px;white-space:nowrap}
 .tot-p{font-size:22px;font-weight:600;color:rgba(255,255,255,.4)}
 .fcard{display:block;padding:0;margin-bottom:14px;border-left:8px solid #1c1c1e}
 .fc-in{position:relative;z-index:1;padding:18px 22px;background:#1c1c1e;transition:transform .45s cubic-bezier(.2,1.15,.36,1)}
@@ -206,6 +217,29 @@ textarea{height:auto;font-size:15px;font-weight:400;padding:12px;width:100%;font
 .ptag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.5px;border:1.5px solid;border-radius:8px;padding:2px 7px;margin:0 6px 4px 0}
 .ppempty{font-size:18px;color:rgba(255,255,255,.35);padding:8px 6px}
 .ppause{flex-shrink:0;font-size:18px;color:rgba(255,255,255,.45);padding:10px 6px 0}
+/* Pipeline par client : grandes cartes (%, montant) puis fiche détaillée du client */
+.pgrid{display:flex;align-items:stretch;margin-top:16px}
+.pcli{flex:1;min-width:0;padding:26px 28px;margin-left:16px;display:flex;flex-direction:column}
+.pcli:first-child{margin-left:0}
+.pgrid.many{flex-wrap:wrap;align-items:flex-start;align-content:flex-start}
+.pgrid.many .pcli{flex:0 0 auto;width:calc(50% - 8px);height:230px;margin:0 0 16px 16px}
+.pgrid.many .pcli:nth-child(odd){margin-left:0}
+.pcli-n{font-size:34px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcli-p{font-size:96px;font-weight:800;letter-spacing:-3px;line-height:1;color:#cbb8ff;margin-top:auto}
+.pcli-p small{font-size:44px;letter-spacing:0;margin-left:4px}
+.pgrid.many .pcli-p{font-size:72px}
+.pcli-v{font-size:30px;font-weight:600;color:rgba(255,255,255,.75);margin-top:10px}
+.pcli-b{height:10px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:18px;flex-shrink:0}
+.pcli-b i{display:block;height:10px;border-radius:5px;background:#A78BFA}
+.pst-h{display:flex;align-items:baseline;font-size:20px;font-weight:700;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.5px;padding:18px 6px 10px}
+.pst-h:first-child{padding-top:4px}
+.pst-h span{flex:1}
+.pst-h b{color:#fff;font-size:22px}
+.pst-h.pz{opacity:.55}
+.pline{display:flex;align-items:center;min-height:76px;padding:12px 22px;margin-bottom:10px;border-radius:22px}
+.pl-t{font-size:23px;font-weight:600;line-height:1.2}
+.pl-p{font-size:19px;color:rgba(255,255,255,.5);margin-left:16px;white-space:nowrap}
+.pl-v{font-size:24px;font-weight:700;margin-left:20px;white-space:nowrap;min-width:96px;text-align:right}
 .pi-r{display:flex;align-items:baseline;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:22px}
 .pi-r span{color:rgba(255,255,255,.55);width:170px;flex-shrink:0}
 .ltab-add{color:rgba(255,255,255,.6);text-align:center}
@@ -882,7 +916,7 @@ function go(name){
   if (name === 'home') renderHome();
   if (name === 'devis') renderDevis();
   if (name === 'factures'){ renderFactures(); loadFactures(true); }
-  if (name === 'pipeline'){ renderPipeline(); loadPipe(true); loadFactures(); }
+  if (name === 'pipeline'){ if (current !== 'pipeline') pipeCli = null; renderPipeline(); loadPipe(true); loadFactures(); }
   if (name === 'materiel'){ matEdit = false; renderMateriel(); }
   if (name === 'listes') renderListes();
   if (name === 'planning'){ renderPlanning(); loadTasks(function(){ if (current === 'planning') renderPlanning(); }); }
@@ -1054,7 +1088,7 @@ function facRows(){
     if (pr){ due = pr; dl = Math.max(1, Math.round((dayStart(pr) - start) / 86400000)); }
     var days = Math.max(0, Math.round((today - dayStart(d)) / 86400000));
     var left = Math.round((due.getTime() - today) / 86400000);
-    out.push({id:f.id, projet:f.projet, detail:f.detail || '', reste:num(f.reste), entree:d.getTime(), ent:ent, due:due.getTime(), days:days, left:left, last:last, nrel:rels.length, dl:dl,
+    out.push({id:f.id, projet:f.projet, detail:f.detail || '', lignes:f.lignes instanceof Array ? f.lignes : [], reste:num(f.reste), entree:d.getTime(), ent:ent, due:due.getTime(), days:days, left:left, last:last, nrel:rels.length, dl:dl,
       paye:false, taskId:'relance-' + String(f.id).slice(-6) + '-' + ymd(due.getTime())});
   }
   /* la plus en retard (envoyée depuis le plus longtemps) en haut, payées en bas */
@@ -1156,10 +1190,17 @@ function renderFactures(){
     if (pd) pd.setDate(pd.getDate() + num(pz.w) * 7); else { pd = new Date(rows[pk].entree); pd.setDate(pd.getDate() + 30); }
     if (pd.getTime() < finM) prevT += rows[pk].reste;
   }
-  /* case Encaissé : « 800 € » + en gris « / 1 200 € » = prévu fin de mois (seulement s'il y a plus que l'encaissé) */
-  var encBox = '<div class="glass tot"><div class="tot-l">Encaissé ' + MOIS_C[new Date().getMonth()] + (prevT > encT ? ' · prévu' : '') + '</div><div class="tot-v num">' + eur(encT) +
-    (prevT > encT ? '<span class="tot-p"> / ' + eur(prevT) + '</span>' : '') + '</div></div>';
-  var h = hdr('Suivi des factures', upd, rel) + '<div class="tots ftots row">' + encBox + tot('URSSAF 23,2 %', encU) + tot('Net', encT - encU) + tot('À toucher', t.tot) + '</div>' +
+  /* CE MOIS-CI (02/12/2026, Noam : « pas clair ») : une carte qui se lit comme un calcul, remise à zéro chaque mois :
+     encaissé du mois − URSSAF à payer dessus = ce qui me reste. Change dès qu'un paiement est lu sur facture.net (F).
+     À droite, à part : « Pas encore payé » (tout ce qu'on me doit) + « dont X € attendus en <mois> ». */
+  var mC = MOIS[new Date().getMonth()], attendu = prevT - encT;
+  var moisBox = '<div class="glass tot fmois"><div class="fm-h">' + cap(mC) + ' · ce que j’ai touché</div><div class="fm-r">' +
+    '<div class="fm-c"><div class="tot-l">Encaissé</div><div class="tot-v num">' + eur(encT) + '</div></div><div class="fm-s">−</div>' +
+    '<div class="fm-c"><div class="tot-l">URSSAF à payer</div><div class="tot-v num fm-u">' + eur(encU) + '</div></div><div class="fm-s">=</div>' +
+    '<div class="fm-c"><div class="tot-l">Pour moi</div><div class="tot-v num fm-n">' + eur(encT - encU) + '</div></div></div></div>';
+  var dueBox = '<div class="glass tot fdue"><div class="tot-l">Pas encore payé</div><div class="tot-v num">' + eur(t.tot) + '</div>' +
+    (attendu > 0 ? '<div class="fm-a num">dont ' + eur(attendu) + ' attendus en ' + MOIS_C[new Date().getMonth()] + '</div>' : '') + '</div>';
+  var h = hdr('Suivi des factures', upd, rel) + '<div class="tots ftots row">' + moisBox + dueBox + '</div>' +
     '<div class="content">';
   if (!nb) h += '<div class="empty">' + (data.facCache ? 'Tout est payé ✓' : 'Chargement…') + '</div>';
   var encM = facEncaisseMois(), paidH = false;
@@ -1284,18 +1325,17 @@ function pipeItems(){
 var PAYEURS = {zenji:'Zac', zac:'Zac', zack:'Zac', 'paris select':'Zac', 'marie claire':'Zac', michalak:'Zac', 'ladurée':'Zac', laduree:'Zac'};
 function payeurOf(fa, client){ var a = String(fa || '').trim(), c = String(client || '').trim(); return PAYEURS[a.toLowerCase()] || PAYEURS[c.toLowerCase()] || a || c || 'Autre'; }
 /* « Pas encore touché » par client : [{nom, v, pct}], du plus gros au plus petit ; au-delà de 3, le reste va dans « Autres » */
-function pipeParClient(){
+function pipeParClient(all){
   var it = pipeItems(), m = {}, L = [], tot = 0, i, k, r = facRows();
   function add(n, v){ if (!v) return; m[n] = (m[n] || 0) + v; tot += v; }
   for (i = 0; i < it.length; i++) if (!it[i].paye_tout) add(payeurOf(it[i].paye, it[i].client), it[i].montant);
   for (i = 0; i < r.length; i++) if (!r[i].paye) add(payeurOf('', r[i].projet), r[i].reste);
   for (k in m) if (m.hasOwnProperty(k)) L.push({nom:k, v:m[k]});
   L.sort(function(a, b){ return b.v - a.v; });
-  if (L.length > 4){ var o = 0; for (i = 3; i < L.length; i++) o += L[i].v; L = L.slice(0, 3); L.push({nom:'Autres', v:o}); }
+  if (!all && L.length > 4){ var o = 0; for (i = 3; i < L.length; i++) o += L[i].v; L = L.slice(0, 3); L.push({nom:'Autres', v:o}); }
   for (i = 0; i < L.length; i++) L[i].pct = tot ? Math.round(L[i].v * 100 / tot) : 0;
   return L;
 }
-function totClient(c){ return '<div class="glass tot tcli"><div class="tot-l">' + esc(c.nom) + '</div><div class="tot-v num">' + eur(c.v) + '</div><div class="tcli-b"><i style="width:' + c.pct + '%"></i></div><div class="tcli-p num">' + c.pct + ' %</div></div>'; }
 /* tout l'argent pas encore touché : projets Trello (pause comprise, hors « Paiement reçu ») + factures envoyées non payées */
 function pipeTotal(){ var s = pipeSums(); return s.fact + s.cours + s.pause + facTotals(facRows()).tot; }
 function pipeSums(){ var it = pipeItems(), s = {fact:0, cours:0, pause:0, npause:0}, i; for (i = 0; i < it.length; i++){ if (it[i].paye_tout){ if (it[i].col === 'pause') s.npause++; continue; } if (it[i].col === 'fact') s.fact += it[i].montant; else if (it[i].col === 'pause'){ s.pause += it[i].montant; s.npause++; } else s.cours += it[i].montant; } return s; }
@@ -1325,40 +1365,59 @@ function pipeTags(t){
   return h ? '<div class="ptags">' + h + '</div>' : '';
 }
 function pipeDone(v){ var n = 0, i; for (i = 0; i < v.length; i++) if (/livr/i.test(v[i].etat || '')) n++; return n; }
+/* PIPELINE PAR CLIENT (02/12/2026, demandé par Noam) : en grand, une carte par client qui paie = la part (%) de ce qu'on
+   me doit encore + le montant ; toucher un client = la liste détaillée de ses projets (pipeCli). */
+var pipeCli = null;
+var PIPE_ST = [['facture', '🧾', 'Facturé, pas encore payé'], ['fact', '📝', 'À facturer'], ['attente', '⏳', 'Attente retour'], ['prod', '🎬', 'En production'], ['tourner', '🎥', 'À tourner'], ['pause', '⏸️', 'En pause']];
 function renderPipeline(){
-  var it = pipeItems(), s = pipeSums(), i, c, h, n, sum, rows, x, d;
+  var i, h;
   var lt = lectOf('trello'), ltBusy = lt.st === 'wait' || lt.st === 'run';
   var upd = ltBusy ? 'Lecture de Trello…' : '';
   var relT = '<button class="rbtn fbtnF" data-act="flire" data-arg="trello" aria-label="Relire Trello"' + (ltBusy ? ' style="opacity:.35"' : '') + '>T</button>';
-  var pc = pipeParClient(), pch = ''; for (i = 0; i < pc.length; i++) pch += totClient(pc[i]);
-  h = hdr('Pipeline', upd, relT) + '<div class="tots ptots row">' + tot('Pas encore touché', pipeTotal()) + pch + '</div><div class="content pcols" style="margin-top:16px">';
-  /* UNE COLONNE PAR CLIENT QUI PAIE (même ordre que les cases du haut) ; dans la colonne : 🧾 factures envoyées, 📝 à facturer, ⏳, 🎬, 🎥, ⏸️ */
-  var cols = [], ci = {}, fr = facRows(), all = [], ORD = {facture:0, fact:1, attente:2, prod:3, tourner:4, pause:5}, EMO = {facture:'🧾', fact:'📝', attente:'⏳', prod:'🎬', tourner:'🎥', pause:'⏸️'};
-  for (i = 0; i < pc.length; i++){ ci[pc[i].nom] = cols.length; cols.push({nom:pc[i].nom, rows:'', af:0}); }
-  function colOf(p){ if (ci.hasOwnProperty(p)) return cols[ci[p]]; if (cols.length < 4){ ci[p] = cols.length; cols.push({nom:p, rows:'', af:0}); return cols[ci[p]]; } return ci.hasOwnProperty('Autres') ? cols[ci.Autres] : cols[cols.length - 1]; }
-  for (i = 0; i < it.length; i++) all.push({p:payeurOf(it[i].paye, it[i].client), x:it[i], k:it[i].col});
-  for (i = 0; i < fr.length; i++) if (!fr[i].paye) all.push({p:payeurOf('', fr[i].projet), f:fr[i], k:'facture'});
-  all.sort(function(a, b){ return (ORD[a.k] - ORD[b.k]) || ((a.x ? a.x.client : '') < (b.x ? b.x.client : '') ? -1 : (a.x ? a.x.client : '') > (b.x ? b.x.client : '') ? 1 : 0); });
-  for (i = 0; i < all.length; i++){
-    var co = colOf(all[i].p), e = EMO[all[i].k];
-    if (all[i].f){
-      x = all[i].f;
-      co.rows += '<div class="ppc pfac"><div class="ppc-c">' + e + ' ' + esc(x.projet) + '</div><div class="pc-n">' + esc(x.detail || 'Facture envoyée') + '</div><div class="pc-b"><div class="pc-v num">' + eur(x.reste) + '</div><div class="pc-p num">envoyée</div></div></div>';
-      continue;
-    }
-    x = all[i].x;
-    if (x.col === 'fact' && !x.paye_tout) co.af += x.montant;
-    var prog = x.videos.length ? pipeDone(x.videos) + '/' + x.videos.length : '';
-    d = parseIso(x.tournage);
-    if (!prog && d) prog = (x.col === 'tourner' ? '' : 'tourné ') + dCourt(d.getTime());
-    co.rows += '<div class="ppc' + (x.col === 'fact' ? ' pfact' : '') + (x.col === 'pause' ? ' ppz' : '') + '" data-act="popen" data-arg="' + esc(x.id) + '"><div class="ppc-c">' + e + ' ' + esc(x.client) + '</div>' +
-      '<div class="pc-n">' + esc(x.titre) + '</div>' + pipeTags(x.tags) + '<div class="pc-b"><div class="pc-v num">' + (x.montant ? eur(x.montant) : '—') + '</div><div class="pc-p num">' + esc(prog) + '</div></div></div>';
-  }
-  for (c = 0; c < cols.length; c++)
-    h += '<div class="pcol"><div class="pcol-h" data-act="pcli" data-arg="' + esc(cols[c].nom) + '"><div class="pcol-t">' + esc(cols[c].nom) + '</div>' + (cols[c].af ? '<div class="pcol-af num">📝 ' + eur(cols[c].af) + '</div>' : '') + '</div>' +
-      '<div class="pcol-l">' + (cols[c].rows || '<div class="ppempty">Rien</div>') + '</div></div>';
+  var pc = pipeParClient(true), total = pipeTotal();
+  if (pipeCli){ for (i = 0; i < pc.length; i++) if (pc[i].nom === pipeCli) break; if (i >= pc.length) pipeCli = null; }
+  if (pipeCli){ $('s-pipeline').innerHTML = pipeDetail(pc[i], relT, upd); return; }
+  h = hdr('Pipeline', upd, relT) + '<div class="tots row">' + tot('Pas encore touché', total) + '</div>';
+  var many = pc.length > 3;
+  h += '<div class="content pgrid' + (many ? ' many' : '') + '">';
+  if (!pc.length) h += '<div class="empty">' + (data.pipeCache ? 'Plus rien à toucher ✓' : 'Pas encore de données.<br>Appuie sur T pour lire Trello.') + '</div>';
+  for (i = 0; i < pc.length; i++)
+    h += '<div class="glass pcli tap" data-act="pcli" data-arg="' + esc(pc[i].nom) + '"><div class="pcli-n">' + esc(pc[i].nom) + '</div>' +
+      '<div class="pcli-p num">' + pc[i].pct + '<small>%</small></div><div class="pcli-v num">' + eur(pc[i].v) + '</div>' +
+      '<div class="pcli-b"><i style="width:' + pc[i].pct + '%"></i></div></div>';
   h += '</div>';
   $('s-pipeline').innerHTML = h;
+}
+/* fiche d'un client : tous ses projets, par étape ; une facture envoyée montre ses lignes (ZENJI → Marie Claire, Ladurée…) */
+function pipeDetail(c, relT, upd){
+  var it = pipeItems(), fr = facRows(), g = {}, i, k, x, d, rows, prog;
+  for (i = 0; i < PIPE_ST.length; i++) g[PIPE_ST[i][0]] = {h:'', v:0};
+  for (i = 0; i < fr.length; i++){
+    x = fr[i]; if (x.paye || payeurOf('', x.projet) !== c.nom) continue;
+    g.facture.v += x.reste;
+    if (x.lignes.length) for (k = 0; k < x.lignes.length; k++) g.facture.h += pipeLine('', x.lignes[k].d, num(x.lignes[k].m), '', '', '');
+    else g.facture.h += pipeLine(x.projet, x.detail || x.id, x.reste, '', '', '');
+  }
+  for (i = 0; i < it.length; i++){
+    x = it[i]; if (payeurOf(x.paye, x.client) !== c.nom) continue;
+    prog = x.videos.length ? pipeDone(x.videos) + '/' + x.videos.length : '';
+    d = parseIso(x.tournage);
+    if (!prog && d) prog = (x.col === 'tourner' ? '' : 'tourné ') + dCourt(d.getTime());
+    if (!x.paye_tout) g[x.col].v += x.montant;
+    g[x.col].h += pipeLine(x.client, x.titre, x.montant, prog, pipeTags(x.tags), x.id, x.paye_tout);
+  }
+  var h = '<div class="hdr row"><button class="rbtn" data-act="pback" aria-label="Retour">' + ico(IC.back) + '</button>' +
+    '<div class="grow"><div class="h1">' + esc(c.nom) + '</div><div class="sub">' + (upd || '<b class="num" style="color:#fff">' + eur(c.v) + '</b> · ' + c.pct + ' % de ce qu’on me doit') + '</div></div>' + relT + '</div><div class="content">';
+  for (i = 0; i < PIPE_ST.length; i++){
+    rows = g[PIPE_ST[i][0]]; if (!rows.h) continue;
+    h += '<div class="pst-h' + (PIPE_ST[i][0] === 'pause' ? ' pz' : '') + '"><span>' + PIPE_ST[i][1] + ' ' + PIPE_ST[i][2] + '</span>' + (rows.v ? '<b class="num">' + eur(rows.v) + '</b>' : '') + '</div>' + rows.h;
+  }
+  return h + '</div>';
+}
+function pipeLine(marque, titre, v, prog, tags, id, barre){
+  return '<div class="glass pline' + (id ? ' tap' : '') + '"' + (id ? ' data-act="popen" data-arg="' + esc(id) + '"' : '') + '><div class="grow">' +
+    (marque ? '<div class="ppc-c">' + esc(marque) + '</div>' : '') + '<div class="pl-t">' + esc(titre) + '</div>' + (tags || '') + '</div>' +
+    (prog ? '<div class="pl-p num">' + esc(prog) + '</div>' : '') + '<div class="pl-v num"' + (barre ? ' style="opacity:.4;text-decoration:line-through"' : '') + '>' + (v ? eur(v) : '—') + '</div></div>';
 }
 function pipeOpen(id){
   var it = pipeItems(), x = null, i, h, d;
@@ -1375,24 +1434,6 @@ function pipeOpen(id){
     '<div class="row mbtns" style="margin-top:22px"><button class="white" data-act="mclose">OK</button></div>';
   openModal({kind:'pipe', id:id}, h);
 }
-/* toucher un client (titre de colonne ou case du haut) = toutes ses factures à faire (📝) + ses factures envoyées pas payées (🧾) */
-function pipeClient(nom){
-  var pc = pipeParClient(), top = {}, it = pipeItems(), fr = facRows(), i, p, rows = '', env = '', tAf = 0, tEnv = 0;
-  for (i = 0; i < pc.length; i++) top[pc[i].nom] = 1;
-  function mine(p){ return nom === 'Autres' ? !top.hasOwnProperty(p) : p === nom; }
-  function line(a, b, v){ return '<div class="pi-r"><span>' + esc(a) + '</span><div class="grow">' + esc(b) + '</div><b class="num">' + eur(v) + '</b></div>'; }
-  for (i = 0; i < it.length; i++){
-    p = payeurOf(it[i].paye, it[i].client);
-    if (it[i].col === 'fact' && !it[i].paye_tout && mine(p)){ rows += line(it[i].client, it[i].titre, it[i].montant); tAf += it[i].montant; }
-  }
-  for (i = 0; i < fr.length; i++) if (!fr[i].paye && mine(payeurOf('', fr[i].projet))){ env += line(fr[i].projet, fr[i].detail || fr[i].id, fr[i].reste); tEnv += fr[i].reste; }
-  var h = '<div class="mtitle" style="margin-bottom:16px">' + esc(nom) + '</div>' +
-    '<div class="ppc-c" style="font-size:18px;color:#cbb8ff">📝 À facturer · <span class="num">' + eur(tAf) + '</span></div>' + (rows || '<div class="muted" style="margin:10px 0">Rien à facturer</div>') +
-    (env ? '<div class="ppc-c" style="font-size:18px;margin-top:18px;color:#4ade80">🧾 Envoyées, pas payées · <span class="num">' + eur(tEnv) + '</span></div>' + env : '') +
-    '<div class="row mbtns" style="margin-top:22px"><button class="white" data-act="mclose">OK</button></div>';
-  openModal({kind:'pipecli', id:nom}, h);
-}
-
 /* ---------- Matériel : une carte par appareil, sa checklist d'accessoires (gardé sur l'iPad) ---------- */
 function uid(){ return Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36); }
 function matFind(id){ for (var i = 0; i < data.materiel.length; i++) if (data.materiel[i].id === id) return i; return -1; }
@@ -2901,7 +2942,8 @@ function handle(act, arg){
     case 'fpaye': closeModal(); var fp = facRow(arg); facPaye(arg, !(fp && fp.paye)); return;
     case 'facopen': facOpen(arg); return;
     case 'popen': pipeOpen(arg); return;
-    case 'pcli': pipeClient(arg); return;
+    case 'pcli': pipeCli = arg; renderPipeline(); var pcc = document.querySelector('#s-pipeline .content'); if (pcc) pcc.scrollTop = 0; return;
+    case 'pback': pipeCli = null; renderPipeline(); return;
     case 'fundo': facUndo(arg); return;
     case 'fdelai': facDelai(arg); return;
     case 'fla':
