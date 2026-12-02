@@ -561,32 +561,30 @@ textarea{height:auto;font-size:15px;font-weight:400;padding:12px;width:100%;font
 .cbox2{background:#1c1c1e;border:1px solid rgba(255,255,255,.24);border-radius:28px;max-width:680px;margin:200px auto 0;padding:36px}
 .cbox2 .cmsg{font-size:34px;font-weight:600;margin-bottom:30px;text-align:center}
 
-/* Avancée : un projet par ligne à gauche, ses vidéos et leurs versions à droite (à la main) */
+/* Avancée : épuré au maximum (Noam : « le moins d'infos possible, clair, net ») — listes plates, pas de cadres ni de barres */
 .widget.p2-suivi{height:100%}
-.svssd{font-size:22px;padding:0 20px}
-.svl{display:block;position:relative;width:100%;text-align:left;min-height:84px;height:auto;padding:12px 110px 12px 18px;border-radius:20px;margin-bottom:10px;background:transparent;border-color:rgba(255,255,255,.12)}
-.svl.on{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3)}
-.svl.dim{opacity:.45}
-.svl-c{display:block;font-size:15px;font-weight:600;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.svl-t{display:block;font-size:23px;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.svl-p{position:absolute;right:18px;top:50%;margin-top:-15px;font-size:24px;font-weight:700}
-.svl-add{text-align:center;color:#cbb8ff;padding:0 18px}
-.svh{display:flex;align-items:center;padding:8px 4px 0}
-.svh-c{font-size:17px;font-weight:600;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.5px}
-.svh-t{font-size:32px;font-weight:700;line-height:1.15}
-.svh-p{font-size:56px;font-weight:700;margin-left:18px}
-.svh-p small{font-size:28px}
-.svbar{position:relative;height:12px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;margin:12px 4px 8px}
-.svbar i{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:6px;-webkit-transform-origin:0 0;transform-origin:0 0;transition:transform .6s cubic-bezier(.32,.72,0,1)}
-.svv{display:flex;align-items:center;min-height:88px;padding:0 10px 0 22px;margin-bottom:10px;border-radius:22px}
-.svv.ok{background:rgba(74,222,128,.1);border-color:rgba(74,222,128,.4)}
-.svv-n{flex:1;min-width:0;font-size:25px;font-weight:600;line-height:88px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.svv.ok .svv-n{color:rgba(255,255,255,.6)}
-.vc{flex-shrink:0;min-width:96px;height:70px;padding:0 12px;margin-left:12px;border-radius:18px;font-size:26px;font-weight:700;color:#fff;background:#A78BFA;border-color:#A78BFA}
-.vc.ok{color:#111;background:#4ade80;border-color:#4ade80}
-.svok{flex-shrink:0;width:70px;height:70px;padding:0;margin-left:10px;border-radius:35px;font-size:30px;color:rgba(255,255,255,.35);background:transparent;border-color:rgba(255,255,255,.25)}
-.svok.on{color:#111;background:#4ade80;border-color:#4ade80}
-.svadd{width:100%;margin:4px 0 20px;color:#cbb8ff;background:transparent;border-style:dashed}
+.content.mat{-webkit-overflow-scrolling:auto}
+.svcol{overflow-y:scroll;-webkit-overflow-scrolling:touch}
+.mat-l.svcol{width:360px;padding:0 6px 20px 0;border-right:1px solid rgba(255,255,255,.1);margin-right:24px;border-radius:0}
+.svssd{height:64px;min-width:0;padding:0 26px;border-radius:32px;font-size:22px;font-weight:700;letter-spacing:1px;margin-left:14px}
+.svl{display:flex;align-items:center;width:100%;text-align:left;height:80px;min-height:0;padding:0 16px;border-radius:16px;margin-bottom:4px;background:transparent;border:none;font-weight:600}
+.svl.on{background:rgba(255,255,255,.1)}
+.svl.dim{opacity:.4}
+.svl-t{flex:1;min-width:0;font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svl-t i{font-style:normal;color:rgba(255,255,255,.45)}
+.svl-p{margin-left:12px;font-size:20px;color:rgba(255,255,255,.45)}
+.svl-p.ok,.svh-p.ok{color:#4ade80}
+.svlnk{display:block;background:transparent;border:none;color:rgba(255,255,255,.4);font-size:21px;font-weight:600;padding:0 16px;height:70px;text-align:left}
+.svh{display:flex;align-items:baseline;padding:6px 0 14px}
+.svh-t{font-size:34px;font-weight:700;line-height:1.15}
+.svh-p{font-size:34px;font-weight:700;margin-left:16px;color:rgba(255,255,255,.6)}
+.svv{display:flex;align-items:center;height:84px;border-top:1px solid rgba(255,255,255,.08)}
+.svv-n{flex:1;min-width:0;font-size:25px;font-weight:600;line-height:84px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vc{flex-shrink:0;min-width:84px;height:64px;padding:0 10px;margin-left:12px;border-radius:16px;font-size:24px;font-weight:700;color:#A78BFA;background:transparent;border:none}
+.svok{flex-shrink:0;width:64px;height:64px;min-width:0;min-height:0;padding:0;margin-left:6px;border-radius:32px;font-size:28px;color:rgba(255,255,255,.25);background:transparent;border:2px solid rgba(255,255,255,.18)}
+.svv.ok .svv-n{color:rgba(255,255,255,.4)}
+.svv.ok .vc{color:#4ade80}
+.svv.ok .svok{color:#111;background:#4ade80;border-color:#4ade80}
 
 </style>
 </head>
@@ -1535,8 +1533,10 @@ function svProjects(){
     var n = pr.vids.length, ok = 0;
     for (j = 0; j < n; j++) if (pr.vids[j].ok) ok++;
     pr.nok = ok; pr.pct = n ? Math.round(ok * 100 / n) : 0; pr.fini = n > 0 ? ok === n : !!pr.livre;
-    /* rien sur le SSD, pas de carte active, pas de vidéo : on ne l'affiche pas */
-    if (!n && /^ssd:/.test(pr.key)){ out.splice(i, 1); i--; }
+    /* rien sur le SSD, pas de carte active, pas de vidéo : on ne l'affiche pas ; projet fini : retiré (Noam), sauf s'il vient
+       d'être validé sur l'iPad (24 h, pour pouvoir annuler) */
+    var stv = V[pr.key];
+    if ((!n && /^ssd:/.test(pr.key)) || (pr.fini && !(stv && num(stv.at) > Date.now() - 86400000))){ out.splice(i, 1); i--; }
   }
   out.sort(function(x, y){ return (x.fini - y.fini) || (x.pause ? 1 : 0) - (y.pause ? 1 : 0) || x.client.localeCompare(y.client, 'fr') || x.titre.localeCompare(y.titre, 'fr'); });
   return out;
@@ -1566,6 +1566,7 @@ function svEntry(key, id){
   if (!p) return null;
   st = V[key] || (V[key] = {client:p.client, titre:p.titre, vids:[]});
   if (!st.vids) st.vids = [];
+  st.at = Date.now();
   for (i = 0; i < st.vids.length; i++) if ((st.vids[i].src || st.vids[i].id) === id) return {p:p, st:st, e:st.vids[i]};
   for (i = 0; i < p.vids.length; i++) if (p.vids[i].id === id){ var e = {id:id, src:id, v:p.vids[i].v}; st.vids.push(e); return {p:p, st:st, e:e}; }
   return null;
@@ -1600,33 +1601,38 @@ function loadVersions(){
 }
 function svCol(p){ return 'hsl(' + Math.round(Math.max(0, Math.min(100, p)) * 1.35) + ',80%,58%)'; }
 function renderSuivi(){
-  var L = svProjects(), sel = null, i, h;
+  var L = svProjects(), sel = null, i, h, box = $('s-suivi');
+  /* garde la position de défilement des 2 colonnes (sinon chaque rechargement remonte tout en haut) */
+  var ol = box.querySelector('.mat-l'), or_ = box.querySelector('.mat-r'), tl = ol ? ol.scrollTop : 0, tr = or_ ? or_.scrollTop : 0, same = box.__sel;
   for (i = 0; i < L.length; i++) if (L[i].key === data.suiviCli) sel = L[i];
   if (!sel){ for (i = 0; i < L.length; i++) if (!L[i].fini){ sel = L[i]; break; } }
   if (!sel && L.length) sel = L[0];
   var ls = lectOf('ssd'), lsb = ls.st === 'wait' || ls.st === 'run';
-  h = hdr('Avancée', lsb ? 'Lecture du SSD…' : '', '<button class="rbtn fbtnF svssd" data-act="flire" data-arg="ssd" aria-label="Lire le SSD"' + (lsb ? ' style="opacity:.35"' : '') + '>SSD</button>') + '<div class="content mat"><div class="glass mat-l">';
-  if (!L.length) h += '<div class="mhint">Pas encore de projets.<br>Lis Trello ou touche « + Projet ».</div>';
+  h = hdr('Avancée', '', '<button class="svssd" data-act="flire" data-arg="ssd"' + (lsb ? ' style="opacity:.35"' : '') + '>SSD</button>') + '<div class="content mat"><div class="mat-l svcol">';
+  if (!L.length) h += '<div class="mhint">Rien en cours.</div>';
   for (i = 0; i < L.length; i++)
-    h += '<button class="svl' + (L[i] === sel ? ' on' : '') + (L[i].fini || L[i].pause ? ' dim' : '') + '" data-act="svsel" data-arg="' + esc(L[i].key) + '"><span class="svl-p num" style="color:' + svCol(L[i].pct) + '">' + (L[i].fini ? '✓' : L[i].vids.length ? L[i].pct + ' %' : '') + '</span>' +
-      (L[i].client ? '<span class="svl-c">' + esc(L[i].client) + '</span>' : '') + '<span class="svl-t">' + esc(L[i].titre) + '</span></button>';
-  h += '<button class="svl svl-add" data-act="svpnew">+ Projet</button></div><div class="mat-r">';
+    h += '<button class="svl' + (L[i] === sel ? ' on' : '') + (L[i].pause ? ' dim' : '') + '" data-act="svsel" data-arg="' + esc(L[i].key) + '">' +
+      '<span class="svl-t">' + (L[i].client ? '<i>' + esc(L[i].client) + '</i> ' : '') + esc(L[i].titre) + '</span>' +
+      (L[i].vids.length ? '<span class="svl-p num' + (L[i].fini ? ' ok' : '') + '">' + (L[i].fini ? '✓' : L[i].pct + '%') + '</span>' : '') + '</button>';
+  h += '<button class="svlnk" data-act="svpnew">+ Projet</button></div><div class="mat-r svcol">';
   if (sel) h += svProj(sel);
-  $('s-suivi').innerHTML = h + '</div></div>';
+  box.innerHTML = h + '</div></div>';
+  box.__sel = sel ? sel.key : '';
+  var nl = box.querySelector('.mat-l'), nr = box.querySelector('.mat-r');
+  if (nl) nl.scrollTop = tl;
+  if (nr && same === box.__sel) nr.scrollTop = tr;
 }
 function svProj(p){
   var k = esc(p.key), h, i, v, a, n;
-  h = '<div class="svh"><div class="grow">' + (p.client ? '<div class="svh-c">' + esc(p.client) + '</div>' : '') + '<div class="svh-t">' + esc(p.titre) + '</div></div>' +
-    '<div class="svh-p num" style="color:' + svCol(p.pct) + '">' + p.pct + '<small>%</small></div></div>' +
-    '<div class="svbar"><i style="background:' + svCol(p.pct) + ';-webkit-transform:scaleX(' + (p.pct / 100) + ');transform:scaleX(' + (p.pct / 100) + ')"></i></div>';
-  /* UNE LIGNE PAR VIDÉO : nom (toucher = renommer) · version (toucher = version suivante) · ✓ (validée) */
+  /* le moins d'infos possible : nom du projet + %, puis une ligne par vidéo (nom · version · ✓) */
+  h = '<div class="svh"><div class="svh-t grow">' + esc(p.titre) + '</div><div class="svh-p num' + (p.fini ? ' ok' : '') + '">' + p.pct + '%</div></div>';
   for (i = 0; i < p.vids.length; i++){
     v = p.vids[i]; a = k + '|' + esc(v.id); n = Math.max(1, v.v || 0);
-    h += '<div class="glass svv' + (v.ok ? ' ok' : '') + '"><div class="svv-n tap" data-act="svvid" data-arg="' + a + '">' + esc(v.nom) + '</div>' +
-      '<button class="vc' + (v.ok ? ' ok' : '') + '" data-act="svplus" data-arg="' + a + '">V' + n + '</button>' +
-      '<button class="svok' + (v.ok ? ' on' : '') + '" data-act="svok" data-arg="' + a + '" aria-label="Validée">✓</button></div>';
+    h += '<div class="svv' + (v.ok ? ' ok' : '') + '"><div class="svv-n tap" data-act="svvid" data-arg="' + a + '">' + esc(v.nom) + '</div>' +
+      '<button class="vc" data-act="svplus" data-arg="' + a + '">V' + n + '</button>' +
+      '<button class="svok" data-act="svok" data-arg="' + a + '" aria-label="Validée">✓</button></div>';
   }
-  h += '<button class="svadd" data-act="svvid" data-arg="' + k + '|">+ Vidéo</button>';
+  h += '<button class="svlnk" data-act="svvid" data-arg="' + k + '|">+ Vidéo</button>';
   return h;
 }
 /* fenêtre façon iOS : nom de la vidéo (nouvelle ou à renommer / supprimer) */
