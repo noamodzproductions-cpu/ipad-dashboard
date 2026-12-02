@@ -593,6 +593,10 @@ textarea{height:auto;font-size:15px;font-weight:400;padding:12px;width:100%;font
 .svb.val{background:#fff;border-color:#fff;color:#111}
 .svb.ret{background:transparent;border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.7)}
 .svb.ok{background:#4ade80;border-color:#4ade80;color:#111}
+.svseg{display:flex;margin-top:22px;padding:4px;border-radius:18px;background:rgba(255,255,255,.08)}
+.svseg button{flex:1;min-width:0;height:70px;margin:0;border:0;border-radius:14px;background:transparent;color:rgba(255,255,255,.6);font-size:22px;font-weight:600}
+.svseg button.on{background:#3a3a3c;color:#fff}.svseg button.s.on{background:#fbbf24;color:#111}.svseg button.v.on{background:#4ade80;color:#111}
+.svlnk.svall{color:#4ade80}
 
 </style>
 </head>
@@ -1670,6 +1674,7 @@ function svProj(p){
     h += '<div class="svv' + (v.ok ? ' ok' : '') + '"><div class="svv-x tap" data-act="svvid" data-arg="' + a + '"><div class="svv-n">' + esc(v.nom) + '</div><div class="svv-s">' + st + '</div></div>' + btn + '</div>';
   }
   h += '<button class="svlnk" data-act="svvid" data-arg="' + k + '|">+ Vidéo</button>';
+  if (p.vids.length && !p.fini) h += '<button class="svlnk svall" data-act="svall" data-arg="' + k + '">✓ Tout est validé</button>';
   return h;
 }
 /* fenêtre façon iOS : nom de la vidéo (nouvelle ou à renommer / supprimer) */
@@ -1680,9 +1685,16 @@ function svVidSheet(key, id){
     '<div class="row esh"><button class="lnk" data-act="mclose">Annuler</button><div class="grow esh-t">' + (x ? 'Modifier' : 'Nouvelle vidéo') + '</div><button class="lnk b" data-act="svvok">OK</button></div>' +
     '<input type="text" id="sv-n" value="' + esc(x ? x.nom : '') + '" placeholder="Nom de la vidéo (ex. Interview Oraya)" autocomplete="off" style="width:100%">' +
     (x ? '<div class="row" style="margin-top:22px;align-items:center"><span class="muted" style="font-size:22px;flex:1">Version</span><button data-act="svvm" data-arg="-1">–</button><b class="num" id="sv-v" style="font-size:30px;min-width:90px;text-align:center">V' + Math.max(1, x.v || 0) + '</b><button data-act="svvm" data-arg="1">+</button></div>' +
+      '<div class="svseg" id="sv-st">' + svSeg(x.ok ? 'v' : x.sent ? 's' : 'a') + '</div>' +
       '<button class="vio" data-act="svvdel" style="width:100%;margin-top:26px">Supprimer la vidéo</button>' : ''));
-  modal.v = x ? Math.max(1, x.v || 0) : 1;
+  modal.v = x ? Math.max(1, x.v || 0) : 1; modal.st = x ? (x.ok ? 'v' : x.sent ? 's' : 'a') : 'a';
   if (!x) try { $('sv-n').focus(); } catch(e){}
+}
+/* état choisi dans la fenêtre Modifier : à envoyer / envoyée / validée (pour la version affichée au-dessus) */
+function svSeg(st){
+  var L = [['a', 'À envoyer'], ['s', 'Envoyée'], ['v', 'Validée']], h = '', i;
+  for (i = 0; i < 3; i++) h += '<button class="' + L[i][0] + (st === L[i][0] ? ' on' : '') + '" data-act="svvst" data-arg="' + L[i][0] + '">' + L[i][1] + '</button>';
+  return h;
 }
 function svProjSheet(){
   openModal({kind:'svproj'},
@@ -1708,11 +1720,21 @@ function svHandle(act, arg){
       return true;
     case 'svvid': svVidSheet(key, id); return true;
     case 'svvm': if (modal && modal.kind === 'svvid'){ modal.v = Math.max(1, Math.min(30, modal.v + (+arg))); $('sv-v').textContent = 'V' + modal.v; } return true;
+    case 'svvst': if (modal && modal.kind === 'svvid'){ modal.st = arg; $('sv-st').innerHTML = svSeg(arg); } return true;
+    /* « Tout est validé » : toutes les vidéos du projet validées dans leur version actuelle (Annuler 5 s) */
+    case 'svall':
+      var pa = svFind(key), Va = verStore(), olda, q2; if (!pa) return true;
+      olda = Va[key] ? JSON.stringify(Va[key]) : '';
+      for (q2 = 0; q2 < pa.vids.length; q2++){ r = svEntry(key, pa.vids[q2].id); if (!r) continue; c = svCur(r.p, pa.vids[q2].id) || pa.vids[q2]; r.e.v = c.v; r.e.sentv = c.v; r.e.ok = true; r.e.okv = c.v; }
+      svSave();
+      showToast('Tout est validé', function(){ var V2 = verStore(); if (olda) V2[key] = JSON.parse(olda); else delete V2[key]; svSave(); });
+      return true;
     case 'svvok':
       if (!modal || modal.kind !== 'svvid') return true;
       t = trimV('sv-n'); if (!t){ $('sv-n').style.borderColor = '#A78BFA'; return true; }
       var m = modal; closeModal();
-      if (m.id){ r = svEntry(m.key, m.id); if (!r) return true; c = svCur(r.p, m.id); r.e.nom = t; if (c && m.v !== c.v){ r.e.v = m.v; r.e.ok = false; r.e.sentv = 0; } }
+      if (m.id){ r = svEntry(m.key, m.id); if (!r) return true; c = svCur(r.p, m.id); r.e.nom = t; r.e.v = m.v;
+        if (m.st === 'v'){ r.e.ok = true; r.e.okv = m.v; r.e.sentv = m.v; } else if (m.st === 's'){ r.e.ok = false; r.e.okv = 0; r.e.sentv = m.v; } else { r.e.ok = false; r.e.okv = 0; r.e.sentv = 0; } }
       else { var pp = svFind(m.key), V = verStore(); if (!pp) return true; if (!V[m.key]) V[m.key] = {client:pp.client, titre:pp.titre, vids:[]}; V[m.key].vids.push({id:uid(), nom:t, v:1}); }
       svSave(); return true;
     case 'svvdel':
@@ -3271,7 +3293,7 @@ function handle(act, arg){
     case 'popen': pipeOpen(arg); return;
     case 'pcli': pipeCli = arg; renderPipeline(); var pcc = document.querySelector('#s-pipeline .content'); if (pcc) pcc.scrollTop = 0; return;
     case 'pback': pipeCli = null; renderPipeline(); return;
-    case 'svsel': case 'svsend': case 'svret': case 'svun': case 'svok': case 'svvid': case 'svvok': case 'svvm': case 'svvdel': case 'svpnew': case 'svpok': svHandle(act, arg); return;
+    case 'svsel': case 'svsend': case 'svret': case 'svun': case 'svok': case 'svvid': case 'svvok': case 'svvm': case 'svvst': case 'svall': case 'svvdel': case 'svpnew': case 'svpok': svHandle(act, arg); return;
     case 'fundo': facUndo(arg); return;
     case 'fdelai': facDelai(arg); return;
     case 'fla':
