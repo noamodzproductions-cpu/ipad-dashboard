@@ -1750,7 +1750,7 @@ function svProj(p){
     if (v.ok){ st = '<span class="g">V' + v.v + ' validée</span>'; btn = '<button class="svb ok" data-act="svun" data-arg="' + a + '" aria-label="Validée">' + SV_IC.ok + '</button>'; }
     else if (v.sent){ st = '<span class="o">V' + v.v + ' envoyée · en attente</span>';
       btn = '<button class="svb ret" data-act="svret" data-arg="' + a + '" aria-label="Retours : V' + (v.v + 1) + '">V' + (v.v + 1) + '</button><button class="svb val" data-act="svok" data-arg="' + a + '" aria-label="Valider">' + SV_IC.ok + '</button>'; }
-    else { st = 'V' + v.v + ' à envoyer'; btn = '<button class="svb snd" data-act="svsend" data-arg="' + a + '" aria-label="Envoyée">' + SV_IC.send + '</button>'; }
+    else { st = 'V' + v.v + ' à faire'; btn = '<button class="svb snd" data-act="svsend" data-arg="' + a + '" aria-label="Envoyée">' + SV_IC.send + '</button>'; }
     h += '<div class="svv' + (v.ok ? ' ok' : '') + '"><div class="svv-x tap" data-act="svvid" data-arg="' + a + '"><div class="svv-n">' + esc(v.nom) + '</div><div class="svv-s">' + st + '</div></div>' + btn + '</div>';
   }
   h += '<button class="svlnk" data-act="svvid" data-arg="' + k + '|">+ Vidéo</button>';
@@ -1772,7 +1772,7 @@ function svVidSheet(key, id){
 }
 /* état choisi dans la fenêtre Modifier : à envoyer / envoyée / validée (pour la version affichée au-dessus) */
 function svSeg(st){
-  var L = [['a', 'À envoyer'], ['s', 'Envoyée'], ['v', 'Validée']], h = '', i;
+  var L = [['a', 'À faire'], ['s', 'Envoyée'], ['v', 'Validée']], h = '', i;
   for (i = 0; i < 3; i++) h += '<button class="' + L[i][0] + (st === L[i][0] ? ' on' : '') + '" data-act="svvst" data-arg="' + L[i][0] + '">' + L[i][1] + '</button>';
   return h;
 }
@@ -1793,7 +1793,7 @@ function svHandle(act, arg){
       var old = JSON.stringify(r.e), lab;
       if (act === 'svsend'){ r.e.v = c.v; r.e.sentv = c.v; lab = 'V' + c.v + ' envoyée'; }
       else if (act === 'svok'){ r.e.v = c.v; r.e.sentv = c.v; r.e.ok = true; r.e.okv = c.v; lab = 'V' + c.v + ' validée'; }
-      else if (act === 'svret'){ r.e.v = c.v + 1; r.e.ok = false; lab = 'Retours : V' + (c.v + 1) + ' à envoyer'; }
+      else if (act === 'svret'){ r.e.v = c.v + 1; r.e.ok = false; lab = 'Retours : V' + (c.v + 1) + ' à faire'; }
       else { r.e.ok = false; r.e.okv = 0; lab = 'V' + c.v + ' plus validée'; }
       svSave();
       showToast(lab, function(){ var r2 = svEntry(key, id); if (!r2) return; var o = JSON.parse(old), q; for (q in r2.e) if (r2.e.hasOwnProperty(q)) delete r2.e[q]; for (q in o) if (o.hasOwnProperty(q)) r2.e[q] = o[q]; svSave(); });
