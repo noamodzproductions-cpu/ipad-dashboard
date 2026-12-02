@@ -58,42 +58,32 @@ LECTURES = {
                      "mcp__claude-in-chrome__navigate,mcp__claude-in-chrome__get_page_text,mcp__claude-in-chrome__read_page,"
                      "mcp__claude-in-chrome__find,mcp__claude-in-chrome__computer,mcp__claude-in-chrome__javascript_tool", True),
     # bouton ⟳ de l'écran Factures : facture.net est la seule source des factures (lecture seule)
+    "lire-ssd": ("lire-ssd.md", "Read,Write,Bash(git -C /Users/noamoudiz/ipad-dashboard:*),Bash(date:*),Bash(TZ=*)", False),
     "lire-facturenet": ("lire-facturenet.md", "Read,Write,Bash(git -C /Users/noamoudiz/ipad-dashboard:*),Bash(date:*),Bash(TZ=*),"
                         "mcp__claude-in-chrome__tabs_context_mcp,mcp__claude-in-chrome__tabs_close_mcp,"
                         "mcp__claude-in-chrome__navigate,mcp__claude-in-chrome__get_page_text,mcp__claude-in-chrome__find,"
                         "mcp__claude-in-chrome__read_page,mcp__claude-in-chrome__computer", True),
 }
-# bouton « SSD » de l'écran Avancée (et toutes les 30 min) : script Python, pas de Claude
+# bouton « SSD » de l'écran Avancée : inventaire Python (mac/lire-ssd.py) puis Claude réfléchit (mac/lire-ssd.md),
+# seulement si les exports ont changé ; toutes les 30 min, même chose sans appui.
 SSD_SCRIPT = DOSSIER + "/mac/lire-ssd.py"
-ssd_verrou = threading.Lock()
 
 
-def lecture_ssd(auto=False):
-    """Lit les versions des vidéos sur le SSD (mac/lire-ssd.py) ; auto = passage toutes les 30 min, sans prévenir l'iPad."""
-    if not ssd_verrou.acquire(blocking=False):
-        return
-    try:
-        if not auto:
-            etat("lire-ssd", "en cours")
-        r = subprocess.run(["/usr/bin/python3", SSD_SCRIPT], capture_output=True, text=True, timeout=300)
-        lignes = [l for l in (r.stdout or "").strip().splitlines() if l.strip()]
-        fin = lignes[-1] if lignes else "ERREUR : pas de réponse du script"
-        st = "erreur" if fin.startswith("ERREUR") or r.returncode != 0 else "ok"
-        msg = re.sub(r"^(OK|ERREUR)\s*:?\s*", "", fin)
-        if not auto:
-            etat("lire-ssd", st, msg)
-        print("SSD%s -> %s : %s" % (" (auto)" if auto else "", st, msg), flush=True)
-    except Exception as e:
-        if not auto:
-            etat("lire-ssd", "erreur", "Problème sur le Mac : %s" % e)
-    finally:
-        ssd_verrou.release()
+def ssd_inventaire(*args):
+    r = subprocess.run(["/usr/bin/python3", SSD_SCRIPT] + list(args), capture_output=True, text=True, timeout=120)
+    lignes = [l for l in (r.stdout or "").strip().splitlines() if l.strip()]
+    return lignes[-1] if lignes else "ERREUR : inventaire du SSD impossible"
 
 
 def ssd_auto():
     while True:
         time.sleep(1800)
-        lecture_ssd(auto=True)
+        try:
+            if ssd_inventaire() == "CHANGE" and not en_cours.locked():
+                print("SSD (auto) -> exports changés, lecture", flush=True)
+                lecture("lire-ssd", auto=True)
+        except Exception as e:
+            print("SSD (auto) -> erreur :", e, flush=True)
 
 
 en_cours = threading.Lock()
@@ -132,13 +122,22 @@ def raison(texte, code, erreurs=""):
     return "ok", re.sub(r"^OK\s*:?\s*", "", fin)
 
 
-def lecture(nom):
+def lecture(nom, auto=False):
     """Une seule lecture à la fois ; 15 min max ; journal dans /tmp/lecture.log."""
     if not en_cours.acquire(blocking=False):
         print("relais ->", nom, "-> déjà une lecture en cours", flush=True)
         etat(nom, "erreur", "Une autre lecture est déjà en cours, réessaie dans 2 min")
         return
     try:
+        if nom == "lire-ssd" and not auto:
+            inv = ssd_inventaire()
+            if inv.startswith("ERREUR"):
+                etat(nom, "erreur", re.sub(r"^ERREUR\s*:?\s*", "", inv))
+                return
+            if inv == "PAREIL":
+                etat(nom, "ok", "Rien de nouveau sur le SSD")
+                print("relais ->", nom, "-> rien de nouveau", flush=True)
+                return
         fichier, outils, chrome = LECTURES[nom]
         consigne = open("%s/mac/%s" % (DOSSIER, fichier), encoding="utf-8").read()
         cmd = [CLAUDE, "-p", consigne, "--model", "sonnet", "--allowedTools", outils, "--output-format", "json"]
@@ -163,6 +162,8 @@ def lecture(nom):
                 subprocess.run(["git", "-C", DOSSIER, "checkout", "--", "data/factures.json"])
             elif nom == "lire-trello":
                 subprocess.run(["git", "-C", DOSSIER, "checkout", "--", "semaine.json", "data/production.json"])
+            elif nom == "lire-ssd":
+                subprocess.run(["git", "-C", DOSSIER, "checkout", "--", "data/ssd.json"])
             print("relais ->", nom, "-> annulée depuis l'iPad", flush=True)
             return
         r = subprocess.CompletedProcess(cmd, p.returncode, out, err)
@@ -180,6 +181,8 @@ def lecture(nom):
         with open("/tmp/lecture.log", "a") as log:
             log.write("\n=== %s %s ===\n%s\n" % (time.strftime("%Y-%m-%d %H:%M"), nom, sortie))
         st, msg = raison(texte, r.returncode, r.stderr or "")
+        if nom == "lire-ssd" and st == "ok":
+            ssd_inventaire("--ok")
         etat(nom, st, msg)
         print("relais ->", nom, "-> %s en %d s : %s" % (st, time.time() - debut, msg), flush=True)
     except subprocess.TimeoutExpired:
@@ -249,8 +252,6 @@ def ecouter_relais():
                             p.kill()
                             etat(nom, "erreur", "Lecture annulée")
                         print("relais ->", msg, "->", "arrêtée" if p else "rien à arrêter", flush=True)
-                    elif msg == "lire-ssd":
-                        threading.Thread(target=lecture_ssd, daemon=True).start()
                     elif msg in LECTURES:
                         print("relais ->", msg, "-> lancée", flush=True)
                         threading.Thread(target=lecture, args=(msg,), daemon=True).start()

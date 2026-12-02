@@ -1512,7 +1512,9 @@ function svProjects(){
   /* chaque projet du SSD va sur la carte qui lui ressemble le plus (mêmes mots, même mois), sinon c'est un projet à part */
   for (i = 0; i < S.length; i++){
     var sp = S[i], sw = svWords(sp.nom), sm = svMois(sp.nom) || svMois(sp.date), best = null, bs = 0, sc, w;
-    for (j = 0; j < out.length; j++){
+    /* la lecture SSD (Claude) donne la carte Trello quand elle est sûre */
+    if (sp.carte_id) for (j = 0; j < out.length; j++) if (out[j].key === sp.carte_id && !out[j].ssd){ best = out[j]; bs = 99; }
+    if (!best) for (j = 0; j < out.length; j++){
       if (out[j].ssd || !out[j].words) continue;
       if (sm && out[j].mois && sm !== out[j].mois) continue;
       for (sc = 0, w = 0; w < sw.length; w++) if (out[j].words.indexOf(sw[w]) >= 0) sc++;
@@ -1522,6 +1524,7 @@ function svProjects(){
     else {
       var dash = sp.nom.indexOf(' - '), sc2 = dash > 0 ? sp.nom.slice(0, dash) : '', st2 = dash > 0 ? sp.nom.slice(dash + 3) : sp.nom;
       if (!sc2){ br = brand(sp.nom); if (br){ sc2 = br.c; st2 = br.t; } }
+      if (sp.titre){ sc2 = sp.client || sc2; st2 = sp.titre; }
       out.push({key:'ssd:' + sp.dossier, client:sc2, titre:st2, seeds:[], ssd:sp});
     }
   }
@@ -1693,7 +1696,7 @@ function ssdIdx(){
   for (i = 0; i < S.length; i++){
     var vs = [];
     for (j = 0; j < (S[i].videos || []).length; j++) vs.push({w:svWords(S[i].videos[j].nom), v:num(S[i].videos[j].v), def:!!S[i].videos[j].def});
-    out.push({w:svWords(S[i].nom), mois:svMois(S[i].nom) || svMois(S[i].date), vids:vs});
+    out.push({w:svWords(S[i].nom + ' ' + (S[i].client || '') + ' ' + (S[i].titre || '')), mois:svMois(S[i].nom) || svMois(S[i].date), vids:vs});
   }
   return (ssdIdxC = out);
 }
