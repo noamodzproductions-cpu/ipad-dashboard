@@ -1,13 +1,69 @@
 {
- "updated": "mercredi 2 déc. à 11h56",
+ "updated": "mercredi 2 déc. à 12h00",
  "trello": "mercredi 2 déc. à 11h56",
- "whatsapp": "mardi 1 déc. à 19h53",
- "auto": true,
+ "whatsapp": "mercredi 2 déc. à 12h00",
+ "auto": false,
  "days": [
   {
    "date": "2026-12-02",
    "jour": "Mercredi 2 décembre",
    "tasks": [
+    {
+     "id": "laduree-dec-v2",
+     "client": "Ladurée",
+     "text": "Ladurée Pavillon Gravelle (décembre) : V2 Girls at Gravelle",
+     "done": false,
+     "prio": 1,
+     "deadline": "2026-12-02",
+     "notes": "Garance envoie à Ladurée après modifs",
+     "at": 1796205420000,
+     "sous": [
+      {
+       "id": "laduree-dec-v2-fin",
+       "text": "Girls at Gravelle : couper la fin plus tôt (trop brutale)",
+       "done": false
+      },
+      {
+       "id": "laduree-dec-v2-son",
+       "text": "Girls at Gravelle : baisser le son petit à petit à la fin",
+       "done": false
+      },
+      {
+       "id": "laduree-dec-v2-logo",
+       "text": "Girls at Gravelle : logo Ladurée à la fin",
+       "done": false
+      },
+      {
+       "id": "laduree-dec-v2-photos",
+       "text": "Envoyer à Garance quelques photos de la déco",
+       "done": false
+      }
+     ]
+    },
+    {
+     "id": "maison-delano-maj",
+     "client": "Zac",
+     "text": "Maison Delano : mettre à jour la vidéo sur Frame",
+     "done": false,
+     "prio": 1,
+     "deadline": "2026-12-02",
+     "notes": "Demandé par Zac"
+    },
+    {
+     "id": "marla-devis",
+     "client": "Marla",
+     "text": "Marla : faire le devis 3 vidéos 16:9",
+     "done": false,
+     "deadline": "2026-12-01",
+     "notes": "Promis hier · budget serré, prise de son à part"
+    },
+    {
+     "id": "kermes-scarface",
+     "client": "Ensemble",
+     "text": "Ensemble Kermes : finir le Scarface",
+     "done": false,
+     "notes": "Demandé par Ultrains"
+    },
     {
      "id": "lea-call",
      "client": "Léa",
@@ -111,6 +167,11 @@
       {
        "id": "s4",
        "text": "Prévenir le groupe CREATEAM à chaque vidéo mise sur Frame (demande Noélie)",
+       "done": false
+      },
+      {
+       "id": "s5",
+       "text": "Envoyer sur le groupe la vidéo Dégustation à l'aveugle (Damien, publi demain)",
        "done": false
       }
      ]
