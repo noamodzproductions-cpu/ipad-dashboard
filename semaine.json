@@ -354,16 +354,6 @@
      ]
     },
     {
-     "id": "kermes-scarface",
-     "client": "Ensemble",
-     "text": "Ensemble Kermes : finir le Scarface",
-     "done": false,
-     "notes": "Promis à Ultrains pour demain soir",
-     "deadline": "2026-12-03",
-     "perso": true,
-     "at": 1796234400000
-    },
-    {
      "id": "mich-50min-trello",
      "client": "Michalak",
      "text": "Michalak 50 min Inside : créer la carte Trello",
@@ -390,13 +380,12 @@
     {
      "id": "kermes-v1",
      "client": "Ensemble",
-     "text": "Ensemble Kermes : faire la V1 the last race",
+     "text": "Ensemble Kermes : envoyer la V1 The Last Race à Ultrains",
      "done": false,
-     "prio": 3,
-     "deadline": "2026-11-16",
-     "notes": "En pause (attente client)",
+     "deadline": "2026-12-03",
+     "notes": "Scarface = The Last Race · promis demain soir max",
      "perso": true,
-     "at": 1796210240344
+     "at": 1796236220513
     }
    ]
   },
@@ -791,6 +780,7 @@
   "cmc-beaute-v2-miye",
   "cmc-beaute-v2-kj",
   "cmc-evasion",
-  "maison-delano-maj"
+  "maison-delano-maj",
+  "kermes-scarface"
  ]
 }
