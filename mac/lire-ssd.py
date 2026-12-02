@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inventaire du SSD pour la lecture « SSD » (bouton de l'écran Avancée de l'iPad, et toutes les 30 min par mac/musique.py).
+"""Inventaire du SSD pour la lecture « SSD » (bouton de l'écran Avancée de l'iPad).
 
 Liste les fichiers vidéo des dossiers « 99 - Exports » de chaque projet de « Noam SSD 2T/Noam/Projets en cours/Clients »
 (et des sous-dossiers de « Semaine ») dans mac/.ssd-inventaire.json. C'est ensuite Claude (consigne mac/lire-ssd.md) qui

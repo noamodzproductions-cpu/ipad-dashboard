@@ -1,4 +1,4 @@
-LECTURE SSD, lancée depuis le bouton « SSD » de l'écran Avancée de l'iPad, ou toutes les 30 min par le Mac quand des exports ont changé. Pas de Trello, pas de WhatsApp, pas de Chrome. But : dire, pour chaque projet, quelles vidéos existent et à quelle version elles sont, pour que Noam n'ait plus qu'à valider sur l'iPad.
+LECTURE SSD, lancée depuis le bouton « SSD » de l'écran Avancée de l'iPad. Pas de Trello, pas de WhatsApp, pas de Chrome. But : dire, pour chaque projet, quelles vidéos existent et à quelle version elles sont, pour que Noam n'ait plus qu'à valider sur l'iPad.
 
 1. `git -C /Users/noamoudiz/ipad-dashboard pull --no-rebase`, puis lis :
    - mac/.ssd-inventaire.json : pour chaque dossier projet du SSD, la liste des fichiers vidéo de son « 99 - Exports » (chemin relatif + date). Les dossiers « bordel » sont déjà retirés : ne les cherche pas.

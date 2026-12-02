@@ -65,7 +65,7 @@ LECTURES = {
                         "mcp__claude-in-chrome__read_page,mcp__claude-in-chrome__computer", True),
 }
 # bouton « SSD » de l'écran Avancée : inventaire Python (mac/lire-ssd.py) puis Claude réfléchit (mac/lire-ssd.md),
-# seulement si les exports ont changé ; toutes les 30 min, même chose sans appui.
+# seulement si les exports ont changé. PAS de lecture automatique : Noam appuie, ça lance.
 SSD_SCRIPT = DOSSIER + "/mac/lire-ssd.py"
 
 
@@ -79,17 +79,6 @@ def ssd_inventaire(*args):
             return "ERREUR : le Mac n'a pas le droit de lire le SSD (Réglages › Confidentialité › Volumes amovibles)"
         return "ERREUR : inventaire du SSD impossible" + (" (" + err[-1][:80] + ")" if err else "")
     return lignes[-1]
-
-
-def ssd_auto():
-    while True:
-        time.sleep(1800)
-        try:
-            if ssd_inventaire() == "CHANGE" and not en_cours.locked():
-                print("SSD (auto) -> exports changés, lecture", flush=True)
-                lecture("lire-ssd", auto=True)
-        except Exception as e:
-            print("SSD (auto) -> erreur :", e, flush=True)
 
 
 en_cours = threading.Lock()
@@ -275,5 +264,4 @@ def ecouter_relais():
 
 if __name__ == "__main__":
     threading.Thread(target=ecouter_relais, daemon=True).start()
-    threading.Thread(target=ssd_auto, daemon=True).start()
     HTTPServer(("0.0.0.0", PORT), H).serve_forever()
