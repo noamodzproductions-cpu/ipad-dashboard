@@ -139,14 +139,13 @@ textarea{height:auto;font-size:15px;font-weight:400;padding:12px;width:100%;font
 .tots.ftots{height:128px}
 .ftots .tot{height:128px}
 .fmois{flex:2.4;padding:12px 22px}
-.fdue{margin-left:14px;padding:14px 20px}
-.fm-h{font-size:17px;font-weight:700;color:rgba(255,255,255,.85)}
-.fm-r{display:flex;align-items:flex-end;margin-top:12px}
+.fdue{margin-left:14px;padding:14px 20px;display:flex;flex-direction:column;justify-content:center}
+.fm-h{font-size:26px;font-weight:800;line-height:1}
+.fm-r{display:flex;align-items:flex-end;margin-top:10px}
 .fm-c{flex:1;min-width:0}
 .fm-s{font-size:30px;font-weight:300;color:rgba(255,255,255,.4);padding:0 14px 2px}
 .fm-u{color:#cbb8ff}
 .fm-n{color:#4ade80}
-.fm-a{font-size:17px;color:rgba(255,255,255,.55);margin-top:8px;white-space:nowrap}
 .tot-p{font-size:22px;font-weight:600;color:rgba(255,255,255,.4)}
 .fcard{display:block;padding:0;margin-bottom:14px;border-left:8px solid #1c1c1e}
 .fc-in{position:relative;z-index:1;padding:18px 22px;background:#1c1c1e;transition:transform .45s cubic-bezier(.2,1.15,.36,1)}
@@ -975,7 +974,7 @@ function renderHome(){
   $('widgets').innerHTML = h;
   /* page 2 : en haut Pipeline (grand) + Matériel et Listes (petits carrés, comme Devis / Projets) ; le bas reste libre */
   $('widgets2').innerHTML = '<div class="p2"><div class="p2-top">' +
-      '<div class="glass widget p2-pipe" data-act="go" data-arg="pipeline"><div class="wtile">' + ico(IC.pipe) + '</div>' + chev + '<div class="pstages num" id="pw-st"></div><div class="wname">Pipeline</div></div>' +
+      '<div class="glass widget p2-pipe" data-act="go" data-arg="pipeline"><div class="wtile">' + ico(IC.pipe) + '</div>' + chev + '<div class="pstages num" id="pw-st"></div><div class="wname">Clients</div></div>' +
       '<div class="glass widget p2-mat" data-act="go" data-arg="materiel"><div class="wtile">' + ico(IC.cam) + '</div>' + chev + '<div class="wname">Matériel</div></div>' +
       '<div class="glass widget p2-mat" data-act="go" data-arg="listes"><div class="wtile">' + ico(IC.list) + '</div>' + chev + '<div class="wname">Listes</div></div>' +
     '</div><div class="p2-bot"></div></div>';
@@ -1181,25 +1180,14 @@ function renderFactures(){
   var rel = '<button class="rbtn fbtnF" data-act="flire" aria-label="Relire facture.net"' + (lfBusy ? ' style="opacity:.35"' : '') + '>F</button>';
   /* URSSAF et Net = sur l'encaissé du mois (demandé par Noam), pas sur ce qui reste à toucher */
   var encT = facEncaisseMois(), encU = Math.round(encT * 0.232);
-  /* « Prévu fin <mois> » = encaissé du mois + factures attendues avant la fin du mois :
-     date promise si Noam en a mis une, sinon envoi + 30 jours (conditions de règlement) */
-  var now0 = new Date(), finM = new Date(now0.getFullYear(), now0.getMonth() + 1, 1).getTime(), prevT = encT, pk, pz, pd;
-  for (pk = 0; pk < rows.length; pk++){
-    if (rows[pk].paye) continue;
-    pz = (data.facEtat.promis || {})[rows[pk].id]; pd = pz && parseIso(pz.d);
-    if (pd) pd.setDate(pd.getDate() + num(pz.w) * 7); else { pd = new Date(rows[pk].entree); pd.setDate(pd.getDate() + 30); }
-    if (pd.getTime() < finM) prevT += rows[pk].reste;
-  }
-  /* CE MOIS-CI (02/12/2026, Noam : « pas clair ») : une carte qui se lit comme un calcul, remise à zéro chaque mois :
-     encaissé du mois − URSSAF à payer dessus = ce qui me reste. Change dès qu'un paiement est lu sur facture.net (F).
-     À droite, à part : « Pas encore payé » (tout ce qu'on me doit) + « dont X € attendus en <mois> ». */
-  var mC = MOIS[new Date().getMonth()], attendu = prevT - encT;
-  var moisBox = '<div class="glass tot fmois"><div class="fm-h">' + cap(mC) + ' · ce que j’ai touché</div><div class="fm-r">' +
-    '<div class="fm-c"><div class="tot-l">Encaissé</div><div class="tot-v num">' + eur(encT) + '</div></div><div class="fm-s">−</div>' +
-    '<div class="fm-c"><div class="tot-l">URSSAF à payer</div><div class="tot-v num fm-u">' + eur(encU) + '</div></div><div class="fm-s">=</div>' +
-    '<div class="fm-c"><div class="tot-l">Pour moi</div><div class="tot-v num fm-n">' + eur(encT - encU) + '</div></div></div></div>';
-  var dueBox = '<div class="glass tot fdue"><div class="tot-l">Pas encore payé</div><div class="tot-v num">' + eur(t.tot) + '</div>' +
-    (attendu > 0 ? '<div class="fm-a num">dont ' + eur(attendu) + ' attendus en ' + MOIS_C[new Date().getMonth()] + '</div>' : '') + '</div>';
+  /* CE MOIS-CI (02/12/2026, Noam) : le mois en gros, puis Brut − URSSAF = Net, sur l'encaissé du mois seulement (remis à 0 chaque mois,
+     change dès qu'un paiement est lu sur facture.net avec F). À droite, à part : « Pas encore payé » (tout ce qu'on me doit). */
+  var mC = MOIS[new Date().getMonth()];
+  var moisBox = '<div class="glass tot fmois"><div class="fm-h">' + cap(mC) + '</div><div class="fm-r">' +
+    '<div class="fm-c"><div class="tot-l">Brut</div><div class="tot-v num">' + eur(encT) + '</div></div><div class="fm-s">−</div>' +
+    '<div class="fm-c"><div class="tot-l">URSSAF</div><div class="tot-v num fm-u">' + eur(encU) + '</div></div><div class="fm-s">=</div>' +
+    '<div class="fm-c"><div class="tot-l">Net</div><div class="tot-v num fm-n">' + eur(encT - encU) + '</div></div></div></div>';
+  var dueBox = '<div class="glass tot fdue"><div class="tot-l">Pas encore payé</div><div class="tot-v num">' + eur(t.tot) + '</div></div>';
   var h = hdr('Suivi des factures', upd, rel) + '<div class="tots ftots row">' + moisBox + dueBox + '</div>' +
     '<div class="content">';
   if (!nb) h += '<div class="empty">' + (data.facCache ? 'Tout est payé ✓' : 'Chargement…') + '</div>';
@@ -1377,7 +1365,7 @@ function renderPipeline(){
   var pc = pipeParClient(true), total = pipeTotal();
   if (pipeCli){ for (i = 0; i < pc.length; i++) if (pc[i].nom === pipeCli) break; if (i >= pc.length) pipeCli = null; }
   if (pipeCli){ $('s-pipeline').innerHTML = pipeDetail(pc[i], relT, upd); return; }
-  h = hdr('Pipeline', upd, relT) + '<div class="tots row">' + tot('Pas encore touché', total) + '</div>';
+  h = hdr('Clients', upd, relT) + '<div class="tots row">' + tot('Pas encore touché', total) + '</div>';
   var many = pc.length > 3;
   h += '<div class="content pgrid' + (many ? ' many' : '') + '">';
   if (!pc.length) h += '<div class="empty">' + (data.pipeCache ? 'Plus rien à toucher ✓' : 'Pas encore de données.<br>Appuie sur T pour lire Trello.') + '</div>';
