@@ -1501,6 +1501,23 @@ function loadSsd(){
     try { var j = JSON.parse(txt); if (j && j.projets instanceof Array){ var ch = !data.ssdCache || data.ssdCache.lu !== j.lu; data.ssdCache = j; ssdIdxC = null; save(); if (ch){ if (current === 'suivi') renderSuivi(); if (current === 'taches') renderTaches(); if (current === 'planning') renderPlanning(); } } } catch(e){}
   });
 }
+/* date d'un projet pour le tri : id Trello / uid → date de création ; dossier SSD « (19 novembre 2026) » → 2026-11-19 */
+function svIdDate(id){ id = String(id || ''); if (/^[0-9a-f]{24}$/.test(id)){ var d = new Date(parseInt(id.slice(0, 8), 16) * 1000); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); } return ''; }
+function svSsdDate(sp){
+  var m = /(\d{1,2})\s+([a-zéû]+)\s+(\d{4})/i.exec(svNorm(sp.date || '')), mi = m ? SV_MOIS.indexOf(m[2]) : -1, i, le = '';
+  if (m && mi >= 0) return m[3] + '-' + ('0' + (mi + 1)).slice(-2) + '-' + ('0' + m[1]).slice(-2);
+  for (i = 0; i < (sp.videos || []).length; i++) if (sp.videos[i].le && (!le || sp.videos[i].le < le)) le = sp.videos[i].le;
+  return le;
+}
+function svHasTask(pr){
+  var D = (data.tasksCache && data.tasksCache.days) || [], i, j, t, w, sc, k;
+  for (i = 0; i < D.length; i++) for (j = 0; j < (D[i].tasks || []).length; j++){
+    t = D[i].tasks[j]; if (t.done || (data.tasksDone || {})[t.id]) continue;
+    w = svWords((t.client || '') + ' ' + t.text); for (sc = 0, k = 0; k < w.length; k++) if ((pr.words || []).indexOf(w[k]) >= 0) sc++;
+    if (sc >= 2) return true;
+  }
+  return false;
+}
 function svProjects(){
   var P = (data.pipeCache && data.pipeCache.projets) || [], S = (data.ssdCache && data.ssdCache.projets) || [], V = verStore(), out = [], seen = {}, i, j, p, nm, m, k, cn, ti, br;
   var known = knownClients(); known.sort(function(x, y){ return y.length - x.length; });
@@ -1513,7 +1530,7 @@ function svProjects(){
     br = brand(ti); if (br && br.t){ cn = br.c; ti = br.t; } else if (!cn){ br = brand(nm); if (br){ cn = br.c; ti = br.t; } }
     seen[p.carte_id] = 1;
     out.push({key:p.carte_id, client:cn, titre:ti, seeds:svSeed(p, ti), pause:/pause/i.test(p.liste || ''), livre:/factur|solde|paye/i.test(p.liste || ''),
-      words:svWords(nm), mois:svMois(nm)});
+      words:svWords(nm), mois:svMois(nm), quand:String(p.tournage || '') || svIdDate(p.carte_id)});
   }
   /* chaque projet du SSD va sur la carte qui lui ressemble le plus (mêmes mots, même mois), sinon c'est un projet à part */
   for (i = 0; i < S.length; i++){
@@ -1531,10 +1548,10 @@ function svProjects(){
       var dash = sp.nom.indexOf(' - '), sc2 = dash > 0 ? sp.nom.slice(0, dash) : '', st2 = dash > 0 ? sp.nom.slice(dash + 3) : sp.nom;
       if (!sc2){ br = brand(sp.nom); if (br){ sc2 = br.c; st2 = br.t; } }
       if (sp.titre){ sc2 = sp.client || sc2; st2 = sp.titre; }
-      out.push({key:'ssd:' + sp.dossier, client:sc2, titre:st2, seeds:[], ssd:sp});
+      out.push({key:'ssd:' + sp.dossier, client:sc2, titre:st2, seeds:[], ssd:sp, quand:svSsdDate(sp)});
     }
   }
-  for (k in V) if (V.hasOwnProperty(k) && !seen[k] && /^m:/.test(k) && !V[k].del) out.push({key:k, client:V[k].client || '', titre:V[k].titre || 'Projet', seeds:[]});
+  for (k in V) if (V.hasOwnProperty(k) && !seen[k] && /^m:/.test(k) && !V[k].del) out.push({key:k, client:V[k].client || '', titre:V[k].titre || 'Projet', seeds:[], quand:svIdDate(k)});
   for (i = 0; i < out.length; i++){
     var pr = out[i];
     pr.vids = svMerge(pr, V[pr.key]);
@@ -1544,9 +1561,12 @@ function svProjects(){
     /* rien sur le SSD, pas de carte active, pas de vidéo : on ne l'affiche pas ; projet fini : retiré (Noam), sauf s'il vient
        d'être validé sur l'iPad (24 h, pour pouvoir annuler) */
     var stv = V[pr.key];
-    if ((!n && /^ssd:/.test(pr.key)) || (pr.fini && !(stv && num(stv.at) > Date.now() - 86400000))){ out.splice(i, 1); i--; }
+    /* en pause (grisé) : retiré (Noam : « enlève-moi les trucs grisés »), sauf s'il a une tâche pas faite au planning (Kermes) */
+    if ((!n && /^ssd:/.test(pr.key)) || (pr.fini && !(stv && num(stv.at) > Date.now() - 86400000)) || (pr.pause && !svHasTask(pr))){ out.splice(i, 1); i--; continue; }
+    if (!pr.quand && pr.ssd) pr.quand = svSsdDate(pr.ssd);
   }
-  out.sort(function(x, y){ return (x.fini - y.fini) || (x.pause ? 1 : 0) - (y.pause ? 1 : 0) || x.client.localeCompare(y.client, 'fr') || x.titre.localeCompare(y.titre, 'fr'); });
+  /* du plus ancien au plus récent (date de tournage), Noam 02/12/2026 */
+  out.sort(function(x, y){ var a = x.quand || '9999', b = y.quand || '9999'; return a < b ? -1 : a > b ? 1 : (x.client.localeCompare(y.client, 'fr') || x.titre.localeCompare(y.titre, 'fr')); });
   return out;
 }
 /* vidéos d'un projet = celles du SSD (sinon celles de la carte Trello) + ce que Noam a changé à la main (data.vers) :
@@ -1619,7 +1639,7 @@ function renderSuivi(){
   h = hdr('Avancée', '', '<button class="svssd" data-act="flire" data-arg="ssd"' + (lsb ? ' style="opacity:.35"' : '') + '>SSD</button>') + '<div class="content mat"><div class="mat-l svcol">';
   if (!L.length) h += '<div class="mhint">Rien en cours.</div>';
   for (i = 0; i < L.length; i++)
-    h += '<button class="svl' + (L[i] === sel ? ' on' : '') + (L[i].pause ? ' dim' : '') + '" data-act="svsel" data-arg="' + esc(L[i].key) + '">' +
+    h += '<button class="svl' + (L[i] === sel ? ' on' : '') + '" data-act="svsel" data-arg="' + esc(L[i].key) + '">' +
       '<span class="svl-t">' + (L[i].client ? '<i>' + esc(L[i].client) + '</i> ' : '') + esc(L[i].titre) + '</span>' +
       (L[i].vids.length ? '<span class="svl-p num' + (L[i].fini ? ' ok' : '') + '">' + (L[i].fini ? '✓' : L[i].pct + '%') + '</span>' : '') + '</button>';
   h += '<button class="svlnk" data-act="svpnew">+ Projet</button></div><div class="mat-r svcol">';
