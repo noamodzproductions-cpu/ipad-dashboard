@@ -589,6 +589,7 @@ textarea{height:auto;font-size:15px;font-weight:400;padding:12px;width:100%;font
 .svv-s .o{color:#fbbf24}.svv-s .g{color:#4ade80}
 .svb{flex-shrink:0;width:70px;height:70px;min-width:0;padding:0;margin-left:10px;border-radius:35px}
 .svb svg{display:block;width:30px;height:30px;margin:auto}
+.svb.ret{font-size:23px;font-weight:700;letter-spacing:-.5px;color:#fbbf24;border-color:rgba(251,191,36,.55)}
 .svb.snd{background:#A78BFA;border-color:#A78BFA;color:#fff}
 .svb.val{background:#fff;border-color:#fff;color:#111}
 .svb.ret{background:transparent;border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.7)}
@@ -1722,9 +1723,11 @@ function svGroup(lab, A, sel, open, act, ret){
   var h = '<button class="svwh' + (ret ? '' : ' pt') + '" data-act="' + act + '"><span class="grow">' + lab + ' · ' + A.length + '</span><span class="svwc">' + (open ? '▾' : '▸') + '</span></button>', i;
   if (open) for (i = 0; i < A.length; i++)
     h += '<div class="svw"><button class="svl' + (A[i] === sel ? ' on' : '') + '" data-act="svsel" data-arg="' + esc(A[i].key) + '"><span class="svl-t">' + (A[i].client ? '<i>' + esc(A[i].client) + '</i> ' : '') + esc(A[i].titre) + '</span></button>' +
-      (ret ? '<button class="svb ret" data-act="svback" data-arg="' + esc(A[i].key) + '" aria-label="Retours">' + SV_IC.ret + '</button>' : '') + '</div>';
+      (ret ? '<button class="svb ret" data-act="svback" data-arg="' + esc(A[i].key) + '" aria-label="Retours">' + svNext(A[i]) + '</button>' : '') + '</div>';
   return h;
 }
+/* bouton retours = la version qu'on va faire (« V3 ») : Noam veut qu'on comprenne tout de suite que c'est pour une nouvelle version */
+function svNext(p){ var i, n = 0; for (i = 0; i < p.vids.length; i++) if (p.vids[i].sent && !p.vids[i].ok){ if (n && n !== p.vids[i].v + 1) return 'V+1'; n = p.vids[i].v + 1; } return n ? 'V' + n : 'V+1'; }
 function svAtt(p){ var i, s = 0; if (!p.vids.length || p.fini) return false; for (i = 0; i < p.vids.length; i++){ if (!p.vids[i].sent && !p.vids[i].ok) return false; if (p.vids[i].sent && !p.vids[i].ok) s++; } return s > 0; }
 var SV_IC = {
   send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
@@ -1746,7 +1749,7 @@ function svProj(p){
     if (v.ok && !nOk++) h += '<div class="svsep">Validées</div>';
     if (v.ok){ st = '<span class="g">V' + v.v + ' validée</span>'; btn = '<button class="svb ok" data-act="svun" data-arg="' + a + '" aria-label="Validée">' + SV_IC.ok + '</button>'; }
     else if (v.sent){ st = '<span class="o">V' + v.v + ' envoyée · en attente</span>';
-      btn = '<button class="svb ret" data-act="svret" data-arg="' + a + '" aria-label="Retours">' + SV_IC.ret + '</button><button class="svb val" data-act="svok" data-arg="' + a + '" aria-label="Valider">' + SV_IC.ok + '</button>'; }
+      btn = '<button class="svb ret" data-act="svret" data-arg="' + a + '" aria-label="Retours : V' + (v.v + 1) + '">V' + (v.v + 1) + '</button><button class="svb val" data-act="svok" data-arg="' + a + '" aria-label="Valider">' + SV_IC.ok + '</button>'; }
     else { st = 'V' + v.v + ' à envoyer'; btn = '<button class="svb snd" data-act="svsend" data-arg="' + a + '" aria-label="Envoyée">' + SV_IC.send + '</button>'; }
     h += '<div class="svv' + (v.ok ? ' ok' : '') + '"><div class="svv-x tap" data-act="svvid" data-arg="' + a + '"><div class="svv-n">' + esc(v.nom) + '</div><div class="svv-s">' + st + '</div></div>' + btn + '</div>';
   }
