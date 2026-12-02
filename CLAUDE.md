@@ -104,6 +104,7 @@ Avant toute modif visuelle, respecter le style de accueil-bento.html et les cont
 
 ## Noms différents (02/12/2026)
 - Message pas clair (projet / vidéo pas sûrs, ex. « le reel de la bûche ») : la tâche est créée avec le texte « À compléter · <ce que le client a écrit> » — Claude ne devine pas, Noam renomme (règle dans planning-semaine/SKILL.md, lue aussi par lire-trello / lire-whatsapp).
+- Tâches tirées de WhatsApp : toujours « Demande de <prénom> · <jour> <heure> » en notes (ou « (Céline, 14h32) » sur une modif), jamais « retours WhatsApp » tout seul — Noam retrouve le message (02/12/2026).
 - « Damien + bûches de Noël » = le tournage Michalak du 19 novembre (Noam, 02/12/2026) : UN SEUL projet. Avancée : la carte Trello « Michalak > Damien + bûches de Noël » est fusionnée dans « Michalak > Tournage 19 novembre » (SV_FUSION, ses vidéos s'ajoutent). Planning : une seule tâche mich-19nov-v1 (mich-damien-buches dans supprimes) — ne jamais recréer une tâche « Damien + bûches » à part.
 - « Scarface » = « The Last Race » (Ensemble Kermes) : une seule tâche, toujours « The Last Race ». « Maison Delano » = « Nuance Audio ». Règle aussi dans ~/.claude/scheduled-tasks/planning-semaine/SKILL.md (lu par les lectures WhatsApp / Trello / Frame.io).
 
