@@ -230,37 +230,102 @@
      "at": 1796210240344
     },
     {
-     "id": "mich-damien-buches",
+     "id": "mich-19nov-v1",
      "client": "Michalak",
-     "text": "Michalak : vidéo de Damien + bûches de Noël",
+     "text": "Michalak · Tournage 19 nov (Damien + bûches) : V1 des vidéos",
      "done": false,
-     "deadline": "2026-11-25",
-     "notes": "Demandé par Noélie",
      "prio": 2,
-     "perso": true,
-     "at": 1796210240344,
+     "notes": "Demandé par Noélie · Damien + bûches de Noël = ce tournage",
      "sous": [
       {
-       "id": "s1",
+       "id": "mich-19nov-v1-cam-saccade",
+       "text": "Caméra de surveillance V2 : effet plus saccadé qu'avant, à corriger (Céline)",
+       "done": true
+      },
+      {
+       "id": "mich-19nov-v1-cam-musique",
+       "text": "Caméra de surveillance V2 : ajouter la chute de la musique (~3 s)",
+       "done": true
+      },
+      {
+       "id": "mich-19nov-v1-nounours",
+       "text": "Dégustation nounours",
+       "done": true
+      },
+      {
+       "id": "mich-19nov-v1-fastcurious",
+       "text": "Fast and Curious",
+       "done": false
+      },
+      {
+       "id": "mich-19nov-v1-pov",
+       "text": "POV lunettes",
+       "done": false
+      },
+      {
+       "id": "mich-19nov-v1-eclair",
+       "text": "Éclair caméra",
+       "done": false
+      },
+      {
+       "id": "mich-19nov-v1-voile",
+       "text": "Voile",
+       "done": true
+      },
+      {
+       "id": "mich-19nov-v1-nuage",
+       "text": "Nuage",
+       "done": false
+      },
+      {
+       "id": "mich-19nov-v1-cam",
+       "text": "Caméra de surveillance",
+       "done": false
+      },
+      {
+       "id": "mich-19nov-v1-fastcurious-plan2",
+       "text": "Fast and Curious : plan plus rapproché (avis Céline)",
+       "done": false
+      },
+      {
+       "id": "mich-19nov-v1-voile-recadrer",
+       "text": "Voile : recadrer plus zoomé",
+       "done": true
+      },
+      {
+       "id": "mich-19nov-v1-nounours-forme",
+       "text": "Nounours : forme A, visage B",
+       "done": false
+      },
+      {
+       "id": "mich-19nov-v1-musique-celine",
+       "text": "Répondre à Zac : musiques choisies par Céline ?",
+       "done": false
+      },
+      {
+       "id": "mich-19nov-v1-damien-s1",
        "text": "Reel du chef (bûche) sur Frame.io pour l'équipe Michalak",
        "done": false
       },
       {
-       "id": "s2",
+       "id": "mich-19nov-v1-damien-s2",
        "text": "Modérer réponse itw Damien (classiques revisités)",
        "done": false
       },
       {
-       "id": "s3",
+       "id": "mich-19nov-v1-damien-s3",
        "text": "Envoyer les autres vidéos du dernier tournage",
        "done": false
       },
       {
-       "id": "s4",
+       "id": "mich-19nov-v1-damien-s4",
        "text": "Prévenir le groupe CREATEAM à chaque vidéo mise sur Frame (demande Noélie)",
        "done": false
       }
-     ]
+     ],
+     "deadline": "2026-11-26",
+     "perso": true,
+     "at": 1796243821857
     },
     {
      "id": "mich-dispos-shooting",
@@ -528,84 +593,6 @@
    "jour": "Lundi 7 décembre",
    "tasks": [
     {
-     "id": "mich-19nov-v1",
-     "client": "Michalak",
-     "text": "Michalak : V1 des vidéos",
-     "done": false,
-     "prio": 2,
-     "notes": "Demandé par Noélie",
-     "sous": [
-      {
-       "id": "mich-19nov-v1-cam-saccade",
-       "text": "Caméra de surveillance V2 : effet plus saccadé qu'avant, à corriger (Céline)",
-       "done": true
-      },
-      {
-       "id": "mich-19nov-v1-cam-musique",
-       "text": "Caméra de surveillance V2 : ajouter la chute de la musique (~3 s)",
-       "done": true
-      },
-      {
-       "id": "mich-19nov-v1-nounours",
-       "text": "Dégustation nounours",
-       "done": true
-      },
-      {
-       "id": "mich-19nov-v1-fastcurious",
-       "text": "Fast and Curious",
-       "done": false
-      },
-      {
-       "id": "mich-19nov-v1-pov",
-       "text": "POV lunettes",
-       "done": false
-      },
-      {
-       "id": "mich-19nov-v1-eclair",
-       "text": "Éclair caméra",
-       "done": false
-      },
-      {
-       "id": "mich-19nov-v1-voile",
-       "text": "Voile",
-       "done": true
-      },
-      {
-       "id": "mich-19nov-v1-nuage",
-       "text": "Nuage",
-       "done": false
-      },
-      {
-       "id": "mich-19nov-v1-cam",
-       "text": "Caméra de surveillance",
-       "done": false
-      },
-      {
-       "id": "mich-19nov-v1-fastcurious-plan2",
-       "text": "Fast and Curious : plan plus rapproché (avis Céline)",
-       "done": false
-      },
-      {
-       "id": "mich-19nov-v1-voile-recadrer",
-       "text": "Voile : recadrer plus zoomé",
-       "done": true
-      },
-      {
-       "id": "mich-19nov-v1-nounours-forme",
-       "text": "Nounours : forme A, visage B",
-       "done": false
-      },
-      {
-       "id": "mich-19nov-v1-musique-celine",
-       "text": "Répondre à Zac : musiques choisies par Céline ?",
-       "done": false
-      }
-     ],
-     "deadline": "2026-11-26",
-     "perso": true,
-     "at": 1796210240344
-    },
-    {
      "id": "laduree-gravelle",
      "client": "Ladurée",
      "text": "Ladurée Pavillon Gravelle (novembre) : V1 des vidéos",
@@ -781,6 +768,7 @@
   "cmc-beaute-v2-kj",
   "cmc-evasion",
   "maison-delano-maj",
-  "kermes-scarface"
+  "kermes-scarface",
+  "mich-damien-buches"
  ]
 }

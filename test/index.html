@@ -1532,9 +1532,26 @@ function svHasTask(pr){
   }
   return false;
 }
+/* deux cartes Trello = un seul projet (Noam 02/12 : « Damien + bûches de Noël, c'est le tournage Michalak du 19 novembre ») */
+var SV_FUSION = {'6b104f93549e3b87255bf303':'6aff6f7b4c4a2afaea94b88d'};
+/* importance d'un projet = place de sa 1re tâche pas faite dans le planning (Projets) ; 1e9 = pas de tâche */
+function svTaskRank(pr){
+  var D = (data.tasksCache && data.tasksCache.days) || [], n = 0, i, j, k, t, b, w, sc, cl = svNorm(pr.client || ''), tw = svWords(pr.titre || ''), vw = [];
+  for (k = 0; k < (pr.vids || []).length; k++) vw.push(svNorm(pr.vids[k].nom));
+  for (i = 0; i < D.length; i++) for (j = 0; j < (D[i].tasks || []).length; j++){
+    t = D[i].tasks[j]; n++; if (t.done || (data.tasksDone || {})[t.id]) continue;
+    b = (t.client || '') + ' ' + t.text + ' ' + (t.notes || ''); for (k = 0; k < (t.sous || []).length; k++) b += ' ' + (t.sous[k].text || t.sous[k]);
+    b = svNorm(b); w = svWords(b);
+    for (sc = 0, k = 0; k < tw.length; k++) if (w.indexOf(tw[k]) >= 0) sc++;
+    var cok = cl && b.indexOf(cl) >= 0, vok = false;
+    for (k = 0; k < vw.length && !vok; k++) if (vw[k].length >= 5 && b.indexOf(vw[k]) >= 0) vok = true;
+    if (sc >= 2 || (cok && (sc >= 1 || vok))) return n;
+  }
+  return 1e9;
+}
 function svProjects(){
   var P = (data.pipeCache && data.pipeCache.projets) || [], S = (data.ssdCache && data.ssdCache.projets) || [], V = verStore(), out = [], seen = {}, i, j, p, nm, m, k, cn, ti, br;
-  var known = knownClients(); known.sort(function(x, y){ return y.length - x.length; });
+  var known = knownClients(), fus = []; known.sort(function(x, y){ return y.length - x.length; });
   /* « Paris Select > Ladurée Gravelle · Novembre » → Ladurée · Gravelle · Novembre */
   function brand(t){ for (var b = 0; b < known.length; b++) if (svNorm(t).indexOf(svNorm(known[b]) + ' ') === 0) return {c:known[b], t:t.slice(known[b].length).replace(/^[\s·>–-]+/, '')}; return null; }
   for (i = 0; i < P.length; i++){
@@ -1543,10 +1560,15 @@ function svProjects(){
     k = nm.indexOf(' > '); cn = k > 0 ? nm.slice(0, k) : ''; ti = k > 0 ? nm.slice(k + 3) : nm;
     br = brand(ti); if (br && br.t){ cn = br.c; ti = br.t; } else if (!cn){ br = brand(nm); if (br){ cn = br.c; ti = br.t; } }
     seen[p.carte_id] = 1;
+    if (SV_FUSION[p.carte_id]){ fus.push({to:SV_FUSION[p.carte_id], p:p, ti:ti}); continue; }
     out.push({key:p.carte_id, client:cn, titre:ti, seeds:svSeed(p, ti), pause:/pause/i.test(p.liste || ''), livre:/factur|solde|paye/i.test(p.liste || ''),
       words:svWords(nm), mois:svMois(nm), quand:String(p.tournage || '') || svIdDate(p.carte_id),
       /* pas tourné : carte « À tourner » sans date ou avec une date pas encore passée */
       pt:/tourner/i.test(p.liste || '') && (!p.tournage || String(p.tournage) >= svToday())});
+  }
+  /* cartes fusionnées (SV_FUSION) : leurs vidéos s'ajoutent au projet cible */
+  for (i = 0; i < fus.length; i++) for (j = 0; j < out.length; j++) if (out[j].key === fus[i].to){
+    var sd = svSeed(fus[i].p, fus[i].ti); for (k = 0; k < sd.length; k++){ sd[k].id = 'x' + i + '-' + sd[k].id; (out[j].extra = out[j].extra || []).push(sd[k]); }
   }
   /* chaque projet du SSD va sur la carte qui lui ressemble le plus (mêmes mots, même mois), sinon c'est un projet à part */
   for (i = 0; i < S.length; i++){
@@ -1582,9 +1604,12 @@ function svProjects(){
     if (!pr.quand && pr.ssd) pr.quand = svSsdDate(pr.ssd);
     if (pr.pt){ for (j = 0; j < n; j++) if (pr.vids[j].sent || pr.vids[j].ok) pr.pt = false; if (pr.ssd && pr.ssd.videos && pr.ssd.videos.length) pr.pt = false; }
   }
-  /* ordre rangé à la main (appui long + glisser) d'abord ; les autres après, du plus ancien au plus récent (date de tournage) */
-  var ord = data.svOrd || [];
+  /* ordre (Noam 02/12) : rangé à la main (appui long) d'abord, sinon par IMPORTANCE = ordre des tâches du planning (Projets),
+     puis du plus ancien au plus récent */
+  var ord = data.svOrd2 || [];
+  for (i = 0; i < out.length; i++) out[i].rank = svTaskRank(out[i]);
   out.sort(function(x, y){ var ix = ord.indexOf(x.key), iy = ord.indexOf(y.key); if (ix >= 0 || iy >= 0) return (ix < 0 ? 1e6 : ix) - (iy < 0 ? 1e6 : iy);
+    if (x.rank !== y.rank) return x.rank - y.rank;
     var a = x.quand || '9999', b = y.quand || '9999'; return a < b ? -1 : a > b ? 1 : (x.client.localeCompare(y.client, 'fr') || x.titre.localeCompare(y.titre, 'fr')); });
   return out;
 }
@@ -1596,6 +1621,7 @@ function svMerge(pr, st){
   if (pr.ssd && pr.ssd.videos && pr.ssd.videos.length){
     for (i = 0; i < pr.ssd.videos.length; i++){ b = pr.ssd.videos[i]; base.push({src:'f:' + svNorm(b.nom), nom:b.nom, v:num(b.v), def:!!b.def}); }
   } else for (i = 0; i < pr.seeds.length; i++){ b = pr.seeds[i]; base.push({src:b.id, nom:b.nom, v:num(b.v), def:!!b.ok}); }
+  for (i = 0; i < (pr.extra || []).length; i++){ b = pr.extra[i]; base.push({src:b.id, nom:b.nom, v:num(b.v), def:!!b.ok}); }
   for (i = 0; i < base.length; i++){
     b = base[i]; if (del[b.src]) continue;
     e = null; for (j = 0; j < E.length; j++) if ((E[j].src || E[j].id) === b.src){ e = E[j]; used[j] = 1; }
@@ -1875,7 +1901,7 @@ function svdEnd(){
   lpSwallowUntil = Date.now() + 500;
   var ks = [], i; for (i = 0; i < d.rows.length; i++) ks.push(d.rows[i].getAttribute('data-svk'));
   var m = ks.splice(d.i, 1)[0]; ks.splice(d.to, 0, m);
-  data.svOrd = ks; save(); renderSuivi();
+  data.svOrd2 = ks; save(); renderSuivi();
 }
 document.addEventListener('touchstart', function(e){ if (e.touches.length === 1){ var t = e.touches[0]; svdStart(e.target, t.clientX, t.clientY); } }, {passive:true});
 document.addEventListener('touchmove', function(e){ var t = e.touches[0]; svdMove(t.clientX, t.clientY, e); }, {passive:false});
