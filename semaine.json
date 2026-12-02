@@ -1,7 +1,7 @@
 {
- "updated": "mercredi 2 déc. à 12h17",
+ "updated": "mercredi 2 déc. à 19h05",
  "trello": "mercredi 2 déc. à 11h56",
- "whatsapp": "mercredi 2 déc. à 12h00",
+ "whatsapp": "mercredi 2 déc. à 19h05",
  "auto": false,
  "days": [
   {
@@ -12,31 +12,31 @@
      "id": "laduree-dec-v2",
      "client": "Ladurée",
      "text": "Ladurée Pavillon Gravelle (décembre) : V2 Girls at Gravelle",
-     "done": false,
+     "done": true,
      "prio": 1,
      "deadline": "2026-12-02",
-     "notes": "Garance envoie à Ladurée après modifs",
-     "at": 1796210240344,
+     "notes": "V2 sur Frame · Garance valide avec Vic",
+     "at": 1796234400000,
      "sous": [
       {
        "id": "laduree-dec-v2-fin",
        "text": "Girls at Gravelle : couper la fin plus tôt (trop brutale)",
-       "done": false
+       "done": true
       },
       {
        "id": "laduree-dec-v2-son",
        "text": "Girls at Gravelle : baisser le son petit à petit à la fin",
-       "done": false
+       "done": true
       },
       {
        "id": "laduree-dec-v2-logo",
        "text": "Girls at Gravelle : logo Ladurée à la fin",
-       "done": false
+       "done": true
       },
       {
        "id": "laduree-dec-v2-photos",
        "text": "Envoyer à Garance quelques photos de la déco",
-       "done": false
+       "done": true
       }
      ],
      "perso": true
@@ -55,9 +55,14 @@
        "id": "mich-0212-degustation",
        "text": "Envoyer au groupe la vidéo Dégustation à l'aveugle (Damien)",
        "done": false
+      },
+      {
+       "id": "mich-0212-panthere",
+       "text": "Envoyer au groupe avec Céline la vidéo Panthère rose (demande Zac)",
+       "done": false
       }
      ],
-     "at": 1796210240344
+     "at": 1796234400000
     },
     {
      "id": "nuance-maj-frame",
@@ -108,6 +113,18 @@
      ]
     },
     {
+     "id": "astotel-barnett-trello",
+     "client": "Astotel",
+     "text": "Astotel Barnett : créer la carte Trello",
+     "done": false
+    },
+    {
+     "id": "astotel-barnett-agenda",
+     "client": "Astotel",
+     "text": "Astotel Barnett : ajouter le tournage au calendrier",
+     "done": false
+    },
+    {
      "id": "laduree-dec-v1",
      "client": "Ladurée",
      "text": "Ladurée Pavillon Gravelle (décembre) : V1 des vidéos",
@@ -149,6 +166,42 @@
    "date": "2026-12-03",
    "jour": "Jeudi 3 décembre",
    "tasks": [
+    {
+     "id": "nuance-v2-sophie",
+     "client": "Zac",
+     "text": "Nuance Audio : faire la V2 (retours de Sophie)",
+     "done": false,
+     "deadline": "2026-12-03",
+     "notes": "Zac : à traiter demain",
+     "at": 1796234400000,
+     "sous": [
+      {
+       "id": "nuance-v2-questions",
+       "text": "Afficher les questions à l'écran pour rythmer",
+       "done": false
+      },
+      {
+       "id": "nuance-v2-musique",
+       "text": "Musique de fond plus dynamique",
+       "done": false
+      },
+      {
+       "id": "nuance-v2-zoom",
+       "text": "00:37 : raccourcir le zoom produit (2 clics volume + on/off)",
+       "done": false
+      },
+      {
+       "id": "nuance-v2-soit",
+       "text": "00:54 : couper le 2e « Soit »",
+       "done": false
+      },
+      {
+       "id": "nuance-v2-logo",
+       "text": "Ajouter le logo Nuance Audio (rotation ou packshot de fin)",
+       "done": false
+      }
+     ]
+    },
     {
      "id": "mich-noel-v1",
      "client": "Michalak",
@@ -305,9 +358,10 @@
      "client": "Ensemble",
      "text": "Ensemble Kermes : finir le Scarface",
      "done": false,
-     "notes": "Demandé par Ultrains",
+     "notes": "Promis à Ultrains pour demain soir",
+     "deadline": "2026-12-03",
      "perso": true,
-     "at": 1796210240344
+     "at": 1796234400000
     },
     {
      "id": "mich-50min-trello",
@@ -493,6 +547,16 @@
      "notes": "Demandé par Noélie",
      "sous": [
       {
+       "id": "mich-19nov-v1-cam-saccade",
+       "text": "Caméra de surveillance V2 : effet plus saccadé qu'avant, à corriger (Céline)",
+       "done": false
+      },
+      {
+       "id": "mich-19nov-v1-cam-musique",
+       "text": "Caméra de surveillance V2 : ajouter la chute de la musique (~3 s)",
+       "done": false
+      },
+      {
        "id": "mich-19nov-v1-nounours",
        "text": "Dégustation nounours",
        "done": true
@@ -675,6 +739,25 @@
    "date": "2026-12-09",
    "jour": "Mercredi 9 décembre",
    "tasks": []
+  },
+  {
+   "date": "2026-12-14",
+   "jour": "Lundi 14 décembre",
+   "tasks": [
+    {
+     "id": "astotel-barnett-tournage",
+     "client": "Astotel",
+     "text": "14h30 · Astotel Barnett : tournage",
+     "done": false,
+     "notes": "Au Barnett"
+    },
+    {
+     "id": "astotel-barnett-tournage-ssd",
+     "client": "Astotel",
+     "text": "Astotel Barnett : rushs → SSD",
+     "done": false
+    }
+   ]
   }
  ],
  "supprimes": [
