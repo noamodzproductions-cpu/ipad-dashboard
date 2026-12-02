@@ -1589,8 +1589,9 @@ function svMerge(pr, st){
   for (i = 0; i < base.length; i++){
     b = base[i]; if (del[b.src]) continue;
     e = null; for (j = 0; j < E.length; j++) if ((E[j].src || E[j].id) === b.src){ e = E[j]; used[j] = 1; }
-    var v = Math.max(1, b.v, e ? num(e.v) : 0), okv = e && e.ok ? (num(e.okv) || num(e.v) || v) : 0, ok = b.def || (okv > 0 && okv >= v);
-    out.push({id:b.src, nom:(e && e.nom) || b.nom, v:v, ok:ok, sent:ok || (e && num(e.sentv) >= v), ssd:!!pr.ssd});
+    /* version choisie à la main dans Modifier (vfix) : elle passe avant celle du SSD, tant que le SSD n'a pas un export plus récent (vb = version SSD à ce moment-là) */
+    var v = (e && e.vfix && b.v <= num(e.vb)) ? Math.max(1, num(e.v)) : Math.max(1, b.v, e ? num(e.v) : 0), okv = e && e.ok ? (num(e.okv) || num(e.v) || v) : 0, ok = b.def || (okv > 0 && okv >= v);
+    out.push({id:b.src, nom:(e && e.nom) || b.nom, v:v, ok:ok, sent:ok || (e && num(e.sentv) >= v), ssd:!!pr.ssd, bv:b.v});
   }
   /* vidéos ajoutées à la main (pas les vieilles copies de la carte Trello) */
   for (j = 0; j < E.length; j++) if (!used[j] && !E[j].src && !/^s\d/.test(E[j].id)) { var mv = Math.max(1, num(E[j].v)), mok = !!E[j].ok && (num(E[j].okv) || mv) >= mv; out.push({id:E[j].id, nom:E[j].nom, v:mv, ok:mok, sent:mok || num(E[j].sentv) >= mv}); }
@@ -1742,7 +1743,7 @@ function svHandle(act, arg){
       if (!modal || modal.kind !== 'svvid') return true;
       t = trimV('sv-n'); if (!t){ $('sv-n').style.borderColor = '#A78BFA'; return true; }
       var m = modal; closeModal();
-      if (m.id){ r = svEntry(m.key, m.id); if (!r) return true; c = svCur(r.p, m.id); r.e.nom = t; r.e.v = m.v;
+      if (m.id){ r = svEntry(m.key, m.id); if (!r) return true; c = svCur(r.p, m.id); r.e.nom = t; r.e.v = m.v; if (c && c.bv !== undefined){ r.e.vfix = 1; r.e.vb = c.bv; }
         if (m.st === 'v'){ r.e.ok = true; r.e.okv = m.v; r.e.sentv = m.v; } else if (m.st === 's'){ r.e.ok = false; r.e.okv = 0; r.e.sentv = m.v; } else { r.e.ok = false; r.e.okv = 0; r.e.sentv = 0; } }
       else { var pp = svFind(m.key), V = verStore(); if (!pp) return true; if (!V[m.key]) V[m.key] = {client:pp.client, titre:pp.titre, vids:[]}; V[m.key].vids.push({id:uid(), nom:t, v:1}); }
       svSave(); return true;
