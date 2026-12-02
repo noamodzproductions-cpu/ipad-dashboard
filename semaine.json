@@ -1,8 +1,8 @@
 {
- "updated": "mercredi 2 déc. à 19h40",
- "trello": "mercredi 2 déc. à 19h40",
- "whatsapp": "mercredi 2 déc. à 19h05",
- "auto": false,
+ "updated": "mercredi 2 déc. à 19h51",
+ "trello": "mercredi 2 déc. à 19h51",
+ "whatsapp": "mercredi 2 déc. à 19h51",
+ "auto": true,
  "days": [
   {
    "date": "2026-12-02",
@@ -538,12 +538,12 @@
       {
        "id": "mich-19nov-v1-cam-saccade",
        "text": "Caméra de surveillance V2 : effet plus saccadé qu'avant, à corriger (Céline)",
-       "done": false
+       "done": true
       },
       {
        "id": "mich-19nov-v1-cam-musique",
        "text": "Caméra de surveillance V2 : ajouter la chute de la musique (~3 s)",
-       "done": false
+       "done": true
       },
       {
        "id": "mich-19nov-v1-nounours",
