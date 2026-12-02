@@ -466,6 +466,11 @@ textarea{height:auto;font-size:15px;font-weight:400;padding:12px;width:100%;font
 .tupsp{display:inline-block;width:36px}
 .tauto{display:inline-block;margin-left:16px;padding:0 10px;height:24px;line-height:24px;border-radius:12px;background:rgba(167,139,250,.18);color:#A78BFA;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
 /* projets validés : zone à part, en creux, loin des projets à faire (pas de trait, pas de texte) */
+/* barre d'avancée de la journée (en-tête de Projets) : rouge au début → vert à la fin, sous-tâches comprises */
+.tprog{display:flex;align-items:center;margin-left:26px;flex:1;max-width:340px}
+.tprog .tpb{position:relative;flex:1;height:12px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}
+.tprog .tpb i{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:6px;-webkit-transform-origin:0 0;transform-origin:0 0;transition:transform .6s cubic-bezier(.32,.72,0,1)}
+.tprog b{font-size:20px;font-weight:600;margin-left:14px;min-width:58px}
 .tdone{margin-top:56px;padding:12px 12px 0;border-radius:28px;background:rgba(255,255,255,.035)}
 .tdone .task{background:#111112;border-color:rgba(255,255,255,.08)}
 .tdone .t-in{background:#111112}
@@ -1881,7 +1886,7 @@ function renderTaches(){
   if (day) for (i = 0; i < day.tasks.length; i++) (isDoneTask(day.tasks[i]) ? fait : todo).push(day.tasks[i]);
   var title = day ? day.jour : (isToday ? 'Aujourd’hui' : tView);
   var h = '<div class="hdr row"><button class="rbtn" data-act="go" data-arg="home" aria-label="Accueil">' + ico(IC.back) + '</button>' +
-    '<div class="grow"><div class="h1">Projets</div>' + (isToday ? '' : '<div class="sub">' + esc(title) + '</div>') + '</div>' +
+    '<div class="grow"><div style="display:flex;align-items:center"><div class="h1">Projets</div>' + dayProg(day) + '</div>' + (isToday ? '' : '<div class="sub">' + esc(title) + '</div>') + '</div>' +
     (isToday && W ? '<button class="hpill" data-act="twk">' + ico(IC.cal) + 'Planning</button>' : '') +
     (W ? '<button class="hpill" data-act="tadd" data-arg="' + esc(tView) + '">' + ico(IC.plus) + 'Tâche</button>' : '') +
     '</div><div class="content">';
@@ -1923,7 +1928,36 @@ function renderTaches(){
   $('s-taches').innerHTML = h;
   var nc = document.querySelector('#s-taches .content');
   if (nc && old) nc.scrollTop = scroll;
+  /* la barre part de l'ancienne valeur et glisse jusqu'à la nouvelle (transform seulement) */
+  var pf = document.querySelector('#s-taches .tpb i');
+  if (pf){
+    var to = num(pf.getAttribute('data-f')), from = tProgLast == null ? to : tProgLast;
+    pf.style.webkitTransform = pf.style.transform = 'scaleX(' + from + ')';
+    if (from !== to){ pf.offsetWidth; pf.style.webkitTransform = pf.style.transform = 'scaleX(' + to + ')'; }
+    tProgLast = to;
+  }
   alignGlass($('s-taches'));
+}
+/* avancée de la journée : 1 tâche = 1 part ; une tâche avec sous-tâches avance au prorata (3/7 = 0,43 part), validée = 1 */
+var tProgLast = null;
+function dayProgFrac(day){
+  if (!day || !day.tasks.length) return -1;
+  var tot = 0, i, k, l, n;
+  for (i = 0; i < day.tasks.length; i++){
+    if (isDoneTask(day.tasks[i])){ tot += 1; continue; }
+    l = subsOf(day.tasks[i]); if (!l.length) continue;
+    for (n = 0, k = 0; k < l.length; k++) if (l[k].done) n++;
+    tot += n / l.length;
+  }
+  return tot / day.tasks.length;
+}
+function dayProg(day){
+  var f = dayProgFrac(day);
+  if (f < 0) return '';
+  /* couleur continue rouge (0) → orange → jaune → vert (fini) */
+  var c = 'hsl(' + Math.round(f * 135) + ',80%,58%)';
+  return '<div class="tprog"><div class="tpb"><i data-f="' + f.toFixed(4) + '" style="background:' + c + ';-webkit-transform:scaleX(' + f.toFixed(4) + ');transform:scaleX(' + f.toFixed(4) + ')"></i></div>' +
+    '<b class="num" style="color:' + c + '">' + Math.round(f * 100) + ' %</b></div>';
 }
 function findTask(id){
   var d = (data.tasksCache && data.tasksCache.days) || [];
