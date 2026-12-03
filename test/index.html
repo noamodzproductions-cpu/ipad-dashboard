@@ -567,12 +567,14 @@ textarea{height:auto;font-size:15px;font-weight:400;padding:12px;width:100%;font
 .svcol{overflow-y:scroll;-webkit-overflow-scrolling:touch}
 .mat-l.svcol{width:360px;padding:0 6px 20px 0;border-right:1px solid rgba(255,255,255,.1);margin-right:24px;border-radius:0}
 .svssd{height:64px;min-width:0;padding:0 26px;border-radius:32px;font-size:22px;font-weight:700;letter-spacing:1px;margin-left:14px}
-.svl{display:flex;align-items:center;width:100%;text-align:left;height:80px;min-height:0;padding:0 16px;border-radius:16px;margin-bottom:4px;background:transparent;border:none;font-weight:600}
-.svl.on{background:rgba(255,255,255,.1)}
+/* lignes de gauche en petites cartes (Noam 03/12) : pastille du client en haut, nom du projet en entier dessous (2 lignes max) */
+.svl{display:block;width:100%;text-align:left;height:auto;min-height:0;padding:14px 16px 16px;border-radius:18px;margin-bottom:10px;background:#1c1c1e;border:1px solid rgba(255,255,255,.08);font-weight:600}
+.svl.on{background:#2c2c2e;border-color:rgba(255,255,255,.4)}
 .svl.dim{opacity:.4}
-.svl-t{flex:1;min-width:0;font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.svl-t i{font-style:normal;color:rgba(255,255,255,.45)}
-.svl-p{margin-left:12px;font-size:20px;color:rgba(255,255,255,.45)}
+.svl-h{display:flex;align-items:center;margin-bottom:8px}
+.svpill{display:inline-block;max-width:100%;padding:4px 11px;border-radius:10px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svl-t{display:block;font-size:21px;line-height:1.25;white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.svl-p{margin-left:auto;padding-left:12px;font-size:20px;color:rgba(255,255,255,.45)}
 .svl-p.ok,.svh-p.ok{color:#4ade80}
 .svlnk{display:block;background:transparent;border:none;color:rgba(255,255,255,.4);font-size:21px;font-weight:600;padding:0 16px;height:70px;text-align:left}
 .svh{display:flex;align-items:flex-end;padding:4px 2px 0}
@@ -601,7 +603,7 @@ textarea{height:auto;font-size:15px;font-weight:400;padding:12px;width:100%;font
 .svwh{display:flex;align-items:center;width:100%;height:70px;margin-top:14px;padding:0 16px;border:none;border-top:1px solid rgba(255,255,255,.1);border-radius:0;background:transparent;color:#fbbf24;font-size:20px;font-weight:700;text-align:left}
 .svwc{font-size:22px;color:rgba(251,191,36,.7)}
 .svwh.pt{margin-top:0;color:rgba(255,255,255,.5)}.svwh.pt .svwc{color:rgba(255,255,255,.4)}
-.svw{display:flex;align-items:center}.svw .svl{flex:1;min-width:0;width:auto;margin-bottom:0}.svw .svl-t{font-size:20px}.svw .svb{margin-left:6px}
+.svw{display:flex;align-items:center}.svw{margin-bottom:10px}.svw .svl{flex:1;min-width:0;width:auto;margin-bottom:0}.svw .svl-t{font-size:20px}.svw .svb{margin-left:6px}
 .svsep{font-size:18px;font-weight:700;color:#4ade80;text-transform:uppercase;letter-spacing:.5px;margin:26px 4px 12px}
 .svl.lift{background:#2c2c2e;position:relative;z-index:5}
 .svl.mv{transition:transform .18s}
@@ -1706,8 +1708,7 @@ function renderSuivi(){
   if (!C.length) h += '<div class="mhint">Rien en cours.</div>';
   for (i = 0; i < C.length; i++)
     h += '<button class="svl' + (C[i] === sel ? ' on' : '') + '" data-svk="' + esc(C[i].key) + '" data-act="svsel" data-arg="' + esc(C[i].key) + '">' +
-      '<span class="svl-t">' + (C[i].client ? '<i>' + esc(C[i].client) + '</i> ' : '') + esc(C[i].titre) + '</span>' +
-      (C[i].vids.length ? '<span class="svl-p num' + (C[i].fini ? ' ok' : '') + '">' + (C[i].fini ? '✓' : C[i].pct + '%') + '</span>' : '') + '</button>';
+      svRowIn(C[i], C[i].vids.length ? '<span class="svl-p num' + (C[i].fini ? ' ok' : '') + '">' + (C[i].fini ? '✓' : C[i].pct + '%') + '</span>' : '') + '</button>';
   h += '<button class="svlnk" data-act="svpnew">+ Projet</button>';
   h += svGroup('Envoyé', W, sel, data.svWait, 'svwt', true) + svGroup('Pas tourné', T, sel, data.svPt, 'svptt', false);
   h += '</div><div class="mat-r svcol">';
@@ -1718,11 +1719,19 @@ function renderSuivi(){
   if (nl) nl.scrollTop = tl;
   if (nr && same === box.__sel) nr.scrollTop = tr;
 }
+/* couleur de la pastille : toujours la même pour un client (pas de rouge = retard, pas de vert = validé, pas d'orange = en attente) */
+var SV_PAL = ['167,139,250', '125,211,252', '94,234,212', '249,168,212', '165,180,252', '253,224,71'];
+var SV_PILL = {'ensemble':0, 'marie claire':3, 'michalak':1, 'zack':2, 'ladurée':5, 'paris select':4};
+function svPillCol(c){ var h = 0, i; c = String(c).toLowerCase(); if (SV_PILL.hasOwnProperty(c)) return SV_PAL[SV_PILL[c]]; for (i = 0; i < c.length; i++) h = (h * 31 + c.charCodeAt(i)) % 9973; return SV_PAL[h % SV_PAL.length]; }
+function svRowIn(p, right){
+  var pill = p.client ? '<span class="svpill" style="color:rgb(' + svPillCol(p.client) + ');background:rgba(' + svPillCol(p.client) + ',.16)">' + esc(p.client) + '</span>' : '';
+  return (pill || right ? '<span class="svl-h">' + pill + right + '</span>' : '') + '<span class="svl-t">' + esc(p.titre) + '</span>';
+}
 function svGroup(lab, A, sel, open, act, ret){
   if (!A.length) return '';
   var h = '<button class="svwh' + (ret ? '' : ' pt') + '" data-act="' + act + '"><span class="grow">' + lab + ' · ' + A.length + '</span><span class="svwc">' + (open ? '▾' : '▸') + '</span></button>', i;
   if (open) for (i = 0; i < A.length; i++)
-    h += '<div class="svw"><button class="svl' + (A[i] === sel ? ' on' : '') + '" data-act="svsel" data-arg="' + esc(A[i].key) + '"><span class="svl-t">' + (A[i].client ? '<i>' + esc(A[i].client) + '</i> ' : '') + esc(A[i].titre) + '</span></button>' +
+    h += '<div class="svw"><button class="svl' + (A[i] === sel ? ' on' : '') + '" data-act="svsel" data-arg="' + esc(A[i].key) + '">' + svRowIn(A[i], '') + '</button>' +
       (ret ? '<button class="svb ret" data-act="svback" data-arg="' + esc(A[i].key) + '" aria-label="Retours">' + svNext(A[i]) + '</button>' : '') + '</div>';
   return h;
 }
