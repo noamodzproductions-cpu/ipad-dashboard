@@ -572,7 +572,7 @@ textarea{height:auto;font-size:15px;font-weight:400;padding:12px;width:100%;font
 .svl.on{background:#2c2c2e;border-color:rgba(255,255,255,.4)}
 .svl.dim{opacity:.4}
 .svl-h{display:flex;align-items:center;margin-bottom:8px}
-.svpill{display:inline-block;max-width:100%;padding:4px 11px;border-radius:10px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svpill{color:rgba(255,255,255,.7);background:rgba(255,255,255,.1);display:inline-block;max-width:100%;padding:4px 11px;border-radius:10px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .svl-t{display:block;font-size:21px;line-height:1.25;white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .svl-p{margin-left:auto;padding-left:12px;font-size:20px;color:rgba(255,255,255,.45)}
 .svl-p.ok,.svh-p.ok{color:#4ade80}
@@ -1813,7 +1813,7 @@ function renderSuivi(){
   if (!C.length) h += '<div class="mhint">Rien en cours.</div>';
   for (i = 0; i < C.length; i++)
     h += '<button class="svl' + (C[i] === sel ? ' on' : '') + '" data-svk="' + esc(C[i].key) + '" data-act="svsel" data-arg="' + esc(C[i].key) + '">' +
-      svRowIn(C[i], C[i].vids.length ? '<span class="svl-p num' + (C[i].fini ? ' ok' : '') + '">' + (C[i].fini ? '✓' : C[i].pct + '%') + '</span>' : '') + '</button>';
+      svRowIn(C[i], C[i].vids.length ? '<span class="svl-p num' + (C[i].fini ? ' ok' : '') + '"' + (C[i].fini ? '' : ' style="color:' + svCol(C[i].pct) + '"') + '>' + (C[i].fini ? '✓' : C[i].pct + '%') + '</span>' : '') + '</button>';
   h += '<button class="svlnk" data-act="svpnew">+ Projet</button>';
   h += svGroup('Envoyé', W, sel, data.svWait, 'svwt', true) + svGroup('Pas tourné', T, sel, data.svPt, 'svptt', false);
   h += '</div><div class="mat-r svcol">';
@@ -1829,7 +1829,8 @@ var SV_PAL = ['167,139,250', '125,211,252', '94,234,212', '249,168,212', '165,18
 var SV_PILL = {'ensemble':0, 'marie claire':3, 'michalak':1, 'zack':2, 'ladurée':5, 'paris select':4};
 function svPillCol(c){ var h = 0, i; c = String(c).toLowerCase(); if (SV_PILL.hasOwnProperty(c)) return SV_PAL[SV_PILL[c]]; for (i = 0; i < c.length; i++) h = (h * 31 + c.charCodeAt(i)) % 9973; return SV_PAL[h % SV_PAL.length]; }
 function svRowIn(p, right){
-  var pill = p.client ? '<span class="svpill" style="color:rgb(' + svPillCol(p.client) + ');background:rgba(' + svPillCol(p.client) + ',.16)">' + esc(p.client) + '</span>' : '';
+  /* pastille neutre (03/12, Noam : trop de couleurs, trop proches) : la seule couleur de la carte = le % (rouge → jaune → vert) */
+  var pill = p.client ? '<span class="svpill">' + esc(p.client) + '</span>' : '';
   return (pill || right ? '<span class="svl-h">' + pill + right + '</span>' : '') + '<span class="svl-t">' + esc(p.titre) + '</span>';
 }
 function svGroup(lab, A, sel, open, act, ret){
