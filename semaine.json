@@ -56,7 +56,7 @@
      "id": "lea-call",
      "client": "Léa",
      "text": "16h · Léa : call projet salon coiffure",
-     "done": false,
+     "done": true,
      "notes": "Photos + vidéo backstage",
      "perso": true,
      "at": 1796291173000
