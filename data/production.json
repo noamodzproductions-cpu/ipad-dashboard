@@ -1,6 +1,6 @@
 {
  "lu_le": "2026-12-01",
- "trello_vu": "2026-12-03T14:50",
+ "trello_vu": "2026-12-03T13:56",
  "projets": [
   {
    "carte_id": "6b0d485bd1eb11bd515f49eb",
@@ -413,35 +413,6 @@
     {
      "nom": "Le dressage d'un plat",
      "etat": "à faire"
-    }
-   ]
-  },
-  {
-   "carte_id": "6af4814df900b80e9327309b",
-   "projet": "Marla 3 vidéos verticales",
-   "nom": "Marla > 3 vidéos verticales - 250€",
-   "montant": 250,
-   "facture_a": "RYL",
-   "liste": "🧾 Solde en attente",
-   "etiquettes": [
-    "Facture envoyée"
-   ],
-   "tournage": "",
-   "heure": "",
-   "deadline": "",
-   "modif": "2026-11-29T20:33:06.727Z",
-   "videos": [
-    {
-     "nom": "Vidéo verticale 1",
-     "etat": "livrée"
-    },
-    {
-     "nom": "Vidéo verticale 2",
-     "etat": "livrée"
-    },
-    {
-     "nom": "Vidéo verticale 3",
-     "etat": "livrée"
     }
    ]
   },
