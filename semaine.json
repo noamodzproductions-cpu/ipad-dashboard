@@ -299,16 +299,16 @@
     {
      "id": "mich-50min-tournage",
      "client": "Michalak",
-     "text": "9h30 · Michalak Printemps de l'Homme : tournage",
+     "text": "9h30 · Michalak Printemps : tournage",
      "done": false,
      "notes": "+ boutique Noël, bûches"
     },
     {
      "id": "mich-50min-tournage-ssd",
      "client": "Michalak",
-     "text": "Michalak Printemps de l'Homme : demander à Claude de créer le projet (SSD + DaVinci, 5 séquences)",
+     "text": "Michalak Printemps : demander à Claude de créer le projet (SSD + DaVinci, 5 séquences)",
      "done": false,
-     "notes": "Dis à Claude : crée le projet Michalak Printemps de l'Homme. Rushs dans 01 - Rush, photos dans 04 - Photos/Raw"
+     "notes": "Dis à Claude : crée le projet Michalak Printemps. Rushs dans 01 - Rush, photos dans 04 - Photos/Raw"
     }
    ]
   },
@@ -319,7 +319,7 @@
     {
      "id": "mich-19nov-v1",
      "client": "Michalak",
-     "text": "Michalak · Tournage 19 nov (Damien + bûches) : envoyer la V1 des vidéos",
+     "text": "Michalak Novembre : envoyer la V1 des vidéos",
      "done": false,
      "prio": 2,
      "notes": "Demandé par Noélie · Damien + bûches de Noël = ce tournage",
@@ -626,7 +626,7 @@
     {
      "id": "mich-printemps-v1",
      "client": "Michalak",
-     "text": "Michalak Printemps de l'Homme : envoyer la V1 des vidéos",
+     "text": "Michalak Printemps : envoyer la V1 des vidéos",
      "done": false,
      "deadline": "2026-12-11",
      "notes": "Demande de Noélie · 2 reels (bûches, ambiance Noël) + 1 vidéo simple backstage · jeu. 13h39",

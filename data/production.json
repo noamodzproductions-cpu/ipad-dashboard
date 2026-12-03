@@ -286,7 +286,7 @@
   {
    "carte_id": "6aff6f7b4c4a2afaea94b88d",
    "projet": "Michalak",
-   "nom": "Michalak > Tournage 19 novembre - 700€",
+   "nom": "Michalak > Novembre - 700€",
    "montant": 700,
    "facture_a": "ZENJI",
    "liste": "🧾 Solde en attente",
@@ -499,8 +499,8 @@
   },
   {
    "carte_id": "6b104f90d3264b506d7edc8a",
-   "projet": "Michalak Printemps de l'Homme",
-   "nom": "Michalak > Printemps de l'Homme · 4 déc. (3e ½ j de NOVEMBRE) - 0€",
+   "projet": "Michalak Printemps",
+   "nom": "Michalak > Printemps · 4 déc. (3e ½ j de NOVEMBRE) - 0€",
    "montant": 0,
    "facture_a": "ZENJI",
    "liste": "🎥 À tourner",
@@ -558,7 +558,7 @@
   {
    "carte_id": "6b104f93549e3b87255bf303",
    "projet": "Michalak Damien + bûches",
-   "nom": "Michalak > Damien + bûches de Noël - 0€",
+   "nom": "Michalak > Novembre (Damien + bûches) - 0€",
    "montant": 0,
    "facture_a": "ZENJI",
    "liste": "🎬 En production",
