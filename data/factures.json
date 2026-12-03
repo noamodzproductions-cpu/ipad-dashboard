@@ -1,5 +1,5 @@
 {
- "updated": "mardi 1 déc. à 20h47",
+ "updated": "jeudi 3 déc. à 21h05",
  "source": "facture.net",
  "factures": [
   {
@@ -12,13 +12,14 @@
    "lignes": [
     {"d": "Clip « Onlyfan » · Ogynae", "q": 1, "m": 400}
    ]
-  },
+  }
+ ],
+ "encaisses": [
   {
    "id": "F2600048",
    "projet": "ZENJI",
-   "brut": 6200,
-   "reste": 6200,
-   "entree": "2026-11-30",
+   "montant": 6200,
+   "date": "2026-12-03",
    "detail": "Marie Claire · Ladurée · Michalak · Nuance",
    "lignes": [
     {"d": "Marie Claire · Beauté & Bien-être", "q": 1, "m": 800},
@@ -31,9 +32,7 @@
     {"d": "Nuance Audio × Sophie Davant", "q": 1, "m": 650},
     {"d": "Astotel Lorette · tournage", "q": 1, "m": 250}
    ]
-  }
- ],
- "encaisses": [
+  },
   {
    "id": "F2600046",
    "projet": "RYL",
