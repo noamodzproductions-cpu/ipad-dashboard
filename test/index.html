@@ -2499,6 +2499,7 @@ function isFixe(tk){ return FIXE_RE.test(tk.text || '') || /-ssd$/.test(tk.id ||
 function isDoneTask(k){ var m = data.tasksDone || {}; return m.hasOwnProperty(k.id) ? !!m[k.id] : !!k.done; }
 var IC_GEAR = '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>';
 var IC_WA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.1-4.2A8.5 8.5 0 1 1 7.9 19.5z"/><path fill="currentColor" stroke="none" d="M9.1 7.6c.3-.1.6 0 .7.3l.8 1.8c.1.3 0 .6-.2.8l-.6.6c.6 1.2 1.6 2.2 2.8 2.8l.6-.6c.2-.2.5-.3.8-.2l1.8.8c.3.1.4.4.3.7l-.3 1c-.2.5-.6.8-1.1.8-3.4-.2-6.2-3-6.4-6.4 0-.5.3-.9.8-1.1z"/></svg>'; /* logo WhatsApp (bouton Lire WhatsApp) */
+var IC_MAIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>';
 var IC_TRASH = '<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/>';
 /* glisser une tâche : ⚙ modifier / 🗑 supprimer (glisser à fond = supprimer) */
 function swAct(id){
@@ -2562,7 +2563,7 @@ function renderTaches(){
   }
   h += '</div>';
   /* barre du bas (sous le pouce) : lire les sources, chacune nommée avec l'heure de sa dernière lecture */
-  h += '<div class="lbar">' + lirePill('whatsapp', IC_WA, W && W.whatsapp) + lirePill('trello', ico(IC.board), W && W.trello) + lirePill('frameio', ico(IC.play), W && W.frameio) +
+  h += '<div class="lbar">' + lirePill('whatsapp', IC_WA, W && W.whatsapp) + lirePill('gmail', IC_MAIL, W && W.gmail) + lirePill('trello', ico(IC.board), W && W.trello) + lirePill('frameio', ico(IC.play), W && W.frameio) +
     '<button class="rbtn lrel" data-act="reload" aria-label="Recharger">' + ico(IC.reload) + '</button></div>';
   var old = document.querySelector('#s-taches .content'), scroll = old ? old.scrollTop : 0;
   $('s-taches').innerHTML = h;
@@ -3254,6 +3255,7 @@ function renderReglages(){
       h += '<div class="glass ghrow"><div class="sitem-l">Dernier passage de Claude</div><div style="font-size:24px">' + (W.updated ? esc(W.updated) : '—') + '</div>' +
         '<div class="sitem-l" style="margin-top:12px">Dernière lecture Trello</div>' + lectLine('trello', W.trello) +
         '<div class="sitem-l" style="margin-top:12px">Dernière lecture WhatsApp</div>' + lectLine('whatsapp', W.whatsapp) +
+        '<div class="sitem-l" style="margin-top:12px">Dernière lecture Gmail</div>' + lectLine('gmail', W.gmail) +
         '<div class="sitem-l" style="margin-top:12px">Dernière lecture Frame.io</div>' + lectLine('frameio', W.frameio) + '</div>' +
         '<div class="row" style="margin-bottom:6px"><button class="grow" data-act="lire" data-arg="lire-trello">Lire Trello</button><button class="grow" data-act="lire" data-arg="lire-whatsapp" style="margin-left:14px">Lire WhatsApp</button><button class="grow" data-act="lire" data-arg="lire-frameio" style="margin-left:14px">Lire Frame.io</button></div>' +
         '<div class="muted" style="font-size:18px;margin-bottom:16px">Le Mac relit juste cette source (allumé, Chrome ouvert pour WhatsApp et Frame.io). L’heure ci-dessus change quand c’est fini.</div>' +
@@ -3303,7 +3305,7 @@ function lectLine(k, last){
 }
 function lectPoll(){
   clearTimeout(lectTimer);
-  var ks = ['trello', 'whatsapp', 'frameio', 'facturenet', 'ssd'], since = 0, busy = false, i, o;
+  var ks = ['trello', 'whatsapp', 'gmail', 'frameio', 'facturenet', 'ssd'], since = 0, busy = false, i, o;
   for (i = 0; i < ks.length; i++){ o = lectOf(ks[i]); if (o.st === 'wait' || o.st === 'run'){ busy = true; if (!since || o.t0 < since) since = o.t0; } }
   if (!busy) return;
   var x = new XMLHttpRequest();
@@ -3325,7 +3327,7 @@ function lectPoll(){
   x.send();
 }
 function lectCheck(){
-  var ks = ['trello', 'whatsapp', 'frameio', 'facturenet', 'ssd'], i, o, now = Date.now();
+  var ks = ['trello', 'whatsapp', 'gmail', 'frameio', 'facturenet', 'ssd'], i, o, now = Date.now();
   for (i = 0; i < ks.length; i++){
     o = lectOf(ks[i]);
     if (o.st === 'wait' && now - o.t0 > 45000) lectSet(ks[i], 'err', 'Le Mac ne répond pas (éteint ou en veille ?)');
@@ -3333,9 +3335,9 @@ function lectCheck(){
   }
 }
 
-var LIRE_NOMS = {facturenet:'facture.net', trello:'Trello', whatsapp:'WhatsApp', frameio:'Frame.io', ssd:'SSD'};
+var LIRE_NOMS = {facturenet:'facture.net', trello:'Trello', whatsapp:'WhatsApp', gmail:'Gmail', frameio:'Frame.io', ssd:'SSD'};
 /* durée d'une lecture = la dernière mesurée sur cet iPad (appui → « ok »), sinon une valeur typique */
-var LECT_DUR = {trello:55000, whatsapp:60000, frameio:90000, facturenet:90000, ssd:12000};
+var LECT_DUR = {trello:55000, whatsapp:60000, gmail:60000, frameio:90000, facturenet:90000, ssd:12000};
 function lectDurOf(k){ var d = (data.lectDur || {})[k]; return d > 5000 && d < 900000 ? d : (LECT_DUR[k] || 60000); }
 /* au démarrage : une lecture déjà en cours (page rechargée) garde sa barre */
 function lectBusyRestore(){ for (var k in LIRE_NOMS) if (LIRE_NOMS.hasOwnProperty(k)){ var o = lectOf(k); if ((o.st === 'wait' || o.st === 'run') && o.t0) busyOn('lect-' + k, 'Lecture ' + LIRE_NOMS[k], lectDurOf(k), o.t0); } }
@@ -3402,7 +3404,7 @@ function handle(act, arg){
       if (current === 'factures') renderFactures(); if (current === 'pipeline') renderPipeline(); if (current === 'taches') renderTaches();
       showToast('Lecture de ' + LIRE_NOMS[sk] + ' arrêtée', null); return;
     case 'lire':
-      if (arg !== 'lire-trello' && arg !== 'lire-whatsapp' && arg !== 'lire-frameio' && arg !== 'lire-facturenet' && arg !== 'lire-ssd') return;
+      if (arg !== 'lire-trello' && arg !== 'lire-whatsapp' && arg !== 'lire-gmail' && arg !== 'lire-frameio' && arg !== 'lire-facturenet' && arg !== 'lire-ssd') return;
       var lk = arg.replace('lire-', ''), lc = lectOf(lk);
       if (lc.st === 'wait' || lc.st === 'run') return;
       lectSet(lk, 'wait', 'Demande envoyée au Mac…');

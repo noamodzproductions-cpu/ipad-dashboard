@@ -49,10 +49,11 @@ LECTURES = {
     "lire-trello": ("lire-trello.md", "Read,Edit,Write,Bash(git -C /Users/noamoudiz/ipad-dashboard:*),Bash(date:*),Bash(TZ=*),"
                     "mcp__claude_ai_Trello__trelloReadBoard,mcp__claude_ai_Trello__trelloReadCard,mcp__claude_ai_Trello__trelloReadList,"
                     "mcp__claude_ai_Trello__trelloReadChecklist,mcp__claude_ai_Trello__trelloSearch", False),
-    "lire-whatsapp": ("lire-whatsapp.md", "Read,Edit,Write,Bash(git -C /Users/noamoudiz/ipad-dashboard:*),Bash(date:*),Bash(TZ=*),"
-                      "mcp__claude-in-chrome__tabs_context_mcp,mcp__claude-in-chrome__tabs_create_mcp,mcp__claude-in-chrome__tabs_close_mcp,"
-                      "mcp__claude-in-chrome__navigate,mcp__claude-in-chrome__get_page_text,mcp__claude-in-chrome__read_page,"
-                      "mcp__claude-in-chrome__find,mcp__claude-in-chrome__computer,mcp__claude-in-chrome__javascript_tool", True),
+    # WhatsApp : base locale de l'app, lue en lecture seule par wa.sh (plus de Chrome)
+    "lire-whatsapp": ("lire-whatsapp.md", "Read,Edit,Write,Bash(git -C /Users/noamoudiz/ipad-dashboard:*),Bash(date:*),Bash(TZ=*)", False),
+    # Gmail : lecture seule via le connecteur claude.ai Gmail (aucun outil d'envoi / de modification)
+    "lire-gmail": ("lire-gmail.md", "Read,Edit,Write,Bash(git -C /Users/noamoudiz/ipad-dashboard:*),Bash(date:*),Bash(TZ=*),"
+                   "mcp__claude_ai_Gmail__search_threads,mcp__claude_ai_Gmail__get_thread,mcp__claude_ai_Gmail__get_message", False),
     "lire-frameio": ("lire-frameio.md", "Read,Edit,Write,Bash(git -C /Users/noamoudiz/ipad-dashboard:*),Bash(date:*),Bash(TZ=*),"
                      "mcp__claude-in-chrome__tabs_context_mcp,mcp__claude-in-chrome__tabs_create_mcp,mcp__claude-in-chrome__tabs_close_mcp,"
                      "mcp__claude-in-chrome__navigate,mcp__claude-in-chrome__get_page_text,mcp__claude-in-chrome__read_page,"
@@ -117,6 +118,37 @@ def raison(texte, code, erreurs=""):
     return "ok", re.sub(r"^OK\s*:?\s*", "", fin)
 
 
+WA = "/Users/noamoudiz/.claude/scripts/wa.sh"
+
+def whatsapp_messages():
+    """Lit les nouveaux messages WhatsApp ICI (Python a l'Accès complet au disque, pas claude -p).
+    Lecture seule. Renvoie (depuis, texte) ou lève RuntimeError avec le message d'erreur."""
+    import datetime as dt
+    try:
+        depuis = open(DOSSIER + "/derniere-lecture-whatsapp.txt", encoding="utf-8").read().strip()
+        d = dt.datetime.strptime(depuis, "%Y-%m-%d %H:%M")
+    except Exception:
+        d = dt.datetime.now() - dt.timedelta(hours=24)
+    now = dt.datetime.now()
+    if now.weekday() in (5, 6, 0):   # samedi, dimanche, lundi : repartir au plus tard du vendredi 00:00
+        vendredi = (now - dt.timedelta(days=(now.weekday() - 4) % 7)).replace(hour=0, minute=0, second=0, microsecond=0)
+        d = min(d, vendredi)
+    depuis = d.strftime("%Y-%m-%d %H:%M")
+    r = subprocess.run([WA, "recent", depuis, "-x", "Ensemble Team", "-n", "3000"], capture_output=True, text=True, timeout=60)
+    if r.returncode != 0:
+        raise RuntimeError((r.stderr or r.stdout).strip().replace("ERREUR : ", ""))
+    return depuis, r.stdout.strip()
+
+def gmail_requete():
+    """Requête Gmail « depuis la dernière lecture » (24 h par défaut), calculée ici pour que Claude n'ait rien à deviner."""
+    import datetime as dt
+    try:
+        d = dt.datetime.strptime(open(DOSSIER + "/derniere-lecture-gmail.txt", encoding="utf-8").read().strip(), "%Y-%m-%d %H:%M")
+    except Exception:
+        d = dt.datetime.now() - dt.timedelta(hours=24)
+    q = "after:%d -in:spam -in:trash -category:promotions -category:social -category:forums -category:updates" % int(d.timestamp())
+    return d.strftime("%Y-%m-%d %H:%M"), q
+
 def lecture(nom, auto=False):
     """Une seule lecture à la fois ; 15 min max ; journal dans /tmp/lecture.log."""
     if not en_cours.acquire(blocking=False):
@@ -135,6 +167,18 @@ def lecture(nom, auto=False):
                 return
         fichier, outils, chrome = LECTURES[nom]
         consigne = open("%s/mac/%s" % (DOSSIER, fichier), encoding="utf-8").read()
+        if nom == "lire-gmail":
+            depuis, q = gmail_requete()
+            consigne += "\n\nGMAIL — mails depuis %s (heure de Paris). Requête search_threads à utiliser : %s\n" % (depuis, q)
+        if nom == "lire-whatsapp":
+            try:
+                depuis, msgs = whatsapp_messages()
+            except Exception as e:
+                etat(nom, "erreur", "WhatsApp non lu : %s" % e)
+                print("relais ->", nom, "-> erreur WhatsApp", e, flush=True)
+                return
+            consigne += ("\n\nMESSAGES WHATSAPP depuis %s (déjà extraits de l'app, sans « Ensemble Team ») — "
+                         "date heure | discussion | auteur | message :\n%s\n" % (depuis, msgs or "(aucun nouveau message)"))
         cmd = [CLAUDE, "-p", consigne, "--model", "sonnet", "--allowedTools", outils, "--output-format", "json"]
         if chrome:
             cmd.append("--chrome")
@@ -155,6 +199,8 @@ def lecture(nom, auto=False):
             # fichiers peut-être à moitié écrits : on revient à la version du dépôt
             if nom == "lire-facturenet":
                 subprocess.run(["git", "-C", DOSSIER, "checkout", "--", "data/factures.json"])
+            elif nom == "lire-gmail":
+                subprocess.run(["git", "-C", DOSSIER, "checkout", "--", "semaine.json", "derniere-lecture-gmail.txt"])
             elif nom == "lire-trello":
                 subprocess.run(["git", "-C", DOSSIER, "checkout", "--", "semaine.json", "data/production.json"])
             elif nom == "lire-ssd":
