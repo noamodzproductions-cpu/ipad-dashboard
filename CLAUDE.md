@@ -66,6 +66,8 @@ Avant toute modif visuelle, respecter le style de accueil-bento.html et les cont
 - Coches locales à l'iPad, ou partagées dans semaine.json si une clé GitHub est collée dans Réglages (clé stockée à part, jamais exportée). Journée finie → « Journée terminée ✓ » et les tâches pas faites du/des jour(s) suivant(s) remontent en « En avance ».
 - Le fichier est PUBLIC (GitHub Pages) : noms de clients visibles. Chiffrement possible plus tard.
 
+- RAPPEL CALENDRIER (03/12/2026, Noam) : la tâche « <Projet> : ajouter le tournage au calendrier » finit TOUJOURS par la date (+ heure) du tournage, ex. « · ven. 11 déc. 10h » (règle dans les routines planning-semaine et mac/lire-whatsapp.md).
+
 ## Planning (écran `planning`, bouton calendrier de Projets)
 - TOUT le planning : un bloc par jour à partir d'aujourd'hui (« Aujourd'hui », « Demain », puis nom du jour en gros + date + nombre à faire), jours vides = « Rien de prévu ».
 - Appui long (420 ms) sur une tâche = elle suit le doigt (fantôme), trait violet = point de chute, jour visé surligné ; lâcher = ops `mov` (autre jour) + `ord` (ordre du jour) via queueEdit, comme Projets. Un appui = fiche de la tâche (modifs) ; modifier/supprimer = glisser à gauche (⚙ / 🗑), comme Projets.
