@@ -1,8 +1,8 @@
 {
- "updated": "jeudi 3 déc. à 12h55",
+ "updated": "jeudi 3 déc. à 14h30",
  "trello": "jeudi 3 déc. à 12h55",
- "whatsapp": "jeudi 3 déc. à 12h55",
- "auto": true,
+ "whatsapp": "jeudi 3 déc. à 14h30",
+ "auto": false,
  "days": [
   {
    "date": "2026-12-03",
@@ -367,6 +367,13 @@
      "text": "À compléter · Ensemble : « il manque les infos et des éléments 3D, tu me dis ! »",
      "done": false,
      "notes": "Demande de raf · 3h25"
+    },
+    {
+     "id": "marla-devis-budget",
+     "client": "Marla",
+     "text": "Marla : revoir le devis selon le budget de Nikola",
+     "done": false,
+     "notes": "Demande de Nikola · 13h13 · budget à confirmer"
     }
    ]
   },
@@ -374,6 +381,14 @@
    "date": "2026-12-04",
    "jour": "Vendredi 4 décembre",
    "tasks": [
+    {
+     "id": "croissants-licorne",
+     "client": "",
+     "text": "À compléter · « livrer 12 croissants à la licorne demain avant 10h »",
+     "done": false,
+     "deadline": "2026-12-04",
+     "notes": "Promesse de Noam · jeu. 14h27"
+    },
     {
      "id": "cmc-evasion-vincent",
      "client": "Marie Claire",
@@ -546,7 +561,7 @@
      "text": "Michalak Printemps de l'Homme : envoyer la V1 des vidéos",
      "done": false,
      "deadline": "2026-12-11",
-     "notes": "2 vidéos urgentes (Noélie)",
+     "notes": "Demande de Noélie · 2 reels (bûches, ambiance Noël) + 1 vidéo simple backstage · jeu. 13h39",
      "sous": [
       {
        "id": "s1",
@@ -566,6 +581,21 @@
       {
        "id": "s4",
        "text": "Coffrets chocolat",
+       "done": false
+      },
+      {
+       "id": "s5",
+       "text": "Photos des bûches (Zac, 13h39)",
+       "done": false
+      },
+      {
+       "id": "s6",
+       "text": "Photos ambiance Noël en boutique (Noélie, 13h38)",
+       "done": false
+      },
+      {
+       "id": "s7",
+       "text": "Vidéos vue de coupe des bûches (Zac, 13h40)",
        "done": false
       }
      ]
