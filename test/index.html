@@ -217,29 +217,28 @@ textarea{height:auto;font-size:15px;font-weight:400;padding:12px;width:100%;font
 .ppempty{font-size:18px;color:rgba(255,255,255,.35);padding:8px 6px}
 .ppause{flex-shrink:0;font-size:18px;color:rgba(255,255,255,.45);padding:10px 6px 0}
 /* Pipeline par client : grandes cartes (%, montant) puis fiche détaillée du client */
-/* Clients : petites cartes compactes, 3 par rangée (03/12/2026, Noam : « trop grand, trop de vide ») */
-.pgrid{display:flex;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;margin-top:14px}
-.pcli{flex:0 0 auto;width:calc((100% - 28px) / 3);height:112px;padding:14px 18px;margin:0 14px 14px 0;border-radius:22px;display:flex;flex-direction:column}
-.pcli:nth-child(3n){margin-right:0}
-.pcli-top{display:flex;align-items:baseline}
-.pcli-n{flex:1;min-width:0;font-size:22px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pcli-p{font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1;color:#cbb8ff;margin-left:10px}
-.pcli-p small{font-size:17px;letter-spacing:0;margin-left:2px}
-.pcli-v{font-size:19px;font-weight:600;color:rgba(255,255,255,.65);margin-top:4px}
-.pcli-b{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:auto;flex-shrink:0}
-.pcli-b i{display:block;height:6px;border-radius:3px;background:#A78BFA}
-/* fiche d'un client : tailles d'avant, mais chaque ligne = un bloc à la taille de son texte, montant JUSTE après le nom
-   (03/12/2026, Noam : « remets tout comme avant, juste resserre : pas d'énorme espace entre le nom et le montant ») */
+.pgrid{display:flex;align-items:stretch;margin-top:16px}
+.pcli{flex:1;min-width:0;padding:26px 28px;margin-left:16px;display:flex;flex-direction:column}
+.pcli:first-child{margin-left:0}
+.pgrid.many{flex-wrap:wrap;align-items:flex-start;align-content:flex-start}
+.pgrid.many .pcli{flex:0 0 auto;width:calc(50% - 8px);height:230px;margin:0 0 16px 16px}
+.pgrid.many .pcli:nth-child(odd){margin-left:0}
+.pcli-n{font-size:34px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcli-p{font-size:96px;font-weight:800;letter-spacing:-3px;line-height:1;color:#cbb8ff;margin-top:auto}
+.pcli-p small{font-size:44px;letter-spacing:0;margin-left:4px}
+.pgrid.many .pcli-p{font-size:72px}
+.pcli-v{font-size:30px;font-weight:600;color:rgba(255,255,255,.75);margin-top:10px}
+.pcli-b{height:10px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:18px;flex-shrink:0}
+.pcli-b i{display:block;height:10px;border-radius:5px;background:#A78BFA}
 .pst-h{display:flex;align-items:baseline;font-size:20px;font-weight:700;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.5px;padding:18px 6px 10px}
 .pst-h:first-child{padding-top:4px}
-.pst-h b{color:#fff;font-size:22px;margin-left:16px}
+.pst-h span{flex:1}
+.pst-h b{color:#fff;font-size:22px}
 .pst-h.pz{opacity:.55}
-.pgr2{display:flex;flex-direction:column;align-items:flex-start}
-.pline{display:flex;align-items:center;min-height:76px;padding:12px 22px;margin-bottom:10px;border-radius:22px;max-width:100%}
-.pline .grow{flex:0 1 auto}
+.pline{display:flex;align-items:center;min-height:76px;padding:12px 22px;margin-bottom:10px;border-radius:22px}
 .pl-t{font-size:23px;font-weight:600;line-height:1.2}
-.pl-p{font-size:19px;color:rgba(255,255,255,.5);margin-left:28px;white-space:nowrap}
-.pl-v{font-size:24px;font-weight:700;margin-left:28px;white-space:nowrap}
+.pl-p{font-size:19px;color:rgba(255,255,255,.5);margin-left:16px;white-space:nowrap}
+.pl-v{font-size:24px;font-weight:700;margin-left:20px;white-space:nowrap;min-width:96px;text-align:right}
 .pi-r{display:flex;align-items:baseline;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:22px}
 .pi-r span{color:rgba(255,255,255,.55);width:170px;flex-shrink:0}
 .ltab-add{color:rgba(255,255,255,.6);text-align:center}
@@ -412,6 +411,7 @@ textarea{height:auto;font-size:15px;font-weight:400;padding:12px;width:100%;font
 .dl b{white-space:nowrap}
 
 /* Projets */
+.pgrid{display:flex;flex-wrap:wrap}
 .pcard{width:32%;margin-right:2%;margin-bottom:16px;padding:20px}
 .pcard:nth-child(3n){margin-right:0}
 .pc-c{font-size:28px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1416,11 +1416,12 @@ function renderPipeline(){
   if (pipeCli){ for (i = 0; i < pc.length; i++) if (pc[i].nom === pipeCli) break; if (i >= pc.length) pipeCli = null; }
   if (pipeCli){ $('s-pipeline').innerHTML = pipeDetail(pc[i], relT, upd); return; }
   h = hdr('Clients', upd, relT) + '<div class="tots row">' + tot('Pas encore touché', total) + '</div>';
-  h += '<div class="content pgrid">';
+  var many = pc.length > 3;
+  h += '<div class="content pgrid' + (many ? ' many' : '') + '">';
   if (!pc.length) h += '<div class="empty">' + (data.pipeCache ? 'Plus rien à toucher ✓' : 'Pas encore de données.<br>Appuie sur T pour lire Trello.') + '</div>';
   for (i = 0; i < pc.length; i++)
-    h += '<div class="glass pcli tap" data-act="pcli" data-arg="' + esc(pc[i].nom) + '"><div class="pcli-top"><div class="pcli-n">' + esc(pc[i].nom) + '</div>' +
-      '<div class="pcli-p num">' + pc[i].pct + '<small>%</small></div></div><div class="pcli-v num">' + eur(pc[i].v) + '</div>' +
+    h += '<div class="glass pcli tap" data-act="pcli" data-arg="' + esc(pc[i].nom) + '"><div class="pcli-n">' + esc(pc[i].nom) + '</div>' +
+      '<div class="pcli-p num">' + pc[i].pct + '<small>%</small></div><div class="pcli-v num">' + eur(pc[i].v) + '</div>' +
       '<div class="pcli-b"><i style="width:' + pc[i].pct + '%"></i></div></div>';
   h += '</div>';
   $('s-pipeline').innerHTML = h;
@@ -1444,10 +1445,10 @@ function pipeDetail(c, relT, upd){
     g[x.col].h += pipeLine(x.client, x.titre, x.montant, prog, pipeTags(x.tags), x.id, x.paye_tout);
   }
   var h = '<div class="hdr row"><button class="rbtn" data-act="pback" aria-label="Retour">' + ico(IC.back) + '</button>' +
-    '<div class="grow"><div class="h1">' + esc(c.nom) + '</div><div class="sub">' + (upd || '<b class="num" style="color:#fff">' + eur(c.v) + '</b> à toucher') + '</div></div>' + relT + '</div><div class="content">';
+    '<div class="grow"><div class="h1">' + esc(c.nom) + '</div><div class="sub">' + (upd || '<b class="num" style="color:#fff">' + eur(c.v) + '</b> · ' + c.pct + ' % de ce qu’on me doit') + '</div></div>' + relT + '</div><div class="content">';
   for (i = 0; i < PIPE_ST.length; i++){
     rows = g[PIPE_ST[i][0]]; if (!rows.h) continue;
-    h += '<div class="pst-h' + (PIPE_ST[i][0] === 'pause' ? ' pz' : '') + '"><span>' + PIPE_ST[i][1] + ' ' + PIPE_ST[i][2] + '</span>' + (rows.v ? '<b class="num">' + eur(rows.v) + '</b>' : '') + '</div><div class="pgr2">' + rows.h + '</div>';
+    h += '<div class="pst-h' + (PIPE_ST[i][0] === 'pause' ? ' pz' : '') + '"><span>' + PIPE_ST[i][1] + ' ' + PIPE_ST[i][2] + '</span>' + (rows.v ? '<b class="num">' + eur(rows.v) + '</b>' : '') + '</div>' + rows.h;
   }
   return h + '</div>';
 }
