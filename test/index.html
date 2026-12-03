@@ -228,22 +228,18 @@ textarea{height:auto;font-size:15px;font-weight:400;padding:12px;width:100%;font
 .pcli-v{font-size:19px;font-weight:600;color:rgba(255,255,255,.65);margin-top:4px}
 .pcli-b{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:auto;flex-shrink:0}
 .pcli-b i{display:block;height:6px;border-radius:3px;background:#A78BFA}
-/* fiche d'un client : lignes serrées */
-.pst-h{display:flex;align-items:baseline;font-size:15px;font-weight:700;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.5px;padding:12px 6px 6px}
-.pst-h:first-child{padding-top:2px}
-.pst-h span{flex:1}
-.pst-h b{color:#fff;font-size:17px}
+/* fiche d'un client : tailles d'avant, mais chaque ligne = un bloc à la taille de son texte, montant JUSTE après le nom
+   (03/12/2026, Noam : « remets tout comme avant, juste resserre : pas d'énorme espace entre le nom et le montant ») */
+.pst-h{display:flex;align-items:baseline;font-size:20px;font-weight:700;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.5px;padding:18px 6px 10px}
+.pst-h:first-child{padding-top:4px}
+.pst-h b{color:#fff;font-size:22px;margin-left:16px}
 .pst-h.pz{opacity:.55}
-.pline{display:flex;align-items:center;min-height:48px;padding:6px 14px;margin-bottom:6px;border-radius:14px}
-/* 03/12/2026 (Noam : « garde la liste, rapproche la fin, des petits blocs » ; les pastilles en vrac = « horrible ») : liste, une ligne par projet, mais blocs de 540 px collés à gauche (montant près du nom) */
-.pgr2 .pline, #s-pipeline .pst-h{width:540px;max-width:100%}
-.pline .grow{min-width:0}
-.pl-m{font-size:12px;font-weight:600;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.5px;margin-right:6px}
-.pline .ptags{margin-top:3px}
-.pline .ptag{font-size:11px;border-width:1px;border-radius:6px;padding:1px 5px;margin:0 5px 2px 0}
-.pl-t{font-size:17px;font-weight:600;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.pl-p{font-size:14px;color:rgba(255,255,255,.5);margin-left:10px;white-space:nowrap}
-.pl-v{font-size:17px;font-weight:700;margin-left:10px;white-space:nowrap;text-align:right}
+.pgr2{display:flex;flex-direction:column;align-items:flex-start}
+.pline{display:flex;align-items:center;min-height:76px;padding:12px 22px;margin-bottom:10px;border-radius:22px;max-width:100%}
+.pline .grow{flex:0 1 auto}
+.pl-t{font-size:23px;font-weight:600;line-height:1.2}
+.pl-p{font-size:19px;color:rgba(255,255,255,.5);margin-left:28px;white-space:nowrap}
+.pl-v{font-size:24px;font-weight:700;margin-left:28px;white-space:nowrap}
 .pi-r{display:flex;align-items:baseline;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:22px}
 .pi-r span{color:rgba(255,255,255,.55);width:170px;flex-shrink:0}
 .ltab-add{color:rgba(255,255,255,.6);text-align:center}
@@ -1457,7 +1453,7 @@ function pipeDetail(c, relT, upd){
 }
 function pipeLine(marque, titre, v, prog, tags, id, barre){
   return '<div class="glass pline' + (id ? ' tap' : '') + '"' + (id ? ' data-act="popen" data-arg="' + esc(id) + '"' : '') + '><div class="grow">' +
-    '<div class="pl-t">' + (marque ? '<span class="pl-m">' + esc(marque) + '</span>' : '') + esc(titre) + '</div>' + (tags || '') + '</div>' +
+    (marque ? '<div class="ppc-c">' + esc(marque) + '</div>' : '') + '<div class="pl-t">' + esc(titre) + '</div>' + (tags || '') + '</div>' +
     (prog ? '<div class="pl-p num">' + esc(prog) + '</div>' : '') + '<div class="pl-v num"' + (barre ? ' style="opacity:.4;text-decoration:line-through"' : '') + '>' + (v ? eur(v) : '—') + '</div></div>';
 }
 function pipeOpen(id){
