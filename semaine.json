@@ -1,46 +1,13 @@
 {
- "updated": "mercredi 2 déc. à 19h51",
- "trello": "mercredi 2 déc. à 19h51",
- "whatsapp": "mercredi 2 déc. à 19h51",
+ "updated": "jeudi 3 déc. à 10h51",
+ "trello": "jeudi 3 déc. à 10h51",
+ "whatsapp": "jeudi 3 déc. à 10h51",
  "auto": true,
  "days": [
   {
-   "date": "2026-12-02",
-   "jour": "Mercredi 2 décembre",
+   "date": "2026-12-03",
+   "jour": "Jeudi 3 décembre",
    "tasks": [
-    {
-     "id": "laduree-dec-v2",
-     "client": "Ladurée",
-     "text": "Ladurée Pavillon Gravelle (décembre) : V2 Girls at Gravelle",
-     "done": true,
-     "prio": 1,
-     "deadline": "2026-12-02",
-     "notes": "V2 sur Frame · Garance valide avec Vic",
-     "at": 1796234400000,
-     "sous": [
-      {
-       "id": "laduree-dec-v2-fin",
-       "text": "Girls at Gravelle : couper la fin plus tôt (trop brutale)",
-       "done": true
-      },
-      {
-       "id": "laduree-dec-v2-son",
-       "text": "Girls at Gravelle : baisser le son petit à petit à la fin",
-       "done": true
-      },
-      {
-       "id": "laduree-dec-v2-logo",
-       "text": "Girls at Gravelle : logo Ladurée à la fin",
-       "done": true
-      },
-      {
-       "id": "laduree-dec-v2-photos",
-       "text": "Envoyer à Garance quelques photos de la déco",
-       "done": true
-      }
-     ],
-     "perso": true
-    },
     {
      "id": "mich-0212-envois",
      "client": "Michalak",
@@ -62,7 +29,7 @@
        "done": false
       }
      ],
-     "at": 1796234400000
+     "at": 1796291173000
     },
     {
      "id": "nuance-maj-frame",
@@ -73,7 +40,7 @@
      "deadline": "2026-12-02",
      "notes": "Demandé par Zac (« Maison Delano » sur WhatsApp)",
      "perso": true,
-     "at": 1796210240344
+     "at": 1796291173000
     },
     {
      "id": "marla-devis",
@@ -83,7 +50,7 @@
      "deadline": "2026-12-02",
      "notes": "Promis hier · budget serré, prise de son à part",
      "perso": true,
-     "at": 1796210240344
+     "at": 1796291173000
     },
     {
      "id": "lea-call",
@@ -92,80 +59,15 @@
      "done": false,
      "notes": "Photos + vidéo backstage",
      "perso": true,
-     "at": 1796210240344
-    },
-    {
-     "id": "nuance-v1",
-     "client": "Zack",
-     "text": "Nuance Audio : faire la V1",
-     "done": true,
-     "deadline": "2026-11-25",
-     "notes": "V1 envoyée au client (confirmé par Zac)",
-     "prio": 2,
-     "perso": true,
-     "at": 1795543959902,
-     "sous": [
-      {
-       "id": "nuance-v1-musique",
-       "text": "Ajouter la musique",
-       "done": true
-      }
-     ]
-    },
-    {
-     "id": "astotel-barnett-trello",
-     "client": "Astotel",
-     "text": "Astotel Barnett : créer la carte Trello",
-     "done": true
+     "at": 1796291173000
     },
     {
      "id": "astotel-barnett-agenda",
      "client": "Astotel",
      "text": "Astotel Barnett : ajouter le tournage au calendrier",
-     "done": false
+     "done": false,
+     "at": 1796291173000
     },
-    {
-     "id": "laduree-dec-v1",
-     "client": "Ladurée",
-     "text": "Ladurée Pavillon Gravelle (décembre) : V1 des vidéos",
-     "done": true,
-     "deadline": "2026-12-08",
-     "sous": [
-      {
-       "id": "laduree-dec-v1-swing",
-       "text": "Swing Into Christmas V1",
-       "done": true
-      },
-      {
-       "id": "laduree-dec-v1-girls",
-       "text": "Girls at Gravelle V1",
-       "done": true
-      },
-      {
-       "id": "laduree-dec-v1-sleigh",
-       "text": "Sleigh Ride V1",
-       "done": true
-      },
-      {
-       "id": "laduree-dec-v1-tree",
-       "text": "Under the Tree V1",
-       "done": true
-      },
-      {
-       "id": "laduree-dec-v1-deck",
-       "text": "Deck the Tree V1",
-       "done": true
-      }
-     ],
-     "at": 1796165506258,
-     "perso": true
-    }
-   ]
-  },
-  {
-   "date": "2026-12-03",
-   "jour": "Jeudi 3 décembre",
-   "tasks": [
     {
      "id": "nuance-v2-sophie",
      "client": "Zac",
@@ -451,6 +353,13 @@
      "notes": "Scarface = The Last Race · promis demain soir max",
      "perso": true,
      "at": 1796236220513
+    },
+    {
+     "id": "ensemble-maquettes-avis",
+     "client": "Ensemble",
+     "text": "À compléter · Ensemble : « il manque les infos et des éléments 3D, tu me dis ! »",
+     "done": false,
+     "notes": "Demande de raf · 3h25"
     }
    ]
   },
@@ -714,6 +623,11 @@
   {
    "date": "2026-12-09",
    "jour": "Mercredi 9 décembre",
+   "tasks": []
+  },
+  {
+   "date": "2026-12-10",
+   "jour": "Jeudi 10 décembre",
    "tasks": []
   },
   {
