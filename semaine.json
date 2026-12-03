@@ -306,8 +306,9 @@
     {
      "id": "mich-50min-tournage-ssd",
      "client": "Michalak",
-     "text": "Michalak Printemps de l'Homme : rushs + photos → SSD",
-     "done": false
+     "text": "Michalak Printemps de l'Homme : demander à Claude de créer le projet (SSD + DaVinci, 5 séquences)",
+     "done": false,
+     "notes": "Dis à Claude : crée le projet Michalak Printemps de l'Homme. Rushs dans 01 - Rush, photos dans 04 - Photos/Raw"
     }
    ]
   },
@@ -569,7 +570,7 @@
     {
      "id": "mich-noel-tournage-ssd",
      "client": "Michalak",
-     "text": "Michalak : rushs + photos → SSD",
+     "text": "Michalak Collection de Noël : demander à Claude de créer le projet (SSD + DaVinci, 1 séquence)",
      "done": false,
      "sous": [
       {
@@ -579,7 +580,8 @@
       }
      ],
      "perso": true,
-     "at": 1796210240344
+     "at": 1796210240344,
+     "notes": "Dis à Claude : crée le projet Michalak Collection de Noël. Rushs dans 01 - Rush, photos dans 04 - Photos/Raw"
     },
     {
      "id": "mich-masterclass-tournage-ssd",
@@ -714,8 +716,9 @@
     {
      "id": "mich-rungis-tournage-ssd",
      "client": "Michalak",
-     "text": "Michalak Rungis : rushs + photos → SSD",
-     "done": false
+     "text": "Michalak Rungis : demander à Claude de créer le projet (SSD + DaVinci, 3 séquences)",
+     "done": false,
+     "notes": "Dis à Claude : crée le projet Michalak Rungis. Rushs dans 01 - Rush, photos dans 04 - Photos/Raw"
     }
    ]
   },
@@ -768,8 +771,9 @@
     {
      "id": "astotel-barnett-tournage-ssd",
      "client": "Astotel",
-     "text": "Astotel Barnett : rushs → SSD",
-     "done": false
+     "text": "Astotel Barnett : demander à Claude de créer le projet (SSD + DaVinci, 1 séquence)",
+     "done": false,
+     "notes": "Dis à Claude : crée le projet Astotel Barnett. Rushs dans 01 - Rush"
     },
     {
      "id": "astotel-barnett-v1",
