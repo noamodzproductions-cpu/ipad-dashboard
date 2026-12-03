@@ -8,7 +8,7 @@
    "nom": "Ladurée Gravelle · Décembre - 500€",
    "montant": 500,
    "facture_a": "ZENJI",
-   "liste": "🎥 À tourner",
+   "liste": "⏳ Attente retour client",
    "etiquettes": [],
    "tournage": "2026-12-01",
    "heure": "10:30",
@@ -331,7 +331,7 @@
    "nom": "Ensemble > Solum - 350€",
    "montant": 350,
    "facture_a": "",
-   "liste": "⏸️ En pause",
+   "liste": "🎬 En production",
    "etiquettes": [
     "Attente info client"
    ],
@@ -351,7 +351,7 @@
    "nom": "Ensemble > Kermes The Last Race - 350€",
    "montant": 350,
    "facture_a": "",
-   "liste": "⏸️ En pause",
+   "liste": "🎬 En production",
    "etiquettes": [
     "Attente info client"
    ],
@@ -371,7 +371,7 @@
    "nom": "Ensemble > Pop-up Citadium - 350€",
    "montant": 350,
    "facture_a": "",
-   "liste": "⏸️ En pause",
+   "liste": "🎬 En production",
    "etiquettes": [
     "Paiement reçu",
     "Attente info client"
