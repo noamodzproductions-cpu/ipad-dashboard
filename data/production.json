@@ -1,6 +1,6 @@
 {
  "lu_le": "2026-12-01",
- "trello_vu": "2026-12-03T10:51",
+ "trello_vu": "2026-12-03T12:53",
  "projets": [
   {
    "carte_id": "6b0d485bd1eb11bd515f49eb",
@@ -13,10 +13,41 @@
    "tournage": "2026-12-01",
    "heure": "10:30",
    "deadline": "",
-   "modif": "2026-11-30T14:41:45.553Z",
+   "modif": "2026-12-03T11:44:22.579Z",
    "videos": [
     {
      "nom": "vidéo",
+     "etat": "à faire"
+    }
+   ]
+  },
+  {
+   "carte_id": "6b1156e5281ba64a030fe597",
+   "projet": "Michalak Rungis",
+   "nom": "Michalak > Rungis · 11 déc. (½ j 1 + 2 de DÉCEMBRE) - 0€",
+   "montant": 0,
+   "facture_a": "ZENJI",
+   "liste": "🎥 À tourner",
+   "etiquettes": [],
+   "tournage": "2026-12-11",
+   "heure": "10:00",
+   "deadline": "",
+   "modif": "2026-12-03T11:49:25.466Z",
+   "videos": [
+    {
+     "nom": "photos",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Les ateliers",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Damien en production",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Galettes des rois",
      "etat": "à faire"
     }
    ]
@@ -226,7 +257,7 @@
    ],
    "tournage": "",
    "deadline": "2026-11-20",
-   "modif": "2026-11-27T16:41:58.751Z",
+   "modif": "2026-12-03T11:44:34.869Z",
    "videos": [
     {
      "nom": "vidéo",
@@ -246,7 +277,7 @@
    ],
    "tournage": "2026-09-26",
    "deadline": "2026-11-16",
-   "modif": "2026-11-27T16:42:00.796Z",
+   "modif": "2026-12-03T11:44:36.159Z",
    "videos": [
     {
      "nom": "the last race",
@@ -267,7 +298,7 @@
    ],
    "tournage": "2026-06-18",
    "deadline": "2026-11-23",
-   "modif": "2026-11-27T16:37:59.874Z",
+   "modif": "2026-12-03T11:44:33.519Z",
    "videos": [
     {
      "nom": "vidéo",
@@ -409,19 +440,35 @@
   },
   {
    "carte_id": "6b104f90d3264b506d7edc8a",
-   "projet": "Michalak 50 min Inside",
-   "nom": "Michalak > 50 min Inside · Rungis - 0€",
+   "projet": "Michalak Printemps de l'Homme",
+   "nom": "Michalak > Printemps de l'Homme · 4 déc. (3e ½ j de NOVEMBRE) - 0€",
    "montant": 0,
    "facture_a": "ZENJI",
    "liste": "🎥 À tourner",
    "etiquettes": [],
    "tournage": "2026-12-04",
-   "heure": "",
+   "heure": "09:30",
    "deadline": "",
-   "modif": "2026-12-02T17:05:01.460Z",
+   "modif": "2026-12-03T11:49:22.148Z",
    "videos": [
     {
-     "nom": "vidéo",
+     "nom": "photos (bûches en boutique)",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Backstage 50' Inside",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Damien présente les bûches",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Ambiance Noël en boutique",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Coffrets chocolat",
      "etat": "à faire"
     }
    ]

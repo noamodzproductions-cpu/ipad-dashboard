@@ -1,7 +1,7 @@
 {
- "updated": "jeudi 3 déc. à 10h51",
- "trello": "jeudi 3 déc. à 10h51",
- "whatsapp": "jeudi 3 déc. à 10h51",
+ "updated": "jeudi 3 déc. à 12h55",
+ "trello": "jeudi 3 déc. à 12h55",
+ "whatsapp": "jeudi 3 déc. à 12h55",
  "auto": true,
  "days": [
   {
@@ -46,7 +46,7 @@
      "id": "marla-devis",
      "client": "Marla",
      "text": "Marla : faire le devis 3 vidéos 16:9",
-     "done": false,
+     "done": true,
      "deadline": "2026-12-02",
      "notes": "Promis hier · budget serré, prise de son à part",
      "perso": true,
@@ -337,6 +337,12 @@
      "at": 1796210240344
     },
     {
+     "id": "mich-rungis-agenda",
+     "client": "Michalak",
+     "text": "Michalak Rungis : ajouter le tournage au calendrier",
+     "done": false
+    },
+    {
      "id": "laduree-cm-dec-agenda",
      "client": "Ladurée",
      "text": "Ladurée Pavillon Gravelle (décembre) : ajouter le shooting de mardi au calendrier",
@@ -466,14 +472,14 @@
     {
      "id": "mich-50min-tournage",
      "client": "Michalak",
-     "text": "Michalak 50 min Inside : tournage à Rungis",
+     "text": "9h30 · Michalak Printemps de l'Homme : tournage",
      "done": false,
-     "notes": "Heure à confirmer · Céline veut Noam"
+     "notes": "+ boutique Noël, bûches"
     },
     {
      "id": "mich-50min-tournage-ssd",
      "client": "Michalak",
-     "text": "Michalak 50 min Inside : rushs → SSD",
+     "text": "Michalak Printemps de l'Homme : rushs + photos → SSD",
      "done": false
     },
     {
@@ -532,6 +538,36 @@
      ],
      "perso": true,
      "at": 1796210240344
+    },
+    {
+     "id": "mich-printemps-v1",
+     "client": "Michalak",
+     "text": "Michalak Printemps de l'Homme : envoyer la V1 des vidéos",
+     "done": false,
+     "deadline": "2026-12-11",
+     "notes": "2 vidéos urgentes (Noélie)",
+     "sous": [
+      {
+       "id": "s1",
+       "text": "Backstage 50' Inside",
+       "done": false
+      },
+      {
+       "id": "s2",
+       "text": "Damien présente les bûches",
+       "done": false
+      },
+      {
+       "id": "s3",
+       "text": "Ambiance Noël en boutique",
+       "done": false
+      },
+      {
+       "id": "s4",
+       "text": "Coffrets chocolat",
+       "done": false
+      }
+     ]
     },
     {
      "id": "mich-noel-tournage",
@@ -631,6 +667,24 @@
    "tasks": []
   },
   {
+   "date": "2026-12-11",
+   "jour": "Vendredi 11 décembre",
+   "tasks": [
+    {
+     "id": "mich-rungis-tournage",
+     "client": "Michalak",
+     "text": "10h · Michalak Rungis : tournage",
+     "done": false
+    },
+    {
+     "id": "mich-rungis-tournage-ssd",
+     "client": "Michalak",
+     "text": "Michalak Rungis : rushs + photos → SSD",
+     "done": false
+    }
+   ]
+  },
+  {
    "date": "2026-12-14",
    "jour": "Lundi 14 décembre",
    "tasks": [
@@ -646,6 +700,30 @@
      "client": "Astotel",
      "text": "Astotel Barnett : rushs → SSD",
      "done": false
+    },
+    {
+     "id": "mich-rungis-v1",
+     "client": "Michalak",
+     "text": "Michalak Rungis : envoyer la V1 des vidéos",
+     "done": false,
+     "deadline": "2026-12-18",
+     "sous": [
+      {
+       "id": "s1",
+       "text": "Les ateliers",
+       "done": false
+      },
+      {
+       "id": "s2",
+       "text": "Damien en production",
+       "done": false
+      },
+      {
+       "id": "s3",
+       "text": "Galettes des rois",
+       "done": false
+      }
+     ]
     }
    ]
   }
