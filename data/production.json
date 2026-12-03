@@ -1,11 +1,11 @@
 {
  "lu_le": "2026-12-01",
- "trello_vu": "2026-12-03T12:53",
+ "trello_vu": "2026-12-03T12:57",
  "projets": [
   {
    "carte_id": "6b0d485bd1eb11bd515f49eb",
    "projet": "Ladurée Gravelle Décembre",
-   "nom": "Ladurée Gravelle · Décembre 500€",
+   "nom": "Ladurée Gravelle · Décembre - 500€",
    "montant": 500,
    "facture_a": "ZENJI",
    "liste": "🎥 À tourner",
@@ -16,7 +16,23 @@
    "modif": "2026-12-03T11:44:22.579Z",
    "videos": [
     {
-     "nom": "vidéo",
+     "nom": "Deck the Tree",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Girls at Gravelle",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Sleigh Ride",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Swing Into Christmas",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Under the Tree",
      "etat": "à faire"
     }
    ]
@@ -24,8 +40,8 @@
   {
    "carte_id": "6b1156e5281ba64a030fe597",
    "projet": "Michalak Rungis",
-   "nom": "Michalak > Rungis · 11 déc. (½ j 1 + 2 de DÉCEMBRE) - 0€",
-   "montant": 0,
+   "nom": "Michalak > Rungis · 11 déc. (½ j 1 + 2 de DÉCEMBRE) - 700€",
+   "montant": 700,
    "facture_a": "ZENJI",
    "liste": "🎥 À tourner",
    "etiquettes": [],
@@ -66,7 +82,7 @@
    "modif": "2026-11-30T01:26:22.024Z",
    "videos": [
     {
-     "nom": "vidéo",
+     "nom": "Central Chapel",
      "etat": "à faire"
     }
    ]
@@ -98,7 +114,7 @@
    "modif": "2026-11-30T18:26:21.695Z",
    "videos": [
     {
-     "nom": "publi Sophie Davant",
+     "nom": "Nuance Audio x Sophie Davant",
      "etat": "à faire"
     }
    ]
@@ -120,7 +136,7 @@
      "etat": "livrée"
     },
     {
-     "nom": "vidéo",
+     "nom": "Astotel Lorette",
      "etat": "V2 envoyée"
     }
    ]
@@ -138,11 +154,55 @@
    "modif": "2026-11-30T18:26:31.777Z",
    "videos": [
     {
-     "nom": "récap",
+     "nom": "LGC Beauté et bien-être",
      "etat": "VDEF envoyée"
     },
     {
-     "nom": "interviews (Boumy Paris, Claire, Cloud Nineteen, Comptoir des Huiles, Inolab, KJ Locks, MiYé, Ojjon, Sanex)",
+     "nom": "Bloomie Paris",
+     "etat": "V2 envoyée"
+    },
+    {
+     "nom": "Boumy Paris",
+     "etat": "V2 envoyée"
+    },
+    {
+     "nom": "Claire Interview",
+     "etat": "V2 envoyée"
+    },
+    {
+     "nom": "Cloud Nineteen",
+     "etat": "V2 envoyée"
+    },
+    {
+     "nom": "Comptoir des Huiles",
+     "etat": "V2 envoyée"
+    },
+    {
+     "nom": "Inolab",
+     "etat": "V2 envoyée"
+    },
+    {
+     "nom": "KJ Locks",
+     "etat": "V2 envoyée"
+    },
+    {
+     "nom": "MiYé",
+     "etat": "V2 envoyée"
+    },
+    {
+     "nom": "Ojjon",
+     "etat": "V2 envoyée"
+    },
+    {
+     "nom": "ORAYA Marque",
+     "etat": "V2 envoyée"
+    },
+    {
+     "nom": "ORAYA Questions",
+     "etat": "V2 envoyée"
+    },
+    {
+     "nom": "Sanex",
      "etat": "V2 envoyée"
     }
    ]
@@ -164,11 +224,31 @@
      "etat": "livrée"
     },
     {
-     "nom": "récap",
+     "nom": "Évasion, Food & Expérience",
      "etat": "V1 envoyée"
     },
     {
-     "nom": "interviews",
+     "nom": "Maison du Coco",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Macéo",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Evaneos",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Domaine du Fougueyrat",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Le Charbon Actif Français",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Destination Pornic",
      "etat": "à faire"
     }
    ]
@@ -186,19 +266,19 @@
    "modif": "2026-11-30T18:26:36.752Z",
    "videos": [
     {
-     "nom": "stop motion club",
+     "nom": "Stop motion club",
      "etat": "livrée"
     },
     {
-     "nom": "duplicat macarons",
+     "nom": "Duplicat macarons",
      "etat": "livrée"
     },
     {
-     "nom": "carte mode",
+     "nom": "Carte mode",
      "etat": "livrée"
     },
     {
-     "nom": "Marie-Antoinette plan large",
+     "nom": "Marie-Antoinette",
      "etat": "livrée"
     }
    ]
@@ -232,15 +312,15 @@
      "etat": "à faire"
     },
     {
-     "nom": "Vidéo de la voile",
+     "nom": "La voile",
      "etat": "V1 envoyée"
     },
     {
-     "nom": "Vidéo du nuage",
+     "nom": "Le Nuage",
      "etat": "à faire"
     },
     {
-     "nom": "Vidéo caméra de surveillance",
+     "nom": "Caméra de surveillance",
      "etat": "à faire"
     }
    ]
@@ -260,7 +340,7 @@
    "modif": "2026-12-03T11:44:34.869Z",
    "videos": [
     {
-     "nom": "vidéo",
+     "nom": "Solum",
      "etat": "à faire"
     }
    ]
@@ -280,7 +360,7 @@
    "modif": "2026-12-03T11:44:36.159Z",
    "videos": [
     {
-     "nom": "the last race",
+     "nom": "The Last Race",
      "etat": "à faire"
     }
    ]
@@ -301,7 +381,7 @@
    "modif": "2026-12-03T11:44:33.519Z",
    "videos": [
     {
-     "nom": "vidéo",
+     "nom": "Pop-up Citadium",
      "etat": "à faire"
     }
    ]
@@ -319,19 +399,19 @@
    "modif": "2026-11-30T18:26:34.348Z",
    "videos": [
     {
-     "nom": "Lieu 1",
+     "nom": "Le Pavillon",
      "etat": "à faire"
     },
     {
-     "nom": "Lieu 2",
+     "nom": "The Most Difficult Choice",
      "etat": "à faire"
     },
     {
-     "nom": "Plats 1",
+     "nom": "La salle en détails",
      "etat": "à faire"
     },
     {
-     "nom": "Plats 2",
+     "nom": "Le dressage d'un plat",
      "etat": "à faire"
     }
    ]
@@ -352,7 +432,15 @@
    "modif": "2026-11-29T20:33:06.727Z",
    "videos": [
     {
-     "nom": "3 vidéos verticales",
+     "nom": "Vidéo verticale 1",
+     "etat": "livrée"
+    },
+    {
+     "nom": "Vidéo verticale 2",
+     "etat": "livrée"
+    },
+    {
+     "nom": "Vidéo verticale 3",
      "etat": "livrée"
     }
    ]
@@ -374,7 +462,7 @@
    "modif": "2026-11-27T16:49:19.908Z",
    "videos": [
     {
-     "nom": "clip",
+     "nom": "Clip Onlyfan",
      "etat": "livrée"
     }
    ]
@@ -392,11 +480,11 @@
    "modif": "2026-11-30T18:26:33.276Z",
    "videos": [
     {
-     "nom": "récap vertical",
+     "nom": "Récap vertical",
      "etat": "V1 envoyée"
     },
     {
-     "nom": "interviews",
+     "nom": "Interviews",
      "etat": "V1 envoyée"
     }
    ]
@@ -414,7 +502,7 @@
    "modif": "2026-11-27T16:41:52.712Z",
    "videos": [
     {
-     "nom": "vidéo",
+     "nom": "Astair",
      "etat": "V1 envoyée"
     }
    ]
@@ -433,7 +521,7 @@
    "modif": "2026-12-02T18:35:49.952Z",
    "videos": [
     {
-     "nom": "vidéo",
+     "nom": "Astotel Barnette",
      "etat": "à faire"
     }
    ]
@@ -460,15 +548,19 @@
      "etat": "à faire"
     },
     {
-     "nom": "Damien présente les bûches",
+     "nom": "Bûche Drop",
      "etat": "à faire"
     },
     {
-     "nom": "Ambiance Noël en boutique",
+     "nom": "Chef's Bûches",
      "etat": "à faire"
     },
     {
-     "nom": "Coffrets chocolat",
+     "nom": "Gift Season",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Store Stories",
      "etat": "à faire"
     }
    ]
@@ -487,7 +579,7 @@
    "modif": "2026-12-02T17:04:57.631Z",
    "videos": [
     {
-     "nom": "vidéo",
+     "nom": "Collection de Noël",
      "etat": "à faire"
     }
    ]
