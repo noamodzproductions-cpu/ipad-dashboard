@@ -1649,6 +1649,54 @@ function svEntry(key, id){
   return null;
 }
 function svCur(p, id){ for (var i = 0; i < p.vids.length; i++) if (p.vids[i].id === id) return p.vids[i]; return null; }
+/* ---------- Lien Projets ↔ Avancée (Noam 03/12/2026) ----------
+   Une tâche du planning qui dit « envoyer » (ex. « Ensemble Kermes : envoyer la V1 The Last Race à Ultrains ») = la ou les vidéos
+   du projet qui lui correspond dans Avancée. Cocher la tâche = vidéo « envoyée » ; ✈ (ou ✓) dans Avancée = la tâche se coche.
+   Seulement les tâches « envoyer » (pas « faire la V1 », pas « attendre les retours »). Version écrite (V1, V2…) = seulement cette version. */
+function svSendTask(t){ var b = svNorm(t && t.text); return /envoy/.test(b) && !/attendre|retour/.test(b); }
+function svTaskMatch(t, p){
+  var b = svNorm((t.client || '') + ' ' + t.text), w = svWords(b), tw = svWords(p.titre || ''), cl = svNorm(p.client || ''), sc = 0, k, vids = [], vn, m;
+  for (k = 0; k < tw.length; k++) if (w.indexOf(tw[k]) >= 0) sc++;
+  for (k = 0; k < p.vids.length; k++){ vn = svNorm(p.vids[k].nom); if (vn.length >= 5 && b.indexOf(vn) >= 0) vids.push(p.vids[k]); }
+  /* assez de mots du projet (2, ou tous s'il n'en a qu'un + le client), ou le client + le nom d'une vidéo */
+  if (!(sc >= 2 || (cl && b.indexOf(cl) >= 0 && ((sc >= 1 && sc >= tw.length) || vids.length)))) return null;
+  m = /\bv\s*(\d+)\b/.exec(b);
+  /* il faut une version (« la V1 ») ou le nom d'une vidéo : « renvoyer le lien » n'est pas un envoi de version */
+  if (!m && !vids.length) return null;
+  return {sc:sc + vids.length, ver:m ? +m[1] : 0, vids:vids.length ? vids : p.vids.slice()};
+}
+/* le projet d'Avancée le plus proche de la tâche (ou null) */
+function svTaskProj(t, L){ var best = null, bm = null, i, m; for (i = 0; i < L.length; i++){ m = svTaskMatch(t, L[i]); if (m && (!bm || m.sc > bm.sc)){ best = L[i]; bm = m; } } return best ? {p:best, m:bm} : null; }
+/* tâche cochée / décochée dans Projets → vidéos envoyées / plus envoyées dans Avancée */
+function svFromTask(t, on){
+  if (!svSendTask(t)) return;
+  var f = svTaskProj(t, svProjects()), j, v, r, n = 0;
+  if (!f) return;
+  for (j = 0; j < f.m.vids.length; j++){
+    v = f.m.vids[j]; if (v.ok || (f.m.ver && v.v !== f.m.ver)) continue;
+    if (on && !v.sent){ r = svEntry(f.p.key, v.id); if (r){ r.e.v = v.v; r.e.sentv = v.v; n++; } }
+    else if (!on && v.sent){ r = svEntry(f.p.key, v.id); if (r){ r.e.sentv = v.v - 1; n++; } }
+  }
+  if (n) svSave();
+}
+/* vidéo envoyée dans Avancée → coche les tâches « envoyer » de ce projet dont toutes les vidéos sont maintenant envoyées ;
+   renvoie l'état d'avant des tâches touchées (pour Annuler) */
+function svToTasks(key, id){
+  var p = svFind(key), D = (data.tasksCache && data.tasksCache.days) || [], L = svProjects(), i, j, k, t, f, all, prev = {}, n = 0;
+  if (!p) return prev;
+  if (!data.tasksDone) data.tasksDone = {};
+  for (i = 0; i < D.length; i++) for (j = 0; j < (D[i].tasks || []).length; j++){
+    t = D[i].tasks[j]; if (isDoneTask(t) || !svSendTask(t)) continue;
+    f = svTaskProj(t, L); if (!f || f.p.key !== key) continue;
+    var hit = false; all = true;
+    for (k = 0; k < f.m.vids.length; k++){ var v = f.m.vids[k]; if (f.m.ver && v.v !== f.m.ver) continue; if (v.id === id) hit = true; if (!v.sent && !v.ok) all = false; }
+    if (!hit || !all) continue;
+    prev[t.id] = data.tasksDone.hasOwnProperty(t.id) ? data.tasksDone[t.id] : null; data.tasksDone[t.id] = true; n++;
+  }
+  if (n){ save(); pushPending(); }
+  return prev;
+}
+function svUndoTasks(prev){ var k, n = 0; for (k in prev) if (prev.hasOwnProperty(k)){ if (prev[k] === null) delete data.tasksDone[k]; else data.tasksDone[k] = prev[k]; n++; } if (n){ save(); pushPending(); } }
 function svSave(){ var V = verStore(); for (var k in V) if (V.hasOwnProperty(k)) V[k].at = V[k].at || Date.now(); verSchedule(); renderSuivi(); }
 function svVidIdx(l, id){ for (var i = 0; i < l.length; i++) if (l[i].id === id) return i; return -1; }
 function verSchedule(){ data.verDirty = true; save(); clearTimeout(verPushT); verPushT = setTimeout(verPush, 1500); }
@@ -1805,7 +1853,10 @@ function svHandle(act, arg){
       else if (act === 'svret'){ r.e.v = c.v + 1; r.e.ok = false; lab = 'Retours : V' + (c.v + 1) + ' à faire'; }
       else { r.e.ok = false; r.e.okv = 0; lab = 'V' + c.v + ' plus validée'; }
       svSave();
-      showToast(lab, function(){ var r2 = svEntry(key, id); if (!r2) return; var o = JSON.parse(old), q; for (q in r2.e) if (r2.e.hasOwnProperty(q)) delete r2.e[q]; for (q in o) if (o.hasOwnProperty(q)) r2.e[q] = o[q]; svSave(); });
+      /* envoyée (✈, ou ✓ directement) → la tâche « envoyer » du planning se coche aussi */
+      var tprev = (act === 'svsend' || (act === 'svok' && !c.sent)) ? svToTasks(key, id) : {};
+      for (var tq in tprev) if (tprev.hasOwnProperty(tq)){ lab += ' · cochée dans Projets'; break; }
+      showToast(lab, function(){ var r2 = svEntry(key, id); if (!r2) return; var o = JSON.parse(old), q; for (q in r2.e) if (r2.e.hasOwnProperty(q)) delete r2.e[q]; for (q in o) if (o.hasOwnProperty(q)) r2.e[q] = o[q]; svUndoTasks(tprev); svSave(); });
       return true;
     case 'svvid': svVidSheet(key, id); return true;
     case 'svvm': if (modal && modal.kind === 'svvid'){ modal.v = Math.max(1, Math.min(30, modal.v + (+arg))); $('sv-v').textContent = 'V' + modal.v; } return true;
@@ -3608,6 +3659,8 @@ function handle(act, arg){
       if (!data.tasksDone) data.tasksDone = {};
       var nowDone = !isDoneTask(cur);
       data.tasksDone[arg] = nowDone; save(); pushPending();
+      /* tâche « envoyer … » → la vidéo passe en envoyée (ou plus envoyée) dans Avancée */
+      try { svFromTask(cur, nowDone); } catch(e){}
       /* cocher : la case se coche et la carte se grise tout de suite, puis la tâche descend */
       var tcard = nowDone ? document.querySelector('#s-taches [data-tid="' + arg + '"]') : null;
       if (tcard){
