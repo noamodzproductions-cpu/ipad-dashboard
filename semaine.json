@@ -323,7 +323,7 @@
      "id": "mich-50min-tournage-ssd",
      "client": "Michalak",
      "text": "Michalak Printemps : demander à Claude de créer le projet (SSD + DaVinci, 5 séquences)",
-     "done": false,
+     "done": true,
      "notes": "Dis à Claude : crée le projet Michalak Printemps. Rushs dans 01 - Rush, photos dans 04 - Photos/Raw"
     }
    ]
