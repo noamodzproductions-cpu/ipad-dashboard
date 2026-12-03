@@ -1,6 +1,6 @@
 {
  "lu_le": "2026-12-01",
- "trello_vu": "2026-12-03T13:56",
+ "trello_vu": "2026-12-03T14:08",
  "projets": [
   {
    "carte_id": "6b0d485bd1eb11bd515f49eb",
@@ -13,7 +13,7 @@
    "tournage": "2026-12-01",
    "heure": "10:30",
    "deadline": "",
-   "modif": "2026-12-03T11:44:22.579Z",
+   "modif": "2026-12-03T12:02:01.372Z",
    "videos": [
     {
      "nom": "Deck the Tree",
@@ -48,7 +48,7 @@
    "tournage": "2026-12-11",
    "heure": "10:00",
    "deadline": "",
-   "modif": "2026-12-03T11:49:25.466Z",
+   "modif": "2026-12-03T12:04:02.481Z",
    "videos": [
     {
      "nom": "photos",
@@ -79,7 +79,7 @@
    "tournage": "2026-11-30",
    "heure": "",
    "deadline": "2026-12-10",
-   "modif": "2026-11-30T01:26:22.024Z",
+   "modif": "2026-12-03T12:01:45.263Z",
    "videos": [
     {
      "nom": "Central Chapel",
@@ -98,7 +98,7 @@
    "tournage": "2026-10-30",
    "heure": "",
    "deadline": "",
-   "modif": "2026-11-30T18:26:37.822Z",
+   "modif": "2026-12-03T12:03:04.849Z",
    "videos": []
   },
   {
@@ -111,7 +111,7 @@
    "etiquettes": [],
    "tournage": "2026-11-24",
    "deadline": "",
-   "modif": "2026-11-30T18:26:21.695Z",
+   "modif": "2026-12-03T12:02:30.876Z",
    "videos": [
     {
      "nom": "Nuance Audio x Sophie Davant",
@@ -129,7 +129,7 @@
    "etiquettes": [],
    "tournage": "2026-11-10",
    "deadline": "",
-   "modif": "2026-11-30T18:26:35.717Z",
+   "modif": "2026-12-03T12:02:58.323Z",
    "videos": [
     {
      "nom": "photos",
@@ -151,7 +151,7 @@
    "etiquettes": [],
    "tournage": "2026-10-06",
    "deadline": "",
-   "modif": "2026-11-30T18:26:31.777Z",
+   "modif": "2026-12-03T12:02:37.366Z",
    "videos": [
     {
      "nom": "LGC Beauté et bien-être",
@@ -217,7 +217,7 @@
    "etiquettes": [],
    "tournage": "2026-11-03",
    "deadline": "",
-   "modif": "2026-11-30T18:26:32.488Z",
+   "modif": "2026-12-03T12:02:41.354Z",
    "videos": [
     {
      "nom": "photos",
@@ -263,7 +263,7 @@
    "etiquettes": [],
    "tournage": "2026-10-23",
    "deadline": "",
-   "modif": "2026-11-30T18:26:36.752Z",
+   "modif": "2026-12-03T11:52:57.387Z",
    "videos": [
     {
      "nom": "Stop motion club",
@@ -293,7 +293,7 @@
    "etiquettes": [],
    "tournage": "2026-11-19",
    "deadline": "",
-   "modif": "2026-12-02T17:04:08.130Z",
+   "modif": "2026-12-03T13:59:05.486Z",
    "videos": [
     {
      "nom": "Dégustation à l'aveugle de nounours",
@@ -337,7 +337,7 @@
    ],
    "tournage": "",
    "deadline": "2026-11-20",
-   "modif": "2026-12-03T11:44:34.869Z",
+   "modif": "2026-12-03T12:01:26.028Z",
    "videos": [
     {
      "nom": "Solum",
@@ -357,7 +357,7 @@
    ],
    "tournage": "2026-09-26",
    "deadline": "2026-11-16",
-   "modif": "2026-12-03T11:44:36.159Z",
+   "modif": "2026-12-03T12:01:29.951Z",
    "videos": [
     {
      "nom": "The Last Race",
@@ -378,7 +378,7 @@
    ],
    "tournage": "2026-06-18",
    "deadline": "2026-11-23",
-   "modif": "2026-12-03T11:44:33.519Z",
+   "modif": "2026-12-03T12:01:34.084Z",
    "videos": [
     {
      "nom": "Pop-up Citadium",
@@ -396,7 +396,7 @@
    "etiquettes": [],
    "tournage": "2026-11-12",
    "deadline": "",
-   "modif": "2026-11-30T18:26:34.348Z",
+   "modif": "2026-12-03T12:02:51.961Z",
    "videos": [
     {
      "nom": "Le Pavillon",
@@ -430,7 +430,7 @@
    "tournage": "",
    "heure": "",
    "deadline": "",
-   "modif": "2026-11-27T16:49:19.908Z",
+   "modif": "2026-12-03T12:02:25.157Z",
    "videos": [
     {
      "nom": "Clip Onlyfan",
@@ -448,7 +448,7 @@
    "etiquettes": [],
    "tournage": "2026-10-13",
    "deadline": "",
-   "modif": "2026-11-30T18:26:33.276Z",
+   "modif": "2026-12-03T12:02:45.182Z",
    "videos": [
     {
      "nom": "Récap vertical",
@@ -470,7 +470,7 @@
    "etiquettes": [],
    "tournage": "2026-10-08",
    "deadline": "",
-   "modif": "2026-11-27T16:41:52.712Z",
+   "modif": "2026-12-03T12:01:53.546Z",
    "videos": [
     {
      "nom": "Astair",
@@ -489,7 +489,7 @@
    "tournage": "2026-12-14",
    "heure": "14:30",
    "deadline": "",
-   "modif": "2026-12-02T18:35:49.952Z",
+   "modif": "2026-12-03T13:49:47.502Z",
    "videos": [
     {
      "nom": "Astotel Barnette",
@@ -508,7 +508,7 @@
    "tournage": "2026-12-04",
    "heure": "09:30",
    "deadline": "",
-   "modif": "2026-12-03T11:49:22.148Z",
+   "modif": "2026-12-03T13:59:04.441Z",
    "videos": [
     {
      "nom": "photos (bûches en boutique)",
@@ -547,7 +547,7 @@
    "tournage": "",
    "heure": "",
    "deadline": "2026-11-29",
-   "modif": "2026-12-02T17:04:57.631Z",
+   "modif": "2026-12-03T12:03:54.966Z",
    "videos": [
     {
      "nom": "Collection de Noël",
@@ -566,7 +566,7 @@
    "tournage": "2026-11-19",
    "heure": "",
    "deadline": "2026-11-25",
-   "modif": "2026-12-02T17:05:11.422Z",
+   "modif": "2026-12-03T13:59:06.343Z",
    "videos": [
     {
      "nom": "Reel du chef (bûche)",
