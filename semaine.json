@@ -71,11 +71,11 @@
     {
      "id": "nuance-v2-sophie",
      "client": "Zac",
-     "text": "Nuance Audio : faire la V2 (retours de Sophie)",
+     "text": "Nuance Audio : envoyer la V2 (retours de Sophie)",
      "done": false,
      "deadline": "2026-12-03",
      "notes": "Zac : à traiter demain",
-     "at": 1796234400000,
+     "at": 1796298041631,
      "sous": [
       {
        "id": "nuance-v2-questions",
@@ -107,10 +107,10 @@
     {
      "id": "mich-noel-v1",
      "client": "Michalak",
-     "text": "Michalak : faire la V1 collection de Noël",
+     "text": "Michalak : envoyer la V1 collection de Noël",
      "done": false,
      "notes": "Deadline demandée dim. 29",
-     "at": 1796210240344,
+     "at": 1796298041631,
      "perso": true,
      "deadline": "2026-12-03",
      "sous": [
@@ -134,7 +134,7 @@
     {
      "id": "mich-19nov-v1",
      "client": "Michalak",
-     "text": "Michalak · Tournage 19 nov (Damien + bûches) : V1 des vidéos",
+     "text": "Michalak · Tournage 19 nov (Damien + bûches) : envoyer la V1 des vidéos",
      "done": false,
      "prio": 2,
      "notes": "Demandé par Noélie · Damien + bûches de Noël = ce tournage",
@@ -227,7 +227,7 @@
      ],
      "deadline": "2026-11-26",
      "perso": true,
-     "at": 1796243821857
+     "at": 1796298041631
     },
     {
      "id": "mich-dispos-shooting",
@@ -270,10 +270,10 @@
     {
      "id": "benito-appart-v1",
      "client": "Benito",
-     "text": "Benito : faire la V1 appartement",
+     "text": "Benito : envoyer la V1 appartement",
      "done": false,
      "deadline": "2026-11-25",
-     "at": 1796210240344,
+     "at": 1796298041631,
      "perso": true,
      "prio": 1,
      "notes": "Benito presse, promis aujourd'hui",
@@ -479,11 +479,11 @@
     {
      "id": "central-chapel-v1",
      "client": "Ensemble",
-     "text": "Ensemble Central Chapel : faire la V1",
+     "text": "Ensemble Central Chapel : envoyer la V1",
      "done": false,
      "deadline": "2026-12-07",
      "perso": true,
-     "at": 1796210240344
+     "at": 1796298041631
     }
    ]
   },
@@ -504,7 +504,7 @@
     {
      "id": "laduree-gravelle",
      "client": "Ladurée",
-     "text": "Ladurée Pavillon Gravelle (novembre) : V1 des vidéos",
+     "text": "Ladurée Pavillon Gravelle (novembre) : envoyer la V1 des vidéos",
      "done": false,
      "prio": 3,
      "deadline": "2026-11-27",
@@ -531,7 +531,7 @@
       }
      ],
      "perso": true,
-     "at": 1796210240344
+     "at": 1796298041631
     },
     {
      "id": "mich-noel-tournage",
@@ -594,24 +594,24 @@
     {
      "id": "ensemble-solum-v1",
      "client": "Ensemble",
-     "text": "Ensemble Solum : faire la V1",
+     "text": "Ensemble Solum : envoyer la V1",
      "done": false,
      "prio": 2,
      "deadline": "2026-11-20",
      "notes": "En pause (attente client)",
      "perso": true,
-     "at": 1796210240344
+     "at": 1796298041631
     },
     {
      "id": "citadium-v1",
      "client": "Ensemble",
-     "text": "Ensemble Pop up Citadium : faire la V1",
+     "text": "Ensemble Pop up Citadium : envoyer la V1",
      "done": false,
      "prio": 3,
      "deadline": "2026-11-23",
      "notes": "En pause (attente client)",
      "perso": true,
-     "at": 1796210240344
+     "at": 1796298041631
     }
    ]
   },
