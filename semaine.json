@@ -1,7 +1,7 @@
 {
- "updated": "vendredi 4 déc. à 13h13",
- "trello": "vendredi 4 déc. à 13h13",
- "whatsapp": "vendredi 4 déc. à 13h13",
+ "updated": "vendredi 4 déc. à 16h07",
+ "trello": "vendredi 4 déc. à 16h07",
+ "whatsapp": "vendredi 4 déc. à 16h07",
  "auto": true,
  "days": [
   {
@@ -12,7 +12,7 @@
      "id": "mich-50min-tournage",
      "client": "Michalak",
      "text": "9h30 · Michalak Printemps : tournage",
-     "done": false,
+     "done": true,
      "notes": "+ boutique Noël, bûches"
     },
     {
