@@ -136,7 +136,22 @@ def whatsapp_messages():
     depuis = d.strftime("%Y-%m-%d %H:%M")
     r = subprocess.run([WA, "recent", depuis, "-x", "Ensemble Team", "-n", "3000"], capture_output=True, text=True, timeout=60)
     if r.returncode != 0:
-        raise RuntimeError((r.stderr or r.stdout).strip().replace("ERREUR : ", ""))
+        msg = (r.stderr or r.stdout).strip().replace("ERREUR : ", "")
+        if msg:
+            raise RuntimeError(msg)
+        # Bug du 04/12/2026 : sans nouveau message, wa.sh sort en erreur SANS rien écrire
+        # (l'iPad affichait « Erreur » vide). On vérifie juste que la base WhatsApp est lisible :
+        # si oui, c'est qu'il n'y a rien de nouveau.
+        import glob
+        bases = glob.glob("/Users/noamoudiz/Library/Group Containers/*WhatsApp*/ChatStorage.sqlite")
+        for b in bases:
+            try:
+                open(b, "rb").close()
+            except PermissionError:
+                raise RuntimeError("le Mac n'a pas le droit de lire WhatsApp (Accès complet au disque)")
+            except OSError:
+                pass
+        return depuis, ""
     return depuis, r.stdout.strip()
 
 def gmail_requete():
@@ -176,6 +191,11 @@ def lecture(nom, auto=False):
             except Exception as e:
                 etat(nom, "erreur", "WhatsApp non lu : %s" % e)
                 print("relais ->", nom, "-> erreur WhatsApp", e, flush=True)
+                return
+            if not msgs:
+                # rien de nouveau : on ne lance pas Claude (pas de tokens dépensés)
+                etat(nom, "ok", "Rien de nouveau sur WhatsApp")
+                print("relais ->", nom, "-> rien de nouveau", flush=True)
                 return
             consigne += ("\n\nMESSAGES WHATSAPP depuis %s (déjà extraits de l'app, sans « Ensemble Team ») — "
                          "date heure | discussion | auteur | message :\n%s\n" % (depuis, msgs or "(aucun nouveau message)"))
