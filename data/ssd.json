@@ -1,201 +1,21 @@
 {
- "lu": "2026-12-02 19:12",
+ "lu": "2026-12-04 21:40",
  "projets": [
-  {
-   "dossier": "Ladurée Pavilllion Gravelle Decembre",
-   "nom": "Ladurée Pavilllion Gravelle Decembre",
-   "date": "",
-   "videos": [
-    {
-     "nom": "Deck the Tree",
-     "v": 1,
-     "def": false,
-     "le": "2026-12-01"
-    },
-    {
-     "nom": "Girls at Gravelle",
-     "v": 2,
-     "def": false,
-     "le": "2026-12-02"
-    },
-    {
-     "nom": "Sleigh Ride",
-     "v": 1,
-     "def": false,
-     "le": "2026-12-01"
-    },
-    {
-     "nom": "Swing Into Christmas",
-     "v": 1,
-     "def": false,
-     "le": "2026-12-01"
-    },
-    {
-     "nom": "Under the Tree",
-     "v": 1,
-     "def": false,
-     "le": "2026-12-01"
-    }
-   ]
-  },
-  {
-   "dossier": "Le Grand Café Marie Claire Beauté et bien-être (6 octobre 2026)",
-   "nom": "Le Grand Café Marie Claire Beauté et bien-être",
-   "date": "6 octobre 2026",
-   "videos": [
-    {
-     "nom": "Bloomie Paris",
-     "v": 2,
-     "def": false,
-     "le": "2026-11-17"
-    },
-    {
-     "nom": "Boumy Paris",
-     "v": 3,
-     "def": false,
-     "le": "2026-11-04"
-    },
-    {
-     "nom": "Claire Interview",
-     "v": 2,
-     "def": false,
-     "le": "2026-10-27"
-    },
-    {
-     "nom": "Cloud Nineteen",
-     "v": 3,
-     "def": false,
-     "le": "2026-11-18"
-    },
-    {
-     "nom": "Comptoir des Huiles",
-     "v": 2,
-     "def": false,
-     "le": "2026-11-10"
-    },
-    {
-     "nom": "Inolab",
-     "v": 2,
-     "def": false,
-     "le": "2026-11-18"
-    },
-    {
-     "nom": "KJ Locks",
-     "v": 3,
-     "def": false,
-     "le": "2026-11-20"
-    },
-    {
-     "nom": "LGC Beauté et bien-être",
-     "v": 5,
-     "def": false,
-     "le": "2026-11-23"
-    },
-    {
-     "nom": "LGC Deco et Design",
-     "v": 1,
-     "def": false,
-     "le": "2026-11-13"
-    },
-    {
-     "nom": "MiYé",
-     "v": 5,
-     "def": false,
-     "le": "2026-11-23"
-    },
-    {
-     "nom": "Ojjon",
-     "v": 2,
-     "def": false,
-     "le": "2026-11-04"
-    },
-    {
-     "nom": "ORAYA Marque",
-     "v": 1,
-     "def": false,
-     "le": "2026-11-24"
-    },
-    {
-     "nom": "ORAYA Questions",
-     "v": 2,
-     "def": false,
-     "le": "2026-11-30"
-    },
-    {
-     "nom": "Sanex",
-     "v": 2,
-     "def": false,
-     "le": "2026-11-18"
-    }
-   ]
-  },
-  {
-   "dossier": "Michalak Novembre (19 novembre 2026)",
-   "nom": "Michalak Novembre",
-   "date": "19 novembre 2026",
-   "videos": [
-    {
-     "nom": "Caméra de surveillance",
-     "v": 2,
-     "def": false,
-     "le": "2026-12-02"
-    },
-    {
-     "nom": "Dégustation à l'aveugle de nounours",
-     "v": 1,
-     "def": false,
-     "le": "2026-11-30"
-    },
-    {
-     "nom": "La voile",
-     "v": 3,
-     "def": false,
-     "le": "2026-11-25"
-    },
-    {
-     "nom": "Le Nuage",
-     "v": 1,
-     "def": false,
-     "le": "2026-11-30"
-    }
-   ]
-  },
-  {
-   "dossier": "Nuance Audio x Sophie Davant (24 novembre 2026)",
-   "nom": "Nuance Audio x Sophie Davant",
-   "date": "24 novembre 2026",
-   "videos": [
-    {
-     "nom": "Nuance Audio X Sophie Davant",
-     "v": 2,
-     "def": false,
-     "le": "2026-11-27"
-    }
-   ]
-  },
-  {
-   "dossier": "Ensemble - Central Chapel (29 novembre 2026)",
-   "nom": "Ensemble - Central Chapel",
-   "date": "29 novembre 2026",
-   "videos": []
-  },
-  {
-   "dossier": "Ensemble - Kermes The Last race (6 Septembre 2026)",
-   "nom": "Ensemble - Kermes The Last race",
-   "date": "6 Septembre 2026",
-   "videos": []
-  },
-  {
-   "dossier": "Ensemble - Pop up Citadium (18 juin 2026)",
-   "nom": "Ensemble - Pop up Citadium",
-   "date": "18 juin 2026",
-   "videos": []
-  },
-  {
-   "dossier": "Ensemble - Solum (24 octobre 2026)",
-   "nom": "Ensemble - Solum",
-   "date": "24 octobre 2026",
-   "videos": []
-  }
+  {"dossier": "Ensemble - Central Chapel (29 novembre 2026)", "nom": "Ensemble - Central Chapel", "date": "29 novembre 2026", "carte_id": "6b0cc9206af4c5cd391045a4", "client": "Ensemble", "titre": "Central Chapel", "videos": []},
+  {"dossier": "Ensemble - Kermes The Last race (6 Septembre 2026)", "nom": "Ensemble - Kermes The Last race", "date": "6 Septembre 2026", "carte_id": "6aa7e210f599ee727297a430", "client": "Ensemble", "titre": "Kermes The Last Race", "videos": []},
+  {"dossier": "Ensemble - Pop up Citadium (18 juin 2026)", "nom": "Ensemble - Pop up Citadium", "date": "18 juin 2026", "carte_id": "6aa7db137b62aa26bfe5f9b5", "client": "Ensemble", "titre": "Pop-up Citadium", "videos": []},
+  {"dossier": "Ensemble - Solum (24 octobre 2026)", "nom": "Ensemble - Solum", "date": "24 octobre 2026", "carte_id": "6ade5ef2cb82481064a2c186", "client": "Ensemble", "titre": "Solum", "videos": []},
+  {"dossier": "Le Grand Café Marie Claire Evasion, Food & Expérience (3 novembre 2026)", "nom": "Le Grand Café Marie Claire Evasion, Food & Expérience", "date": "3 novembre 2026", "carte_id": "6ae9e0634f253187fbde2950", "client": "Marie Claire", "titre": "Grand Café · Évasion, Food & Expérience", "videos": []},
+  {"dossier": "Michalak (4 décembre 2026)", "nom": "Michalak", "date": "4 décembre 2026", "carte_id": "6b104f90d3264b506d7edc8a", "client": "Michalak", "titre": "Printemps · 4 déc.", "videos": []},
+  {"dossier": "Michalak Novembre (19 novembre 2026)", "nom": "Michalak Novembre", "date": "19 novembre 2026", "carte_id": "6aff6f7b4c4a2afaea94b88d", "client": "Michalak", "titre": "Tournage 19 novembre", "videos": [
+   {"nom": "Caméra de surveillance", "v": 2, "def": false, "le": "2026-12-02"},
+   {"nom": "Dégustation à l'aveugle de nounours", "v": 1, "def": false, "le": "2026-11-30"},
+   {"nom": "Fast and Curious", "v": 1, "def": false, "le": "2026-12-03"},
+   {"nom": "La voile", "v": 3, "def": false, "le": "2026-11-25"},
+   {"nom": "Le Nuage", "v": 1, "def": false, "le": "2026-11-30"}
+  ]},
+  {"dossier": "Nuance Audio x Sophie Davant (24 novembre 2026)", "nom": "Nuance Audio x Sophie Davant", "date": "24 novembre 2026", "carte_id": "6aedf942b19fe58afdb7b249", "client": "Nuance", "titre": "Sophie Davant", "videos": [
+   {"nom": "Nuance Audio X Sophie Davant", "v": 3, "def": false, "le": "2026-12-04"}
+  ]}
  ]
 }
