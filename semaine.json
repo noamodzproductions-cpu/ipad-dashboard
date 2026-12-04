@@ -1,7 +1,7 @@
 {
- "updated": "vendredi 4 déc. à 16h07",
- "trello": "vendredi 4 déc. à 16h07",
- "whatsapp": "vendredi 4 déc. à 16h07",
+ "updated": "vendredi 4 déc. à 20h37",
+ "trello": "vendredi 4 déc. à 20h37",
+ "whatsapp": "vendredi 4 déc. à 20h37",
  "auto": true,
  "days": [
   {
@@ -167,9 +167,23 @@
     {
      "id": "mich-rungis-agenda",
      "client": "Michalak",
-     "text": "Michalak Rungis : ajouter le tournage au calendrier · ven. 11 déc. 10h",
+     "text": "Michalak Rungis : ajouter le tournage au calendrier · ven. 18 déc. 10h",
      "done": false,
+     "notes": "Décalé du 11",
      "at": 1796301289066
+    },
+    {
+     "id": "sigma-club-trello",
+     "client": "",
+     "text": "Sigma Club : créer la carte Trello · mar. 8 déc.",
+     "done": false,
+     "notes": "Promesse de Noam · ven. 19h50 · forfait 600 €/mois"
+    },
+    {
+     "id": "sigma-club-agenda",
+     "client": "",
+     "text": "Sigma Club : ajouter le tournage au calendrier · mar. 8 déc.",
+     "done": false
     },
     {
      "id": "laduree-cm-dec-agenda",
@@ -423,11 +437,24 @@
       {
        "id": "s5",
        "text": "Caler Rungis avec Damien (prochains jours)",
+       "done": true
+      },
+      {
+       "id": "s6",
+       "text": "9 et 11 déc : plans clients qui achètent (Saint-Sylvestre, demande Noélie)",
        "done": false
       }
      ],
      "perso": true,
      "at": 1796210240344
+    },
+    {
+     "id": "xenion-shoot-prep",
+     "client": "",
+     "text": "À compléter · « prépare le shoot du xenion, l'envoyer dimanche »",
+     "done": false,
+     "deadline": "2026-12-06",
+     "notes": "Promesse de Noam · ven. 19h50"
     },
     {
      "id": "mich-printemps-photos",
@@ -547,6 +574,14 @@
      "done": false,
      "at": 1796210240344,
      "perso": true
+    },
+    {
+     "id": "sigma-club-call-arthur",
+     "client": "",
+     "text": "Sigma Club : appeler Arthur (pré-prod)",
+     "done": false,
+     "deadline": "2026-12-08",
+     "notes": "Avant le tournage de mardi · promesse de Noam ven. 19h50"
     }
    ]
   },
@@ -566,12 +601,46 @@
      "at": 1796210240344
     },
     {
+     "id": "sigma-club-tournage",
+     "client": "",
+     "text": "Sigma Club : tournage",
+     "done": false
+    }
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "jour": "Mercredi 9 décembre",
+   "tasks": [
+    {
+     "id": "citadium-v1",
+     "client": "Ensemble",
+     "text": "Ensemble Pop up Citadium : envoyer la V1",
+     "done": false,
+     "prio": 3,
+     "deadline": "2026-11-23",
+     "notes": "En pause (attente client)",
+     "perso": true,
+     "at": 1796210240344
+    }
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "jour": "Jeudi 10 décembre",
+   "tasks": []
+  },
+  {
+   "date": "2026-12-11",
+   "jour": "Vendredi 11 décembre",
+   "tasks": [
+    {
      "id": "mich-printemps-v1",
      "client": "Michalak",
      "text": "Michalak Printemps : envoyer la V1 des vidéos",
      "done": false,
      "deadline": "2026-12-11",
-     "notes": "Chef's Bûches + Store Stories prioritaires (Céline)",
+     "notes": "Chef's Bûches + Store Stories prioritaires (Céline) · décalé du 8 (jour libéré par Rungis)",
      "sous": [
       {
        "id": "s1",
@@ -618,78 +687,6 @@
    ]
   },
   {
-   "date": "2026-12-09",
-   "jour": "Mercredi 9 décembre",
-   "tasks": [
-    {
-     "id": "citadium-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Pop up Citadium : envoyer la V1",
-     "done": false,
-     "prio": 3,
-     "deadline": "2026-11-23",
-     "notes": "En pause (attente client)",
-     "perso": true,
-     "at": 1796210240344
-    }
-   ]
-  },
-  {
-   "date": "2026-12-10",
-   "jour": "Jeudi 10 décembre",
-   "tasks": []
-  },
-  {
-   "date": "2026-12-11",
-   "jour": "Vendredi 11 décembre",
-   "tasks": [
-    {
-     "id": "mich-rungis-tournage",
-     "client": "Michalak",
-     "text": "10h · Michalak Rungis : tournage",
-     "done": false,
-     "notes": "Noélie pas dispo ce jour-là (15h26)"
-    },
-    {
-     "id": "mich-rungis-tournage-ssd",
-     "client": "Michalak",
-     "text": "Michalak Rungis : demander à Claude de créer le projet (SSD + DaVinci, 3 séquences)",
-     "done": false,
-     "notes": "Dis à Claude : crée le projet Michalak Rungis. Rushs dans 01 - Rush, photos dans 04 - Photos/Raw"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-12",
-   "jour": "Samedi 12 décembre",
-   "tasks": [
-    {
-     "id": "mich-rungis-v1",
-     "client": "Michalak",
-     "text": "Michalak Rungis : envoyer la V1 des vidéos",
-     "done": false,
-     "deadline": "2026-12-18",
-     "sous": [
-      {
-       "id": "s1",
-       "text": "Les ateliers",
-       "done": false
-      },
-      {
-       "id": "s2",
-       "text": "Damien en production",
-       "done": false
-      },
-      {
-       "id": "s3",
-       "text": "Galettes des rois",
-       "done": false
-      }
-     ]
-    }
-   ]
-  },
-  {
    "date": "2026-12-14",
    "jour": "Lundi 14 décembre",
    "tasks": [
@@ -714,6 +711,56 @@
      "done": false,
      "deadline": "2026-12-19",
      "notes": "Petit montage : à faire en rentrant du tournage"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "jour": "Vendredi 18 décembre",
+   "tasks": [
+    {
+     "id": "mich-rungis-tournage",
+     "client": "Michalak",
+     "text": "10h · Michalak Rungis : tournage",
+     "done": false,
+     "notes": "Décalé du 11"
+    },
+    {
+     "id": "mich-rungis-tournage-ssd",
+     "client": "Michalak",
+     "text": "Michalak Rungis : demander à Claude de créer le projet (SSD + DaVinci, 3 séquences)",
+     "done": false,
+     "notes": "Dis à Claude : crée le projet Michalak Rungis. Rushs dans 01 - Rush, photos dans 04 - Photos/Raw"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "jour": "Samedi 19 décembre",
+   "tasks": [
+    {
+     "id": "mich-rungis-v1",
+     "client": "Michalak",
+     "text": "Michalak Rungis : envoyer la V1 des vidéos",
+     "done": false,
+     "deadline": "2026-12-25",
+     "sous": [
+      {
+       "id": "s1",
+       "text": "Les ateliers",
+       "done": false
+      },
+      {
+       "id": "s2",
+       "text": "Damien en production",
+       "done": false
+      },
+      {
+       "id": "s3",
+       "text": "Galettes des rois",
+       "done": false
+      }
+     ]
     }
    ]
   }
