@@ -1,6 +1,6 @@
 {
  "lu_le": "2026-12-01",
- "trello_vu": "2026-12-05T13:51",
+ "trello_vu": "2026-12-05T21:55",
  "projets": [
   {
    "carte_id": "6b13ed0cd4b6f4771ba44648",
@@ -240,11 +240,11 @@
    "nom": "Marie Claire > Grand Café · Évasion, Food & Expérience - 800€",
    "montant": 800,
    "facture_a": "ZENJI",
-   "liste": "⏳ Attente retour client",
+   "liste": "🎬 En production",
    "etiquettes": [],
    "tournage": "2026-11-03",
    "deadline": "",
-   "modif": "2026-12-05T10:42:45.353Z",
+   "modif": "2026-12-05T15:10:00.427Z",
    "videos": [
     {
      "nom": "photos",
@@ -593,7 +593,7 @@
    "tournage": "2026-11-19",
    "heure": "",
    "deadline": "2026-11-25",
-   "modif": "2026-12-03T13:59:06.343Z",
+   "modif": "2026-12-05T15:09:29.599Z",
    "videos": [
     {
      "nom": "Reel du chef (bûche)",

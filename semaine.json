@@ -1,7 +1,7 @@
 {
- "updated": "samedi 5 déc. à 16h19",
- "trello": "samedi 5 déc. à 14h51",
- "whatsapp": "samedi 5 déc. à 14h51",
+ "updated": "samedi 5 déc. à 22h55",
+ "trello": "samedi 5 déc. à 22h55",
+ "whatsapp": "samedi 5 déc. à 22h55",
  "auto": true,
  "days": [
   {
@@ -154,7 +154,7 @@
       {
        "id": "marla-devis-600-s1",
        "text": "Devis à 600 € pour les 3 vidéos",
-       "done": false
+       "done": true
       },
       {
        "id": "marla-devis-600-s2",
@@ -243,7 +243,7 @@
       },
       {
        "id": "mich-19nov-v1-nuage",
-       "text": "Nuage",
+       "text": "Le Nuage",
        "done": false
       },
       {
@@ -567,27 +567,27 @@
       },
       {
        "id": "cmc-evv-v3-coco",
-       "text": "Maison du Coco V3",
+       "text": "Maison du Coco",
        "done": false
       },
       {
        "id": "cmc-evv-v3-fougueyrat",
-       "text": "Domaine du Fougueyrat V3",
+       "text": "Domaine du Fougueyrat",
        "done": false
       },
       {
        "id": "cmc-evv-v3-charbon",
-       "text": "Le Charbon Actif Français V3",
+       "text": "Le Charbon Actif Français",
        "done": false
       },
       {
        "id": "cmc-evv-v3-evaneos",
-       "text": "Evaneos V3",
+       "text": "Evaneos",
        "done": false
       },
       {
        "id": "cmc-evv-v3-maceo",
-       "text": "Macéo V3",
+       "text": "Macéo",
        "done": false
       }
      ]
