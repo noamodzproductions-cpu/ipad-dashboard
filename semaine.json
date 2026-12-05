@@ -1,20 +1,13 @@
 {
- "updated": "vendredi 4 déc. à 20h37",
- "trello": "vendredi 4 déc. à 20h37",
- "whatsapp": "vendredi 4 déc. à 20h37",
+ "updated": "samedi 5 déc. à 7h52",
+ "trello": "samedi 5 déc. à 7h52",
+ "whatsapp": "samedi 5 déc. à 7h52",
  "auto": true,
  "days": [
   {
-   "date": "2026-12-04",
-   "jour": "Vendredi 4 décembre",
+   "date": "2026-12-05",
+   "jour": "Samedi 5 décembre",
    "tasks": [
-    {
-     "id": "mich-50min-tournage",
-     "client": "Michalak",
-     "text": "9h30 · Michalak Printemps : tournage",
-     "done": true,
-     "notes": "+ boutique Noël, bûches"
-    },
     {
      "id": "kermes-v1",
      "client": "Ensemble",
@@ -241,19 +234,6 @@
      "perso": true,
      "at": 1796210240344
     },
-    {
-     "id": "mich-50min-tournage-ssd",
-     "client": "Michalak",
-     "text": "Michalak Printemps : demander à Claude de créer le projet (SSD + DaVinci, 5 séquences)",
-     "done": true,
-     "notes": "Dis à Claude : crée le projet Michalak Printemps. Rushs dans 01 - Rush, photos dans 04 - Photos/Raw"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-05",
-   "jour": "Samedi 5 décembre",
-   "tasks": [
     {
      "id": "mich-19nov-v1",
      "client": "Michalak",
@@ -685,6 +665,11 @@
      ]
     }
    ]
+  },
+  {
+   "date": "2026-12-12",
+   "jour": "Samedi 12 décembre",
+   "tasks": []
   },
   {
    "date": "2026-12-14",
