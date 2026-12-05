@@ -221,12 +221,14 @@ textarea{height:auto;font-size:15px;font-weight:400;padding:12px;width:100%;font
 .pcli{flex:1;min-width:0;padding:26px 28px;margin-left:16px;display:flex;flex-direction:column}
 .pcli:first-child{margin-left:0}
 .pgrid.many{flex-wrap:wrap;align-items:flex-start;align-content:flex-start}
-.pgrid.many .pcli{flex:0 0 auto;width:calc(50% - 8px);height:230px;margin:0 0 16px 16px}
+.pgrid.many .pcli{flex:0 0 auto;width:calc(50% - 8px);height:230px;margin:0 0 16px 16px;padding:22px 28px}
 .pgrid.many .pcli:nth-child(odd){margin-left:0}
-.pcli-n{font-size:34px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcli-n{font-size:34px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0}
 .pcli-p{font-size:96px;font-weight:800;letter-spacing:-3px;line-height:1;color:#cbb8ff;margin-top:auto}
 .pcli-p small{font-size:44px;letter-spacing:0;margin-left:4px}
-.pgrid.many .pcli-p{font-size:72px}
+.pgrid.many .pcli-p{font-size:62px}
+.pgrid.many .pcli-v{font-size:26px;margin-top:6px}
+.pgrid.many .pcli-b{margin-top:14px}
 .pcli-v{font-size:30px;font-weight:600;color:rgba(255,255,255,.75);margin-top:10px}
 .pcli-b{height:10px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:18px;flex-shrink:0}
 .pcli-b i{display:block;height:10px;border-radius:5px;background:#A78BFA}
@@ -1437,7 +1439,7 @@ function pipeDetail(c, relT, upd){
     else g.facture.h += pipeLine(x.projet, x.detail || x.id, x.reste, '', '', '');
   }
   for (i = 0; i < it.length; i++){
-    x = it[i]; if (payeurOf(x.paye, x.client) !== c.nom) continue;
+    x = it[i]; if (x.paye_tout || payeurOf(x.paye, x.client) !== c.nom) continue; /* étiquette « Paiement reçu » = déjà payé : plus dans la fiche (05/12/2026, Noam) */
     prog = x.videos.length ? pipeDone(x.videos) + '/' + x.videos.length : '';
     d = parseIso(x.tournage);
     if (!prog && d) prog = (x.col === 'tourner' ? '' : 'tourné ') + dCourt(d.getTime());

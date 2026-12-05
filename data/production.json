@@ -135,7 +135,9 @@
    "montant": 650,
    "facture_a": "ZENJI",
    "liste": "⏳ Attente retour client",
-   "etiquettes": [],
+   "etiquettes": [
+    "Paiement reçu"
+   ],
    "tournage": "2026-11-24",
    "deadline": "",
    "modif": "2026-12-05T10:42:27.080Z",
@@ -241,7 +243,9 @@
    "montant": 800,
    "facture_a": "ZENJI",
    "liste": "🎬 En production",
-   "etiquettes": [],
+   "etiquettes": [
+    "Paiement reçu"
+   ],
    "tournage": "2026-11-03",
    "deadline": "",
    "modif": "2026-12-05T15:10:00.427Z",
@@ -317,7 +321,9 @@
    "montant": 700,
    "facture_a": "ZENJI",
    "liste": "⏳ Attente retour client",
-   "etiquettes": [],
+   "etiquettes": [
+    "Paiement reçu"
+   ],
    "tournage": "2026-11-19",
    "deadline": "",
    "modif": "2026-12-05T10:43:13.764Z",
