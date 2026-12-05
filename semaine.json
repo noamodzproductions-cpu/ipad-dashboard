@@ -1,5 +1,5 @@
 {
- "updated": "samedi 5 déc. à 16h13",
+ "updated": "samedi 5 déc. à 16h19",
  "trello": "samedi 5 déc. à 14h51",
  "whatsapp": "samedi 5 déc. à 14h51",
  "auto": true,
@@ -22,6 +22,27 @@
       {
        "id": "kermes-v1-yann",
        "text": "Intégrer les vidéos iPhone de Yann (flashback)",
+       "done": false
+      }
+     ]
+    },
+    {
+     "id": "cmc-evasion-pornic",
+     "client": "Marie Claire",
+     "text": "Café MC Évasion : envoyer la V1 Destination Pornic",
+     "done": false,
+     "deadline": "2026-12-05",
+     "perso": true,
+     "at": 1796483966129,
+     "sous": [
+      {
+       "id": "pornic-lise",
+       "text": "Pornic Lise",
+       "done": false
+      },
+      {
+       "id": "pornic-claudia",
+       "text": "Pornic Claudia",
        "done": false
       }
      ]
