@@ -1,7 +1,34 @@
 {
  "lu_le": "2026-12-01",
- "trello_vu": "2026-12-05T07:52",
+ "trello_vu": "2026-12-05T12:49",
  "projets": [
+  {
+   "carte_id": "6b13ed0cd4b6f4771ba44648",
+   "projet": "Marla 3 vidéos Insta",
+   "nom": "Marla > 3 vidéos Insta - 600€",
+   "montant": 600,
+   "facture_a": "Marla",
+   "liste": "📝 Devis",
+   "etiquettes": [],
+   "tournage": "",
+   "heure": "",
+   "deadline": "",
+   "modif": "2026-12-05T10:57:08.196Z",
+   "videos": [
+    {
+     "nom": "Vidéo 1",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Vidéo 2",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Vidéo 3",
+     "etat": "à faire"
+    }
+   ]
+  },
   {
    "carte_id": "6b0d485bd1eb11bd515f49eb",
    "projet": "Ladurée Gravelle Décembre",
@@ -93,12 +120,12 @@
    "nom": "Michalak > Tournage 30 octobre - 1200€",
    "montant": 1200,
    "facture_a": "ZENJI",
-   "liste": "🧾 Solde en attente",
+   "liste": "✅ Payé & Archivé",
    "etiquettes": [],
    "tournage": "2026-10-30",
    "heure": "",
    "deadline": "",
-   "modif": "2026-12-03T12:03:04.849Z",
+   "modif": "2026-12-05T10:42:03.387Z",
    "videos": []
   },
   {
@@ -107,11 +134,11 @@
    "nom": "Zack > Nuance Audio x Sophie Davant - 650€",
    "montant": 650,
    "facture_a": "ZENJI",
-   "liste": "🧾 Solde en attente",
+   "liste": "⏳ Attente retour client",
    "etiquettes": [],
    "tournage": "2026-11-24",
    "deadline": "",
-   "modif": "2026-12-03T12:02:30.876Z",
+   "modif": "2026-12-05T10:42:27.080Z",
    "videos": [
     {
      "nom": "Nuance Audio x Sophie Davant",
@@ -125,11 +152,11 @@
    "nom": "Paris Select > Astotel Lorette - 250€",
    "montant": 250,
    "facture_a": "ZENJI",
-   "liste": "🧾 Solde en attente",
+   "liste": "✅ Payé & Archivé",
    "etiquettes": [],
    "tournage": "2026-11-10",
    "deadline": "",
-   "modif": "2026-12-03T12:02:58.323Z",
+   "modif": "2026-12-05T10:42:06.737Z",
    "videos": [
     {
      "nom": "photos",
@@ -147,11 +174,11 @@
    "nom": "Marie Claire > Grand Café · Beauté & Bien-être - 800€",
    "montant": 800,
    "facture_a": "ZENJI",
-   "liste": "🧾 Solde en attente",
+   "liste": "✅ Payé & Archivé",
    "etiquettes": [],
    "tournage": "2026-10-06",
    "deadline": "",
-   "modif": "2026-12-03T12:02:37.366Z",
+   "modif": "2026-12-05T10:42:15.048Z",
    "videos": [
     {
      "nom": "LGC Beauté et bien-être",
@@ -213,11 +240,11 @@
    "nom": "Marie Claire > Grand Café · Évasion, Food & Expérience - 800€",
    "montant": 800,
    "facture_a": "ZENJI",
-   "liste": "🧾 Solde en attente",
+   "liste": "⏳ Attente retour client",
    "etiquettes": [],
    "tournage": "2026-11-03",
    "deadline": "",
-   "modif": "2026-12-03T12:02:41.354Z",
+   "modif": "2026-12-05T10:42:45.353Z",
    "videos": [
     {
      "nom": "photos",
@@ -259,11 +286,11 @@
    "nom": "Paris Select > Ladurée Gravelle · Octobre - 500€",
    "montant": 500,
    "facture_a": "ZENJI",
-   "liste": "🧾 Solde en attente",
+   "liste": "✅ Payé & Archivé",
    "etiquettes": [],
    "tournage": "2026-10-23",
    "deadline": "",
-   "modif": "2026-12-03T11:52:57.387Z",
+   "modif": "2026-12-05T10:42:05.605Z",
    "videos": [
     {
      "nom": "Stop motion club",
@@ -289,11 +316,11 @@
    "nom": "Michalak > Novembre - 700€",
    "montant": 700,
    "facture_a": "ZENJI",
-   "liste": "🧾 Solde en attente",
+   "liste": "⏳ Attente retour client",
    "etiquettes": [],
    "tournage": "2026-11-19",
    "deadline": "",
-   "modif": "2026-12-03T13:59:05.486Z",
+   "modif": "2026-12-05T10:43:13.764Z",
    "videos": [
     {
      "nom": "Dégustation à l'aveugle de nounours",
@@ -392,11 +419,11 @@
    "nom": "Paris Select > Ladurée Gravelle · Novembre - 500€",
    "montant": 500,
    "facture_a": "ZENJI",
-   "liste": "🧾 Solde en attente",
+   "liste": "✅ Payé & Archivé",
    "etiquettes": [],
    "tournage": "2026-11-12",
    "deadline": "",
-   "modif": "2026-12-03T12:02:51.961Z",
+   "modif": "2026-12-05T10:42:08.631Z",
    "videos": [
     {
      "nom": "Le Pavillon",
@@ -444,11 +471,11 @@
    "nom": "Marie Claire > Grand Café · Lifestyle - 800€",
    "montant": 800,
    "facture_a": "ZENJI",
-   "liste": "🧾 Solde en attente",
+   "liste": "✅ Payé & Archivé",
    "etiquettes": [],
    "tournage": "2026-10-13",
    "deadline": "",
-   "modif": "2026-12-03T12:02:45.182Z",
+   "modif": "2026-12-05T10:42:09.706Z",
    "videos": [
     {
      "nom": "Récap vertical",
