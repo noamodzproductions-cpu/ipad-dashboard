@@ -1,6 +1,6 @@
 {
  "lu_le": "2026-12-01",
- "trello_vu": "2026-12-05T21:55",
+ "trello_vu": "2026-12-06T15:20",
  "projets": [
   {
    "carte_id": "6b13ed0cd4b6f4771ba44648",
@@ -66,31 +66,27 @@
   },
   {
    "carte_id": "6b1156e5281ba64a030fe597",
-   "projet": "Michalak Rungis",
-   "nom": "Michalak > Rungis · 11 déc. (½ j 1 + 2 de DÉCEMBRE) - 700€",
+   "projet": "Michalak Brunch & petit-déj de Noël",
+   "nom": "Michalak > Brunch & petit-déj de Noël · 11 déc. - 700€",
    "montant": 700,
    "facture_a": "ZENJI",
    "liste": "🎥 À tourner",
    "etiquettes": [],
    "tournage": "2026-12-11",
-   "heure": "10:00",
+   "heure": "",
    "deadline": "",
-   "modif": "2026-12-03T12:04:02.481Z",
+   "modif": "2026-12-06T00:32:12.621Z",
    "videos": [
     {
      "nom": "photos",
      "etat": "à faire"
     },
     {
-     "nom": "Les ateliers",
+     "nom": "Petit-déjeuner de Noël",
      "etat": "à faire"
     },
     {
-     "nom": "Damien en production",
-     "etat": "à faire"
-    },
-    {
-     "nom": "Galettes des rois",
+     "nom": "Brunch des fêtes",
      "etat": "à faire"
     }
    ]

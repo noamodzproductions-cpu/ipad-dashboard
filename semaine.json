@@ -1,12 +1,12 @@
 {
- "updated": "samedi 5 déc. à 22h55",
- "trello": "samedi 5 déc. à 22h55",
- "whatsapp": "samedi 5 déc. à 22h55",
+ "updated": "dimanche 6 déc. à 15h20",
+ "trello": "dimanche 6 déc. à 15h20",
+ "whatsapp": "dimanche 6 déc. à 15h20",
  "auto": true,
  "days": [
   {
-   "date": "2026-12-05",
-   "jour": "Samedi 5 décembre",
+   "date": "2026-12-06",
+   "jour": "Dimanche 6 décembre",
    "tasks": [
     {
      "id": "kermes-v1",
@@ -146,10 +146,9 @@
     {
      "id": "marla-devis-600",
      "client": "Marla",
-     "text": "Marla : renvoyer le devis mis à jour à Nikola",
+     "text": "Marla : préparer le tournage des 3 vidéos",
      "done": false,
-     "deadline": "2026-12-05",
-     "notes": "Promesse de Noam · sam. 11h50",
+     "notes": "Demande de Nikola · 12h48",
      "sous": [
       {
        "id": "marla-devis-600-s1",
@@ -160,9 +159,14 @@
        "id": "marla-devis-600-s2",
        "text": "Caler la date de tournage avec Nikola",
        "done": false
+      },
+      {
+       "id": "marla-devis-600-s3",
+       "text": "Regarder la feuille de route de Nikola",
+       "done": false
       }
      ],
-     "at": 1796468243424
+     "at": 1796483630246
     },
     {
      "id": "xenion-shoot-prep",
@@ -191,13 +195,7 @@
        "done": false
       }
      ]
-    }
-   ]
-  },
-  {
-   "date": "2026-12-06",
-   "jour": "Dimanche 6 décembre",
-   "tasks": [
+    },
     {
      "id": "mich-19nov-v1",
      "client": "Michalak",
@@ -312,6 +310,13 @@
      "deadline": "2026-12-07",
      "perso": true,
      "at": 1796210240344
+    },
+    {
+     "id": "mich-brunch-agenda",
+     "client": "Michalak",
+     "text": "Michalak Brunch & petit-déj de Noël : vérifier le nom dans le calendrier · ven. 11 déc.",
+     "done": false,
+     "notes": "Ce tournage n'est plus Rungis (Trello)"
     }
    ]
   },
@@ -672,6 +677,20 @@
      "done": false,
      "deadline": "2026-12-11",
      "at": 1796468243424
+    },
+    {
+     "id": "mich-brunch-tournage",
+     "client": "Michalak",
+     "text": "Michalak Brunch & petit-déj de Noël : tournage",
+     "done": false,
+     "notes": "Boutique à confirmer"
+    },
+    {
+     "id": "mich-brunch-ssd",
+     "client": "Michalak",
+     "text": "Michalak Brunch & petit-déj de Noël : demander à Claude de créer le projet (SSD + DaVinci, 2 séquences)",
+     "done": false,
+     "notes": "Dis à Claude : crée le projet Michalak Brunch & petit-déj de Noël. Rushs dans 01 - Rush, photos dans 04 - Photos/Raw"
     }
    ]
   },
@@ -700,6 +719,32 @@
      "notes": "En pause (attente client)",
      "perso": true,
      "at": 1796468243424
+    },
+    {
+     "id": "mich-brunch-v1",
+     "client": "Michalak",
+     "text": "Michalak Brunch & petit-déj de Noël : envoyer la V1 des vidéos",
+     "done": false,
+     "deadline": "2026-12-18",
+     "sous": [
+      {
+       "id": "s1",
+       "text": "Petit-déjeuner de Noël",
+       "done": false
+      },
+      {
+       "id": "s2",
+       "text": "Brunch des fêtes",
+       "done": false
+      }
+     ]
+    },
+    {
+     "id": "mich-brunch-photos",
+     "client": "Michalak",
+     "text": "Michalak Brunch & petit-déj de Noël : envoyer les photos",
+     "done": false,
+     "deadline": "2026-12-18"
     }
    ]
   },
