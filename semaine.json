@@ -1,12 +1,12 @@
 {
- "updated": "dimanche 6 déc. à 19h52",
+ "updated": "lundi 7 déc. à 0h27",
  "trello": "dimanche 6 déc. à 19h52",
- "whatsapp": "dimanche 6 déc. à 19h52",
- "auto": true,
+ "whatsapp": "lundi 7 déc. à 0h27",
+ "auto": false,
  "days": [
   {
-   "date": "2026-12-06",
-   "jour": "Dimanche 6 décembre",
+   "date": "2026-12-07",
+   "jour": "Lundi 7 décembre",
    "tasks": [
     {
      "id": "mich-0212-envois",
@@ -161,13 +161,7 @@
      "deadline": "2026-12-06",
      "notes": "Promesse de Noam · ven. 19h50",
      "at": 1796569314655
-    }
-   ]
-  },
-  {
-   "date": "2026-12-07",
-   "jour": "Lundi 7 décembre",
-   "tasks": [
+    },
     {
      "id": "mich-dispos-shooting",
      "client": "Michalak",
@@ -285,7 +279,7 @@
       },
       {
        "id": "sigma-prep-arthur",
-       "text": "Appeler Arthur (pré-prod)",
+       "text": "Appeler Arthur (pré-prod) · lundi matin (Arthur, dim. 22h52)",
        "done": false
       }
      ]
