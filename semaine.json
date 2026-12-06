@@ -36,7 +36,7 @@
      "text": "Michalak Tournage 19 novembre : envoyer les vidéos",
      "done": false,
      "prio": 3,
-     "notes": "En attente client : Caméra V2, Voile V3, Nuage V1 · prévenir CREATEAM à chaque vidéo sur Frame",
+     "notes": "En attente client : Caméra V2, Voile V3, Nuage V1",
      "sous": [
       {
        "id": "m19-pov-v1",
@@ -67,25 +67,10 @@
        "id": "m19-nounours-v2-forme",
        "text": "Nounours : forme A, visage B",
        "done": false
-      },
-      {
-       "id": "m19-reel-chef",
-       "text": "Reel du chef (bûche) : mettre sur Frame.io",
-       "done": false
-      },
-      {
-       "id": "m19-itw-damien",
-       "text": "Interview Damien : modérer la réponse (classiques revisités)",
-       "done": false
-      },
-      {
-       "id": "m19-musique-zac",
-       "text": "Répondre à Zac : musiques choisies par Céline ?",
-       "done": false
       }
      ],
      "perso": true,
-     "at": 1796569591619
+     "at": 1796569648598
     },
     {
      "id": "kermes-v1",
