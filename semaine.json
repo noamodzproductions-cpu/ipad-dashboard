@@ -112,211 +112,12 @@
      "at": 1796483630246
     },
     {
-     "id": "sigma-club-prep",
-     "client": "Sigma Club",
-     "text": "Sigma Club : préparer le tournage · mar. 8 déc.",
-     "done": false,
-     "deadline": "2026-12-08",
-     "notes": "Promesses de Noam · ven. · forfait 600 €/mois",
-     "perso": true,
-     "at": 1796483630246,
-     "sous": [
-      {
-       "id": "sigma-prep-milanote",
-       "text": "Ajouter la photo de Zac au Milanote",
-       "done": false
-      },
-      {
-       "id": "sigma-prep-trello",
-       "text": "Créer la carte Trello",
-       "done": false
-      },
-      {
-       "id": "sigma-prep-agenda",
-       "text": "Ajouter le tournage au calendrier · mar. 8 déc.",
-       "done": false
-      },
-      {
-       "id": "sigma-prep-arthur",
-       "text": "Appeler Arthur (pré-prod)",
-       "done": false
-      }
-     ]
-    },
-    {
-     "id": "marla-devis-600",
-     "client": "Marla",
-     "text": "Marla : préparer le tournage des 3 vidéos",
-     "done": false,
-     "notes": "Demande de Nikola · 12h48",
-     "sous": [
-      {
-       "id": "marla-devis-600-s1",
-       "text": "Devis à 600 € pour les 3 vidéos",
-       "done": true
-      },
-      {
-       "id": "marla-devis-600-s2",
-       "text": "Caler la date de tournage avec Nikola",
-       "done": false
-      },
-      {
-       "id": "marla-devis-600-s3",
-       "text": "Regarder la feuille de route de Nikola",
-       "done": false
-      }
-     ],
-     "at": 1796483630246
-    },
-    {
      "id": "xenion-shoot-prep",
      "client": "",
      "text": "À compléter · « prépare le shoot du xenion, l'envoyer dimanche »",
      "done": false,
      "deadline": "2026-12-06",
      "notes": "Promesse de Noam · ven. 19h50"
-    },
-    {
-     "id": "agenda-tournages",
-     "client": "",
-     "text": "Ajouter les tournages au calendrier",
-     "done": false,
-     "perso": true,
-     "at": 1796483630246,
-     "sous": [
-      {
-       "id": "agenda-astotel",
-       "text": "Astotel Barnett · lun. 14 déc. 14h30",
-       "done": false
-      },
-      {
-       "id": "agenda-rungis",
-       "text": "Michalak Rungis · ven. 18 déc. 10h",
-       "done": false
-      }
-     ]
-    },
-    {
-     "id": "mich-19nov-v1",
-     "client": "Michalak",
-     "text": "Michalak Novembre : envoyer la V1 des vidéos",
-     "done": false,
-     "prio": 3,
-     "notes": "Demandé par Noélie · Damien + bûches de Noël = ce tournage",
-     "sous": [
-      {
-       "id": "mich-19nov-v1-cam-saccade",
-       "text": "Caméra de surveillance V2 : effet plus saccadé qu'avant, à corriger (Céline)",
-       "done": true
-      },
-      {
-       "id": "mich-19nov-v1-cam-musique",
-       "text": "Caméra de surveillance V2 : ajouter la chute de la musique (~3 s)",
-       "done": true
-      },
-      {
-       "id": "mich-19nov-v1-nounours",
-       "text": "Dégustation nounours",
-       "done": true
-      },
-      {
-       "id": "mich-19nov-v1-fastcurious",
-       "text": "Fast and Curious",
-       "done": false
-      },
-      {
-       "id": "mich-19nov-v1-pov",
-       "text": "POV lunettes",
-       "done": false
-      },
-      {
-       "id": "mich-19nov-v1-eclair",
-       "text": "Éclair caméra",
-       "done": false
-      },
-      {
-       "id": "mich-19nov-v1-voile",
-       "text": "Voile",
-       "done": true
-      },
-      {
-       "id": "mich-19nov-v1-nuage",
-       "text": "Le Nuage",
-       "done": false
-      },
-      {
-       "id": "mich-19nov-v1-cam",
-       "text": "Caméra de surveillance",
-       "done": false
-      },
-      {
-       "id": "mich-19nov-v1-fastcurious-plan2",
-       "text": "Fast and Curious : plan plus rapproché (avis Céline)",
-       "done": false
-      },
-      {
-       "id": "mich-19nov-v1-voile-recadrer",
-       "text": "Voile : recadrer plus zoomé",
-       "done": true
-      },
-      {
-       "id": "mich-19nov-v1-nounours-forme",
-       "text": "Nounours : forme A, visage B",
-       "done": false
-      },
-      {
-       "id": "mich-19nov-v1-musique-celine",
-       "text": "Répondre à Zac : musiques choisies par Céline ?",
-       "done": false
-      },
-      {
-       "id": "mich-19nov-v1-damien-s1",
-       "text": "Reel du chef (bûche) sur Frame.io pour l'équipe Michalak",
-       "done": false
-      },
-      {
-       "id": "mich-19nov-v1-damien-s2",
-       "text": "Modérer réponse itw Damien (classiques revisités)",
-       "done": false
-      },
-      {
-       "id": "mich-19nov-v1-damien-s3",
-       "text": "Envoyer les autres vidéos du dernier tournage",
-       "done": false
-      },
-      {
-       "id": "mich-19nov-v1-damien-s4",
-       "text": "Prévenir le groupe CREATEAM à chaque vidéo mise sur Frame (demande Noélie)",
-       "done": false
-      }
-     ],
-     "deadline": "2026-11-26",
-     "perso": true,
-     "at": 1796468243424
-    },
-    {
-     "id": "central-chapel-ssd",
-     "client": "Ensemble",
-     "text": "Ensemble Central Chapel : rushs → SSD",
-     "done": false,
-     "perso": true,
-     "at": 1796468243424
-    },
-    {
-     "id": "central-chapel-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Central Chapel : envoyer la V1",
-     "done": false,
-     "deadline": "2026-12-07",
-     "perso": true,
-     "at": 1796210240344
-    },
-    {
-     "id": "mich-brunch-agenda",
-     "client": "Michalak",
-     "text": "Michalak Brunch & petit-déj de Noël : vérifier le nom dans le calendrier · ven. 11 déc.",
-     "done": false,
-     "notes": "Ce tournage n'est plus Rungis (Trello)"
     }
    ]
   },
@@ -448,6 +249,46 @@
      "notes": "Demandé par Gam · respecter la nomenclature des noms",
      "perso": true,
      "at": 1796483630246
+    },
+    {
+     "id": "sigma-club-prep",
+     "client": "Sigma Club",
+     "text": "Sigma Club : préparer le tournage · mar. 8 déc.",
+     "done": false,
+     "deadline": "2026-12-08",
+     "notes": "Promesses de Noam · ven. · forfait 600 €/mois",
+     "perso": true,
+     "at": 1796569242796,
+     "sous": [
+      {
+       "id": "sigma-prep-milanote",
+       "text": "Ajouter la photo de Zac au Milanote",
+       "done": false
+      },
+      {
+       "id": "sigma-prep-trello",
+       "text": "Créer la carte Trello",
+       "done": false
+      },
+      {
+       "id": "sigma-prep-agenda",
+       "text": "Ajouter le tournage au calendrier · mar. 8 déc.",
+       "done": false
+      },
+      {
+       "id": "sigma-prep-arthur",
+       "text": "Appeler Arthur (pré-prod)",
+       "done": false
+      }
+     ]
+    },
+    {
+     "id": "central-chapel-ssd",
+     "client": "Ensemble",
+     "text": "Ensemble Central Chapel : rushs → SSD",
+     "done": false,
+     "perso": true,
+     "at": 1796569242796
     }
    ]
   },
@@ -460,6 +301,61 @@
      "client": "",
      "text": "Sigma Club : tournage",
      "done": false
+    },
+    {
+     "id": "marla-devis-600",
+     "client": "Marla",
+     "text": "Marla : préparer le tournage des 3 vidéos",
+     "done": false,
+     "notes": "Demande de Nikola · 12h48",
+     "sous": [
+      {
+       "id": "marla-devis-600-s1",
+       "text": "Devis à 600 € pour les 3 vidéos",
+       "done": true
+      },
+      {
+       "id": "marla-devis-600-s2",
+       "text": "Caler la date de tournage avec Nikola",
+       "done": false
+      },
+      {
+       "id": "marla-devis-600-s3",
+       "text": "Regarder la feuille de route de Nikola",
+       "done": false
+      }
+     ],
+     "at": 1796569242796,
+     "perso": true
+    },
+    {
+     "id": "agenda-tournages",
+     "client": "",
+     "text": "Ajouter les tournages au calendrier",
+     "done": false,
+     "perso": true,
+     "at": 1796569242796,
+     "sous": [
+      {
+       "id": "agenda-astotel",
+       "text": "Astotel Barnett · lun. 14 déc. 14h30",
+       "done": false
+      },
+      {
+       "id": "agenda-rungis",
+       "text": "Michalak Rungis · ven. 18 déc. 10h",
+       "done": false
+      }
+     ]
+    },
+    {
+     "id": "mich-brunch-agenda",
+     "client": "Michalak",
+     "text": "Michalak Brunch & petit-déj de Noël : vérifier le nom dans le calendrier · ven. 11 déc.",
+     "done": false,
+     "notes": "Ce tournage n'est plus Rungis (Trello)",
+     "at": 1796569242796,
+     "perso": true
     }
    ]
   },
@@ -537,6 +433,15 @@
      "done": false,
      "notes": "Demande de raf · 3h25",
      "at": 1796483630246
+    },
+    {
+     "id": "central-chapel-v1",
+     "client": "Ensemble",
+     "text": "Ensemble Central Chapel : envoyer la V1",
+     "done": false,
+     "deadline": "2026-12-07",
+     "perso": true,
+     "at": 1796569242796
     }
    ]
   },
@@ -613,6 +518,104 @@
        "done": false
       }
      ]
+    },
+    {
+     "id": "mich-19nov-v1",
+     "client": "Michalak",
+     "text": "Michalak Novembre : envoyer la V1 des vidéos",
+     "done": false,
+     "prio": 3,
+     "notes": "Demandé par Noélie · Damien + bûches de Noël = ce tournage",
+     "sous": [
+      {
+       "id": "mich-19nov-v1-cam-saccade",
+       "text": "Caméra de surveillance V2 : effet plus saccadé qu'avant, à corriger (Céline)",
+       "done": true
+      },
+      {
+       "id": "mich-19nov-v1-cam-musique",
+       "text": "Caméra de surveillance V2 : ajouter la chute de la musique (~3 s)",
+       "done": true
+      },
+      {
+       "id": "mich-19nov-v1-nounours",
+       "text": "Dégustation nounours",
+       "done": true
+      },
+      {
+       "id": "mich-19nov-v1-fastcurious",
+       "text": "Fast and Curious",
+       "done": false
+      },
+      {
+       "id": "mich-19nov-v1-pov",
+       "text": "POV lunettes",
+       "done": false
+      },
+      {
+       "id": "mich-19nov-v1-eclair",
+       "text": "Éclair caméra",
+       "done": false
+      },
+      {
+       "id": "mich-19nov-v1-voile",
+       "text": "Voile",
+       "done": true
+      },
+      {
+       "id": "mich-19nov-v1-nuage",
+       "text": "Le Nuage",
+       "done": false
+      },
+      {
+       "id": "mich-19nov-v1-cam",
+       "text": "Caméra de surveillance",
+       "done": false
+      },
+      {
+       "id": "mich-19nov-v1-fastcurious-plan2",
+       "text": "Fast and Curious : plan plus rapproché (avis Céline)",
+       "done": false
+      },
+      {
+       "id": "mich-19nov-v1-voile-recadrer",
+       "text": "Voile : recadrer plus zoomé",
+       "done": true
+      },
+      {
+       "id": "mich-19nov-v1-nounours-forme",
+       "text": "Nounours : forme A, visage B",
+       "done": false
+      },
+      {
+       "id": "mich-19nov-v1-musique-celine",
+       "text": "Répondre à Zac : musiques choisies par Céline ?",
+       "done": false
+      },
+      {
+       "id": "mich-19nov-v1-damien-s1",
+       "text": "Reel du chef (bûche) sur Frame.io pour l'équipe Michalak",
+       "done": false
+      },
+      {
+       "id": "mich-19nov-v1-damien-s2",
+       "text": "Modérer réponse itw Damien (classiques revisités)",
+       "done": false
+      },
+      {
+       "id": "mich-19nov-v1-damien-s3",
+       "text": "Envoyer les autres vidéos du dernier tournage",
+       "done": false
+      },
+      {
+       "id": "mich-19nov-v1-damien-s4",
+       "text": "Prévenir le groupe CREATEAM à chaque vidéo mise sur Frame (demande Noélie)",
+       "done": false
+      }
+     ],
+     "deadline": "2026-11-26",
+     "perso": true,
+     "at": 1796569242796
     }
    ]
   },
