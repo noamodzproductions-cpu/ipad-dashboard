@@ -1,7 +1,7 @@
 {
- "updated": "dimanche 6 déc. à 15h24",
- "trello": "dimanche 6 déc. à 15h24",
- "whatsapp": "dimanche 6 déc. à 15h24",
+ "updated": "dimanche 6 déc. à 19h52",
+ "trello": "dimanche 6 déc. à 19h52",
+ "whatsapp": "dimanche 6 déc. à 19h52",
  "auto": true,
  "days": [
   {
@@ -468,6 +468,13 @@
      "text": "Ladurée CM : regarder les inspis salé de Ju",
      "done": false,
      "notes": "Demande de Ju · ven. 19h16",
+     "sous": [
+      {
+       "id": "s1",
+       "text": "Dire si une story sur The Fork est jouable (Ju, 17h22)",
+       "done": false
+      }
+     ],
      "at": 1796483630246
     },
     {

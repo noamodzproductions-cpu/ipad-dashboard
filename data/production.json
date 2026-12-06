@@ -1,7 +1,21 @@
 {
  "lu_le": "2026-12-01",
- "trello_vu": "2026-12-06T15:24",
+ "trello_vu": "2026-12-06T19:55",
  "projets": [
+  {
+   "carte_id": "6b157454c6e260bdd99c4ab9",
+   "projet": "Sigma Club",
+   "nom": "Zack > Sigma Club - 600€",
+   "montant": 600,
+   "facture_a": "",
+   "liste": "🎥 À tourner",
+   "etiquettes": [],
+   "tournage": "2026-12-08",
+   "heure": "",
+   "deadline": "",
+   "modif": "2026-12-06T14:43:41.075Z",
+   "videos": []
+  },
   {
    "carte_id": "6b13ed0cd4b6f4771ba44648",
    "projet": "Marla 3 vidéos Insta",
