@@ -33,100 +33,59 @@
     {
      "id": "mich-19nov-v1",
      "client": "Michalak",
-     "text": "Michalak Novembre : envoyer la V1 des vidéos",
+     "text": "Michalak Tournage 19 novembre : envoyer les vidéos",
      "done": false,
      "prio": 3,
-     "notes": "Demandé par Noélie · Damien + bûches de Noël = ce tournage",
+     "notes": "En attente client : Caméra V2, Voile V3, Nuage V1 · prévenir CREATEAM à chaque vidéo sur Frame",
      "sous": [
       {
-       "id": "mich-19nov-v1-cam-saccade",
-       "text": "Caméra de surveillance V2 : effet plus saccadé qu'avant, à corriger (Céline)",
-       "done": true
-      },
-      {
-       "id": "mich-19nov-v1-cam-musique",
-       "text": "Caméra de surveillance V2 : ajouter la chute de la musique (~3 s)",
-       "done": true
-      },
-      {
-       "id": "mich-19nov-v1-nounours",
-       "text": "Dégustation nounours",
-       "done": true
-      },
-      {
-       "id": "mich-19nov-v1-fastcurious",
-       "text": "Fast and Curious",
+       "id": "m19-pov-v1",
+       "text": "POV lunettes V1",
        "done": false
       },
       {
-       "id": "mich-19nov-v1-pov",
-       "text": "POV lunettes",
+       "id": "m19-eclair-v1",
+       "text": "Éclair caméra V1",
        "done": false
       },
       {
-       "id": "mich-19nov-v1-eclair",
-       "text": "Éclair caméra",
+       "id": "m19-fast-v2",
+       "text": "Fast and Curious V2",
        "done": false
       },
       {
-       "id": "mich-19nov-v1-voile",
-       "text": "Voile",
-       "done": true
-      },
-      {
-       "id": "mich-19nov-v1-nuage",
-       "text": "Le Nuage",
+       "id": "m19-fast-v2-plan",
+       "text": "Fast and Curious : plan plus rapproché (Céline)",
        "done": false
       },
       {
-       "id": "mich-19nov-v1-cam",
-       "text": "Caméra de surveillance",
+       "id": "m19-nounours-v2",
+       "text": "Dégustation à l'aveugle de nounours V2",
        "done": false
       },
       {
-       "id": "mich-19nov-v1-fastcurious-plan2",
-       "text": "Fast and Curious : plan plus rapproché (avis Céline)",
-       "done": false
-      },
-      {
-       "id": "mich-19nov-v1-voile-recadrer",
-       "text": "Voile : recadrer plus zoomé",
-       "done": true
-      },
-      {
-       "id": "mich-19nov-v1-nounours-forme",
+       "id": "m19-nounours-v2-forme",
        "text": "Nounours : forme A, visage B",
        "done": false
       },
       {
-       "id": "mich-19nov-v1-musique-celine",
+       "id": "m19-reel-chef",
+       "text": "Reel du chef (bûche) : mettre sur Frame.io",
+       "done": false
+      },
+      {
+       "id": "m19-itw-damien",
+       "text": "Interview Damien : modérer la réponse (classiques revisités)",
+       "done": false
+      },
+      {
+       "id": "m19-musique-zac",
        "text": "Répondre à Zac : musiques choisies par Céline ?",
-       "done": false
-      },
-      {
-       "id": "mich-19nov-v1-damien-s1",
-       "text": "Reel du chef (bûche) sur Frame.io pour l'équipe Michalak",
-       "done": false
-      },
-      {
-       "id": "mich-19nov-v1-damien-s2",
-       "text": "Modérer réponse itw Damien (classiques revisités)",
-       "done": false
-      },
-      {
-       "id": "mich-19nov-v1-damien-s3",
-       "text": "Envoyer les autres vidéos du dernier tournage",
-       "done": false
-      },
-      {
-       "id": "mich-19nov-v1-damien-s4",
-       "text": "Prévenir le groupe CREATEAM à chaque vidéo mise sur Frame (demande Noélie)",
        "done": false
       }
      ],
-     "deadline": "2026-11-26",
      "perso": true,
-     "at": 1796569314655
+     "at": 1796569591619
     },
     {
      "id": "kermes-v1",
