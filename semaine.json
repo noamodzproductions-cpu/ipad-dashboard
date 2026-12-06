@@ -169,49 +169,6 @@
    "jour": "Lundi 7 décembre",
    "tasks": [
     {
-     "id": "mich-noel-tournage",
-     "client": "Michalak",
-     "text": "Michalak : tournage collection de Noël",
-     "done": false,
-     "notes": "Bûches, pâtisserie, plaquette chocolat",
-     "perso": true,
-     "at": 1796569314655
-    },
-    {
-     "id": "mich-noel-tournage-ssd",
-     "client": "Michalak",
-     "text": "Michalak Collection de Noël : demander à Claude de créer le projet (SSD + DaVinci, 1 séquence)",
-     "done": false,
-     "sous": [
-      {
-       "id": "s1",
-       "text": "Envoyer aussi → Drive (demande Zac)",
-       "done": false
-      }
-     ],
-     "perso": true,
-     "at": 1796569314655,
-     "notes": "Dis à Claude : crée le projet Michalak Collection de Noël. Rushs dans 01 - Rush, photos dans 04 - Photos/Raw"
-    },
-    {
-     "id": "mich-masterclass-tournage-ssd",
-     "client": "Michalak",
-     "text": "Michalak : rushs + photos → SSD",
-     "done": false,
-     "perso": true,
-     "at": 1796569314655
-    },
-    {
-     "id": "mich-mail-damien",
-     "client": "Michalak",
-     "text": "Michalak : répondre au mail de Damien",
-     "done": false,
-     "notes": "Questions + inspis, avant 10h",
-     "prio": 1,
-     "perso": true,
-     "at": 1796569314655
-    },
-    {
      "id": "mich-dispos-shooting",
      "client": "Michalak",
      "text": "Michalak : proposer des dispos de shooting décembre",
@@ -408,6 +365,14 @@
    "jour": "Mercredi 9 décembre",
    "tasks": [
     {
+     "id": "mich-masterclass-tournage-ssd",
+     "client": "Michalak",
+     "text": "Michalak Masterclass : rushs + photos → SSD",
+     "done": false,
+     "perso": true,
+     "at": 1796599431073
+    },
+    {
      "id": "laduree-gravelle",
      "client": "Ladurée",
      "text": "Ladurée Pavillon Gravelle (novembre) : envoyer la V1 des vidéos",
@@ -549,23 +514,6 @@
       {
        "id": "cmc-evv-v3-maceo",
        "text": "Macéo",
-       "done": false
-      }
-     ]
-    },
-    {
-     "id": "mich-noel-v1",
-     "client": "Michalak",
-     "text": "Michalak : envoyer la V1 collection de Noël",
-     "done": false,
-     "notes": "Deadline demandée dim. 29",
-     "at": 1796468243424,
-     "perso": true,
-     "deadline": "2026-12-03",
-     "sous": [
-      {
-       "id": "s1",
-       "text": "Autre proposition avec plus de gros plans (si Céline demande)",
        "done": false
       }
      ]
@@ -833,7 +781,11 @@
   "sigma-club-agenda",
   "sigma-club-call-arthur",
   "astotel-barnett-agenda",
-  "mich-rungis-agenda"
+  "mich-rungis-agenda",
+  "mich-noel-tournage-ssd",
+  "mich-mail-damien",
+  "mich-noel-tournage",
+  "mich-noel-v1"
  ],
  "gmail": "jeudi 3 déc. à 14h49"
 }
