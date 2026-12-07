@@ -1571,8 +1571,8 @@ function svProjects(){
     if (SV_FUSION[p.carte_id]){ fus.push({to:SV_FUSION[p.carte_id], p:p, ti:ti}); continue; }
     out.push({key:p.carte_id, client:cn, titre:ti, seeds:svSeed(p, ti), pause:/pause/i.test(p.liste || ''), livre:/factur|solde|paye/i.test(p.liste || ''),
       words:svWords(nm), mois:svMois(nm), quand:String(p.tournage || '') || svIdDate(p.carte_id),
-      /* pas tourné : carte « À tourner » sans date ou avec une date pas encore passée */
-      pt:/tourner/i.test(p.liste || '') && (!p.tournage || String(p.tournage) >= svToday())});
+      /* pas tourné : carte « Devis » ou « À tourner » (Noam 07/12 : Marla) sans date ou avec une date pas encore passée */
+      pt:/tourner|devis/i.test(p.liste || '') && (!p.tournage || String(p.tournage) >= svToday())});
   }
   /* cartes fusionnées (SV_FUSION) : leurs vidéos s'ajoutent au projet cible */
   for (i = 0; i < fus.length; i++) for (j = 0; j < out.length; j++) if (out[j].key === fus[i].to){
@@ -1589,13 +1589,8 @@ function svProjects(){
       for (sc = 0, w = 0; w < sw.length; w++) if (out[j].words.indexOf(sw[w]) >= 0) sc++;
       if (sc > bs){ bs = sc; best = out[j]; }
     }
+    /* Avancée = TRELLO d'abord (Noam 07/12 : « relié au Trello, plus trop SSD ») : un dossier du SSD sans carte Trello ne crée plus de projet */
     if (best && bs >= 2) best.ssd = sp;
-    else {
-      var dash = sp.nom.indexOf(' - '), sc2 = dash > 0 ? sp.nom.slice(0, dash) : '', st2 = dash > 0 ? sp.nom.slice(dash + 3) : sp.nom;
-      if (!sc2){ br = brand(sp.nom); if (br){ sc2 = br.c; st2 = br.t; } }
-      if (sp.titre){ sc2 = sp.client || sc2; st2 = sp.titre; }
-      out.push({key:'ssd:' + sp.dossier, client:sc2, titre:st2, seeds:[], ssd:sp, quand:svSsdDate(sp)});
-    }
   }
   for (k in V) if (V.hasOwnProperty(k) && !seen[k] && /^m:/.test(k) && !V[k].del) out.push({key:k, client:V[k].client || '', titre:V[k].titre || 'Projet', seeds:[], quand:svIdDate(k)});
   for (i = 0; i < out.length; i++){
@@ -1626,9 +1621,21 @@ function svProjects(){
    (une nouvelle version exportée après la validation la remet « à valider »). */
 function svMerge(pr, st){
   var E = (st && st.vids) || [], del = (st && st.del) || {}, base = [], out = [], used = {}, i, j, b, e;
-  if (pr.ssd && pr.ssd.videos && pr.ssd.videos.length){
-    for (i = 0; i < pr.ssd.videos.length; i++){ b = pr.ssd.videos[i]; base.push({src:'f:' + svNorm(b.nom), nom:b.nom, v:num(b.v), def:!!b.def}); }
-  } else for (i = 0; i < pr.seeds.length; i++){ b = pr.seeds[i]; base.push({src:b.id, nom:b.nom, v:num(b.v), def:!!b.ok}); }
+  /* Noam 07/12 : la liste des vidéos = celle de la carte TRELLO ; le SSD (bouton SSD) ne fait que monter la version / VDEF
+     d'une vidéo de la carte qui porte le même nom. Le SSD ne donne la liste que si la carte n'a aucune vidéo. */
+  var SV = (pr.ssd && pr.ssd.videos) || [];
+  if (pr.seeds.length){
+    var sk = [], q;
+    for (q = 0; q < SV.length; q++) sk.push(svWords(SV[q].nom));
+    for (i = 0; i < pr.seeds.length; i++){
+      b = pr.seeds[i]; var bw = svWords(b.nom), bv = num(b.v), bd = !!b.ok;
+      for (q = 0; q < SV.length; q++){
+        var a = sk[q], same = svKey(SV[q].nom) === svKey(b.nom), inc = function(x, y){ if (!x.length) return false; for (var z = 0; z < x.length; z++) if (y.indexOf(x[z]) < 0) return false; return true; };
+        if (same || inc(a, bw) || inc(bw, a)){ bv = Math.max(bv, num(SV[q].v)); if (SV[q].def) bd = true; }
+      }
+      base.push({src:b.id, nom:b.nom, v:bv, def:bd});
+    }
+  } else for (i = 0; i < SV.length; i++){ b = SV[i]; base.push({src:'f:' + svNorm(b.nom), nom:b.nom, v:num(b.v), def:!!b.def}); }
   for (i = 0; i < (pr.extra || []).length; i++){ b = pr.extra[i]; base.push({src:b.id, nom:b.nom, v:num(b.v), def:!!b.ok}); }
   var LG = SV_LEGACY[pr.key] || {}, dk = {}, q0;
   for (q0 in del) if (del.hasOwnProperty(q0) && LG[q0]) dk[svKey(LG[q0])] = 1;
@@ -1810,8 +1817,10 @@ function renderSuivi(){
   for (i = 0; i < L.length; i++){ L[i].att = svAtt(L[i]); (L[i].pt ? T : L[i].att ? W : C).push(L[i]); }
   if (!sel){ for (i = 0; i < C.length; i++) if (!C[i].fini){ sel = C[i]; break; } }
   if (!sel && L.length) sel = C[0] || L[0];
-  var ls = lectOf('ssd'), lsb = ls.st === 'wait' || ls.st === 'run';
-  h = hdr('Avancée', '', '<button class="svssd" data-act="flire" data-arg="ssd"' + (lsb ? ' style="opacity:.35"' : '') + '>SSD</button>') + '<div class="content mat"><div class="mat-l svcol">';
+  var ls = lectOf('ssd'), lsb = ls.st === 'wait' || ls.st === 'run', lt = lectOf('trello'), ltb = lt.st === 'wait' || lt.st === 'run';
+  /* bouton Trello (Noam 07/12 : Avancée est relié au Trello) à côté du bouton SSD */
+  h = hdr('Avancée', '', '<button class="svssd" data-act="flire" data-arg="trello"' + (ltb ? ' style="opacity:.35"' : '') + '>Trello</button>' +
+    '<button class="svssd" data-act="flire" data-arg="ssd"' + (lsb ? ' style="opacity:.35"' : '') + '>SSD</button>') + '<div class="content mat"><div class="mat-l svcol">';
   if (!C.length) h += '<div class="mhint">Rien en cours.</div>';
   for (i = 0; i < C.length; i++)
     h += '<button class="svl' + (C[i] === sel ? ' on' : '') + '" data-svk="' + esc(C[i].key) + '" data-act="svsel" data-arg="' + esc(C[i].key) + '">' +
