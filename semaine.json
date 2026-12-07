@@ -1,7 +1,7 @@
 {
- "updated": "lundi 7 déc. à 12h55",
- "trello": "lundi 7 déc. à 12h55",
- "whatsapp": "lundi 7 déc. à 12h55",
+ "updated": "lundi 7 déc. à 14h55",
+ "trello": "lundi 7 déc. à 14h55",
+ "whatsapp": "lundi 7 déc. à 14h55",
  "auto": true,
  "days": [
   {
@@ -90,17 +90,22 @@
     {
      "id": "kermes-v1",
      "client": "Ensemble",
-     "text": "Ensemble Kermes : envoyer la V1 The Last Race à Ultrains",
+     "text": "Ensemble Kermes : envoyer la V2 The Last Race (retours de Yann)",
      "done": false,
      "prio": 3,
      "deadline": "2026-12-03",
-     "notes": "Scarface = The Last Race · vidéos de Yann (ven. 11h50)",
+     "notes": "V1 envoyée (Ultrains) · retour de Yann · lun. 14h50",
      "perso": true,
      "at": 1796569314655,
      "sous": [
       {
        "id": "kermes-v1-yann",
        "text": "Intégrer les vidéos iPhone de Yann (flashback)",
+       "done": true
+      },
+      {
+       "id": "kermes-v2-rooftop",
+       "text": "Ajouter le visuel du rooftop dès le début",
        "done": false
       }
      ]
@@ -311,6 +316,11 @@
       {
        "id": "sigma-prep-arthur",
        "text": "Appeler Arthur (pré-prod) · lundi matin (Arthur, dim. 22h52)",
+       "done": false
+      },
+      {
+       "id": "sigma-prep-feuille",
+       "text": "Faire une feuille de route parfaite pour Sigma (Note de Noam · lun. 13h02)",
        "done": false
       }
      ]
