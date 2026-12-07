@@ -1,7 +1,7 @@
 {
- "updated": "lundi 7 déc. à 11h31",
- "trello": "lundi 7 déc. à 11h31",
- "whatsapp": "lundi 7 déc. à 11h31",
+ "updated": "lundi 7 déc. à 12h55",
+ "trello": "lundi 7 déc. à 12h55",
+ "whatsapp": "lundi 7 déc. à 12h55",
  "auto": true,
  "days": [
   {
@@ -46,7 +46,7 @@
       {
        "id": "m19-eclair-v1",
        "text": "Éclair caméra V1",
-       "done": false
+       "done": true
       },
       {
        "id": "m19-fast-v2",
@@ -66,6 +66,21 @@
       {
        "id": "m19-nounours-v2-forme",
        "text": "Nounours : forme A, visage B",
+       "done": false
+      },
+      {
+       "id": "m19-chef-buche-reel",
+       "text": "Reel du chef (bûche)",
+       "done": false
+      },
+      {
+       "id": "m19-damien-interview",
+       "text": "Interview Damien",
+       "done": false
+      },
+      {
+       "id": "m19-noelie-retours-7dec",
+       "text": "Appliquer les 2 retours de Noélie (Éclair/V2, Frame.io)",
        "done": false
       }
      ],
@@ -128,6 +143,16 @@
       {
        "id": "nuance-v2-frame",
        "text": "Mettre la V2 à jour sur Frame (demande de Zac)",
+       "done": false
+      },
+      {
+       "id": "nuance-v2-typo-sophie",
+       "text": "Corriger une faute dans le prénom de Sophie (retour Zac)",
+       "done": false
+      },
+      {
+       "id": "nuance-v2-logo-versions",
+       "text": "Envoyer à Zac les versions avec/sans logo (Marie Claire, Nuance Audio)",
        "done": false
       }
      ]
@@ -260,8 +285,14 @@
      "deadline": "2026-12-08",
      "notes": "Promesses de Noam · ven. · forfait 600 €/mois",
      "perso": true,
+     "prio": 1,
      "at": 1796569314655,
      "sous": [
+      {
+       "id": "sigma-prep-call-aprem",
+       "text": "Caler un call cet après-midi avec l'équipe (Zac)",
+       "done": false
+      },
       {
        "id": "sigma-prep-milanote",
        "text": "Ajouter la photo de Zac au Milanote",
@@ -283,6 +314,78 @@
        "done": false
       }
      ]
+    },
+    {
+     "id": "cmc-evasion-vincent",
+     "client": "Marie Claire",
+     "text": "Café MC Évasion, Food & Expérience",
+     "done": false,
+     "notes": "Promis à Vincent aujourd'hui",
+     "deadline": "2026-11-30",
+     "perso": true,
+     "prio": 3,
+     "at": 1796569314655,
+     "sous": [
+      {
+       "id": "cmc-evv-maj",
+       "text": "Envoyer à Vincent la MAJ de la vidéo officielle",
+       "done": false
+      },
+      {
+       "id": "cmc-evv-pornic",
+       "text": "Envoyer à Vincent le rush brut Destination Pornic",
+       "done": true
+      },
+      {
+       "id": "cmc-evv-jingle",
+       "text": "Envoyer le jingle du Grand Café à Vincent (pour une short vidéo)",
+       "done": true
+      },
+      {
+       "id": "cmc-evv-pornic-cam2",
+       "text": "Envoyer à Vincent le rush de l'autre caméra (Destination Pornic)",
+       "done": false
+      },
+      {
+       "id": "cmc-evv-soustitres",
+       "text": "Mettre les sous-titres manquants sur la V2",
+       "done": false
+      },
+      {
+       "id": "cmc-evv-v3-coco",
+       "text": "Maison du Coco",
+       "done": false
+      },
+      {
+       "id": "cmc-evv-v3-fougueyrat",
+       "text": "Domaine du Fougueyrat",
+       "done": false
+      },
+      {
+       "id": "cmc-evv-v3-charbon",
+       "text": "Le Charbon Actif Français",
+       "done": false
+      },
+      {
+       "id": "cmc-evv-v3-evaneos",
+       "text": "Evaneos",
+       "done": false
+      },
+      {
+       "id": "cmc-evv-v3-maceo",
+       "text": "Macéo",
+       "done": false
+      }
+     ]
+    },
+    {
+     "id": "mich-collection-noel-v1",
+     "client": "Michalak",
+     "text": "Michalak Collection de Noël : envoyer la V1",
+     "done": false,
+     "deadline": "2026-11-29",
+     "prio": 2,
+     "notes": "Tournage pas encore fixé"
     }
    ]
   },
@@ -458,61 +561,7 @@
   {
    "date": "2026-12-10",
    "jour": "Jeudi 10 décembre",
-   "tasks": [
-    {
-     "id": "cmc-evasion-vincent",
-     "client": "Marie Claire",
-     "text": "Café MC Évasion, Food & Expérience",
-     "done": false,
-     "notes": "Promis à Vincent aujourd'hui",
-     "deadline": "2026-11-30",
-     "perso": true,
-     "prio": 3,
-     "at": 1796468243424,
-     "sous": [
-      {
-       "id": "cmc-evv-maj",
-       "text": "Envoyer à Vincent la MAJ de la vidéo officielle",
-       "done": false
-      },
-      {
-       "id": "cmc-evv-pornic",
-       "text": "Envoyer à Vincent le rush brut Destination Pornic",
-       "done": false
-      },
-      {
-       "id": "cmc-evv-soustitres",
-       "text": "Mettre les sous-titres manquants sur la V2",
-       "done": false
-      },
-      {
-       "id": "cmc-evv-v3-coco",
-       "text": "Maison du Coco",
-       "done": false
-      },
-      {
-       "id": "cmc-evv-v3-fougueyrat",
-       "text": "Domaine du Fougueyrat",
-       "done": false
-      },
-      {
-       "id": "cmc-evv-v3-charbon",
-       "text": "Le Charbon Actif Français",
-       "done": false
-      },
-      {
-       "id": "cmc-evv-v3-evaneos",
-       "text": "Evaneos",
-       "done": false
-      },
-      {
-       "id": "cmc-evv-v3-maceo",
-       "text": "Macéo",
-       "done": false
-      }
-     ]
-    }
-   ]
+   "tasks": []
   },
   {
    "date": "2026-12-11",
