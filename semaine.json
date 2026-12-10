@@ -1,35 +1,13 @@
 {
- "updated": "lundi 7 déc. à 14h55",
- "trello": "lundi 7 déc. à 14h55",
- "whatsapp": "lundi 7 déc. à 14h55",
+ "updated": "jeudi 10 déc. à 12h36",
+ "trello": "jeudi 10 déc. à 12h36",
+ "whatsapp": "jeudi 10 déc. à 12h36",
  "auto": true,
  "days": [
   {
-   "date": "2026-12-07",
-   "jour": "Lundi 7 décembre",
+   "date": "2026-12-10",
+   "jour": "Jeudi 10 décembre",
    "tasks": [
-    {
-     "id": "mich-0212-envois",
-     "client": "Michalak",
-     "text": "Michalak : envoyer les vidéos au groupe",
-     "done": false,
-     "prio": 1,
-     "perso": true,
-     "notes": "Publi demain",
-     "sous": [
-      {
-       "id": "mich-0212-degustation",
-       "text": "Envoyer au groupe la vidéo Dégustation à l'aveugle (Damien)",
-       "done": false
-      },
-      {
-       "id": "mich-0212-panthere",
-       "text": "Envoyer au groupe avec Céline la vidéo Panthère rose (demande Zac)",
-       "done": false
-      }
-     ],
-     "at": 1796569314655
-    },
     {
      "id": "mich-19nov-v1",
      "client": "Michalak",
@@ -85,30 +63,140 @@
       }
      ],
      "perso": true,
-     "at": 1796569648598
+     "at": 1796902493000
     },
     {
-     "id": "kermes-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Kermes : envoyer la V2 The Last Race (retours de Yann)",
+     "id": "curve-photos-toutes",
+     "client": "Kurv Studio",
+     "text": "Kurv Studio : envoyer toutes les photos",
      "done": false,
+     "notes": "Email à Noélie + Nathalie",
      "prio": 3,
-     "deadline": "2026-12-03",
-     "notes": "V1 envoyée (Ultrains) · retour de Yann · lun. 14h50",
      "perso": true,
-     "at": 1796569314655,
+     "at": 1796902493000
+    },
+    {
+     "id": "cmc-evasion-vincent",
+     "client": "Marie Claire",
+     "text": "Café MC Évasion, Food & Expérience",
+     "done": false,
+     "notes": "Promis à Vincent aujourd'hui",
+     "deadline": "2026-11-30",
+     "perso": true,
+     "prio": 3,
+     "at": 1796902493000,
      "sous": [
       {
-       "id": "kermes-v1-yann",
-       "text": "Intégrer les vidéos iPhone de Yann (flashback)",
+       "id": "cmc-evv-maj",
+       "text": "Envoyer à Vincent la MAJ de la vidéo officielle",
        "done": true
       },
       {
-       "id": "kermes-v2-rooftop",
-       "text": "Ajouter le visuel du rooftop dès le début",
+       "id": "cmc-evv-pornic",
+       "text": "Envoyer à Vincent le rush brut Destination Pornic",
+       "done": true
+      },
+      {
+       "id": "cmc-evv-jingle",
+       "text": "Envoyer le jingle du Grand Café à Vincent (pour une short vidéo)",
+       "done": true
+      },
+      {
+       "id": "cmc-evv-pornic-cam2",
+       "text": "Envoyer à Vincent le rush de l'autre caméra (Destination Pornic)",
+       "done": true
+      },
+      {
+       "id": "cmc-evv-soustitres",
+       "text": "Mettre les sous-titres manquants sur la V2",
        "done": false
+      },
+      {
+       "id": "cmc-evv-v3-coco",
+       "text": "Maison du Coco",
+       "done": true
+      },
+      {
+       "id": "cmc-evv-v3-fougueyrat",
+       "text": "Domaine du Fougueyrat",
+       "done": true
+      },
+      {
+       "id": "cmc-evv-v3-charbon",
+       "text": "Le Charbon Actif Français",
+       "done": true
+      },
+      {
+       "id": "cmc-evv-v3-evaneos",
+       "text": "Evaneos",
+       "done": true
+      },
+      {
+       "id": "cmc-evv-v3-maceo",
+       "text": "Macéo",
+       "done": true
       }
      ]
+    },
+    {
+     "id": "laduree-gravelle",
+     "client": "Ladurée",
+     "text": "Ladurée Pavillon Gravelle (novembre) : envoyer la V1 des vidéos",
+     "done": false,
+     "prio": 3,
+     "deadline": "2026-11-27",
+     "sous": [
+      {
+       "id": "laduree-gravelle-v1",
+       "text": "Le Pavillon (lieu)",
+       "done": false
+      },
+      {
+       "id": "laduree-gravelle-v1-lieu2",
+       "text": "La salle en détails",
+       "done": false
+      },
+      {
+       "id": "laduree-gravelle-v1-plats1",
+       "text": "The Most Difficult Choice",
+       "done": false
+      },
+      {
+       "id": "laduree-gravelle-v1-plats2",
+       "text": "Le dressage d'un plat",
+       "done": false
+      }
+     ],
+     "perso": true,
+     "at": 1796902493000
+    },
+    {
+     "id": "cmc-beaute",
+     "client": "Marie Claire",
+     "text": "Café MC Beauté & Bien-être",
+     "done": false,
+     "notes": "1 Oraya sur Frame · l'autre promise aujourd'hui",
+     "deadline": "2026-11-30",
+     "perso": true,
+     "prio": 3,
+     "sous": [
+      {
+       "id": "cmc-beaute-s-oraya",
+       "text": "Faire la V2 Oraya (retours de Vincent de mardi)",
+       "done": false
+      },
+      {
+       "id": "cmc-beaute-s-oraya2",
+       "text": "Mettre la 2e vidéo Oraya sur Frame.io (promise à Vincent aujourd'hui)",
+       "done": false
+      },
+      {
+       "id": "cmc-beaute-rushs-miye",
+       "text": "Envoyer les rushs MiYé (2 caméras) (Anaïs, 11h53)",
+       "done": false
+      }
+     ],
+     "at": 1796902493000
     },
     {
      "id": "nuance-v2-sophie",
@@ -118,7 +206,7 @@
      "prio": 2,
      "deadline": "2026-12-03",
      "notes": "Zac : à traiter demain",
-     "at": 1796569314655,
+     "at": 1796902493000,
      "sous": [
       {
        "id": "nuance-v2-questions",
@@ -163,36 +251,6 @@
      ]
     },
     {
-     "id": "cmc-evasion-pornic",
-     "client": "Marie Claire",
-     "text": "Café MC Évasion : envoyer la V1 Destination Pornic",
-     "done": false,
-     "deadline": "2026-12-05",
-     "perso": true,
-     "at": 1796569314655,
-     "sous": [
-      {
-       "id": "pornic-lise",
-       "text": "Pornic Lise",
-       "done": false
-      },
-      {
-       "id": "pornic-claudia",
-       "text": "Pornic Claudia",
-       "done": false
-      }
-     ]
-    },
-    {
-     "id": "xenion-shoot-prep",
-     "client": "",
-     "text": "À compléter · « prépare le shoot du xenion, l'envoyer dimanche »",
-     "done": false,
-     "deadline": "2026-12-06",
-     "notes": "Promesse de Noam · ven. 19h50",
-     "at": 1796569314655
-    },
-    {
      "id": "mich-dispos-shooting",
      "client": "Michalak",
      "text": "Michalak : proposer des dispos de shooting décembre",
@@ -233,26 +291,48 @@
       }
      ],
      "perso": true,
-     "at": 1796569314655
+     "at": 1796902493000
     },
     {
-     "id": "mich-voile-celine-call",
+     "id": "mich-collection-noel-v1",
      "client": "Michalak",
-     "text": "À compléter · Michalak : retour de Céline sur la prise de vue de la voile (call à caler avec Zac)",
+     "text": "Michalak Collection de Noël : envoyer la V1",
      "done": false,
-     "deadline": "2026-12-03",
-     "notes": "Demande de Zac · 15h34 (Noélie, 15h25)",
-     "at": 1796569314655
+     "deadline": "2026-11-29",
+     "prio": 2,
+     "notes": "Tournage pas encore fixé",
+     "at": 1796902493000
     },
     {
-     "id": "curve-photos-toutes",
-     "client": "Kurv Studio",
-     "text": "Kurv Studio : envoyer toutes les photos",
+     "id": "mich-brunch-lieu",
+     "client": "Michalak",
+     "text": "Michalak Brunch & petit-déj de Noël : répondre à Noélie (lieu, Neuilly ?)",
      "done": false,
-     "notes": "Email à Noélie + Nathalie",
-     "prio": 3,
+     "prio": 1,
+     "deadline": "2026-12-11",
+     "notes": "Demande de Noélie · lun. 16h16"
+    },
+    {
+     "id": "mich-0212-envois",
+     "client": "Michalak",
+     "text": "Michalak : envoyer les vidéos au groupe",
+     "done": false,
+     "prio": 1,
      "perso": true,
-     "at": 1796569314655
+     "notes": "Publi demain",
+     "sous": [
+      {
+       "id": "mich-0212-degustation",
+       "text": "Envoyer au groupe la vidéo Dégustation à l'aveugle (Damien)",
+       "done": false
+      },
+      {
+       "id": "mich-0212-panthere",
+       "text": "Envoyer au groupe avec Céline la vidéo Panthère rose (demande Zac)",
+       "done": false
+      }
+     ],
+     "at": 1796902493000
     },
     {
      "id": "cmc-lifestyle-lien",
@@ -262,25 +342,8 @@
      "notes": "Vidéos du 13/10 introuvables",
      "prio": 1,
      "perso": true,
-     "at": 1796569314655,
+     "at": 1796902493000,
      "deadline": "2026-11-23"
-    },
-    {
-     "id": "cmc-food-liens",
-     "client": "Marie Claire",
-     "text": "Café MC : liens des vidéos dans le tableau de suivi",
-     "done": false,
-     "notes": "Demandé par Gam · respecter la nomenclature des noms",
-     "perso": true,
-     "at": 1796569314655
-    },
-    {
-     "id": "central-chapel-ssd",
-     "client": "Ensemble",
-     "text": "Ensemble Central Chapel : rushs → SSD",
-     "done": false,
-     "perso": true,
-     "at": 1796569314655
     },
     {
      "id": "sigma-club-prep",
@@ -291,7 +354,7 @@
      "notes": "Promesses de Noam · ven. · forfait 600 €/mois",
      "perso": true,
      "prio": 1,
-     "at": 1796569314655,
+     "at": 1796902493000,
      "sous": [
       {
        "id": "sigma-prep-call-aprem",
@@ -306,7 +369,7 @@
       {
        "id": "sigma-prep-trello",
        "text": "Créer la carte Trello",
-       "done": false
+       "done": true
       },
       {
        "id": "sigma-prep-agenda",
@@ -326,89 +389,47 @@
      ]
     },
     {
-     "id": "cmc-evasion-vincent",
-     "client": "Marie Claire",
-     "text": "Café MC Évasion, Food & Expérience",
+     "id": "sigma-club-tournage-ssd",
+     "client": "Sigma Club",
+     "text": "Sigma Club : demander à Claude de créer le projet (SSD + DaVinci, 5 séquences)",
      "done": false,
-     "notes": "Promis à Vincent aujourd'hui",
-     "deadline": "2026-11-30",
-     "perso": true,
-     "prio": 3,
-     "at": 1796569314655,
-     "sous": [
-      {
-       "id": "cmc-evv-maj",
-       "text": "Envoyer à Vincent la MAJ de la vidéo officielle",
-       "done": false
-      },
-      {
-       "id": "cmc-evv-pornic",
-       "text": "Envoyer à Vincent le rush brut Destination Pornic",
-       "done": true
-      },
-      {
-       "id": "cmc-evv-jingle",
-       "text": "Envoyer le jingle du Grand Café à Vincent (pour une short vidéo)",
-       "done": true
-      },
-      {
-       "id": "cmc-evv-pornic-cam2",
-       "text": "Envoyer à Vincent le rush de l'autre caméra (Destination Pornic)",
-       "done": false
-      },
-      {
-       "id": "cmc-evv-soustitres",
-       "text": "Mettre les sous-titres manquants sur la V2",
-       "done": false
-      },
-      {
-       "id": "cmc-evv-v3-coco",
-       "text": "Maison du Coco",
-       "done": false
-      },
-      {
-       "id": "cmc-evv-v3-fougueyrat",
-       "text": "Domaine du Fougueyrat",
-       "done": false
-      },
-      {
-       "id": "cmc-evv-v3-charbon",
-       "text": "Le Charbon Actif Français",
-       "done": false
-      },
-      {
-       "id": "cmc-evv-v3-evaneos",
-       "text": "Evaneos",
-       "done": false
-      },
-      {
-       "id": "cmc-evv-v3-maceo",
-       "text": "Macéo",
-       "done": false
-      }
-     ]
+     "notes": "Dis à Claude : crée le projet Sigma Club. Rushs dans 01 - Rush",
+     "at": 1796902493000
     },
     {
-     "id": "mich-collection-noel-v1",
-     "client": "Michalak",
-     "text": "Michalak Collection de Noël : envoyer la V1",
-     "done": false,
-     "deadline": "2026-11-29",
-     "prio": 2,
-     "notes": "Tournage pas encore fixé"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-08",
-   "jour": "Mardi 8 décembre",
-   "tasks": [
-    {
-     "id": "sigma-club-tournage",
+     "id": "xenion-shoot-prep",
      "client": "",
-     "text": "Sigma Club : tournage",
+     "text": "À compléter · « prépare le shoot du xenion, l'envoyer dimanche »",
      "done": false,
-     "at": 1796569314655
+     "deadline": "2026-12-06",
+     "notes": "Promesse de Noam · ven. 19h50",
+     "at": 1796902493000
+    },
+    {
+     "id": "mich-voile-celine-call",
+     "client": "Michalak",
+     "text": "À compléter · Michalak : retour de Céline sur la prise de vue de la voile (call à caler avec Zac)",
+     "done": false,
+     "deadline": "2026-12-03",
+     "notes": "Demande de Zac · 15h34 (Noélie, 15h25)",
+     "at": 1796902493000
+    },
+    {
+     "id": "cmc-food-liens",
+     "client": "Marie Claire",
+     "text": "Café MC : liens des vidéos dans le tableau de suivi",
+     "done": false,
+     "notes": "Demandé par Gam · respecter la nomenclature des noms",
+     "perso": true,
+     "at": 1796902493000
+    },
+    {
+     "id": "central-chapel-ssd",
+     "client": "Ensemble",
+     "text": "Ensemble Central Chapel : rushs → SSD",
+     "done": false,
+     "perso": true,
+     "at": 1796902493000
     },
     {
      "id": "marla-devis-600",
@@ -433,7 +454,7 @@
        "done": false
       }
      ],
-     "at": 1796569314655,
+     "at": 1796902493000,
      "perso": true
     },
     {
@@ -442,7 +463,7 @@
      "text": "Michalak Brunch & petit-déj de Noël : vérifier le nom dans le calendrier · ven. 11 déc.",
      "done": false,
      "notes": "Ce tournage n'est plus Rungis (Trello)",
-     "at": 1796569314655,
+     "at": 1796902493000,
      "perso": true
     },
     {
@@ -451,88 +472,23 @@
      "text": "Ajouter les tournages au calendrier",
      "done": false,
      "perso": true,
-     "at": 1796569314655,
+     "at": 1796902493000,
      "sous": [
       {
        "id": "agenda-astotel",
        "text": "Astotel Barnett · lun. 14 déc. 14h30",
        "done": false
-      },
-      {
-       "id": "agenda-rungis",
-       "text": "Michalak Rungis · ven. 18 déc. 10h",
-       "done": false
       }
      ]
-    }
-   ]
-  },
-  {
-   "date": "2026-12-09",
-   "jour": "Mercredi 9 décembre",
-   "tasks": [
+    },
     {
      "id": "mich-masterclass-tournage-ssd",
      "client": "Michalak",
      "text": "Michalak Masterclass : rushs + photos → SSD",
      "done": false,
+     "notes": "Adam a tourné (Noam malade) · ton : remercier des clients fidèles, pas de proximité affichée (Céline)",
      "perso": true,
-     "at": 1796599431073
-    },
-    {
-     "id": "laduree-gravelle",
-     "client": "Ladurée",
-     "text": "Ladurée Pavillon Gravelle (novembre) : envoyer la V1 des vidéos",
-     "done": false,
-     "prio": 3,
-     "deadline": "2026-11-27",
-     "sous": [
-      {
-       "id": "laduree-gravelle-v1",
-       "text": "Le Pavillon (lieu)",
-       "done": false
-      },
-      {
-       "id": "laduree-gravelle-v1-lieu2",
-       "text": "La salle en détails",
-       "done": false
-      },
-      {
-       "id": "laduree-gravelle-v1-plats1",
-       "text": "The Most Difficult Choice",
-       "done": false
-      },
-      {
-       "id": "laduree-gravelle-v1-plats2",
-       "text": "Le dressage d'un plat",
-       "done": false
-      }
-     ],
-     "perso": true,
-     "at": 1796468243424
-    },
-    {
-     "id": "cmc-beaute",
-     "client": "Marie Claire",
-     "text": "Café MC Beauté & Bien-être",
-     "done": false,
-     "notes": "1 Oraya sur Frame · l'autre promise aujourd'hui",
-     "deadline": "2026-11-30",
-     "perso": true,
-     "prio": 3,
-     "sous": [
-      {
-       "id": "cmc-beaute-s-oraya",
-       "text": "Faire la V2 Oraya (retours de Vincent de mardi)",
-       "done": false
-      },
-      {
-       "id": "cmc-beaute-s-oraya2",
-       "text": "Mettre la 2e vidéo Oraya sur Frame.io (promise à Vincent aujourd'hui)",
-       "done": false
-      }
-     ],
-     "at": 1796468243424
+     "at": 1796902493000
     },
     {
      "id": "laduree-cm-inspis-ju",
@@ -547,7 +503,7 @@
        "done": false
       }
      ],
-     "at": 1796483630246
+     "at": 1796902493000
     },
     {
      "id": "ensemble-maquettes-avis",
@@ -555,7 +511,7 @@
      "text": "À compléter · Ensemble : « il manque les infos et des éléments 3D, tu me dis ! »",
      "done": false,
      "notes": "Demande de raf · 3h25",
-     "at": 1796483630246
+     "at": 1796902493000
     },
     {
      "id": "central-chapel-v1",
@@ -564,19 +520,15 @@
      "done": false,
      "deadline": "2026-12-07",
      "perso": true,
-     "at": 1796569242796
-    }
-   ]
-  },
-  {
-   "date": "2026-12-10",
-   "jour": "Jeudi 10 décembre",
-   "tasks": []
-  },
-  {
-   "date": "2026-12-11",
-   "jour": "Vendredi 11 décembre",
-   "tasks": [
+     "at": 1796902493000
+    },
+    {
+     "id": "mich-inspi-photos-noelie",
+     "client": "Michalak",
+     "text": "Michalak : vidéo inspiration (photos de Noélie, sujet à voir)",
+     "done": false,
+     "notes": "Demande de Noélie · jeu. 10h41"
+    },
     {
      "id": "mich-printemps-v1",
      "client": "Michalak",
@@ -584,6 +536,7 @@
      "done": false,
      "deadline": "2026-12-11",
      "notes": "Chef's Bûches + Store Stories prioritaires (Céline) · décalé du 8 (jour libéré par Rungis)",
+     "at": 1796902493000,
      "sous": [
       {
        "id": "s1",
@@ -624,9 +577,20 @@
        "id": "s7",
        "text": "Vidéos vue de coupe des bûches (Zac, 13h40)",
        "done": false
+      },
+      {
+       "id": "mich-printemps-store-retour-noelie",
+       "text": "Store Stories : appliquer le retour de Noélie sur Frame (Noélie, 10h24)",
+       "done": false
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "jour": "Vendredi 11 décembre",
+   "tasks": [
     {
      "id": "mich-printemps-photos",
      "client": "Michalak",
@@ -702,6 +666,45 @@
      "text": "Michalak Brunch & petit-déj de Noël : envoyer les photos",
      "done": false,
      "deadline": "2026-12-18"
+    },
+    {
+     "id": "sigma-club-v1",
+     "client": "Sigma Club",
+     "text": "Sigma Club : envoyer la V1 des vidéos",
+     "done": false,
+     "deadline": "2026-12-15",
+     "sous": [
+      {
+       "id": "sigma-v1-yoga",
+       "text": "Yoga",
+       "done": false
+      },
+      {
+       "id": "sigma-v1-boxe",
+       "text": "Boxe",
+       "done": false
+      },
+      {
+       "id": "sigma-v1-salle",
+       "text": "Salle",
+       "done": false
+      },
+      {
+       "id": "sigma-v1-perf",
+       "text": "Test performance",
+       "done": false
+      },
+      {
+       "id": "sigma-v1-food",
+       "text": "Food",
+       "done": false
+      },
+      {
+       "id": "sigma-v1-boxe-colo",
+       "text": "Boxe : faire la colorimétrie (Arthur, 16h55)",
+       "done": false
+      }
+     ]
     }
    ]
   },
@@ -739,54 +742,25 @@
    ]
   },
   {
-   "date": "2026-12-18",
-   "jour": "Vendredi 18 décembre",
+   "date": "2026-12-15",
+   "jour": "Mardi 15 décembre",
+   "tasks": []
+  },
+  {
+   "date": "2026-12-16",
+   "jour": "Mercredi 16 décembre",
    "tasks": [
     {
-     "id": "mich-rungis-tournage",
-     "client": "Michalak",
-     "text": "10h · Michalak Rungis : tournage",
-     "done": false,
-     "notes": "Décalé du 11"
-    },
-    {
-     "id": "mich-rungis-tournage-ssd",
-     "client": "Michalak",
-     "text": "Michalak Rungis : demander à Claude de créer le projet (SSD + DaVinci, 3 séquences)",
-     "done": false,
-     "notes": "Dis à Claude : crée le projet Michalak Rungis. Rushs dans 01 - Rush, photos dans 04 - Photos/Raw"
+     "id": "laduree-garance-rdv",
+     "client": "Ladurée",
+     "text": "14h · Ladurée CM : rendez-vous avec Garance"
     }
    ]
   },
   {
-   "date": "2026-12-19",
-   "jour": "Samedi 19 décembre",
-   "tasks": [
-    {
-     "id": "mich-rungis-v1",
-     "client": "Michalak",
-     "text": "Michalak Rungis : envoyer la V1 des vidéos",
-     "done": false,
-     "deadline": "2026-12-25",
-     "sous": [
-      {
-       "id": "s1",
-       "text": "Les ateliers",
-       "done": false
-      },
-      {
-       "id": "s2",
-       "text": "Damien en production",
-       "done": false
-      },
-      {
-       "id": "s3",
-       "text": "Galettes des rois",
-       "done": false
-      }
-     ]
-    }
-   ]
+   "date": "2026-12-17",
+   "jour": "Jeudi 17 décembre",
+   "tasks": []
   }
  ],
  "supprimes": [
