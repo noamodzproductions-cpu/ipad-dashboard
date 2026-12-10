@@ -1541,6 +1541,8 @@ function svHasTask(pr){
   return false;
 }
 /* deux cartes Trello = un seul projet (Noam 02/12 : « Damien + bûches de Noël, c'est le tournage Michalak du 19 novembre ») */
+/* projets que Noam ne fait plus (Noam 10/12 : Michalak décembre = Adam) : jamais dans Avancée ; aussi toute carte « … fait par Adam » */
+var SV_HIDE = {'6b1156e5281ba64a030fe597':1, '6b104f8eadd28dc88fa925af':1};
 var SV_FUSION = {'6b104f93549e3b87255bf303':'6aff6f7b4c4a2afaea94b88d'};
 /* importance d'un projet = place de sa 1re tâche pas faite dans le planning (Projets) ; 1e9 = pas de tâche */
 function svTaskRank(pr){
@@ -1563,7 +1565,7 @@ function svProjects(){
   /* « Paris Select > Ladurée Gravelle · Novembre » → Ladurée · Gravelle · Novembre */
   function brand(t){ for (var b = 0; b < known.length; b++) if (svNorm(t).indexOf(svNorm(known[b]) + ' ') === 0) return {c:known[b], t:t.slice(known[b].length).replace(/^[\s·>–-]+/, '')}; return null; }
   for (i = 0; i < P.length; i++){
-    p = P[i]; if (/archiv/i.test(p.liste || '') || !p.carte_id) continue;
+    p = P[i]; if (/archiv/i.test(p.liste || '') || !p.carte_id || SV_HIDE[p.carte_id] || /fait par adam/i.test(p.nom || '')) continue;
     nm = String(p.nom || p.projet || ''); m = /\s*-?\s*[\d\s.,]+\s*€\s*$/.exec(nm); if (m) nm = nm.slice(0, m.index);
     k = nm.indexOf(' > '); cn = k > 0 ? nm.slice(0, k) : ''; ti = k > 0 ? nm.slice(k + 3) : nm;
     br = brand(ti); if (br && br.t){ cn = br.c; ti = br.t; } else if (!cn){ br = brand(nm); if (br){ cn = br.c; ti = br.t; } }
