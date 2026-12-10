@@ -2566,7 +2566,8 @@ function renderTaches(){
         }
       }
       /* séparation nette : projets à faire en haut, projets validés en bas */
-      if (fait.length){
+      /* épuré (Noam 10/12 : « ce qui est barré, enlève-le ») : les validés ne s'affichent plus (Annuler dans le bandeau) */
+      if (false && fait.length){
         h += '<div class="tdone">';
         for (i = 0; i < fait.length; i++) h += taskCard(fait[i], day.date);
         h += '</div>';
@@ -2890,6 +2891,8 @@ function openTaskDetail(id){
   var fz = window.__subFrz && window.__subFrz.id === id && window.__subFrz.ord, rk = {};
   for (i = 0; i < l.length; i++) rk[l[i].id] = fz ? (fz.indexOf(l[i].id) < 0 ? 1e4 + i : fz.indexOf(l[i].id)) : (l[i].done ? 1e4 : 0) + i;
   l.sort(function(x, y){ return rk[x.id] - rk[y.id]; });
+  /* épuré (Noam 10/12) : modifs faites masquées, sauf juste après un appui (pour décocher) */
+  l = l.filter(function(x){ return !x.done || (fz && fz.indexOf(x.id) >= 0); });
   window.__subLast = {id:id, ord:l.map(function(x){ return x.id; })};
   h = (sp.proj ? '<div class="tdet-p">' + esc(sp.proj) + '</div>' : '') +
     '<div class="tdet-t" data-act="tren" data-arg="' + esc(id) + '">' + esc(cap(sp.act)) + '</div>' +
@@ -3148,6 +3151,8 @@ function renderPlanning(){
     if (!d.tasks.length) h += '<div class="pempty">Rien de prévu</div>';
     for (k = 0; k < d.tasks.length; k++){
       var tk = d.tasks[k], on = isDoneTask(tk), urg = /^URGENT/.test(tk.text || '');
+      /* épuré (Noam 10/12) : les tâches faites ne s'affichent plus */
+      if (on) continue;
       h += '<div class="ptask' + (on ? ' on' : '') + (urg && !on ? ' urg' : '') + (prioOf(tk) ? ' p' + prioOf(tk) : '') + '" data-act="pedit" data-arg="' + esc(tk.id) + '" data-pid="' + esc(tk.id) + '" data-tid="' + esc(tk.id) + '" data-day="' + esc(d.date) + '">' +
         '<div class="t-in"><div class="grow">' + cardMain(tk, 'ptxt') + '</div>' + subCount(tk) + '</div>' + swAct(tk.id) + '</div>';
     }
@@ -3732,6 +3737,7 @@ function handle(act, arg){
       if (!data.tasksDone) data.tasksDone = {};
       var nowDone = !isDoneTask(cur);
       data.tasksDone[arg] = nowDone; save(); pushPending();
+      if (nowDone) showToast('Validé ✓', function(){ handle('tdone', arg); });
       /* tâche « envoyer … » → la vidéo passe en envoyée (ou plus envoyée) dans Avancée */
       try { svFromTask(arg, null, nowDone); } catch(e){}
       /* cocher : la case se coche et la carte se grise tout de suite, puis la tâche descend */

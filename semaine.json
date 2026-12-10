@@ -1,5 +1,5 @@
 {
- "updated": "jeudi 10 déc. à 13h40",
+ "updated": "jeudi 10 déc. à 14h00",
  "trello": "jeudi 10 déc. à 12h49",
  "whatsapp": "jeudi 10 déc. à 13h30",
  "auto": false,
@@ -9,12 +9,14 @@
    "jour": "Jeudi 10 décembre",
    "tasks": [
     {
-     "id": "sigma-club-tournage-ssd",
-     "client": "Sigma Club",
-     "text": "Sigma Club : demander à Claude de créer le projet (SSD + DaVinci, 5 séquences)",
-     "done": true,
-     "notes": "Dis à Claude : crée le projet Sigma Club. Rushs dans 01 - Rush",
-     "at": 1796902493000
+     "id": "cmc-beaute-rushs-miye",
+     "client": "Marie Claire",
+     "text": "Café MC Beauté & Bien-être : envoyer les rushs MiYé (2 caméras)",
+     "done": false,
+     "prio": 1,
+     "deadline": "2026-12-10",
+     "notes": "Demande d'Anaïs · jeu. 11h53",
+     "at": 1796906249859
     },
     {
      "id": "sigma-club-v1",
@@ -81,11 +83,6 @@
        "done": false
       },
       {
-       "id": "m19-eclair-v1",
-       "text": "Éclair caméra V1",
-       "done": true
-      },
-      {
        "id": "m19-fast-v2",
        "text": "Fast and Curious V2",
        "done": false
@@ -129,89 +126,13 @@
      "client": "Michalak",
      "text": "Michalak Printemps : envoyer la V2 des vidéos",
      "done": false,
-     "notes": "V2 envoyées jeu. 12h30-13h11",
+     "notes": "Vitrines et Backstage = 1 seule vidéo",
      "at": 1796905646914,
      "deadline": "2026-12-11",
      "sous": [
       {
-       "id": "p1",
-       "text": "Damien présente les bûches",
-       "done": true
-      },
-      {
-       "id": "p2",
-       "text": "Boîtes de chocolats",
-       "done": true
-      },
-      {
-       "id": "p3",
-       "text": "Bûche qui se découpe",
-       "done": true
-      },
-      {
-       "id": "p4",
-       "text": "Backstage",
-       "done": false
-      },
-      {
-       "id": "p5",
-       "text": "Vitrines",
-       "done": false
-      }
-     ]
-    },
-    {
-     "id": "mich-printemps-v1",
-     "client": "Michalak",
-     "text": "Michalak Printemps : envoyer la V1 des vidéos",
-     "done": true,
-     "deadline": "2026-12-11",
-     "notes": "V2 Noël en boutique envoyée jeu. 13h11 · reste 1 rendu",
-     "at": 1796902493000,
-     "sous": [
-      {
-       "id": "s1",
-       "text": "Backstage 50' Inside",
-       "done": false
-      },
-      {
-       "id": "s2",
-       "text": "Chef's Bûches",
-       "done": false
-      },
-      {
-       "id": "s3",
-       "text": "Store Stories",
-       "done": false
-      },
-      {
-       "id": "s4",
-       "text": "Gift Season",
-       "done": false
-      },
-      {
-       "id": "s8",
-       "text": "Bûche Drop",
-       "done": false
-      },
-      {
-       "id": "s5",
-       "text": "Photos des bûches (Zac, 13h39)",
-       "done": false
-      },
-      {
-       "id": "s6",
-       "text": "Photos ambiance Noël en boutique (Noélie, 13h38)",
-       "done": false
-      },
-      {
-       "id": "s7",
-       "text": "Vidéos vue de coupe des bûches (Zac, 13h40)",
-       "done": false
-      },
-      {
-       "id": "mich-printemps-store-retour-noelie",
-       "text": "Store Stories : appliquer le retour de Noélie sur Frame (Noélie, 10h24)",
+       "id": "p6",
+       "text": "Vitrines + Backstage",
        "done": false
       }
      ]
@@ -261,109 +182,9 @@
        "id": "cmc-beaute-s-oraya2",
        "text": "Mettre la 2e vidéo Oraya sur Frame.io (promise à Vincent aujourd'hui)",
        "done": false
-      },
-      {
-       "id": "cmc-beaute-rushs-miye",
-       "text": "Envoyer les rushs MiYé (2 caméras) (Anaïs, 11h53)",
-       "done": false
       }
      ],
      "at": 1796902493000
-    },
-    {
-     "id": "sigma-club-prep",
-     "client": "Sigma Club",
-     "text": "Sigma Club : préparer le tournage · mar. 8 déc.",
-     "done": true,
-     "deadline": "2026-12-08",
-     "notes": "Promesses de Noam · ven. · forfait 600 €/mois",
-     "perso": true,
-     "prio": 1,
-     "at": 1796902493000,
-     "sous": [
-      {
-       "id": "sigma-prep-call-aprem",
-       "text": "Caler un call cet après-midi avec l'équipe (Zac)",
-       "done": false
-      },
-      {
-       "id": "sigma-prep-milanote",
-       "text": "Ajouter la photo de Zac au Milanote",
-       "done": false
-      },
-      {
-       "id": "sigma-prep-trello",
-       "text": "Créer la carte Trello",
-       "done": true
-      },
-      {
-       "id": "sigma-prep-agenda",
-       "text": "Ajouter le tournage au calendrier · mar. 8 déc.",
-       "done": false
-      },
-      {
-       "id": "sigma-prep-arthur",
-       "text": "Appeler Arthur (pré-prod) · lundi matin (Arthur, dim. 22h52)",
-       "done": false
-      },
-      {
-       "id": "sigma-prep-feuille",
-       "text": "Faire une feuille de route parfaite pour Sigma (Note de Noam · lun. 13h02)",
-       "done": false
-      }
-     ]
-    },
-    {
-     "id": "nuance-v2-sophie",
-     "client": "Zac",
-     "text": "Nuance Audio : envoyer la V2 (retours de Sophie)",
-     "done": true,
-     "prio": 2,
-     "deadline": "2026-12-03",
-     "notes": "Zac : à traiter demain",
-     "at": 1796902493000,
-     "sous": [
-      {
-       "id": "nuance-v2-questions",
-       "text": "Afficher les questions à l'écran pour rythmer",
-       "done": true
-      },
-      {
-       "id": "nuance-v2-musique",
-       "text": "Musique de fond plus dynamique",
-       "done": true
-      },
-      {
-       "id": "nuance-v2-zoom",
-       "text": "00:37 : raccourcir le zoom produit (2 clics volume + on/off)",
-       "done": true
-      },
-      {
-       "id": "nuance-v2-soit",
-       "text": "00:54 : couper le 2e « Soit »",
-       "done": true
-      },
-      {
-       "id": "nuance-v2-logo",
-       "text": "Ajouter le logo Nuance Audio (rotation ou packshot de fin)",
-       "done": true
-      },
-      {
-       "id": "nuance-v2-frame",
-       "text": "Mettre la V2 à jour sur Frame (demande de Zac)",
-       "done": true
-      },
-      {
-       "id": "nuance-v2-typo-sophie",
-       "text": "Corriger une faute dans le prénom de Sophie (retour Zac)",
-       "done": true
-      },
-      {
-       "id": "nuance-v2-logo-versions",
-       "text": "Envoyer à Zac les versions avec/sans logo (Marie Claire, Nuance Audio)",
-       "done": true
-      }
-     ]
     }
    ]
   },
@@ -502,54 +323,9 @@
      "at": 1796904950716,
      "sous": [
       {
-       "id": "cmc-evv-maj",
-       "text": "Envoyer à Vincent la MAJ de la vidéo officielle",
-       "done": true
-      },
-      {
-       "id": "cmc-evv-pornic",
-       "text": "Envoyer à Vincent le rush brut Destination Pornic",
-       "done": true
-      },
-      {
-       "id": "cmc-evv-jingle",
-       "text": "Envoyer le jingle du Grand Café à Vincent (pour une short vidéo)",
-       "done": true
-      },
-      {
-       "id": "cmc-evv-pornic-cam2",
-       "text": "Envoyer à Vincent le rush de l'autre caméra (Destination Pornic)",
-       "done": true
-      },
-      {
        "id": "cmc-evv-soustitres",
        "text": "Mettre les sous-titres manquants sur la V2",
        "done": false
-      },
-      {
-       "id": "cmc-evv-v3-coco",
-       "text": "Maison du Coco",
-       "done": true
-      },
-      {
-       "id": "cmc-evv-v3-fougueyrat",
-       "text": "Domaine du Fougueyrat",
-       "done": true
-      },
-      {
-       "id": "cmc-evv-v3-charbon",
-       "text": "Le Charbon Actif Français",
-       "done": true
-      },
-      {
-       "id": "cmc-evv-v3-evaneos",
-       "text": "Evaneos",
-       "done": true
-      },
-      {
-       "id": "cmc-evv-v3-maceo",
-       "text": "Macéo",
-       "done": true
       }
      ]
     },
@@ -609,11 +385,6 @@
      "done": false,
      "notes": "Demande de Nikola · 12h48",
      "sous": [
-      {
-       "id": "marla-devis-600-s1",
-       "text": "Devis à 600 € pour les 3 vidéos",
-       "done": true
-      },
       {
        "id": "marla-devis-600-s2",
        "text": "Caler la date de tournage avec Nikola",
@@ -782,7 +553,11 @@
   "mich-brunch-v1",
   "mich-brunch-photos",
   "mich-inspi-photos-noelie",
-  "curve-photos-toutes"
+  "curve-photos-toutes",
+  "sigma-club-tournage-ssd",
+  "mich-printemps-v1",
+  "sigma-club-prep",
+  "nuance-v2-sophie"
  ],
  "gmail": "jeudi 3 déc. à 14h49"
 }
