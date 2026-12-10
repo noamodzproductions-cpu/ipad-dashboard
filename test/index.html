@@ -2891,10 +2891,7 @@ function openTaskDetail(id){
   var fz = window.__subFrz && window.__subFrz.id === id && window.__subFrz.ord, rk = {};
   for (i = 0; i < l.length; i++) rk[l[i].id] = fz ? (fz.indexOf(l[i].id) < 0 ? 1e4 + i : fz.indexOf(l[i].id)) : (l[i].done ? 1e4 : 0) + i;
   l.sort(function(x, y){ return rk[x.id] - rk[y.id]; });
-  /* épuré (Noam 10/12) : modifs faites masquées, sauf juste après un appui (pour décocher) */
-  var nDone = 0; for (i = 0; i < l.length; i++) if (l[i].done) nDone++;
-  var showDone = window.__subShowDone === id;
-  if (!showDone) l = l.filter(function(x){ return !x.done || (fz && fz.indexOf(x.id) >= 0); });
+  /* Noam 10/12 : comme avant, une modif cochée reste visible, en vert, rangée en bas (plus masquée) */
   window.__subLast = {id:id, ord:l.map(function(x){ return x.id; })};
   h = (sp.proj ? '<div class="tdet-p">' + esc(sp.proj) + '</div>' : '') +
     '<div class="tdet-t" data-act="tren" data-arg="' + esc(id) + '">' + esc(cap(sp.act)) + '</div>' +
@@ -2904,8 +2901,6 @@ function openTaskDetail(id){
     h += '<div class="fcard scard" data-fid="s" data-sid="' + esc(s.id) + '"><div class="fc-in"><button class="mchk' + (s.done ? ' on' : '') + '" data-act="tsub" data-arg="' + arg + '"><span class="tchk">' + (s.done ? '✓' : '') + '</span>' + esc(s.text) + '</button></div>' +
       '<div class="fc-act"><button class="white" data-act="tsubed" data-arg="' + arg + '">Modifier</button><button class="vio" data-act="tsubdel" data-arg="' + arg + '" style="margin-left:12px">Supprimer</button></div></div>';
   }
-  /* bug 10/12 (Noam : coché sans faire exprès, impossible de décocher) : les faites restent accessibles */
-  if (nDone) h += '<div style="text-align:center;margin:8px 0 2px"><button data-act="tsubdone" style="background:none;border:0;color:rgba(255,255,255,.55);font-size:17px;font-weight:700;padding:10px 16px" data-arg="' + esc(id) + '">' + (showDone ? 'Masquer les faites' : 'Voir les faites (' + nDone + ')') + '</button></div>';
   h += '<div class="row mrow2"><input type="text" id="m-sub" placeholder="+ Ajouter une modif" style="flex:1"><button class="white" data-act="tsubadd" data-arg="' + esc(id) + '" style="margin-left:12px">Ajouter</button></div>' +
     '<div class="tdet-ok"><button class="white" data-act="mfin2">OK</button></div>';
   openModal({kind:'tdet', id:id}, h);
@@ -3490,8 +3485,6 @@ function handle(act, arg){
       for (i = 0; i < all.length; i++) if (!all[i].done) okAll = false;
       if (okAll && tka && !isDoneTask(tka)) setTimeout(function(){ handle('tdone', a[0]); }, 400);
       return;
-    case 'tsubdone':
-      window.__subShowDone = window.__subShowDone === arg ? null : arg; window.__subFrz = null; openTaskDetail(arg); return;
     case 'tsubadd':
       var sv = trimV('m-sub'); if (!sv) return;
       tSubOf(arg).add.push({id:'n' + uid(), text:sv}); save(); openTaskDetail(arg); renderTaches(); return;
