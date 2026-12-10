@@ -349,16 +349,6 @@
      "at": 1796468243424
     },
     {
-     "id": "curve-photos-toutes",
-     "client": "Kurv Studio",
-     "text": "Kurv Studio : envoyer toutes les photos",
-     "done": false,
-     "notes": "Email à Noélie + Nathalie",
-     "prio": 3,
-     "perso": true,
-     "at": 1796904950716
-    },
-    {
      "id": "central-chapel-ssd",
      "client": "Ensemble",
      "text": "Ensemble Central Chapel : rushs → SSD",
@@ -760,7 +750,8 @@
   "mich-brunch-ssd",
   "mich-brunch-v1",
   "mich-brunch-photos",
-  "mich-inspi-photos-noelie"
+  "mich-inspi-photos-noelie",
+  "curve-photos-toutes"
  ],
  "gmail": "jeudi 3 déc. à 14h49"
 }
