@@ -1,8 +1,8 @@
 {
- "updated": "jeudi 10 déc. à 14h00",
- "trello": "jeudi 10 déc. à 12h49",
- "whatsapp": "jeudi 10 déc. à 13h30",
- "auto": false,
+ "updated": "jeudi 10 déc. à 14h52",
+ "trello": "jeudi 10 déc. à 14h52",
+ "whatsapp": "jeudi 10 déc. à 14h52",
+ "auto": true,
  "days": [
   {
    "date": "2026-12-10",
@@ -350,29 +350,29 @@
      "id": "laduree-gravelle",
      "client": "Ladurée",
      "text": "Ladurée Pavillon Gravelle (novembre) : envoyer la V1 des vidéos",
-     "done": false,
+     "done": true,
      "prio": 3,
      "deadline": "2026-11-27",
      "sous": [
       {
        "id": "laduree-gravelle-v1",
        "text": "Le Pavillon (lieu)",
-       "done": false
+       "done": true
       },
       {
        "id": "laduree-gravelle-v1-lieu2",
        "text": "La salle en détails",
-       "done": false
+       "done": true
       },
       {
        "id": "laduree-gravelle-v1-plats1",
        "text": "The Most Difficult Choice",
-       "done": false
+       "done": true
       },
       {
        "id": "laduree-gravelle-v1-plats2",
        "text": "Le dressage d'un plat",
-       "done": false
+       "done": true
       }
      ],
      "perso": true,

@@ -1,6 +1,6 @@
 {
  "lu_le": "2026-12-01",
- "trello_vu": "2026-12-10T12:49",
+ "trello_vu": "2026-12-10T14:52",
  "projets": [
   {
    "carte_id": "6b157454c6e260bdd99c4ab9",
@@ -13,7 +13,7 @@
    "tournage": "2026-12-08",
    "heure": "",
    "deadline": "",
-   "modif": "2026-12-07T15:45:11.251Z",
+   "modif": "2026-12-10T13:08:00.168Z",
    "videos": [
     {
      "nom": "Yoga",
@@ -70,12 +70,12 @@
    "nom": "Ladurée Gravelle · Décembre - 500€",
    "montant": 500,
    "facture_a": "ZENJI",
-   "liste": "⏳ Attente retour client",
+   "liste": "📝 Facture à faire",
    "etiquettes": [],
    "tournage": "2026-12-01",
    "heure": "10:30",
    "deadline": "",
-   "modif": "2026-12-03T12:02:01.372Z",
+   "modif": "2026-12-10T13:16:07.831Z",
    "videos": [
     {
      "nom": "Deck the Tree",
@@ -110,7 +110,7 @@
    "tournage": "2026-12-11",
    "heure": "",
    "deadline": "",
-   "modif": "2026-12-06T00:32:12.621Z",
+   "modif": "2026-12-10T13:07:43.773Z",
    "videos": [
     {
      "nom": "photos",
@@ -137,7 +137,7 @@
    "tournage": "2026-11-30",
    "heure": "",
    "deadline": "2026-12-10",
-   "modif": "2026-12-03T12:01:45.263Z",
+   "modif": "2026-12-10T13:08:11.000Z",
    "videos": [
     {
      "nom": "Central Chapel",
@@ -158,7 +158,7 @@
    "tournage": "2026-10-30",
    "heure": "",
    "deadline": "",
-   "modif": "2026-12-05T10:42:03.387Z",
+   "modif": "2026-12-10T13:15:11.075Z",
    "videos": []
   },
   {
@@ -193,7 +193,7 @@
    ],
    "tournage": "2026-11-10",
    "deadline": "",
-   "modif": "2026-12-05T10:42:06.737Z",
+   "modif": "2026-12-10T13:15:02.012Z",
    "videos": [
     {
      "nom": "photos",
@@ -217,7 +217,7 @@
    ],
    "tournage": "2026-10-06",
    "deadline": "",
-   "modif": "2026-12-05T10:42:15.048Z",
+   "modif": "2026-12-10T13:15:00.260Z",
    "videos": [
     {
      "nom": "LGC Beauté et bien-être",
@@ -285,7 +285,7 @@
    ],
    "tournage": "2026-11-03",
    "deadline": "",
-   "modif": "2026-12-05T15:10:00.427Z",
+   "modif": "2026-12-10T13:13:31.220Z",
    "videos": [
     {
      "nom": "photos",
@@ -333,7 +333,7 @@
    ],
    "tournage": "2026-10-23",
    "deadline": "",
-   "modif": "2026-12-05T10:42:05.605Z",
+   "modif": "2026-12-10T13:15:10.238Z",
    "videos": [
     {
      "nom": "Stop motion club",
@@ -365,7 +365,7 @@
    ],
    "tournage": "2026-11-19",
    "deadline": "",
-   "modif": "2026-12-05T10:43:13.764Z",
+   "modif": "2026-12-10T13:08:13.403Z",
    "videos": [
     {
      "nom": "Dégustation à l'aveugle de nounours",
@@ -417,7 +417,7 @@
    ],
    "tournage": "",
    "deadline": "2026-11-20",
-   "modif": "2026-12-03T12:01:26.028Z",
+   "modif": "2026-12-10T13:08:40.311Z",
    "videos": [
     {
      "nom": "Solum",
@@ -437,7 +437,7 @@
    ],
    "tournage": "2026-09-26",
    "deadline": "2026-11-16",
-   "modif": "2026-12-03T12:01:29.951Z",
+   "modif": "2026-12-10T13:08:41.270Z",
    "videos": [
     {
      "nom": "The Last Race",
@@ -458,7 +458,7 @@
    ],
    "tournage": "2026-06-18",
    "deadline": "2026-11-23",
-   "modif": "2026-12-03T12:01:34.084Z",
+   "modif": "2026-12-10T13:08:42.203Z",
    "videos": [
     {
      "nom": "Pop-up Citadium",
@@ -478,23 +478,23 @@
    ],
    "tournage": "2026-11-12",
    "deadline": "",
-   "modif": "2026-12-05T10:42:08.631Z",
+   "modif": "2026-12-10T13:16:07.831Z",
    "videos": [
     {
      "nom": "Le Pavillon",
-     "etat": "à faire"
+     "etat": "V1 envoyée"
     },
     {
      "nom": "The Most Difficult Choice",
-     "etat": "à faire"
+     "etat": "V1 envoyée"
     },
     {
      "nom": "La salle en détails",
-     "etat": "à faire"
+     "etat": "V1 envoyée"
     },
     {
      "nom": "Le dressage d'un plat",
-     "etat": "à faire"
+     "etat": "V1 envoyée"
     }
    ]
   },
