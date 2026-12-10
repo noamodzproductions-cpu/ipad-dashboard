@@ -1,5 +1,5 @@
 {
- "updated": "jeudi 10 déc. à 13h30",
+ "updated": "jeudi 10 déc. à 13h40",
  "trello": "jeudi 10 déc. à 12h49",
  "whatsapp": "jeudi 10 déc. à 13h30",
  "auto": false,
@@ -12,7 +12,7 @@
      "id": "sigma-club-tournage-ssd",
      "client": "Sigma Club",
      "text": "Sigma Club : demander à Claude de créer le projet (SSD + DaVinci, 5 séquences)",
-     "done": false,
+     "done": true,
      "notes": "Dis à Claude : crée le projet Sigma Club. Rushs dans 01 - Rush",
      "at": 1796902493000
     },
@@ -125,10 +125,46 @@
      "at": 1796902493000
     },
     {
+     "id": "mich-printemps-v2",
+     "client": "Michalak",
+     "text": "Michalak Printemps : envoyer la V2 des vidéos",
+     "done": false,
+     "notes": "V2 envoyées jeu. 12h30-13h11",
+     "at": 1796905646914,
+     "deadline": "2026-12-11",
+     "sous": [
+      {
+       "id": "p1",
+       "text": "Damien présente les bûches",
+       "done": true
+      },
+      {
+       "id": "p2",
+       "text": "Boîtes de chocolats",
+       "done": true
+      },
+      {
+       "id": "p3",
+       "text": "Bûche qui se découpe",
+       "done": true
+      },
+      {
+       "id": "p4",
+       "text": "Backstage",
+       "done": false
+      },
+      {
+       "id": "p5",
+       "text": "Vitrines",
+       "done": false
+      }
+     ]
+    },
+    {
      "id": "mich-printemps-v1",
      "client": "Michalak",
      "text": "Michalak Printemps : envoyer la V1 des vidéos",
-     "done": false,
+     "done": true,
      "deadline": "2026-12-11",
      "notes": "V2 Noël en boutique envoyée jeu. 13h11 · reste 1 rendu",
      "at": 1796902493000,
@@ -183,30 +219,25 @@
     {
      "id": "nuance-versions-logo",
      "client": "Zack",
-     "text": "Nuance Audio (Sophie Davant) : envoyer les versions logo",
+     "text": "Nuance Audio (Sophie Davant) : envoyer la V3",
      "done": false,
      "prio": 1,
-     "notes": "Note de Noam · lun. 12h35",
-     "at": 1796904950716,
+     "notes": "Retours de Zac sur Frame.io · dim.",
+     "at": 1796905646914,
      "sous": [
       {
-       "id": "s1",
-       "text": "Logo Marie Claire",
+       "id": "v3a",
+       "text": "Appliquer les retours de la V3 (Frame.io)",
        "done": false
       },
       {
-       "id": "s2",
-       "text": "Logo Marie Claire Maison",
+       "id": "v3b",
+       "text": "Corriger la faute dans le prénom de Sophie (Zac)",
        "done": false
       },
       {
-       "id": "s3",
-       "text": "Logo Nuance Audio",
-       "done": false
-      },
-      {
-       "id": "s4",
-       "text": "Sans logo",
+       "id": "v3c",
+       "text": "VDEF : envoyer les 4 versions logo",
        "done": false
       }
      ]
