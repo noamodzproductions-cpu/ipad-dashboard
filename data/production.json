@@ -1,6 +1,6 @@
 {
  "lu_le": "2026-12-01",
- "trello_vu": "2026-12-10T14:52",
+ "trello_vu": "2026-12-10T19:55",
  "projets": [
   {
    "carte_id": "6b157454c6e260bdd99c4ab9",
@@ -13,7 +13,7 @@
    "tournage": "2026-12-08",
    "heure": "",
    "deadline": "",
-   "modif": "2026-12-10T13:08:00.168Z",
+   "modif": "2026-12-10T14:25:23.748Z",
    "videos": [
     {
      "nom": "Yoga",
@@ -33,6 +33,10 @@
     },
     {
      "nom": "Food",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Pilates Reformer",
      "etat": "à faire"
     }
    ]
@@ -532,7 +536,7 @@
    ],
    "tournage": "2026-10-13",
    "deadline": "",
-   "modif": "2026-12-05T10:42:09.706Z",
+   "modif": "2026-12-10T13:15:01.122Z",
    "videos": [
     {
      "nom": "Récap vertical",
@@ -564,7 +568,7 @@
   },
   {
    "carte_id": "6b1064fdf59cb690e8a17eb4",
-   "projet": "Astotel Barnette",
+   "projet": "Astotel Barnett",
    "nom": "Paris Select > Astotel Barnett - 250€",
    "montant": 250,
    "facture_a": "ZENJI (sur facture.net)",
@@ -573,10 +577,10 @@
    "tournage": "2026-12-14",
    "heure": "14:30",
    "deadline": "",
-   "modif": "2026-12-03T13:49:47.502Z",
+   "modif": "2026-12-10T13:08:31.871Z",
    "videos": [
     {
-     "nom": "Astotel Barnette",
+     "nom": "Astotel Barnett",
      "etat": "à faire"
     }
    ]
@@ -592,7 +596,7 @@
    "tournage": "2026-12-04",
    "heure": "09:30",
    "deadline": "",
-   "modif": "2026-12-03T13:59:04.441Z",
+   "modif": "2026-12-10T13:07:40.256Z",
    "videos": [
     {
      "nom": "Damien présente les bûches",

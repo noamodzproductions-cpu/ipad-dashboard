@@ -1,7 +1,7 @@
 {
- "updated": "jeudi 10 déc. à 14h52",
- "trello": "jeudi 10 déc. à 14h52",
- "whatsapp": "jeudi 10 déc. à 14h52",
+ "updated": "jeudi 10 déc. à 19h55",
+ "trello": "jeudi 10 déc. à 19h55",
+ "whatsapp": "jeudi 10 déc. à 19h55",
  "auto": true,
  "days": [
   {
@@ -12,7 +12,7 @@
      "id": "cmc-beaute-rushs-miye",
      "client": "Marie Claire",
      "text": "Café MC Beauté : envoyer les rushs MiYé (2 caméras)",
-     "done": false,
+     "done": true,
      "prio": 1,
      "deadline": "2026-12-10",
      "notes": "Demande d'Anaïs · jeu. 11h53",
@@ -51,8 +51,18 @@
        "done": false
       },
       {
+       "id": "sigma-v1-pilates",
+       "text": "Pilates Reformer",
+       "done": false
+      },
+      {
        "id": "sigma-v1-boxe-colo",
        "text": "Boxe : faire la colorimétrie (Arthur, 16h55)",
+       "done": false
+      },
+      {
+       "id": "sigma-v1-pilates-colo",
+       "text": "Pilates Reformer : faire la colorimétrie (Arthur, 15h16)",
        "done": false
       },
       {
@@ -63,6 +73,11 @@
       {
        "id": "s8",
        "text": "À compléter · Garance : « slide 3 et 6 » (Canva, jeu. 12h59)",
+       "done": false
+      },
+      {
+       "id": "s9",
+       "text": "À compléter · Garance : « début plus punchy, fin en fondu + \"rejoignez le club\" » (17h40)",
        "done": false
       }
      ],
@@ -105,7 +120,7 @@
       {
        "id": "m19-chef-buche-reel",
        "text": "Reel du chef (bûche)",
-       "done": false
+       "done": true
       },
       {
        "id": "m19-damien-interview",
@@ -184,7 +199,7 @@
       {
        "id": "nv3-8",
        "text": "Musique : vérifier qu'elle est libre de droits (ressemble à Last Christmas)",
-       "done": false
+       "done": true
       },
       {
        "id": "nv3-11",
