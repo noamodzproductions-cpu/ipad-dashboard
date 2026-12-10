@@ -8,7 +8,7 @@
    "nom": "Zack > Sigma Club - 600€",
    "montant": 600,
    "facture_a": "",
-   "liste": "🎥 À tourner",
+   "liste": "🎬 En production",
    "etiquettes": [],
    "tournage": "2026-12-08",
    "heure": "",
@@ -105,7 +105,7 @@
    "nom": "Michalak > Décembre · fait par ADAM - 200€",
    "montant": 200,
    "facture_a": "ZENJI",
-   "liste": "🎥 À tourner",
+   "liste": "📝 Facture à faire",
    "etiquettes": [],
    "tournage": "2026-12-11",
    "heure": "",
@@ -351,7 +351,7 @@
    "nom": "Michalak > Novembre - 700€",
    "montant": 700,
    "facture_a": "ZENJI",
-   "liste": "⏳ Attente retour client",
+   "liste": "🎬 En production",
    "etiquettes": [
     "Paiement reçu"
    ],
@@ -386,6 +386,14 @@
     {
      "nom": "Caméra de surveillance",
      "etat": "à faire"
+    },
+    {
+     "nom": "Reel du chef (bûche)",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Interview Damien",
+     "etat": "à faire"
     }
    ]
   },
@@ -395,7 +403,7 @@
    "nom": "Ensemble > Solum - 350€",
    "montant": 350,
    "facture_a": "",
-   "liste": "🎬 En production",
+   "liste": "⏸️ En pause",
    "etiquettes": [
     "Attente info client"
    ],
@@ -415,7 +423,7 @@
    "nom": "Ensemble > Kermes The Last Race - 350€",
    "montant": 350,
    "facture_a": "",
-   "liste": "🎬 En production",
+   "liste": "⏸️ En pause",
    "etiquettes": [
     "Attente info client"
    ],
@@ -435,7 +443,7 @@
    "nom": "Ensemble > Pop-up Citadium - 350€",
    "montant": 350,
    "facture_a": "",
-   "liste": "🎬 En production",
+   "liste": "⏸️ En pause",
    "etiquettes": [
     "Paiement reçu",
     "Attente info client"
@@ -456,7 +464,7 @@
    "nom": "Paris Select > Ladurée Gravelle · Novembre - 500€",
    "montant": 500,
    "facture_a": "ZENJI",
-   "liste": "✅ Payé & Archivé",
+   "liste": "🎬 En production",
    "etiquettes": [],
    "tournage": "2026-11-12",
    "deadline": "",
@@ -545,7 +553,7 @@
   {
    "carte_id": "6b1064fdf59cb690e8a17eb4",
    "projet": "Astotel Barnette",
-   "nom": "Paris Select > Astotel Barnette - 250€",
+   "nom": "Paris Select > Astotel Barnett - 250€",
    "montant": 250,
    "facture_a": "ZENJI (sur facture.net)",
    "liste": "🎥 À tourner",
@@ -567,7 +575,7 @@
    "nom": "Michalak > Printemps · 4 déc. (3e ½ j de NOVEMBRE) - 0€",
    "montant": 0,
    "facture_a": "ZENJI",
-   "liste": "🎥 À tourner",
+   "liste": "🎬 En production",
    "etiquettes": [],
    "tournage": "2026-12-04",
    "heure": "09:30",
@@ -575,69 +583,19 @@
    "modif": "2026-12-03T13:59:04.441Z",
    "videos": [
     {
-     "nom": "photos (bûches en boutique)",
-     "etat": "à faire"
+     "nom": "Damien présente les bûches",
+     "etat": "V2 envoyée"
     },
     {
-     "nom": "Backstage 50' Inside",
-     "etat": "à faire"
+     "nom": "Boîtes de chocolats",
+     "etat": "V2 envoyée"
     },
     {
-     "nom": "Bûche Drop",
-     "etat": "à faire"
+     "nom": "Bûche qui se découpe",
+     "etat": "V2 envoyée"
     },
     {
-     "nom": "Chef's Bûches",
-     "etat": "à faire"
-    },
-    {
-     "nom": "Gift Season",
-     "etat": "à faire"
-    },
-    {
-     "nom": "Store Stories",
-     "etat": "à faire"
-    }
-   ]
-  },
-  {
-   "carte_id": "6b104f8eadd28dc88fa925af",
-   "projet": "Michalak Collection de Noël",
-   "nom": "Michalak > Collection de Noël · fait par ADAM - 0€",
-   "montant": 0,
-   "facture_a": "ZENJI",
-   "liste": "🎥 À tourner",
-   "etiquettes": [],
-   "tournage": "",
-   "heure": "",
-   "deadline": "2026-11-29",
-   "modif": "2026-12-06T23:23:28.246Z",
-   "videos": [
-    {
-     "nom": "Collection de Noël",
-     "etat": "à faire"
-    }
-   ]
-  },
-  {
-   "carte_id": "6b104f93549e3b87255bf303",
-   "projet": "Michalak Damien + bûches",
-   "nom": "Michalak > Novembre (Damien + bûches) - 0€",
-   "montant": 0,
-   "facture_a": "ZENJI",
-   "liste": "🎬 En production",
-   "etiquettes": [],
-   "tournage": "2026-11-19",
-   "heure": "",
-   "deadline": "2026-11-25",
-   "modif": "2026-12-05T15:09:29.599Z",
-   "videos": [
-    {
-     "nom": "Reel du chef (bûche)",
-     "etat": "à faire"
-    },
-    {
-     "nom": "Interview Damien",
+     "nom": "Vitrines + Backstage",
      "etat": "à faire"
     }
    ]
