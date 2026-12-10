@@ -187,8 +187,13 @@
        "done": false
       },
       {
+       "id": "v2r11",
+       "text": "Reflets des lunettes : OK pour la cliente, rien à refaire",
+       "done": false
+      },
+      {
        "id": "v2r9",
-       "text": "Lire les 2 commentaires de Zac sur la V2 (Frame.io)",
+       "text": "2 commentaires de Zac sur la V2 : la vidéo est dans la corbeille Frame.io (restaurer pour les lire)",
        "done": false
       },
       {
