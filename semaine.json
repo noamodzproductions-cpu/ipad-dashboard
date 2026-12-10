@@ -1,7 +1,7 @@
 {
- "updated": "jeudi 10 déc. à 12h36",
- "trello": "jeudi 10 déc. à 12h36",
- "whatsapp": "jeudi 10 déc. à 12h36",
+ "updated": "jeudi 10 déc. à 12h49",
+ "trello": "jeudi 10 déc. à 12h49",
+ "whatsapp": "jeudi 10 déc. à 12h49",
  "auto": true,
  "days": [
   {
@@ -640,6 +640,15 @@
      "notes": "En pause (attente client)",
      "perso": true,
      "at": 1796468243424
+    },
+    {
+     "id": "kermes-last-race-v1",
+     "client": "Ensemble",
+     "text": "Ensemble Kermes : envoyer la V1 The Last Race",
+     "done": false,
+     "prio": 3,
+     "deadline": "2026-11-16",
+     "notes": "En pause (attente client)"
     },
     {
      "id": "mich-brunch-v1",
