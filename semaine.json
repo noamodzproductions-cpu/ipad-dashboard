@@ -1,7 +1,7 @@
 {
- "updated": "vendredi 11 déc. à 14h50",
- "trello": "vendredi 11 déc. à 14h50",
- "whatsapp": "vendredi 11 déc. à 14h50",
+ "updated": "vendredi 11 déc. à 19h52",
+ "trello": "vendredi 11 déc. à 19h52",
+ "whatsapp": "vendredi 11 déc. à 19h52",
  "auto": true,
  "days": [
   {
@@ -205,6 +205,13 @@
    "date": "2026-12-12",
    "jour": "Samedi 12 décembre",
    "tasks": [
+    {
+     "id": "kito-tournage-12dec",
+     "client": "Kito",
+     "text": "13h · Kito : tournage",
+     "done": false,
+     "notes": "Équipe com (Alex, Sara…) · voir fiche production"
+    },
     {
      "id": "ensemble-solum-v1",
      "client": "Ensemble",
