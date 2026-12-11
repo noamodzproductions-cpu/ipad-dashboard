@@ -1,23 +1,13 @@
 {
-  "updated": "jeudi 10 déc. à 19h55",
-  "trello": "jeudi 10 déc. à 19h55",
-  "whatsapp": "jeudi 10 déc. à 19h55",
+  "updated": "vendredi 11 déc. à 9h20",
+  "trello": "vendredi 11 déc. à 9h20",
+  "whatsapp": "vendredi 11 déc. à 9h20",
   "auto": true,
   "days": [
     {
-      "date": "2026-12-10",
-      "jour": "Jeudi 10 décembre",
+      "date": "2026-12-11",
+      "jour": "Vendredi 11 décembre",
       "tasks": [
-        {
-          "id": "cmc-beaute-rushs-miye",
-          "client": "Marie Claire",
-          "text": "Café MC Beauté : envoyer les rushs MiYé (2 caméras)",
-          "done": true,
-          "prio": 1,
-          "deadline": "2026-12-10",
-          "notes": "Demande d'Anaïs · jeu. 11h53",
-          "at": 1796906249859
-        },
         {
           "id": "sigma-club-v1",
           "client": "Sigma Club",
@@ -240,13 +230,7 @@
             }
           ],
           "at": 1796902493000
-        }
-      ]
-    },
-    {
-      "date": "2026-12-11",
-      "jour": "Vendredi 11 décembre",
-      "tasks": [
+        },
         {
           "id": "noam-tarifs-2027",
           "client": "",
@@ -380,7 +364,7 @@
           "id": "central-chapel-ssd",
           "client": "Ensemble",
           "text": "Ensemble Central Chapel : rushs → SSD",
-          "done": false,
+          "done": true,
           "perso": true,
           "at": 1796904950716
         },
@@ -390,6 +374,7 @@
           "text": "Ensemble Central Chapel : envoyer la V1",
           "done": false,
           "deadline": "2026-12-07",
+          "prio": 2,
           "perso": true,
           "at": 1796904950716
         },
@@ -511,7 +496,7 @@
           "text": "Café Marie Claire Lifestyle : renvoyer le lien des vidéos",
           "done": false,
           "notes": "Vidéos du 13/10 introuvables",
-          "prio": 1,
+          "prio": 3,
           "perso": true,
           "at": 1796904950716,
           "deadline": "2026-11-23"
@@ -667,6 +652,11 @@
           "at": 1796904950716
         }
       ]
+    },
+    {
+      "date": "2026-12-18",
+      "jour": "Vendredi 18 décembre",
+      "tasks": []
     }
   ],
   "supprimes": [

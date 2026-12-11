@@ -1,6 +1,6 @@
 {
  "lu_le": "2026-12-01",
- "trello_vu": "2026-12-10T19:55",
+ "trello_vu": "2026-12-11T09:20",
  "projets": [
   {
    "carte_id": "6b157454c6e260bdd99c4ab9",
@@ -283,7 +283,7 @@
    "nom": "Marie Claire > Grand Café · Évasion, Food & Expérience - 800€",
    "montant": 800,
    "facture_a": "ZENJI",
-   "liste": "🎬 En production",
+   "liste": "⏳ Attente retour client",
    "etiquettes": [
     "Paiement reçu"
    ],
@@ -476,7 +476,7 @@
    "nom": "Paris Select > Ladurée Gravelle · Novembre - 500€",
    "montant": 500,
    "facture_a": "ZENJI",
-   "liste": "🎬 En production",
+   "liste": "⏳ Attente retour client",
    "etiquettes": [
     "Paiement reçu"
    ],
