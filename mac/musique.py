@@ -99,6 +99,24 @@ def etat(nom, st, msg=""):
         print("état non envoyé :", e, flush=True)
 
 
+# Clé longue durée (claude setup-token) : HORS du dépôt (il est public), lue à chaque lecture.
+# Si la connexion normale de Claude a expiré, la lecture est relancée une fois avec cette clé.
+CLE_FICHIER = "/Users/noamoudiz/.config/claude-dashboard/token"
+
+
+def connexion_expiree(texte):
+    bas = texte.lower()
+    return any(m in bas for m in ("not logged in", "please run /login", "failed to authenticate", "authentication",
+                                  "invalid api key", "claude auth login", "cannot be renewed", "oauth token has expired"))
+
+
+def cle_longue():
+    try:
+        return open(CLE_FICHIER, encoding="utf-8").read().strip() or None
+    except OSError:
+        return None
+
+
 def raison(texte, code, erreurs=""):
     """Traduit la fin de la réponse de Claude en une raison courte pour l'iPad."""
     lignes = [l.strip() for l in texte.strip().splitlines() if l.strip()]
@@ -106,9 +124,9 @@ def raison(texte, code, erreurs=""):
     m = re.search(r"ERREUR\s*:?\s*(.+)", texte)
     if m:
         return "erreur", m.group(1).strip()
+    if connexion_expiree(texte + "\n" + erreurs):
+        return "erreur", "Connexion Claude expirée sur le Mac : tape « claude setup-token » dans le Terminal"
     bas = (texte + "\n" + erreurs).lower()
-    if "not logged in" in bas or "please run /login" in bas or "authentication" in bas or "invalid api key" in bas:
-        return "erreur", "Claude n'est pas connecté sur le Mac"
     if "usage limit" in bas or "rate limit" in bas:
         return "erreur", "Limite d'utilisation de Claude atteinte"
     if code != 0:
@@ -205,15 +223,23 @@ def lecture(nom, auto=False):
         debut = time.time()
         etat(nom, "en cours")
         annulees.discard(nom)
-        p = subprocess.Popen(cmd, cwd=DOSSIER, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-        procs[nom] = p
-        try:
-            out, err = p.communicate(timeout=900)
-        except subprocess.TimeoutExpired:
-            p.kill(); p.communicate()
-            raise
-        finally:
-            procs.pop(nom, None)
+        def lancer_claude(env=None):
+            p = subprocess.Popen(cmd, cwd=DOSSIER, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env)
+            procs[nom] = p
+            try:
+                out, err = p.communicate(timeout=900)
+            except subprocess.TimeoutExpired:
+                p.kill(); p.communicate()
+                raise
+            finally:
+                procs.pop(nom, None)
+            return p, out, err
+        p, out, err = lancer_claude()
+        cle = cle_longue()
+        if p.returncode != 0 and nom not in annulees and cle and connexion_expiree((out or "") + (err or "")):
+            print("relais ->", nom, "-> connexion expirée, nouvel essai avec la clé longue durée", flush=True)
+            import os
+            p, out, err = lancer_claude(dict(os.environ, CLAUDE_CODE_OAUTH_TOKEN=cle))
         if nom in annulees:
             annulees.discard(nom)
             # fichiers peut-être à moitié écrits : on revient à la version du dépôt
