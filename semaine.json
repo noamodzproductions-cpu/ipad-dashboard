@@ -45,58 +45,6 @@
      "at": 1797001003438
     },
     {
-     "id": "mich-19nov-v1",
-     "client": "Michalak",
-     "text": "Michalak Tournage 19 novembre : envoyer les vidéos",
-     "done": true,
-     "prio": 3,
-     "notes": "Fini (Noam, 11/12)",
-     "sous": [
-      {
-       "id": "m19-pov-v1",
-       "text": "POV lunettes V1",
-       "done": true
-      },
-      {
-       "id": "m19-fast-v2",
-       "text": "Fast and Curious V2",
-       "done": true
-      },
-      {
-       "id": "m19-fast-v2-plan",
-       "text": "Fast and Curious : plan plus rapproché (Céline)",
-       "done": true
-      },
-      {
-       "id": "m19-nounours-v2",
-       "text": "Dégustation à l'aveugle de nounours V2",
-       "done": true
-      },
-      {
-       "id": "m19-nounours-v2-forme",
-       "text": "Nounours : forme A, visage B",
-       "done": true
-      },
-      {
-       "id": "m19-chef-buche-reel",
-       "text": "Reel du chef (bûche)",
-       "done": true
-      },
-      {
-       "id": "m19-damien-interview",
-       "text": "Interview Damien",
-       "done": true
-      },
-      {
-       "id": "m19-noelie-retours-7dec",
-       "text": "Appliquer les 2 retours de Noélie (Éclair/V2, Frame.io)",
-       "done": true
-      }
-     ],
-     "perso": true,
-     "at": 1797001003438
-    },
-    {
      "id": "mich-printemps-v2",
      "client": "Michalak",
      "text": "Michalak Printemps : envoyer la V2 des vidéos",
@@ -440,28 +388,6 @@
      "perso": true
     },
     {
-     "id": "mich-0212-envois",
-     "client": "Michalak",
-     "text": "Michalak : envoyer les vidéos au groupe",
-     "done": false,
-     "prio": 1,
-     "perso": true,
-     "notes": "Publi demain",
-     "sous": [
-      {
-       "id": "mich-0212-degustation",
-       "text": "Envoyer au groupe la vidéo Dégustation à l'aveugle (Damien)",
-       "done": false
-      },
-      {
-       "id": "mich-0212-panthere",
-       "text": "Envoyer au groupe avec Céline la vidéo Panthère rose (demande Zac)",
-       "done": false
-      }
-     ],
-     "at": 1796904950716
-    },
-    {
      "id": "laduree-cm-inspis-ju",
      "client": "Ladurée",
      "text": "Ladurée CM : regarder les inspis salé de Ju",
@@ -539,15 +465,6 @@
    "date": "2026-12-17",
    "jour": "Jeudi 17 décembre",
    "tasks": [
-    {
-     "id": "mich-voile-celine-call",
-     "client": "Michalak",
-     "text": "À compléter · Michalak : retour de Céline sur la prise de vue de la voile (call à caler avec Zac)",
-     "done": false,
-     "deadline": "2026-12-03",
-     "notes": "Demande de Zac · 15h34 (Noélie, 15h25)",
-     "at": 1796904950716
-    },
     {
      "id": "xenion-shoot-prep",
      "client": "",
@@ -675,7 +592,10 @@
   "mich-printemps-v1",
   "sigma-club-prep",
   "nuance-v2-sophie",
-  "noam-ca-2026"
+  "noam-ca-2026",
+  "mich-voile-celine-call",
+  "mich-19nov-v1",
+  "mich-0212-envois"
  ],
  "gmail": "jeudi 3 déc. à 14h49"
 }

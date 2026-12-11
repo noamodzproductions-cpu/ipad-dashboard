@@ -88,33 +88,6 @@
    ]
   },
   {
-   "carte_id": "6b1156e5281ba64a030fe597",
-   "projet": "Michalak Brunch & petit-déj de Noël",
-   "nom": "Michalak > Décembre · fait par ADAM - 200€",
-   "montant": 200,
-   "facture_a": "ZENJI",
-   "liste": "📝 Facture à faire",
-   "etiquettes": [],
-   "tournage": "2026-12-11",
-   "heure": "",
-   "deadline": "",
-   "modif": "2026-12-10T13:07:43.773Z",
-   "videos": [
-    {
-     "nom": "photos",
-     "etat": "à faire"
-    },
-    {
-     "nom": "Petit-déjeuner de Noël",
-     "etat": "à faire"
-    },
-    {
-     "nom": "Brunch des fêtes",
-     "etat": "à faire"
-    }
-   ]
-  },
-  {
    "carte_id": "6b0cc9206af4c5cd391045a4",
    "projet": "Ensemble Central Chapel",
    "nom": "Ensemble > Central Chapel - 400€",
@@ -347,7 +320,7 @@
    "nom": "Michalak > Novembre - 700€",
    "montant": 700,
    "facture_a": "ZENJI",
-   "liste": "🎬 En production",
+   "liste": "✅ Payé & Archivé",
    "etiquettes": [
     "Paiement reçu"
    ],
