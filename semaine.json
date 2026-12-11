@@ -21,38 +21,8 @@
        "done": false
       },
       {
-       "id": "sigma-v1-boxe",
-       "text": "Boxe",
-       "done": false
-      },
-      {
-       "id": "sigma-v1-salle",
-       "text": "Salle",
-       "done": false
-      },
-      {
        "id": "sigma-v1-perf",
        "text": "Test performance",
-       "done": false
-      },
-      {
-       "id": "sigma-v1-food",
-       "text": "Food",
-       "done": false
-      },
-      {
-       "id": "sigma-v1-pilates",
-       "text": "Pilates Reformer",
-       "done": false
-      },
-      {
-       "id": "sigma-v1-boxe-colo",
-       "text": "Boxe : faire la colorimétrie (Arthur, 16h55)",
-       "done": false
-      },
-      {
-       "id": "sigma-v1-pilates-colo",
-       "text": "Pilates Reformer : faire la colorimétrie (Arthur, 15h16)",
        "done": false
       },
       {
@@ -71,41 +41,41 @@
        "done": false
       }
      ],
-     "notes": "Tourné le 8 déc. · Boxe montée par Arthur",
-     "at": 1796904950716
+     "notes": "Tourné le 8 déc. · Boxe, Salle, Food, Pilates = étalonnage seulement (copier-coller, pas compté)",
+     "at": 1797001003438
     },
     {
      "id": "mich-19nov-v1",
      "client": "Michalak",
      "text": "Michalak Tournage 19 novembre : envoyer les vidéos",
-     "done": false,
+     "done": true,
      "prio": 3,
-     "notes": "En attente client : Caméra V2, Voile V3, Nuage V1",
+     "notes": "Fini (Noam, 11/12)",
      "sous": [
       {
        "id": "m19-pov-v1",
        "text": "POV lunettes V1",
-       "done": false
+       "done": true
       },
       {
        "id": "m19-fast-v2",
        "text": "Fast and Curious V2",
-       "done": false
+       "done": true
       },
       {
        "id": "m19-fast-v2-plan",
        "text": "Fast and Curious : plan plus rapproché (Céline)",
-       "done": false
+       "done": true
       },
       {
        "id": "m19-nounours-v2",
        "text": "Dégustation à l'aveugle de nounours V2",
-       "done": false
+       "done": true
       },
       {
        "id": "m19-nounours-v2-forme",
        "text": "Nounours : forme A, visage B",
-       "done": false
+       "done": true
       },
       {
        "id": "m19-chef-buche-reel",
@@ -115,16 +85,16 @@
       {
        "id": "m19-damien-interview",
        "text": "Interview Damien",
-       "done": false
+       "done": true
       },
       {
        "id": "m19-noelie-retours-7dec",
        "text": "Appliquer les 2 retours de Noélie (Éclair/V2, Frame.io)",
-       "done": false
+       "done": true
       }
      ],
      "perso": true,
-     "at": 1796902493000
+     "at": 1797001003438
     },
     {
      "id": "mich-printemps-v2",

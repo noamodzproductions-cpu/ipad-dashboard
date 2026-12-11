@@ -13,30 +13,14 @@
    "tournage": "2026-12-08",
    "heure": "",
    "deadline": "",
-   "modif": "2026-12-10T14:25:23.748Z",
+   "modif": "2026-12-11T14:56:32.729Z",
    "videos": [
     {
      "nom": "Yoga",
      "etat": "à faire"
     },
     {
-     "nom": "Boxe",
-     "etat": "à faire"
-    },
-    {
-     "nom": "Salle",
-     "etat": "à faire"
-    },
-    {
      "nom": "Test performance",
-     "etat": "à faire"
-    },
-    {
-     "nom": "Food",
-     "etat": "à faire"
-    },
-    {
-     "nom": "Pilates Reformer",
      "etat": "à faire"
     }
    ]
@@ -369,43 +353,43 @@
    ],
    "tournage": "2026-11-19",
    "deadline": "",
-   "modif": "2026-12-10T13:08:13.403Z",
+   "modif": "2026-12-11T14:56:28.049Z",
    "videos": [
     {
      "nom": "Dégustation à l'aveugle de nounours",
-     "etat": "à faire"
+     "etat": "livrée"
     },
     {
      "nom": "Fast and Curious",
-     "etat": "à faire"
+     "etat": "livrée"
     },
     {
      "nom": "POV lunettes",
-     "etat": "à faire"
+     "etat": "livrée"
     },
     {
      "nom": "Éclair caméra",
-     "etat": "à faire"
+     "etat": "livrée"
     },
     {
      "nom": "La voile",
-     "etat": "V1 envoyée"
+     "etat": "livrée"
     },
     {
      "nom": "Le Nuage",
-     "etat": "à faire"
+     "etat": "livrée"
     },
     {
      "nom": "Caméra de surveillance",
-     "etat": "à faire"
+     "etat": "livrée"
     },
     {
      "nom": "Reel du chef (bûche)",
-     "etat": "à faire"
+     "etat": "livrée"
     },
     {
      "nom": "Interview Damien",
-     "etat": "à faire"
+     "etat": "livrée"
     }
    ]
   },
