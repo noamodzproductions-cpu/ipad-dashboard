@@ -1,64 +1,92 @@
 {
- "updated": "vendredi 11 déc. à 19h52",
- "trello": "vendredi 11 déc. à 19h52",
- "whatsapp": "vendredi 11 déc. à 19h52",
+ "updated": "samedi 12 déc. à 18h50",
+ "trello": "samedi 12 déc. à 18h50",
+ "whatsapp": "samedi 12 déc. à 18h50",
  "auto": true,
  "days": [
   {
-   "date": "2026-12-11",
-   "jour": "Vendredi 11 décembre",
+   "date": "2026-12-12",
+   "jour": "Samedi 12 décembre",
    "tasks": [
     {
-     "id": "sigma-club-v1",
-     "client": "Sigma Club",
-     "text": "Sigma Club : envoyer la V1 des vidéos",
+     "id": "kito-tournage-12dec",
+     "client": "Kito",
+     "text": "13h · Kito : tournage",
      "done": false,
-     "deadline": "2026-12-15",
+     "notes": "Équipe com (Alex, Sara…) · voir fiche production"
+    },
+    {
+     "id": "cmc-beaute",
+     "client": "Marie Claire",
+     "text": "Café MC Beauté & Bien-être",
+     "done": false,
+     "notes": "1 Oraya sur Frame · l'autre promise aujourd'hui",
+     "deadline": "2026-11-30",
+     "perso": true,
+     "prio": 3,
      "sous": [
       {
-       "id": "sigma-v1-yoga",
-       "text": "Yoga",
+       "id": "cmc-beaute-s-oraya",
+       "text": "Faire la V2 Oraya (retours de Vincent de mardi)",
        "done": false
       },
       {
-       "id": "sigma-v1-perf",
-       "text": "Test performance",
-       "done": false
-      },
-      {
-       "id": "s7",
-       "text": "Déposer les vidéos sur le Drive Sigma (Garance)",
-       "done": false
-      },
-      {
-       "id": "s8",
-       "text": "À compléter · Garance : « slide 3 et 6 » (Canva, jeu. 12h59)",
-       "done": false
-      },
-      {
-       "id": "s9",
-       "text": "À compléter · Garance : « début plus punchy, fin en fondu + \"rejoignez le club\" » (17h40)",
+       "id": "cmc-beaute-s-oraya2",
+       "text": "Mettre la 2e vidéo Oraya sur Frame.io (promise à Vincent aujourd'hui)",
        "done": false
       }
      ],
-     "notes": "Tourné le 8 déc. · Boxe, Salle, Food, Pilates = étalonnage seulement (copier-coller, pas compté)",
-     "at": 1797001003438
+     "at": 1797097735000
     },
     {
-     "id": "mich-printemps-v2",
-     "client": "Michalak",
-     "text": "Michalak Printemps : envoyer la V2 des vidéos",
+     "id": "citadium-v1",
+     "client": "Ensemble",
+     "text": "Ensemble Pop up Citadium : envoyer la V1",
      "done": false,
-     "notes": "Vitrines et Backstage = 1 seule vidéo",
-     "at": 1796905646914,
+     "prio": 3,
+     "deadline": "2026-11-23",
+     "notes": "En pause (attente client)",
+     "perso": true,
+     "at": 1796468243424
+    },
+    {
+     "id": "kermes-last-race-v1",
+     "client": "Ensemble",
+     "text": "Ensemble Kermes : envoyer la V1 The Last Race",
+     "done": false,
+     "prio": 3,
+     "deadline": "2026-11-16",
+     "notes": "En pause (attente client)"
+    },
+    {
+     "id": "central-chapel-v1",
+     "client": "Ensemble",
+     "text": "Ensemble Central Chapel : envoyer la V1",
+     "done": false,
+     "deadline": "2026-12-07",
+     "prio": 2,
+     "perso": true,
+     "at": 1797097735000
+    },
+    {
+     "id": "mich-printemps-photos",
+     "client": "Michalak",
+     "text": "Michalak Printemps : envoyer les photos",
+     "done": false,
      "deadline": "2026-12-11",
-     "sous": [
-      {
-       "id": "p6",
-       "text": "Vitrines + Backstage",
-       "done": false
-      }
-     ]
+     "prio": 2,
+     "at": 1797097735000
+    },
+    {
+     "id": "ensemble-solum-v1",
+     "client": "Ensemble",
+     "text": "Ensemble Solum : envoyer la V1",
+     "done": false,
+     "prio": 2,
+     "deadline": "2026-11-20",
+     "notes": "En pause (attente client)",
+     "perso": true,
+     "at": 1796468243424
     },
     {
      "id": "nuance-versions-logo",
@@ -127,53 +155,40 @@
      ]
     },
     {
-     "id": "cmc-beaute",
-     "client": "Marie Claire",
-     "text": "Café MC Beauté & Bien-être",
+     "id": "sigma-club-v1",
+     "client": "Sigma Club",
+     "text": "Sigma Club : envoyer la V1 des vidéos",
      "done": false,
-     "notes": "1 Oraya sur Frame · l'autre promise aujourd'hui",
-     "deadline": "2026-11-30",
-     "perso": true,
-     "prio": 3,
+     "deadline": "2026-12-15",
      "sous": [
       {
-       "id": "cmc-beaute-s-oraya",
-       "text": "Faire la V2 Oraya (retours de Vincent de mardi)",
+       "id": "sigma-v1-yoga",
+       "text": "Yoga",
+       "done": true
+      },
+      {
+       "id": "sigma-v1-perf",
+       "text": "Test performance",
+       "done": true
+      },
+      {
+       "id": "s7",
+       "text": "Déposer les vidéos sur le Drive Sigma (Garance)",
        "done": false
       },
       {
-       "id": "cmc-beaute-s-oraya2",
-       "text": "Mettre la 2e vidéo Oraya sur Frame.io (promise à Vincent aujourd'hui)",
+       "id": "s8",
+       "text": "À compléter · Garance : « slide 3 et 6 » (Canva, jeu. 12h59)",
+       "done": false
+      },
+      {
+       "id": "s9",
+       "text": "À compléter · Garance : « début plus punchy, fin en fondu + \"rejoignez le club\" » (17h40)",
        "done": false
       }
      ],
-     "at": 1796902493000
-    },
-    {
-     "id": "mich-printemps-photos",
-     "client": "Michalak",
-     "text": "Michalak Printemps : envoyer les photos",
-     "done": false,
-     "deadline": "2026-12-11",
-     "at": 1796468243424
-    },
-    {
-     "id": "central-chapel-ssd",
-     "client": "Ensemble",
-     "text": "Ensemble Central Chapel : rushs → SSD",
-     "done": true,
-     "perso": true,
-     "at": 1796904950716
-    },
-    {
-     "id": "central-chapel-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Central Chapel : envoyer la V1",
-     "done": false,
-     "deadline": "2026-12-07",
-     "prio": 2,
-     "perso": true,
-     "at": 1796904950716
+     "notes": "V1 envoyées (Frame) · Boxe, Salle, Food, Pilates = étalonnage seulement",
+     "at": 1797097735000
     },
     {
      "id": "laduree-shoot-agenda",
@@ -181,7 +196,7 @@
      "text": "Ladurée CM : carte Trello + calendrier · mer. 16 déc. 14h",
      "done": false,
      "notes": "Demande de Garance · jeu. 12h19",
-     "at": 1796904950716
+     "at": 1797097735000
     },
     {
      "id": "agenda-tournages",
@@ -189,7 +204,7 @@
      "text": "Ajouter les tournages au calendrier",
      "done": false,
      "perso": true,
-     "at": 1796904950716,
+     "at": 1797097735000,
      "sous": [
       {
        "id": "agenda-astotel",
@@ -198,50 +213,6 @@
       }
      ],
      "notes": "Avant lundi"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-12",
-   "jour": "Samedi 12 décembre",
-   "tasks": [
-    {
-     "id": "kito-tournage-12dec",
-     "client": "Kito",
-     "text": "13h · Kito : tournage",
-     "done": false,
-     "notes": "Équipe com (Alex, Sara…) · voir fiche production"
-    },
-    {
-     "id": "ensemble-solum-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Solum : envoyer la V1",
-     "done": false,
-     "prio": 2,
-     "deadline": "2026-11-20",
-     "notes": "En pause (attente client)",
-     "perso": true,
-     "at": 1796468243424
-    },
-    {
-     "id": "citadium-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Pop up Citadium : envoyer la V1",
-     "done": false,
-     "prio": 3,
-     "deadline": "2026-11-23",
-     "notes": "En pause (attente client)",
-     "perso": true,
-     "at": 1796468243424
-    },
-    {
-     "id": "kermes-last-race-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Kermes : envoyer la V1 The Last Race",
-     "done": false,
-     "prio": 3,
-     "deadline": "2026-11-16",
-     "notes": "En pause (attente client)"
     }
    ]
   },
@@ -532,6 +503,11 @@
      ]
     }
    ]
+  },
+  {
+   "date": "2026-12-19",
+   "jour": "Samedi 19 décembre",
+   "tasks": []
   }
  ],
  "supprimes": [
