@@ -1481,7 +1481,7 @@ function pipeOpen(id){
    Projets = cartes Trello (data.pipeCache, hors « Payé & Archivé ») + projets ajoutés sur l'iPad (« + Projet »).
    Vidéos de départ = "videos" de la carte (« interviews (A, B) » → « Interview A », « Interview B ») ; dès que Noam touche un projet,
    sa liste est gardée dans data.vers[clé] et, avec la clé GitHub, dans data/versions.json (écrit UNIQUEMENT par l'iPad). */
-var VER_PATH = 'data/versions.json', verPushT = null, verBusy = false, verLoadedAt = 0;
+var VER_PATH = 'data/versions.json', verPushT = null, verBusy = false, verLoadedAt = 0, verOk = false;
 function svNorm(s){ s = String(s || ''); if (s.normalize) s = s.normalize('NFC'); return s.toLowerCase().replace(/[àâä]/g, 'a').replace(/[éèêë]/g, 'e').replace(/[îï]/g, 'i').replace(/[ôö]/g, 'o').replace(/[ùûü]/g, 'u').replace(/ç/g, 'c'); }
 var SV_STOP = {tournage:1, video:1, videos:1, avec:1, pour:1, dans:1, plus:1, faire:1, envoyer:1, envoyee:1, toutes:1, autres:1, des:1, les:1, the:1};
 var SV_MOIS = ['janvier', 'fevrier', 'mars', 'avril', 'mai', 'juin', 'juillet', 'aout', 'septembre', 'octobre', 'novembre', 'decembre'];
@@ -1490,15 +1490,17 @@ function svMois(s){ var w = svNorm(s).split(/[^a-z]+/), i; for (i = 0; i < w.len
 function verStore(){ if (!data.vers || typeof data.vers !== 'object') data.vers = {}; return data.vers; }
 /* vidéos tirées de la carte Trello (état « V2 envoyée », « validée », « livrée »…) */
 function svSeed(p, ti){
-  var out = [], v = p.videos || [], i, j, e, m, ok, n, nm, inner;
+  var out = [], v = p.videos || [], i, j, e, m, ok, n, nm, inner, sv;
   for (i = 0; i < v.length; i++){
     e = svNorm(v[i].etat); m = /v\s*(\d+)/.exec(e); ok = /livr|vdef|valid/.test(e); n = m ? +m[1] : (ok ? 1 : 0);
+    /* « V2 envoyée » = V2 déjà envoyée, en attente (bug du 12/12/2026 : Printemps à 0 % avec 3 vidéos sur 4 envoyées) */
+    sv = /envoy/.test(e) ? n : 0;
     nm = String(v[i].nom || 'vidéo');
     inner = /^(.*?)\s*\((.+)\)\s*$/.exec(nm);
     if (inner && inner[2].indexOf(',') > 0){
       var parts = inner[2].split(','), base = inner[1].replace(/s$/i, '');
-      for (j = 0; j < parts.length; j++) out.push({id:'s' + i + '-' + j, nom:cap(base) + ' ' + parts[j].replace(/^\s+|\s+$/g, ''), v:n, ok:ok});
-    } else out.push({id:'s' + i, nom:cap(nm), v:n, ok:ok});
+      for (j = 0; j < parts.length; j++) out.push({id:'s' + i + '-' + j, nom:cap(base) + ' ' + parts[j].replace(/^\s+|\s+$/g, ''), v:n, ok:ok, sv:sv});
+    } else out.push({id:'s' + i, nom:cap(nm), v:n, ok:ok, sv:sv});
   }
   /* « vidéo », « clip »… ne veulent rien dire : la vidéo prend le nom du projet (« Central Chapel », « Central Chapel 2 ») */
   var gen = 0, g = 0;
@@ -1635,13 +1637,14 @@ function svMerge(pr, st){
         var a = sk[q], same = svKey(SV[q].nom) === svKey(b.nom), inc = function(x, y){ if (!x.length) return false; for (var z = 0; z < x.length; z++) if (y.indexOf(x[z]) < 0) return false; return true; };
         if (same || inc(a, bw) || inc(bw, a)){ bv = Math.max(bv, num(SV[q].v)); if (SV[q].def) bd = true; }
       }
-      base.push({src:b.id, nom:b.nom, v:bv, def:bd});
+      base.push({src:b.id, nom:b.nom, v:bv, def:bd, sv:num(b.sv)});
     }
   } else for (i = 0; i < SV.length; i++){ b = SV[i]; base.push({src:'f:' + svNorm(b.nom), nom:b.nom, v:num(b.v), def:!!b.def}); }
-  for (i = 0; i < (pr.extra || []).length; i++){ b = pr.extra[i]; base.push({src:b.id, nom:b.nom, v:num(b.v), def:!!b.ok}); }
+  for (i = 0; i < (pr.extra || []).length; i++){ b = pr.extra[i]; base.push({src:b.id, nom:b.nom, v:num(b.v), def:!!b.ok, sv:num(b.sv)}); }
   var LG = SV_LEGACY[pr.key] || {}, dk = {}, q0;
-  for (q0 in del) if (del.hasOwnProperty(q0) && LG[q0]) dk[svKey(LG[q0])] = 1;
-  function en(x){ return x.nom || LG[x.src || x.id] || ''; }
+  for (q0 in del) if (del.hasOwnProperty(q0) && (LG[q0] || /^f:/.test(q0))) dk[svKey(LG[q0] || q0.slice(2))] = 1;
+  /* « f:deck the tree » (état gardé quand la liste venait du SSD, sans « nom ») : le nom est dans l'id (bug du 12/12/2026 : Ladurée Décembre à 0 %) */
+  function en(x){ var id = String(x.src || x.id || ''); return x.nom || LG[id] || (/^f:/.test(id) ? id.slice(2) : ''); }
   for (i = 0; i < base.length; i++){
     b = base[i]; if (del[b.src] || dk[svKey(b.nom)]) continue;
     /* même id ET même nom (une ligne qui porte un autre nom = la liste de la carte a changé d'ordre) ; sinon même nom (vidéo ajoutée à la main, ou liste Trello réécrite) */
@@ -1650,7 +1653,9 @@ function svMerge(pr, st){
     if (!e) for (j = 0; j < E.length; j++) if (!used[j] && en(E[j]) && svKey(en(E[j])) === bk && !(E[j].src && del[E[j].src])){ e = E[j]; used[j] = 1; break; }
     /* version choisie à la main dans Modifier (vfix) : elle passe avant celle du SSD, tant que le SSD n'a pas un export plus récent (vb = version SSD à ce moment-là) */
     var v = (e && e.vfix && b.v <= num(e.vb)) ? Math.max(1, num(e.v)) : Math.max(1, b.v, e ? num(e.v) : 0), okv = e && e.ok ? (num(e.okv) || num(e.v) || v) : 0, ok = b.def || (okv > 0 && okv >= v);
-    out.push({id:e ? (e.src || e.id) : b.src, nom:(e && e.nom) || b.nom, v:v, ok:ok, sent:ok || (e && num(e.sentv) >= v), ssd:!!pr.ssd, bv:b.v});
+    /* envoyée = marquée sur l'iPad, ou écrite « V<n> envoyée » sur la carte (sauf si l'iPad a déjà un avis sur cette version) */
+    var ex = !!e && e.sentv !== undefined, tsent = num(b.sv) >= v && (!ex || num(b.sv) > num(e.v));
+    out.push({id:e ? (e.src || e.id) : b.src, nom:(e && e.nom) || b.nom, v:v, ok:ok, sent:ok || (e && num(e.sentv) >= v) || tsent, ex:ex, ssd:!!pr.ssd, bv:b.v});
   }
   /* vidéos ajoutées à la main (pas les vieilles copies de la carte Trello) */
   for (j = 0; j < E.length; j++) if (!used[j] && !E[j].src && !/^s\d/.test(E[j].id)) { var mv = Math.max(1, num(E[j].v)), mok = !!E[j].ok && (num(E[j].okv) || mv) >= mv; out.push({id:E[j].id, nom:E[j].nom, v:mv, ok:mok, sent:mok || num(E[j].sentv) >= mv}); }
@@ -1739,6 +1744,23 @@ function svFromTask(tid, sid, on){
   }
   if (n) svSave();
 }
+/* tâches « envoyer » cochées par Claude dans semaine.json (lectures WhatsApp / Trello), pas au doigt sur l'iPad → vidéos envoyées aussi
+   (bug du 12/12/2026 : Sigma Club à 0 % avec Yoga et Test performance cochés). Une seule fois par coche (data.svAuto) :
+   une vidéo remise « à faire » à la main le reste. Attend que versions.json soit lu (verOk) pour ne rien écraser. */
+function svSync(){
+  if (!verOk) return;
+  var K = svLinks(svProjects()), A = data.svAuto || (data.svAuto = {}), keep = ghToken() || data.verDirty, i, j, l, v, k, r, n = 0;
+  for (i = 0; i < K.length; i++){
+    l = K[i]; if (!l.done) continue;
+    for (j = 0; j < l.vids.length; j++){
+      v = l.vids[j]; if (l.ver && v.v !== l.ver) continue;
+      k = l.tid + '|' + (l.sid || '') + '|' + v.id + '|' + v.v; if (A[k]) continue;
+      if (!v.sent && !v.ok && (l.ver || !v.ex)){ r = svEntry(l.p.key, v.id); if (r){ r.e.v = v.v; r.e.sentv = v.v; v.sent = true; n++; } }
+      if (keep) A[k] = 1;
+    }
+  }
+  if (n){ if (ghToken()) verSchedule(); else save(); }
+}
 /* vidéo envoyée dans Avancée → coche les tâches / sous-tâches « envoyer » liées dont toutes les vidéos sont maintenant envoyées
    (toutes les sous-tâches cochées = la tâche aussi) ; renvoie l'état d'avant (pour Annuler) */
 function svToTasks(key, id){
@@ -1789,10 +1811,10 @@ function loadVersions(){
   freshGet(VER_PATH, '../' + VER_PATH, function(txt){
     var j = null; try { j = JSON.parse(txt); } catch(e){}
     /* bilan fait avec Claude (« bilan » plus récent que le dernier vu) : il remplace l'état de l'iPad, une seule fois */
-    if (j && j.projets && num(j.bilan) > num(data.verBilan)){ data.verBilan = num(j.bilan); data.vers = j.projets; data.verDirty = false; save(); svRefresh(); return; }
-    if (data.verDirty){ verPush(); return; }
+    if (j && j.projets && num(j.bilan) > num(data.verBilan)){ data.verBilan = num(j.bilan); data.vers = j.projets; data.verDirty = false; save(); verOk = true; svRefresh(); return; }
+    if (data.verDirty){ verOk = true; verPush(); svRefresh(); return; }
     if (!txt) return;
-    try { if (j && j.projets && typeof j.projets === 'object'){ data.vers = j.projets; save(); svRefresh(); } } catch(e){}
+    try { if (j && j.projets && typeof j.projets === 'object'){ data.vers = j.projets; save(); verOk = true; svRefresh(); } } catch(e){}
   });
 }
 function svCol(p){ return 'hsl(' + Math.round(Math.max(0, Math.min(100, p)) * 1.35) + ',80%,58%)'; }
@@ -1806,6 +1828,7 @@ function svRefresh(){
   clearTimeout(svRT);
   if (current !== 'suivi') return;
   if (svTouch || Date.now() - svScrollAt < 900 || svd){ svRT = setTimeout(svRefresh, 600); return; }
+  svSync();
   renderSuivi();
 }
 function renderSuivi(){
