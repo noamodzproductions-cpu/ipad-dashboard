@@ -1,7 +1,7 @@
 {
- "updated": "samedi 12 déc. à 18h50",
- "trello": "samedi 12 déc. à 18h50",
- "whatsapp": "samedi 12 déc. à 18h50",
+ "updated": "samedi 12 déc. à 19h52",
+ "trello": "samedi 12 déc. à 19h52",
+ "whatsapp": "samedi 12 déc. à 19h52",
  "auto": true,
  "days": [
   {
@@ -78,6 +78,14 @@
      "at": 1797097735000
     },
     {
+     "id": "mich-printemps-v2",
+     "client": "Michalak",
+     "text": "Michalak Printemps : envoyer la V2 Vitrines + Backstage",
+     "done": false,
+     "deadline": "2026-12-11",
+     "prio": 2
+    },
+    {
      "id": "ensemble-solum-v1",
      "client": "Ensemble",
      "text": "Ensemble Solum : envoyer la V1",
@@ -91,7 +99,7 @@
     {
      "id": "nuance-versions-logo",
      "client": "Zack",
-     "text": "Nuance Audio (Sophie Davant) : faire la V3",
+     "text": "Nuance Audio (Sophie Davant) : envoyer la V3",
      "done": false,
      "prio": 1,
      "notes": "Retours de la cliente sur la V2 · mail de Zac du 8 déc. (+ 2 commentaires de Zac sur la V2 dans Frame.io, 7 déc.)",
