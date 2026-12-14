@@ -14,72 +14,32 @@
      "text": "Nuance Audio (Sophie Davant) : envoyer la V3",
      "done": false,
      "prio": 1,
-     "notes": "Promis à Zac pour mardi 15 déc. · retours de la cliente sur la V2 (mail du 8 déc.)",
-     "at": 1797274988236,
+     "notes": "Promis pour mardi 15 · une fois validée : VDEF en 4 versions logo",
+     "at": 1797275146918,
      "sous": [
       {
-       "id": "nv3-12",
-       "text": "Ouvrir la photo de Zac (WhatsApp, lundi 12h25) : réponses pour Nuance",
-       "done": true
+       "id": "nv3-5",
+       "text": "Intro : la reprendre (coupée en pleine phrase)",
+       "done": false
       },
       {
        "id": "nv3-1",
-       "text": "Générique : 2 plans seulement, le sapin et l'ornement (plans de jour)",
-       "done": false
-      },
-      {
-       "id": "nv3-2",
-       "text": "Réponse à la 1re question trop longue : couper après « qu'on adore »",
-       "done": true
-      },
-      {
-       "id": "nv3-3",
-       "text": "Couper après « citron caviar »",
-       "done": true
-      },
-      {
-       "id": "nv3-4",
-       "text": "Outro : logo Nuance + renvoi vers nuanceaudio.com/fr-fr/store-locator",
-       "done": false
-      },
-      {
-       "id": "nv3-5",
-       "text": "Intro bizarre (coupée en pleine phrase) : à reprendre",
-       "done": false
-      },
-      {
-       "id": "nv3-6",
-       "text": "Plans de jour uniquement (pas de pub pour l'hôtel)",
-       "done": false
-      },
-      {
-       "id": "nv3-7",
-       "text": "1:04 : atténuer le cut visible",
-       "done": true
-      },
-      {
-       "id": "nv3-8",
-       "text": "Musique : vérifier qu'elle est libre de droits (ressemble à Last Christmas)",
-       "done": true
-      },
-      {
-       "id": "nv3-11",
-       "text": "Reflets des lunettes : OK pour la cliente, rien à refaire",
-       "done": true
-      },
-      {
-       "id": "nv3-9",
-       "text": "2 commentaires de Zac sur la V2 : la vidéo est dans la corbeille Frame.io (restaurer pour les lire)",
+       "text": "Générique : garder 2 plans, le sapin et l'ornement (de jour, sans l'hôtel)",
        "done": false
       },
       {
        "id": "nv3-13",
-       "text": "Musique : mettre « Christmas Music » (Pixabay, lien dans la photo de Zac, lundi 12h25)",
+       "text": "Musique : mettre « Christmas Music » (lien Pixabay dans le message de Zac)",
        "done": false
       },
       {
-       "id": "nv3-10",
-       "text": "VDEF : envoyer les 4 versions logo",
+       "id": "nv3-4",
+       "text": "Outro : ajouter le logo Nuance + le lien nuanceaudio.com/fr-fr/store-locator",
+       "done": false
+      },
+      {
+       "id": "nv3-9",
+       "text": "Lire les 2 commentaires de Zac du 7 déc. (corbeille Frame.io)",
        "done": false
       }
      ],
@@ -98,12 +58,12 @@
      "sous": [
       {
        "id": "scv2-1",
-       "text": "Yoga + Test performance : refaire l'étalonnage (clair-obscur, rendu pellicule naturel, moins froid)",
+       "text": "Yoga + Test performance : refaire l'étalonnage (clair-obscur, pellicule, moins froid)",
        "done": false
       },
       {
        "id": "scv2-2",
-       "text": "Yoga + Test performance : plus zoomé, son plus sensoriel",
+       "text": "Yoga + Test performance : zoomer plus, son plus sensoriel",
        "done": false
       },
       {
@@ -113,22 +73,12 @@
       },
       {
        "id": "scv2-s7",
-       "text": "Déposer les vidéos sur le Drive Sigma (Garance)",
-       "done": false
-      },
-      {
-       "id": "scv2-s8",
-       "text": "À compléter · Garance : « slide 3 et 6 » (Canva, jeu. 12h59)",
-       "done": false
-      },
-      {
-       "id": "scv2-s9",
-       "text": "À compléter · Garance : « début plus punchy, fin en fondu + \"rejoignez le club\" » (17h40)",
+       "text": "Déposer les vidéos sur le Drive Sigma",
        "done": false
       }
      ],
      "perso": true,
-     "at": 1797274988236,
+     "at": 1797275146918,
      "remis": 1797273030352,
      "titre": "Sigma Club Décembre"
     },
@@ -214,27 +164,22 @@
      "text": "Michalak Printemps : envoyer la V3",
      "done": false,
      "prio": 2,
-     "notes": "Retours du lundi 14 déc.",
+     "notes": "Retours du 14 déc. · Vitrines + Backstage : autorisation 50' Inside en attente (Céline)",
      "sous": [
       {
        "id": "mpv3-1",
-       "text": "Bûche qui se découpe : ajouter un fondu à la fin (Noélie)",
+       "text": "Bûche qui se découpe : ajouter un fondu à la fin",
        "done": false
       },
       {
        "id": "mpv3-2",
-       "text": "Vitrines + Backstage : Céline veut enlever la caméra et le cameraman, Noélie aime bien : trancher avec Zac",
-       "done": false
-      },
-      {
-       "id": "mpv3-3",
-       "text": "Vitrines + Backstage : pas d'autorisation 50' Inside pour l'instant (Céline doit la demander)",
+       "text": "Vitrines + Backstage : demander à Zac si on enlève la caméra et le cameraman",
        "done": false
       }
      ],
      "remis": 1797273030352,
      "perso": true,
-     "at": 1797274988236,
+     "at": 1797275146918,
      "titre": "Michalak Novembre Pt 2"
     },
     {
@@ -362,7 +307,6 @@
      "client": "Marla",
      "text": "Marla : préparer le tournage des 3 vidéos",
      "done": false,
-     "notes": "Demande de Nikola · 12h48",
      "sous": [
       {
        "id": "marla-devis-600-s2",
@@ -384,11 +328,9 @@
      "client": "Ensemble",
      "text": "Ensemble Pop up Citadium : envoyer la V1",
      "done": false,
-     "prio": 3,
-     "deadline": "2026-11-23",
-     "notes": "Débloqué (attente client levée)",
+     "prio": 0,
      "perso": true,
-     "at": 1797272684651,
+     "at": 1797275146918,
      "remis": 1797273030352,
      "titre": "Ensemble - Pop up Citadium"
     },
@@ -397,11 +339,9 @@
      "client": "Ensemble",
      "text": "Ensemble Solum : envoyer la V1",
      "done": false,
-     "prio": 3,
-     "deadline": "2026-11-20",
-     "notes": "Débloqué (attente client levée)",
+     "prio": 0,
      "perso": true,
-     "at": 1797272684651,
+     "at": 1797275146918,
      "remis": 1797273030352,
      "titre": "Ensemble - Solum"
     },
