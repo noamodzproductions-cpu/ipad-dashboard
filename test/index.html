@@ -455,7 +455,7 @@ textarea{height:auto;font-size:15px;font-weight:400;padding:12px;width:100%;font
 .tdet-ok button{width:100%;height:84px;font-size:30px}
 .tsub{font-size:18px;color:rgba(255,255,255,.55);margin-top:4px}
 /* compteur de sous-tâches à droite de la carte (vidéos du projet / modifs) */
-.tcount{flex-shrink:0;margin-left:28px;padding:0 14px;min-width:64px;height:36px;line-height:36px;border-radius:18px;font-size:18px;font-weight:700;text-align:center;white-space:nowrap}
+.tcount{flex-shrink:0;margin-left:18px;padding:0 14px;min-width:64px;height:36px;line-height:36px;border-radius:18px;font-size:18px;font-weight:700;text-align:center;white-space:nowrap}
 .tcount small{font-size:18px;font-weight:700;opacity:.65}
 .on .tcount{opacity:.5}
 .tnotes{font-size:20px;color:rgba(255,255,255,.6);margin:0 0 16px}
@@ -483,14 +483,20 @@ textarea{height:auto;font-size:15px;font-weight:400;padding:12px;width:100%;font
 .task.on .tchk{background:#4ade80;border-color:#4ade80}
 .task.on .ttxt{text-decoration:line-through}
 .ttag{display:inline-block;height:30px;line-height:30px;padding:0 12px;border-radius:15px;background:rgba(255,255,255,.16);font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;white-space:nowrap}
-.ttxt{font-size:26px;font-weight:500;line-height:1.25}
+.ttxt{font-size:26px;font-weight:600;line-height:1.25}
 .t1{display:flex;align-items:center;min-width:0}
 .t1 .ttxt,.t1 .ptxt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tbrand{flex-shrink:0;-webkit-align-self:center;align-self:center;font-size:17px;font-weight:700;height:32px;line-height:32px;padding:0 13px;border-radius:16px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.85);margin-right:14px;white-space:nowrap}
-.tdl{display:flex;align-items:center;margin-top:10px}
-.tdl-b{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
-.tdl-b i{display:block;height:100%;border-radius:3px}
-.tdl-j{flex-shrink:0;min-width:64px;margin-left:14px;text-align:right;font-size:18px;font-weight:700}
+.t2{font-size:21px;line-height:1.3;color:rgba(255,255,255,.65);margin-top:5px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tdue{flex-shrink:0;margin-left:18px;font-size:19px;font-weight:700;white-space:nowrap}
+/* jours de la semaine en haut de Projets : un appui = la journée (14/12/2026) */
+.dtabs{display:flex;flex-shrink:0;margin-bottom:14px}
+.dtab{flex:1;min-width:0;height:74px;padding:0 4px;margin-left:8px;border-radius:20px;background:#1c1c1e;border:1px solid rgba(255,255,255,.08);text-align:center;color:rgba(255,255,255,.6)}
+.dtab:first-child{margin-left:0}
+.dtab b{display:block;font-size:20px;font-weight:700;line-height:1.2;white-space:nowrap}
+.dtab span{display:block;font-size:17px;font-weight:600;margin-top:3px;color:rgba(255,255,255,.45)}
+.dtab.on{background:#E9E9EC;border-color:#E9E9EC;color:#111}
+.dtab.on span{color:rgba(0,0,0,.55)}
 .tall{padding:28px;text-align:center;font-size:30px;font-weight:700;color:#4ade80;margin-bottom:12px}
 .tdem{padding:20px 24px;margin-top:6px}
 .tdem-l{font-size:22px;color:rgba(255,255,255,.75);line-height:1.5;margin-top:8px}
@@ -524,7 +530,7 @@ textarea{height:auto;font-size:15px;font-weight:400;padding:12px;width:100%;font
 .ptask{display:block;position:relative;overflow:hidden;padding:0;margin-bottom:10px;border-radius:18px;background:#2a2a2e;border:1px solid rgba(255,255,255,.1);border-left-width:6px;border-left-color:#2a2a2e}
 
 .ptask .grow > .ttag{margin-bottom:4px}
-.ptxt{font-size:24px;font-weight:500;line-height:1.25}
+.ptxt{font-size:24px;font-weight:600;line-height:1.25}
 .ptask.on{opacity:.4}
 .ptask.on .ptxt{text-decoration:line-through}
 .ptask.lift{opacity:.25}
@@ -601,7 +607,11 @@ textarea{height:auto;font-size:15px;font-weight:400;padding:12px;width:100%;font
 .svseg{display:flex;margin-top:22px;padding:4px;border-radius:18px;background:rgba(255,255,255,.08)}
 .svseg button{flex:1;min-width:0;height:70px;margin:0;border:0;border-radius:14px;background:transparent;color:rgba(255,255,255,.6);font-size:22px;font-weight:600}
 .svseg button.on{background:#3a3a3c;color:#fff}.svseg button.s.on{background:#fbbf24;color:#111}.svseg button.v.on{background:#4ade80;color:#111}
-.svlnk.svall{color:#4ade80}
+.svlnk.svall{color:#4ade80;margin-left:auto}
+.svfoot{display:flex;align-items:center}
+.svcol::-webkit-scrollbar{display:none}
+.svl-s{display:block;margin-top:5px;font-size:18px;font-weight:500;color:rgba(255,255,255,.5)}
+.svtodo{display:flex;align-items:center;width:100%;height:74px;margin:0 0 14px;padding:0 24px;border-radius:22px;background:rgba(167,139,250,.14);border:1px solid rgba(167,139,250,.4);color:#cbb8ff;font-size:23px;font-weight:600;text-align:left}
 .svwh{display:flex;align-items:center;width:100%;height:70px;margin-top:14px;padding:0 16px;border:none;border-top:1px solid rgba(255,255,255,.1);border-radius:0;background:transparent;color:#fbbf24;font-size:20px;font-weight:700;text-align:left}
 .svwc{font-size:22px;color:rgba(251,191,36,.7)}
 .svwh.pt{margin-top:0;color:rgba(255,255,255,.5)}.svwh.pt .svwc{color:rgba(255,255,255,.4)}
@@ -1482,10 +1492,14 @@ function pipeOpen(id){
    Vidéos de départ = "videos" de la carte (« interviews (A, B) » → « Interview A », « Interview B ») ; dès que Noam touche un projet,
    sa liste est gardée dans data.vers[clé] et, avec la clé GitHub, dans data/versions.json (écrit UNIQUEMENT par l'iPad). */
 var VER_PATH = 'data/versions.json', verPushT = null, verBusy = false, verLoadedAt = 0, verOk = false;
-function svNorm(s){ s = String(s || ''); if (s.normalize) s = s.normalize('NFC'); return s.toLowerCase().replace(/[àâä]/g, 'a').replace(/[éèêë]/g, 'e').replace(/[îï]/g, 'i').replace(/[ôö]/g, 'o').replace(/[ùûü]/g, 'u').replace(/ç/g, 'c'); }
+/* mémoire des textes déjà normalisés : Avancée compare sans arrêt les mêmes noms (iPad Air 1) */
+var svNC = {}, svNN = 0, svWC = {}, svWN = 0;
+function svNorm(s){ s = String(s || ''); var c = svNC['$' + s]; if (c !== undefined) return c; if (++svNN > 3000){ svNC = {}; svNN = 1; } return (svNC['$' + s] = svNorm0(s)); }
+function svNorm0(s){ if (s.normalize) s = s.normalize('NFC'); return s.toLowerCase().replace(/[àâä]/g, 'a').replace(/[éèêë]/g, 'e').replace(/[îï]/g, 'i').replace(/[ôö]/g, 'o').replace(/[ùûü]/g, 'u').replace(/ç/g, 'c'); }
 var SV_STOP = {tournage:1, video:1, videos:1, avec:1, pour:1, dans:1, plus:1, faire:1, envoyer:1, envoyee:1, toutes:1, autres:1, des:1, les:1, the:1};
 var SV_MOIS = ['janvier', 'fevrier', 'mars', 'avril', 'mai', 'juin', 'juillet', 'aout', 'septembre', 'octobre', 'novembre', 'decembre'];
-function svWords(s){ var w = svNorm(s).split(/[^a-z0-9]+/), o = [], i; for (i = 0; i < w.length; i++) if (w[i].length >= 4 && !SV_STOP[w[i]] && o.indexOf(w[i]) < 0) o.push(w[i]); return o; }
+function svWords(s){ s = String(s || ''); var c = svWC['$' + s]; if (c) return c.slice(); if (++svWN > 3000){ svWC = {}; svWN = 1; } c = svWC['$' + s] = svWords0(s); return c.slice(); }
+function svWords0(s){ var w = svNorm(s).split(/[^a-z0-9]+/), o = [], i; for (i = 0; i < w.length; i++) if (w[i].length >= 4 && !SV_STOP[w[i]] && o.indexOf(w[i]) < 0) o.push(w[i]); return o; }
 function svMois(s){ var w = svNorm(s).split(/[^a-z]+/), i; for (i = 0; i < w.length; i++) if (SV_MOIS.indexOf(w[i]) >= 0) return w[i]; return ''; }
 function verStore(){ if (!data.vers || typeof data.vers !== 'object') data.vers = {}; return data.vers; }
 /* vidéos tirées de la carte Trello (état « V2 envoyée », « validée », « livrée »…) */
@@ -1603,7 +1617,7 @@ function svProjects(){
     var pr = out[i];
     pr.vids = svMerge(pr, V[pr.key]);
     var n = pr.vids.length, ok = 0, pts = 0;
-    for (j = 0; j < n; j++){ if (pr.vids[j].ok){ ok++; pts += 1; } else if (pr.vids[j].sent) pts += 0.5; }
+    for (j = 0; j < n; j++){ if (pr.vids[j].ok){ ok++; pts += 1; } else if (pr.vids[j].sent) pts += 0.5; else if (pr.vids[j].v > 1) pts += 0.25; /* retours reçus : le travail déjà fait compte (14/12/2026) */ }
     pr.nok = ok; pr.pct = n ? Math.round(pts * 100 / n) : 0; pr.fini = n > 0 ? ok === n : !!pr.livre;
     /* rien sur le SSD, pas de carte active, pas de vidéo : on ne l'affiche pas ; projet fini : retiré (Noam), sauf s'il vient
        d'être validé sur l'iPad (24 h, pour pouvoir annuler) */
@@ -1697,11 +1711,13 @@ function svVidIn(b, v){
 }
 /* head = texte qui dit le projet (client + tâche [+ sous-tâche]) ; body = texte où chercher les noms de vidéos */
 function svMatch(head, body, p){
-  var w = svWords(head), tw = svWords(p.titre || ''), cl = svNorm(p.client || ''), sc = 0, k, vids = [];
+  var w = svWords(head), tw = svWords(p.titre || ''), tc = svWords(svCourt(p.titre)), cl = svNorm(p.client || ''), sc = 0, so = 0, k, vids = [];
   for (k = 0; k < tw.length; k++) if (w.indexOf(tw[k]) >= 0) sc++;
+  /* la parenthèse du titre ne compte pas (bug du 14/12/2026 : « Printemps · 4 déc. (3e ½ j de NOVEMBRE) » jamais relié à « Michalak Printemps : envoyer la V3 ») */
+  for (k = 0; k < tc.length; k++) if (w.indexOf(tc[k]) >= 0) so++;
   for (k = 0; k < p.vids.length; k++) if (svVidIn(body, p.vids[k])) vids.push(p.vids[k]);
   /* assez de mots du projet (2, ou tous s'il n'en a qu'un + le client), ou le client + le nom d'une vidéo */
-  if (!(sc >= 2 || (cl && head.indexOf(cl) >= 0 && ((sc >= 1 && sc >= tw.length) || vids.length)))) return null;
+  if (!(sc >= 2 || (cl && head.indexOf(cl) >= 0 && ((so >= 1 && so >= tc.length) || vids.length)))) return null;
   return {sc:sc + vids.length, vids:vids};
 }
 function svBest(head, body, L){ var b = null, m, i; for (i = 0; i < L.length; i++){ m = svMatch(head, body, L[i]); if (m && (!b || m.sc > b.m.sc)) b = {p:L[i], m:m}; } return b; }
@@ -1835,6 +1851,7 @@ function svRefresh(){
 }
 function renderSuivi(){
   var L = svProjects(), sel = null, i, h, box = $('s-suivi');
+  svAll = L;
   /* garde la position de défilement des 2 colonnes (sinon chaque rechargement remonte tout en haut) */
   var ol = box.querySelector('.mat-l'), or_ = box.querySelector('.mat-r'), tl = ol ? ol.scrollTop : 0, tr = or_ ? or_.scrollTop : 0, same = box.__sel;
   for (i = 0; i < L.length; i++) if (L[i].key === data.suiviCli) sel = L[i];
@@ -1851,9 +1868,9 @@ function renderSuivi(){
   if (!C.length) h += '<div class="mhint">Rien en cours.</div>';
   for (i = 0; i < C.length; i++)
     h += '<button class="svl' + (C[i] === sel ? ' on' : '') + '" data-svk="' + esc(C[i].key) + '" data-act="svsel" data-arg="' + esc(C[i].key) + '">' +
-      svRowIn(C[i], C[i].vids.length ? '<span class="svl-p num' + (C[i].fini ? ' ok' : '') + '"' + (C[i].fini ? '' : ' style="color:' + svCol(C[i].pct) + '"') + '>' + (C[i].fini ? '✓' : C[i].pct + '%') + '</span>' : '') + '</button>';
-  h += '<button class="svlnk" data-act="svpnew">+ Projet</button>';
+      svRowIn(C[i], C[i].vids.length ? '<span class="svl-p num' + (C[i].fini ? ' ok' : '') + '"' + (C[i].fini ? '' : ' style="color:' + svCol(C[i].pct) + '"') + '>' + (C[i].fini ? '✓' : C[i].pct + '%') + '</span>' : '') + svStep(C[i]) + '</button>';
   h += svGroup('Envoyé', W, sel, data.svWait, 'svwt', true) + svGroup('Pas tourné', T, sel, data.svPt, 'svptt', false);
+  h += '<button class="svlnk" data-act="svpnew">+ Projet</button>';
   h += '</div><div class="mat-r svcol">';
   if (sel) h += svProj(sel);
   box.innerHTML = h + '</div></div>';
@@ -1869,7 +1886,26 @@ function svPillCol(c){ var h = 0, i; c = String(c).toLowerCase(); if (SV_PILL.ha
 function svRowIn(p, right){
   /* pastille neutre (03/12, Noam : trop de couleurs, trop proches) : la seule couleur de la carte = le % (rouge → jaune → vert) */
   var pill = p.client ? '<span class="svpill">' + esc(p.client) + '</span>' : '';
-  return (pill || right ? '<span class="svl-h">' + pill + right + '</span>' : '') + '<span class="svl-t">' + esc(p.titre) + '</span>';
+  return (pill || right ? '<span class="svl-h">' + pill + right + '</span>' : '') + '<span class="svl-t">' + esc(svCourt(p.titre)) + '</span>';
+}
+/* titre affiché sans la parenthèse de la carte Trello (« Printemps · 4 déc. (3e ½ j de NOVEMBRE) ») */
+function svCourt(t){ return String(t || '').replace(/\s*\([^)]*\)\s*$/, '') || String(t || ''); }
+/* prochaine étape du projet, en toutes lettres : « V3 à faire », « 2 vidéos à faire » */
+function svStep(p){
+  var i, n = 0, v = 0; for (i = 0; i < p.vids.length; i++) if (!p.vids[i].sent && !p.vids[i].ok){ n++; v = p.vids[i].v; }
+  return !n ? '' : '<span class="svl-s">' + (p.vids.length === 1 ? 'V' + v + ' à faire' : n + (n > 1 ? ' vidéos' : ' vidéo') + ' à faire') + '</span>';
+}
+/* tâche du planning liée au projet, avec ses points pas faits (retours du client) : un bouton ouvre sa fiche */
+var svAll = null; /* liste du dernier dessin d'Avancée */
+function svTodo(p){
+  var K = svLinks(svAll || svProjects()), i, j, t, S, n;
+  for (i = 0; i < K.length; i++){
+    if (K[i].sid || K[i].done || K[i].p.key !== p.key) continue;
+    t = findTask(K[i].tid); if (!t) continue;
+    for (S = subsOf(t), n = 0, j = 0; j < S.length; j++) if (!S[j].done) n++;
+    if (n) return '<button class="svtodo" data-act="pedit" data-arg="' + esc(t.id) + '"><span class="grow">' + n + (n > 1 ? ' modifs' : ' modif') + ' à faire</span><span>›</span></button>';
+  }
+  return '';
 }
 function svGroup(lab, A, sel, open, act, ret){
   if (!A.length) return '';
@@ -1890,9 +1926,9 @@ var SV_IC = {
 };
 function svProj(p){
   var k = esc(p.key), h, i, v, a, st, btn;
-  h = '<div class="svh"><div class="grow">' + (p.client ? '<div class="svh-c">' + esc(p.client) + '</div>' : '') + '<div class="svh-t">' + esc(p.titre) + '</div></div>' +
+  h = '<div class="svh"><div class="grow">' + (p.client ? '<div class="svh-c">' + esc(p.client) + '</div>' : '') + '<div class="svh-t">' + esc(svCourt(p.titre)) + '</div></div>' +
     '<div class="svh-p num" style="color:' + svCol(p.pct) + '">' + p.pct + '%</div></div>' +
-    '<div class="svbar"><i style="background:' + svCol(p.pct) + ';-webkit-transform:scaleX(' + (p.pct / 100) + ');transform:scaleX(' + (p.pct / 100) + ')"></i></div>';
+    '<div class="svbar"><i style="background:' + svCol(p.pct) + ';-webkit-transform:scaleX(' + (p.pct / 100) + ');transform:scaleX(' + (p.pct / 100) + ')"></i></div>' + svTodo(p);
   /* une carte par vidéo : nom + état en dessous ; à droite la version et LE bouton de l'étape suivante */
   /* d'abord ce qui reste à faire (à envoyer, puis en attente), les validées en bas sous « Validées » */
   var VS = p.vids.slice(), rk = function(x){ return x.ok ? 2 : x.sent ? 1 : 0; }, nOk = 0;
@@ -1906,8 +1942,9 @@ function svProj(p){
     else { st = 'V' + v.v + ' à faire'; btn = '<button class="svb snd" data-act="svsend" data-arg="' + a + '" aria-label="Envoyée">' + SV_IC.send + '</button>'; }
     h += '<div class="svv' + (v.ok ? ' ok' : '') + '"><div class="svv-x tap" data-act="svvid" data-arg="' + a + '"><div class="svv-n">' + esc(v.nom) + '</div><div class="svv-s">' + st + '</div></div>' + btn + '</div>';
   }
-  h += '<button class="svlnk" data-act="svvid" data-arg="' + k + '|">+ Vidéo</button>';
+  h += '<div class="svfoot"><button class="svlnk" data-act="svvid" data-arg="' + k + '|">+ Vidéo</button>';
   if (p.vids.length && !p.fini) h += '<button class="svlnk svall" data-act="svall" data-arg="' + k + '">✓ Tout est validé</button>';
+  h += '</div>';
   return h;
 }
 /* fenêtre façon iOS : nom de la vidéo (nouvelle ou à renommer / supprimer) */
@@ -2366,7 +2403,7 @@ var modal = null, confirmCb = null;
 function modalOpen(){ return !!modal; }
 function confirmOpen(){ return !!confirmCb; }
 function openModal(state, html){ modal = state; var m = $('modal'); m.innerHTML = '<div class="mbox">' + html + '</div>'; m.className = 'overlay show'; m.scrollTop = 0; }
-function closeModal(){ window.__brandFor = null; modal = null; $('modal').className = 'overlay'; $('modal').innerHTML = ''; }
+function closeModal(){ window.__brandFor = null; modal = null; $('modal').className = 'overlay'; $('modal').innerHTML = ''; if (current === 'suivi') setTimeout(svRefresh, 0); /* modifs cochées dans la fiche : compteur à jour */ }
 function askConfirm(msg, okLabel, cb){ confirmCb = cb; $('cf-msg').textContent = msg; $('cf-ok').textContent = okLabel; $('confirm').className = 'overlay show'; }
 function closeConfirm(){ confirmCb = null; $('confirm').className = 'overlay'; }
 function margeRow(v){
@@ -2548,13 +2585,25 @@ function closeSwiped(){ var o = document.querySelector('.open2'); if (o){ o.clas
 function taskCard(tk, date){
   var on = isDoneTask(tk), urg = /^URGENT/.test(tk.text || '');
   return '<div class="glass task' + (urg && !on ? ' urg' : '') + (on ? ' on' : '') + (prioOf(tk) ? ' p' + prioOf(tk) : '') + (tk.rep && tk.rep < isoDate(new Date()) ? ' rp' : '') + '" data-act="ttap" data-arg="' + esc(tk.id) + '" data-tid="' + esc(tk.id) + '" data-day="' + esc(date || '') + '">' +
-    '<div class="t-in"><span class="tchk" data-act="tchk" data-arg="' + esc(tk.id) + '">' + (on ? '✓' : '') + '</span><div class="grow">' + cardMain(tk, 'ttxt') + '</div>' + subCount(tk) + '</div>' +
+    '<div class="t-in"><span class="tchk" data-act="tchk" data-arg="' + esc(tk.id) + '">' + (on ? '✓' : '') + '</span><div class="grow">' + cardMain(tk, 'ttxt') + '</div>' + dlPill(tk) + subCount(tk) + '</div>' +
     swAct(tk.id) + '</div>';
 }
 /* bloc « Week-end » daté du samedi : le dimanche, il compte comme aujourd'hui */
 function dayDate(d){
   if (d && /^week-?end/i.test(d.jour || '')){ var s = parseIso(d.date); if (s){ s.setDate(s.getDate() + 1); var su = isoDate(s); if (su === isoDate(new Date())) return su; } }
   return d ? d.date : '';
+}
+/* toute la semaine d'un coup d'œil : aujourd'hui + les jours qui ont encore des tâches (7 max) */
+function dayTabs(days, today){
+  var h = '', n = 0, i, k, c, d, dt;
+  for (i = 0; i < days.length && n < 7; i++){
+    d = dayDate(days[i]); if (d < today) continue;
+    for (c = 0, k = 0; k < days[i].tasks.length; k++) if (!isDoneTask(days[i].tasks[k])) c++;
+    if (!c && d !== today && d !== tView) continue;
+    dt = parseIso(d); n++;
+    h += '<button class="dtab' + (d === tView ? ' on' : '') + '" data-act="tgo" data-arg="' + esc(d) + '"><b>' + (d === today ? 'Aujourd’hui' : cap(JOURS[dt.getDay()]).slice(0, 3) + '. ' + dt.getDate()) + '</b><span>' + (c ? c + ' à faire' : 'fini ✓') + '</span></button>';
+  }
+  return n > 1 ? '<div class="dtabs">' + h + '</div>' : '';
 }
 function renderTaches(){
   if (tGesture) return; /* pas de rafraîchissement pendant un glisser */
@@ -2563,12 +2612,11 @@ function renderTaches(){
   for (i = 0; i < days.length; i++) if (dayDate(days[i]) === tView) idx = i;
   var day = idx >= 0 ? days[idx] : null, isToday = tView === today, todo = [], fait = [];
   if (day) for (i = 0; i < day.tasks.length; i++) (isDoneTask(day.tasks[i]) ? fait : todo).push(day.tasks[i]);
-  var title = day ? day.jour : (isToday ? 'Aujourd’hui' : tView);
   var h = '<div class="hdr row"><button class="rbtn" data-act="go" data-arg="home" aria-label="Accueil">' + ico(IC.back) + '</button>' +
-    '<div class="grow"><div style="display:flex;align-items:center"><div class="h1">Projets</div>' + dayProg(day) + '</div>' + (isToday ? '' : '<div class="sub">' + esc(title) + '</div>') + '</div>' +
-    (isToday && W ? '<button class="hpill" data-act="twk">' + ico(IC.cal) + 'Planning</button>' : '') +
+    '<div class="grow"><div style="display:flex;align-items:center"><div class="h1">Projets</div>' + dayProg(day) + '</div></div>' +
+    (W ? '<button class="hpill" data-act="twk">' + ico(IC.cal) + 'Planning</button>' : '') +
     (W ? '<button class="hpill" data-act="tadd" data-arg="' + esc(tView) + '">' + ico(IC.plus) + 'Tâche</button>' : '') +
-    '</div><div class="content">';
+    '</div>' + dayTabs(days, today) + '<div class="content">';
   if (!W) h += '<div class="empty">Pas encore de planning.<br>Connecte l’iPad à Internet puis reviens ici.</div>';
   else {
     /* week-end = repos : pas de tâches « en avance » le samedi / dimanche */
@@ -2589,12 +2637,6 @@ function renderTaches(){
           for (i = 0; i < next.length; i++) if (isDoneTask(next[i])) h += taskCard(next[i], nd.date);
           if (left) break;
         }
-      }
-      /* les jours suivants ne sont pas affichés ici : le dire (14/12/2026, Noam a cru que tout était supprimé) */
-      if (isToday && todo.length && !weRepos){
-        var reste = 0;
-        for (j = idx + 1; j < days.length; j++) for (i = 0; i < days[j].tasks.length; i++) if (!isDoneTask(days[j].tasks[i])) reste++;
-        if (reste) h += '<div style="text-align:center;padding:14px 0"><button class="hpill" data-act="twk">' + ico(IC.cal) + reste + (reste > 1 ? ' autres tâches' : ' autre tâche') + ' les jours suivants</button></div>';
       }
       /* séparation nette : projets à faire en haut, projets validés en bas */
       /* épuré (Noam 10/12 : « ce qui est barré, enlève-le ») : les validés ne s'affichent plus (Annuler dans le bandeau) */
@@ -3160,12 +3202,16 @@ function dlInfo(tk){
   var col = left < 0 ? '#f87171' : (left <= 1 ? '#f87171' : (left <= 3 ? '#fb923c' : (left <= 7 ? '#facc15' : '#4ade80')));
   return {left:left, col:col, fill:Math.max(4, Math.min(100, Math.round((1 - left / 14) * 100))), txt:left < 0 ? '+' + (-left) + ' j' : (left === 0 ? 'Auj.' : 'J-' + left)};
 }
+/* carte (14/12/2026) : marque + PROJET en gros, l'action dessous (2 lignes max, plus de titre coupé) ; l'échéance = une pastille à droite */
 function cardMain(tk, cls){
-  var p = prioOf(tk), rp = tk.rep && tk.rep < isoDate(new Date()) && !isDoneTask(tk), dl = dlInfo(tk);
-  var h = '<div class="t1">' + 
-    (tk.client ? '<span class="tbrand">' + esc(tk.client) + '</span>' : '') + '<span class="' + cls + '">' + esc(cardTitle(tk)) + '</span></div>';
-  if (dl) h += '<div class="tdl"><div class="tdl-b"><i style="width:' + dl.fill + '%;background:' + dl.col + '"></i></div><span class="tdl-j num" style="color:' + dl.col + '">' + dl.txt + '</span></div>';
-  return h;
+  var sp = splitTask(tk), c = tk.client || '', pj = sp.proj, act = cap(sp.act);
+  if (c && pj.toLowerCase().indexOf(c.toLowerCase()) === 0) pj = pj.slice(c.length).replace(/^\s*[:\-·]?\s*/, '');
+  if (!pj){ if (!sp.proj) act = cardTitle(tk); pj = act; act = ''; }
+  return '<div class="t1">' + (c ? '<span class="tbrand">' + esc(c) + '</span>' : '') + '<span class="' + cls + '">' + esc(cap(pj)) + '</span></div>' + (act ? '<div class="t2">' + esc(act) + '</div>' : '');
+}
+function dlPill(tk){
+  var d = dlInfo(tk); if (!d || d.left > 7) return '';
+  return '<div class="tdue num" style="color:' + d.col + '">' + (d.left < 0 ? 'Retard ' + (-d.left) + ' j' : d.left === 0 ? 'Aujourd’hui' : d.left === 1 ? 'Demain' : 'J-' + d.left) + '</div>';
 }
 function tagsHtml(tk, urg){
   var p = prioOf(tk);
@@ -3176,8 +3222,7 @@ function tagsHtml(tk, urg){
 function renderPlanning(){
   var W = data.tasksCache, days = (W && W.days) || [], today = isoDate(new Date()), h, i, k, n = 0;
   for (i = 0; i < days.length; i++) if (dayDate(days[i]) >= today) for (k = 0; k < days[i].tasks.length; k++) if (!isDoneTask(days[i].tasks[k])) n++;
-  h = hdr('Planning', n + ' tâche' + (n > 1 ? 's' : '') + ' à faire', W ? '<button class="rbtn" data-act="tadd" data-arg="' + today + '" aria-label="Ajouter une tâche">' + ico(IC.plus) + '</button>' : '') + '<div class="content">' +
-    '<div class="phint">Glisse une tâche à gauche : ⚙ modifier, 🗑 supprimer (à fond = supprimer) · reste appuyé pour la déplacer</div>';
+  h = hdr('Planning', n + ' tâche' + (n > 1 ? 's' : '') + ' à faire', W ? '<button class="rbtn" data-act="tadd" data-arg="' + today + '" aria-label="Ajouter une tâche">' + ico(IC.plus) + '</button>' : '') + '<div class="content">';
   if (!W) h += '<div class="empty">Pas encore de planning.<br>Connecte l’iPad à Internet puis reviens ici.</div>';
   for (i = 0; i < days.length; i++){
     var d = days[i];
@@ -3192,7 +3237,7 @@ function renderPlanning(){
       /* épuré (Noam 10/12) : les tâches faites ne s'affichent plus */
       if (on) continue;
       h += '<div class="ptask' + (on ? ' on' : '') + (urg && !on ? ' urg' : '') + (prioOf(tk) ? ' p' + prioOf(tk) : '') + '" data-act="pedit" data-arg="' + esc(tk.id) + '" data-pid="' + esc(tk.id) + '" data-tid="' + esc(tk.id) + '" data-day="' + esc(d.date) + '">' +
-        '<div class="t-in"><div class="grow">' + cardMain(tk, 'ptxt') + '</div>' + subCount(tk) + '</div>' + swAct(tk.id) + '</div>';
+        '<div class="t-in"><div class="grow">' + cardMain(tk, 'ptxt') + '</div>' + dlPill(tk) + subCount(tk) + '</div>' + swAct(tk.id) + '</div>';
     }
     h += '</div></div>';
   }
@@ -3567,6 +3612,7 @@ function handle(act, arg){
       showToast('Tâche ajoutée', function(){ var e3 = tEd(); delete e3.add[aid]; e3.del[aid] = {at:Date.now()}; queueEdit({op:'del', id:aid}); refreshTasks(); });
       return;
     case 'twk': go('planning'); return;
+    case 'tgo': closeSwiped(); tView = arg; tProgLast = null; renderTaches(); var tgc = document.querySelector('#s-taches .content'); if (tgc) tgc.scrollTop = 0; return;
     case 'pedit': if (closeSwiped()) return; openTaskDetail(arg); return;
     case 'tdel2': delTask(arg); return;
     case 'tedit2': closeSwiped(); openTaskEdit(arg); return;
