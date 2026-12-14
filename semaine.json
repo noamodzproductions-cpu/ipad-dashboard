@@ -15,7 +15,7 @@
      "done": false,
      "prio": 1,
      "notes": "Promis pour mardi 15 · une fois validée : VDEF en 4 versions logo",
-     "at": 1797275146918,
+     "at": 1797275571104,
      "sous": [
       {
        "id": "nv3-5",
@@ -35,11 +35,6 @@
       {
        "id": "nv3-4",
        "text": "Outro : ajouter le logo Nuance + le lien nuanceaudio.com/fr-fr/store-locator",
-       "done": false
-      },
-      {
-       "id": "nv3-9",
-       "text": "Lire les 2 commentaires de Zac du 7 déc. (corbeille Frame.io)",
        "done": false
       }
      ],
@@ -93,11 +88,11 @@
     {
      "id": "laduree-shoot-agenda",
      "client": "Ladurée",
-     "text": "Ladurée CM : créer la carte Trello + ajouter le tournage au calendrier · mer. 16 déc. 14h",
+     "text": "Ladurée Pavillon Gravelle : créer la carte Trello + ajouter au calendrier le shooting de février · mer. 16 déc. 14h",
      "done": false,
-     "notes": "Demande de Garance · jeu. 12h19",
-     "at": 1797275028750,
-     "remis": 1797273030352
+     "at": 1797275571104,
+     "remis": 1797273030352,
+     "perso": true
     },
     {
      "id": "sigma-club-v1",
@@ -161,7 +156,7 @@
     {
      "id": "mich-printemps-v3",
      "client": "Michalak",
-     "text": "Michalak Printemps : envoyer la V3",
+     "text": "Michalak Novembre Pt 2 : envoyer la V3",
      "done": false,
      "prio": 2,
      "notes": "Retours du 14 déc. · Vitrines + Backstage : autorisation 50' Inside en attente (Céline)",
@@ -179,29 +174,47 @@
      ],
      "remis": 1797273030352,
      "perso": true,
-     "at": 1797275146918,
+     "at": 1797275571104,
      "titre": "Michalak Novembre Pt 2"
     },
     {
      "id": "mich-printemps-photos",
      "client": "Michalak",
-     "text": "Michalak Printemps : mettre les photos du dernier shooting (Noël en boutique) sur le Drive",
+     "text": "Michalak Novembre Pt 2 : mettre les photos sur le Drive",
      "done": false,
      "prio": 2,
-     "at": 1797274988236,
-     "notes": "Noélie les redemande · lundi 16h26",
+     "at": 1797275571104,
+     "notes": "Noël en boutique · Noélie les redemande",
      "remis": 1797273030352,
      "perso": true,
      "titre": "Michalak Novembre Pt 2"
     },
     {
-     "id": "noam-michalak-damier",
-     "client": "Michalak",
-     "text": "Michalak : faire la vidéo damier",
+     "id": "noam-sigma-photos-drive",
+     "client": "Sigma Club",
+     "titre": "Sigma Club Décembre",
+     "text": "Sigma Club Décembre : mettre les photos sur le Drive",
      "done": false,
      "perso": true,
-     "at": 1797274988236,
-     "notes": "En plus"
+     "at": 1797275571104
+    },
+    {
+     "id": "noam-barnett-photos-drive",
+     "client": "Astotel",
+     "titre": "Astotel - Barnett",
+     "text": "Astotel Barnett : mettre les photos sur le Drive",
+     "done": false,
+     "perso": true,
+     "at": 1797275571104
+    },
+    {
+     "id": "noam-michalak-damier",
+     "client": "Michalak",
+     "text": "Michalak (en plus) : faire la vidéo damier",
+     "done": false,
+     "perso": true,
+     "at": 1797275571104,
+     "titre": "Michalak (en plus)"
     },
     {
      "id": "central-chapel-v1",
@@ -256,7 +269,7 @@
     {
      "id": "laduree-cm-inspis-ju",
      "client": "Ladurée",
-     "text": "Ladurée CM : regarder les inspis salé de Ju",
+     "text": "Ladurée Pavillon Gravelle : regarder les inspis salé de Ju",
      "done": false,
      "notes": "Demande de Ju · ven. 19h16",
      "sous": [
@@ -266,17 +279,17 @@
        "done": false
       }
      ],
-     "at": 1797272684651,
+     "at": 1797275571104,
      "perso": true,
      "remis": 1797273030352
     },
     {
      "id": "laduree-garance-rdv",
      "client": "Ladurée",
-     "text": "14h · Ladurée CM : shooting",
-     "notes": "Garance · shooting de février avancé (Zac)",
-     "at": 1796904950716,
-     "remis": 1797273030352
+     "text": "14h · Ladurée Pavillon Gravelle : shooting de février (avancé en décembre)",
+     "at": 1797275571104,
+     "remis": 1797273030352,
+     "perso": true
     }
    ]
   },
@@ -344,43 +357,6 @@
      "at": 1797275146918,
      "remis": 1797273030352,
      "titre": "Ensemble - Solum"
-    },
-    {
-     "id": "noam-prospection",
-     "client": "",
-     "text": "Prospection : envoyer 5 messages",
-     "done": false,
-     "perso": true,
-     "at": 1796996820398,
-     "notes": "Restos / hôtels hors Zack, avec ta meilleure vidéo du secteur",
-     "sous": [
-      {
-       "id": "noam-prospection-1",
-       "text": "Prospect 1",
-       "done": false
-      },
-      {
-       "id": "noam-prospection-2",
-       "text": "Prospect 2",
-       "done": false
-      },
-      {
-       "id": "noam-prospection-3",
-       "text": "Prospect 3",
-       "done": false
-      },
-      {
-       "id": "noam-prospection-4",
-       "text": "Prospect 4",
-       "done": false
-      },
-      {
-       "id": "noam-prospection-5",
-       "text": "Prospect 5",
-       "done": false
-      }
-     ],
-     "remis": 1797273030352
     }
    ]
   },
@@ -397,99 +373,7 @@
   {
    "date": "2026-12-21",
    "jour": "Lundi 21 décembre",
-   "tasks": [
-    {
-     "id": "noam-tarifs-2027",
-     "client": "",
-     "text": "Tarifs : faire la nouvelle grille de prix",
-     "done": false,
-     "perso": true,
-     "at": 1797275028750,
-     "sous": [
-      {
-       "id": "noam-tarifs-2027-1",
-       "text": "Journée 650 € (net 499 €)",
-       "done": false
-      },
-      {
-       "id": "noam-tarifs-2027-2",
-       "text": "Demi-journée 390 € (net 300 €)",
-       "done": false
-      },
-      {
-       "id": "noam-tarifs-2027-3",
-       "text": "Cession rushs : 20 % du tournage",
-       "done": false
-      },
-      {
-       "id": "noam-tarifs-2027-4",
-       "text": "Mettre les prix dans le Devis",
-       "done": false
-      }
-     ],
-     "remis": 1797273030352
-    },
-    {
-     "id": "noam-assurance",
-     "client": "",
-     "text": "Assurance : demander 2 devis RC Pro + matériel",
-     "done": false,
-     "perso": true,
-     "at": 1797272684651,
-     "notes": "Ne rien signer, comparer lundi",
-     "remis": 1797273030352
-    },
-    {
-     "id": "noam-accord-zack",
-     "client": "",
-     "text": "Business : préparer le point accord écrit",
-     "done": false,
-     "perso": true,
-     "at": 1797272684651,
-     "notes": "En parler la semaine prochaine, de vive voix",
-     "sous": [
-      {
-       "id": "noam-accord-zack-1",
-       "text": "Commission 20 %",
-       "done": false
-      },
-      {
-       "id": "noam-accord-zack-2",
-       "text": "À qui sont les clients",
-       "done": false
-      },
-      {
-       "id": "noam-accord-zack-3",
-       "text": "Si on arrête de bosser ensemble",
-       "done": false
-      }
-     ],
-     "remis": 1797273030352
-    },
-    {
-     "id": "xenion-shoot-prep",
-     "client": "",
-     "text": "À compléter · « prépare le shoot du xenion, l'envoyer dimanche »",
-     "done": false,
-     "deadline": "2026-12-06",
-     "notes": "Promesse de Noam · ven. 19h50",
-     "at": 1797272684651,
-     "perso": true,
-     "remis": 1797273030352,
-     "titre": "Xenion"
-    },
-    {
-     "id": "ensemble-maquettes-avis",
-     "client": "Ensemble",
-     "text": "À compléter · Ensemble : « il manque les infos et des éléments 3D, tu me dis ! »",
-     "done": false,
-     "notes": "Demande de raf · 3h25",
-     "at": 1797272684651,
-     "perso": true,
-     "remis": 1797273030352,
-     "titre": "Ensemble"
-    }
-   ]
+   "tasks": []
   }
  ],
  "supprimes": [
@@ -564,7 +448,13 @@
   "cmc-beaute",
   "cmc-lifestyle-lien",
   "cmc-evasion-vincent",
-  "cmc-food-liens"
+  "cmc-food-liens",
+  "noam-prospection",
+  "noam-tarifs-2027",
+  "noam-assurance",
+  "noam-accord-zack",
+  "xenion-shoot-prep",
+  "ensemble-maquettes-avis"
  ],
  "gmail": "jeudi 3 déc. à 14h49"
 }
