@@ -487,16 +487,9 @@ textarea{height:auto;font-size:15px;font-weight:400;padding:12px;width:100%;font
 .t1{display:flex;align-items:center;min-width:0}
 .t1 .ttxt,.t1 .ptxt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tbrand{flex-shrink:0;-webkit-align-self:center;align-self:center;font-size:17px;font-weight:700;height:32px;line-height:32px;padding:0 13px;border-radius:16px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.85);margin-right:14px;white-space:nowrap}
-.t2{font-size:21px;line-height:1.3;color:rgba(255,255,255,.65);margin-top:5px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.t2{font-size:23px;font-weight:500;line-height:1.3;color:#cbb8ff;margin-top:5px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.t2 i{font-style:normal;margin-right:10px}
 .tdue{flex-shrink:0;margin-left:18px;font-size:19px;font-weight:700;white-space:nowrap}
-/* jours de la semaine en haut de Projets : un appui = la journée (14/12/2026) */
-.dtabs{display:flex;flex-shrink:0;margin-bottom:14px}
-.dtab{flex:1;min-width:0;height:74px;padding:0 4px;margin-left:8px;border-radius:20px;background:#1c1c1e;border:1px solid rgba(255,255,255,.08);text-align:center;color:rgba(255,255,255,.6)}
-.dtab:first-child{margin-left:0}
-.dtab b{display:block;font-size:20px;font-weight:700;line-height:1.2;white-space:nowrap}
-.dtab span{display:block;font-size:17px;font-weight:600;margin-top:3px;color:rgba(255,255,255,.45)}
-.dtab.on{background:#E9E9EC;border-color:#E9E9EC;color:#111}
-.dtab.on span{color:rgba(0,0,0,.55)}
 .tall{padding:28px;text-align:center;font-size:30px;font-weight:700;color:#4ade80;margin-bottom:12px}
 .tdem{padding:20px 24px;margin-top:6px}
 .tdem-l{font-size:22px;color:rgba(255,255,255,.75);line-height:1.5;margin-top:8px}
@@ -2593,18 +2586,6 @@ function dayDate(d){
   if (d && /^week-?end/i.test(d.jour || '')){ var s = parseIso(d.date); if (s){ s.setDate(s.getDate() + 1); var su = isoDate(s); if (su === isoDate(new Date())) return su; } }
   return d ? d.date : '';
 }
-/* toute la semaine d'un coup d'œil : aujourd'hui + les jours qui ont encore des tâches (7 max) */
-function dayTabs(days, today){
-  var h = '', n = 0, i, k, c, d, dt;
-  for (i = 0; i < days.length && n < 7; i++){
-    d = dayDate(days[i]); if (d < today) continue;
-    for (c = 0, k = 0; k < days[i].tasks.length; k++) if (!isDoneTask(days[i].tasks[k])) c++;
-    if (!c && d !== today && d !== tView) continue;
-    dt = parseIso(d); n++;
-    h += '<button class="dtab' + (d === tView ? ' on' : '') + '" data-act="tgo" data-arg="' + esc(d) + '"><b>' + (d === today ? 'Aujourd’hui' : cap(JOURS[dt.getDay()]).slice(0, 3) + '. ' + dt.getDate()) + '</b><span>' + (c ? c + ' à faire' : 'fini ✓') + '</span></button>';
-  }
-  return n > 1 ? '<div class="dtabs">' + h + '</div>' : '';
-}
 function renderTaches(){
   if (tGesture) return; /* pas de rafraîchissement pendant un glisser */
   var W = data.tasksCache, days = (W && W.days) ? W.days : [], today = isoDate(new Date()), i, j, idx = -1;
@@ -2616,7 +2597,7 @@ function renderTaches(){
     '<div class="grow"><div style="display:flex;align-items:center"><div class="h1">Projets</div>' + dayProg(day) + '</div></div>' +
     (W ? '<button class="hpill" data-act="twk">' + ico(IC.cal) + 'Planning</button>' : '') +
     (W ? '<button class="hpill" data-act="tadd" data-arg="' + esc(tView) + '">' + ico(IC.plus) + 'Tâche</button>' : '') +
-    '</div>' + dayTabs(days, today) + '<div class="content">';
+    '</div><div class="content">';
   if (!W) h += '<div class="empty">Pas encore de planning.<br>Connecte l’iPad à Internet puis reviens ici.</div>';
   else {
     /* week-end = repos : pas de tâches « en avance » le samedi / dimanche */
@@ -2974,7 +2955,7 @@ function openTaskDetail(id){
   l.sort(function(x, y){ return rk[x.id] - rk[y.id]; });
   /* Noam 10/12 : comme avant, une modif cochée reste visible, en vert, rangée en bas (plus masquée) */
   window.__subLast = {id:id, ord:l.map(function(x){ return x.id; })};
-  h = (sp.proj ? '<div class="tdet-p">' + esc(sp.proj) + '</div>' : '') +
+  h = (taskTitle(tk) ? '<div class="tdet-p">' + esc(taskTitle(tk)) + '</div>' : '') +
     '<div class="tdet-t" data-act="tren" data-arg="' + esc(id) + '">' + esc(cap(sp.act)) + '</div>' +
     (tk.notes ? '<div class="tnotes">' + esc(tk.notes) + '</div>' : '');
   for (i = 0; i < l.length; i++){
@@ -3202,12 +3183,12 @@ function dlInfo(tk){
   var col = left < 0 ? '#f87171' : (left <= 1 ? '#f87171' : (left <= 3 ? '#fb923c' : (left <= 7 ? '#facc15' : '#4ade80')));
   return {left:left, col:col, fill:Math.max(4, Math.min(100, Math.round((1 - left / 14) * 100))), txt:left < 0 ? '+' + (-left) + ' j' : (left === 0 ? 'Auj.' : 'J-' + left)};
 }
-/* carte (14/12/2026) : marque + PROJET en gros, l'action dessous (2 lignes max, plus de titre coupé) ; l'échéance = une pastille à droite */
+/* carte (14/12/2026, Noam) : en titre le NOM DU DOSSIER SSD (champ "titre", sinon le projet écrit dans le texte), dessous l'action à faire */
+function taskTitle(tk){ return tk.titre || splitTask(tk).proj; }
 function cardMain(tk, cls){
-  var sp = splitTask(tk), c = tk.client || '', pj = sp.proj, act = cap(sp.act);
-  if (c && pj.toLowerCase().indexOf(c.toLowerCase()) === 0) pj = pj.slice(c.length).replace(/^\s*[:\-·]?\s*/, '');
-  if (!pj){ if (!sp.proj) act = cardTitle(tk); pj = act; act = ''; }
-  return '<div class="t1">' + (c ? '<span class="tbrand">' + esc(c) + '</span>' : '') + '<span class="' + cls + '">' + esc(cap(pj)) + '</span></div>' + (act ? '<div class="t2">' + esc(act) + '</div>' : '');
+  var ti = taskTitle(tk), act = cap(splitTask(tk).act);
+  if (!ti){ ti = act; act = ''; }
+  return '<div class="t1"><span class="' + cls + '">' + esc(cap(ti)) + '</span></div>' + (act ? '<div class="t2"><i>→</i>' + esc(act) + '</div>' : '');
 }
 function dlPill(tk){
   var d = dlInfo(tk); if (!d || d.left > 7) return '';
@@ -3612,7 +3593,6 @@ function handle(act, arg){
       showToast('Tâche ajoutée', function(){ var e3 = tEd(); delete e3.add[aid]; e3.del[aid] = {at:Date.now()}; queueEdit({op:'del', id:aid}); refreshTasks(); });
       return;
     case 'twk': go('planning'); return;
-    case 'tgo': closeSwiped(); tView = arg; tProgLast = null; renderTaches(); var tgc = document.querySelector('#s-taches .content'); if (tgc) tgc.scrollTop = 0; return;
     case 'pedit': if (closeSwiped()) return; openTaskDetail(arg); return;
     case 'tdel2': delTask(arg); return;
     case 'tedit2': closeSwiped(); openTaskEdit(arg); return;
