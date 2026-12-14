@@ -17,11 +17,11 @@
    "videos": [
     {
      "nom": "Yoga",
-     "etat": "V1 envoyée"
+     "etat": "retours V1"
     },
     {
      "nom": "Test performance",
-     "etat": "V1 envoyée"
+     "etat": "retours V1"
     }
    ]
   },
@@ -130,17 +130,17 @@
    "nom": "Zack > Nuance Audio x Sophie Davant - 650€",
    "montant": 650,
    "facture_a": "ZENJI",
-   "liste": "⏳ Attente retour client",
+   "liste": "🎬 En production",
    "etiquettes": [
     "Paiement reçu"
    ],
    "tournage": "2026-11-24",
    "deadline": "",
-   "modif": "2026-12-05T10:42:27.080Z",
+   "modif": "2026-12-14T18:23:00.291Z",
    "videos": [
     {
      "nom": "Nuance Audio x Sophie Davant",
-     "etat": "à faire"
+     "etat": "retours V2"
     }
    ]
   },
@@ -555,11 +555,11 @@
    "tournage": "2026-12-04",
    "heure": "09:30",
    "deadline": "",
-   "modif": "2026-12-10T13:07:40.256Z",
+   "modif": "2026-12-14T18:23:01.229Z",
    "videos": [
     {
      "nom": "Damien présente les bûches",
-     "etat": "V2 envoyée"
+     "etat": "validée"
     },
     {
      "nom": "Boîtes de chocolats",
@@ -567,11 +567,11 @@
     },
     {
      "nom": "Bûche qui se découpe",
-     "etat": "V2 envoyée"
+     "etat": "retours V2"
     },
     {
      "nom": "Vitrines + Backstage",
-     "etat": "V2 envoyée"
+     "etat": "retours V2"
     }
    ]
   }

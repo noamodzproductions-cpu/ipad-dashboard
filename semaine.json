@@ -21,11 +21,12 @@
     {
      "id": "mich-printemps-photos",
      "client": "Michalak",
-     "text": "Michalak Printemps : envoyer les photos",
+     "text": "Michalak Printemps : mettre les photos Noël en boutique sur le Drive",
      "done": false,
-     "deadline": "2026-12-11",
+     "deadline": "2026-12-14",
      "prio": 2,
-     "at": 1797272355000
+     "at": 1797272355000,
+     "notes": "Noélie les redemande · lundi 16h26"
     },
     {
      "id": "nuance-versions-logo",
@@ -33,9 +34,14 @@
      "text": "Nuance Audio (Sophie Davant) : envoyer la V3",
      "done": false,
      "prio": 1,
-     "notes": "Retours de la cliente sur la V2 · mail de Zac du 8 déc. (+ 2 commentaires de Zac sur la V2 dans Frame.io, 7 déc.)",
+     "notes": "Promis à Zac pour mardi 15 déc. · retours de la cliente sur la V2 (mail du 8 déc.)",
      "at": 1797272355000,
      "sous": [
+      {
+       "id": "nv3-12",
+       "text": "Ouvrir la photo de Zac (WhatsApp, lundi 12h25) : réponses pour Nuance",
+       "done": false
+      },
       {
        "id": "nv3-1",
        "text": "Générique : 2 plans seulement, le sapin et l'ornement (plans de jour)",
@@ -44,12 +50,12 @@
       {
        "id": "nv3-2",
        "text": "Réponse à la 1re question trop longue : couper après « qu'on adore »",
-       "done": false
+       "done": true
       },
       {
        "id": "nv3-3",
        "text": "Couper après « citron caviar »",
-       "done": false
+       "done": true
       },
       {
        "id": "nv3-4",
@@ -69,7 +75,7 @@
       {
        "id": "nv3-7",
        "text": "1:04 : atténuer le cut visible",
-       "done": false
+       "done": true
       },
       {
        "id": "nv3-8",
@@ -79,7 +85,7 @@
       {
        "id": "nv3-11",
        "text": "Reflets des lunettes : OK pour la cliente, rien à refaire",
-       "done": false
+       "done": true
       },
       {
        "id": "nv3-9",
@@ -87,22 +93,23 @@
        "done": false
       },
       {
-       "id": "nv3-10",
-       "text": "VDEF : envoyer les 4 versions logo",
+       "id": "nv3-13",
+       "text": "Musique : mettre celle choisie par la cliente (ta sélection Pixabay)",
        "done": false
       },
       {
-       "id": "nv3-12",
-       "text": "À compléter · Zac : photo envoyée, « jouable de renvoyer demain ? » (12h25)",
+       "id": "nv3-10",
+       "text": "VDEF : envoyer les 4 versions logo",
        "done": false
       }
-     ]
+     ],
+     "deadline": "2026-12-15"
     },
     {
      "id": "sigma-club-v1",
      "client": "Sigma Club",
      "text": "Sigma Club : envoyer la V1 des vidéos",
-     "done": false,
+     "done": true,
      "deadline": "2026-12-15",
      "sous": [
       {
@@ -114,21 +121,6 @@
        "id": "sigma-v1-perf",
        "text": "Test performance",
        "done": true
-      },
-      {
-       "id": "s7",
-       "text": "Déposer les vidéos sur le Drive Sigma (Garance)",
-       "done": false
-      },
-      {
-       "id": "s8",
-       "text": "À compléter · Garance : « slide 3 et 6 » (Canva, jeu. 12h59)",
-       "done": false
-      },
-      {
-       "id": "s9",
-       "text": "À compléter · Garance : « début plus punchy, fin en fondu + \"rejoignez le club\" » (17h40)",
-       "done": false
       }
      ],
      "notes": "V1 envoyées (Frame) · Boxe, Salle, Food, Pilates = étalonnage seulement",
@@ -247,6 +239,71 @@
    "date": "2026-12-15",
    "jour": "Mardi 15 décembre",
    "tasks": [
+    {
+     "id": "mich-printemps-v3",
+     "client": "Michalak",
+     "text": "Michalak Printemps : envoyer la V3",
+     "done": false,
+     "prio": 2,
+     "notes": "Retours du lundi 14 déc.",
+     "sous": [
+      {
+       "id": "mpv3-1",
+       "text": "Bûche qui se découpe : ajouter un fondu à la fin (Noélie)",
+       "done": false
+      },
+      {
+       "id": "mpv3-2",
+       "text": "Vitrines + Backstage : Céline veut enlever la caméra et le cameraman, Noélie aime bien : trancher avec Zac",
+       "done": false
+      },
+      {
+       "id": "mpv3-3",
+       "text": "Vitrines + Backstage : pas d'autorisation 50' Inside pour l'instant (Céline doit la demander)",
+       "done": false
+      }
+     ]
+    },
+    {
+     "id": "sigma-club-v2",
+     "client": "Sigma Club",
+     "text": "Sigma Club : envoyer la V2 des vidéos",
+     "done": false,
+     "prio": 2,
+     "notes": "Retours d'Adam (call du lundi 14 déc.)",
+     "sous": [
+      {
+       "id": "scv2-1",
+       "text": "Yoga + Test performance : refaire l'étalonnage (clair-obscur, rendu pellicule naturel, moins froid)",
+       "done": false
+      },
+      {
+       "id": "scv2-2",
+       "text": "Yoga + Test performance : plus zoomé, son plus sensoriel",
+       "done": false
+      },
+      {
+       "id": "scv2-3",
+       "text": "Test performance : ajouter un effet de tension",
+       "done": false
+      },
+      {
+       "id": "scv2-s7",
+       "text": "Déposer les vidéos sur le Drive Sigma (Garance)",
+       "done": false
+      },
+      {
+       "id": "scv2-s8",
+       "text": "À compléter · Garance : « slide 3 et 6 » (Canva, jeu. 12h59)",
+       "done": false
+      },
+      {
+       "id": "scv2-s9",
+       "text": "À compléter · Garance : « début plus punchy, fin en fondu + \"rejoignez le club\" » (17h40)",
+       "done": false
+      }
+     ]
+    },
     {
      "id": "laduree-gravelle",
      "client": "Ladurée",
