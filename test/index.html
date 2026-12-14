@@ -2588,6 +2588,12 @@ function renderTaches(){
           if (left) break;
         }
       }
+      /* les jours suivants ne sont pas affichés ici : le dire (14/12/2026, Noam a cru que tout était supprimé) */
+      if (isToday && todo.length && !weRepos){
+        var reste = 0;
+        for (j = idx + 1; j < days.length; j++) for (i = 0; i < days[j].tasks.length; i++) if (!isDoneTask(days[j].tasks[i])) reste++;
+        if (reste) h += '<div style="text-align:center;padding:14px 0"><button class="hpill" data-act="twk">' + ico(IC.cal) + reste + (reste > 1 ? ' autres tâches' : ' autre tâche') + ' les jours suivants</button></div>';
+      }
       /* séparation nette : projets à faire en haut, projets validés en bas */
       /* épuré (Noam 10/12 : « ce qui est barré, enlève-le ») : les validés ne s'affichent plus (Annuler dans le bandeau) */
       if (false && fait.length){
@@ -2680,6 +2686,7 @@ function orderDay(day, ids){
 function applyOp(w, op){
   var tk;
   if (op.op === 'del'){
+    if (op.at && taskRemis(w, op.id) > op.at) return;
     while (pullTask(w, op.id)) {}
     if (!(w.supprimes instanceof Array)) w.supprimes = [];
     if (w.supprimes.indexOf(op.id) < 0) w.supprimes.push(op.id);
@@ -2737,13 +2744,19 @@ function subMigrate(w){
   }
   if (moved) save();
 }
+/* tâche remise exprès à la demande de Noam (champ "remis" dans semaine.json) : les suppressions d'AVANT ne comptent plus */
+function taskRemis(w, id){
+  for (var a = 0; a < w.days.length; a++) for (var b = 0; b < w.days[a].tasks.length; b++) if (w.days[a].tasks[b].id === id) return num(w.days[a].tasks[b].remis);
+  return 0;
+}
 function applyEdits(w){
   if (!w || !(w.days instanceof Array)) return w;
   subMigrate(w);
   var e = tEd(), k;
   for (k in e.add) if (e.add.hasOwnProperty(k)) applyOp(w, {op:'add', id:k, day:e.add[k].day, v:e.add[k].v});
-  /* une tâche supprimée par Noam ne revient JAMAIS, même si elle a été réécrite depuis (champ "at") */
-  for (k in e.del) if (e.del.hasOwnProperty(k)) while (pullTask(w, k)) {}
+  /* une tâche supprimée par Noam ne revient JAMAIS, même si elle a été réécrite depuis (champ "at"),
+     sauf si elle a été remise exprès après (champ "remis") */
+  for (k in e.del) if (e.del.hasOwnProperty(k) && !(taskRemis(w, k) > num(e.del[k] && e.del[k].at))) while (pullTask(w, k)) {}
   if (w.supprimes instanceof Array) for (var i = 0; i < w.supprimes.length; i++) while (pullTask(w, w.supprimes[i])) {}
   for (k in e.ren) if (e.ren.hasOwnProperty(k)) applyOp(w, {op:'ren', id:k, v:e.ren[k].v, at:e.ren[k].at});
   for (k in e.mov) if (e.mov.hasOwnProperty(k)) applyOp(w, {op:'mov', id:k, v:e.mov[k].v, at:e.mov[k].at});
