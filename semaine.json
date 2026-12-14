@@ -273,6 +273,15 @@
      "notes": "Garance · shooting de février avancé (Zac)",
      "at": 1796904950716,
      "remis": 1797273030352
+    },
+    {
+     "id": "noam-michalak-damier",
+     "client": "Michalak",
+     "text": "Michalak : faire la vidéo damier",
+     "done": false,
+     "perso": true,
+     "at": 1797274225835,
+     "notes": "En plus"
     }
    ]
   },
