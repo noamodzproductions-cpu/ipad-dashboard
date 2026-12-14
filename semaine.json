@@ -156,14 +156,14 @@
      "id": "agenda-tournages",
      "client": "",
      "text": "Ajouter les tournages au calendrier",
-     "done": false,
+     "done": true,
      "perso": true,
      "at": 1797097735000,
      "sous": [
       {
        "id": "agenda-astotel",
        "text": "Astotel Barnett · lun. 14 déc. 14h30",
-       "done": false
+       "done": true
       }
      ],
      "notes": "Avant lundi"
@@ -183,7 +183,7 @@
      "id": "astotel-barnett-tournage",
      "client": "Astotel",
      "text": "14h30 · Astotel Barnett : tournage",
-     "done": false,
+     "done": true,
      "notes": "Au Barnett"
     },
     {
@@ -246,7 +246,7 @@
      "id": "kermes-last-race-v1",
      "client": "Ensemble",
      "text": "Ensemble Kermes : envoyer la V1 The Last Race",
-     "done": false,
+     "done": true,
      "prio": 3,
      "deadline": "2026-11-16",
      "notes": "En pause (attente client)"

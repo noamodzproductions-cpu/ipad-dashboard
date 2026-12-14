@@ -17,11 +17,11 @@
    "videos": [
     {
      "nom": "Yoga",
-     "etat": "à faire"
+     "etat": "V1 envoyée"
     },
     {
      "nom": "Test performance",
-     "etat": "à faire"
+     "etat": "V1 envoyée"
     }
    ]
   },
@@ -394,17 +394,17 @@
    "nom": "Ensemble > Kermes The Last Race - 350€",
    "montant": 350,
    "facture_a": "",
-   "liste": "⏸️ En pause",
+   "liste": "📝 Facture à faire",
    "etiquettes": [
     "Attente info client"
    ],
    "tournage": "2026-09-26",
    "deadline": "2026-11-16",
-   "modif": "2026-12-10T13:08:41.270Z",
+   "modif": "2026-12-14T18:20:43.482Z",
    "videos": [
     {
      "nom": "The Last Race",
-     "etat": "à faire"
+     "etat": "validée"
     }
    ]
   },
@@ -531,12 +531,12 @@
    "nom": "Paris Select > Astotel Barnett - 250€",
    "montant": 250,
    "facture_a": "ZENJI (sur facture.net)",
-   "liste": "🎥 À tourner",
+   "liste": "🎬 En production",
    "etiquettes": [],
    "tournage": "2026-12-14",
    "heure": "14:30",
    "deadline": "",
-   "modif": "2026-12-10T13:08:31.871Z",
+   "modif": "2026-12-14T18:06:12.452Z",
    "videos": [
     {
      "nom": "Astotel Barnett",
