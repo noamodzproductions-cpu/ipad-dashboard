@@ -9,16 +9,6 @@
    "jour": "Lundi 14 décembre",
    "tasks": [
     {
-     "id": "central-chapel-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Central Chapel : envoyer la V1",
-     "done": false,
-     "deadline": "2026-12-07",
-     "prio": 2,
-     "perso": true,
-     "at": 1797272355000
-    },
-    {
      "id": "mich-printemps-photos",
      "client": "Michalak",
      "text": "Michalak Printemps : mettre les photos Noël en boutique sur le Drive",
@@ -29,13 +19,87 @@
      "notes": "Noélie les redemande · lundi 16h26"
     },
     {
+     "id": "astotel-barnett-tournage-ssd",
+     "client": "Astotel",
+     "text": "Astotel Barnett : demander à Claude de créer le projet (SSD + DaVinci, 1 séquence)",
+     "done": false,
+     "notes": "Dis à Claude : crée le projet Astotel Barnett. Rushs dans 01 - Rush"
+    },
+    {
+     "id": "laduree-shoot-agenda",
+     "client": "Ladurée",
+     "text": "Ladurée CM : carte Trello + calendrier · mer. 16 déc. 14h",
+     "done": false,
+     "notes": "Demande de Garance · jeu. 12h19",
+     "at": 1797272355000
+    },
+    {
+     "id": "sigma-club-v1",
+     "client": "Sigma Club",
+     "text": "Sigma Club : envoyer la V1 des vidéos",
+     "done": true,
+     "deadline": "2026-12-15",
+     "sous": [
+      {
+       "id": "sigma-v1-yoga",
+       "text": "Yoga",
+       "done": true
+      },
+      {
+       "id": "sigma-v1-perf",
+       "text": "Test performance",
+       "done": true
+      }
+     ],
+     "notes": "V1 envoyées (Frame) · Boxe, Salle, Food, Pilates = étalonnage seulement",
+     "at": 1797272355000
+    },
+    {
+     "id": "agenda-tournages",
+     "client": "",
+     "text": "Ajouter les tournages au calendrier",
+     "done": true,
+     "perso": true,
+     "at": 1797272355000,
+     "sous": [
+      {
+       "id": "agenda-astotel",
+       "text": "Astotel Barnett · lun. 14 déc. 14h30",
+       "done": true
+      }
+     ],
+     "notes": "Avant lundi"
+    },
+    {
+     "id": "astotel-barnett-tournage",
+     "client": "Astotel",
+     "text": "14h30 · Astotel Barnett : tournage",
+     "done": true,
+     "notes": "Au Barnett"
+    },
+    {
+     "id": "kermes-last-race-v1",
+     "client": "Ensemble",
+     "text": "Ensemble Kermes : envoyer la V1 The Last Race",
+     "done": true,
+     "prio": 3,
+     "deadline": "2026-11-16",
+     "notes": "En pause (attente client)"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "jour": "Mardi 15 décembre",
+   "tasks": [
+    {
      "id": "nuance-versions-logo",
      "client": "Zack",
      "text": "Nuance Audio (Sophie Davant) : envoyer la V3",
      "done": false,
      "prio": 1,
      "notes": "Promis à Zac pour mardi 15 déc. · retours de la cliente sur la V2 (mail du 8 déc.)",
-     "at": 1797272355000,
+     "at": 1797272684651,
      "sous": [
       {
        "id": "nv3-12",
@@ -103,142 +167,19 @@
        "done": false
       }
      ],
-     "deadline": "2026-12-15"
-    },
-    {
-     "id": "sigma-club-v1",
-     "client": "Sigma Club",
-     "text": "Sigma Club : envoyer la V1 des vidéos",
-     "done": true,
      "deadline": "2026-12-15",
-     "sous": [
-      {
-       "id": "sigma-v1-yoga",
-       "text": "Yoga",
-       "done": true
-      },
-      {
-       "id": "sigma-v1-perf",
-       "text": "Test performance",
-       "done": true
-      }
-     ],
-     "notes": "V1 envoyées (Frame) · Boxe, Salle, Food, Pilates = étalonnage seulement",
-     "at": 1797272355000
+     "perso": true
     },
     {
-     "id": "laduree-shoot-agenda",
-     "client": "Ladurée",
-     "text": "Ladurée CM : carte Trello + calendrier · mer. 16 déc. 14h",
-     "done": false,
-     "notes": "Demande de Garance · jeu. 12h19",
-     "at": 1797272355000
-    },
-    {
-     "id": "agenda-tournages",
-     "client": "",
-     "text": "Ajouter les tournages au calendrier",
-     "done": true,
-     "perso": true,
-     "at": 1797272355000,
-     "sous": [
-      {
-       "id": "agenda-astotel",
-       "text": "Astotel Barnett · lun. 14 déc. 14h30",
-       "done": true
-      }
-     ],
-     "notes": "Avant lundi"
-    },
-    {
-     "id": "astotel-barnett-tournage",
-     "client": "Astotel",
-     "text": "14h30 · Astotel Barnett : tournage",
-     "done": true,
-     "notes": "Au Barnett"
-    },
-    {
-     "id": "astotel-barnett-tournage-ssd",
-     "client": "Astotel",
-     "text": "Astotel Barnett : demander à Claude de créer le projet (SSD + DaVinci, 1 séquence)",
-     "done": false,
-     "notes": "Dis à Claude : crée le projet Astotel Barnett. Rushs dans 01 - Rush"
-    },
-    {
-     "id": "astotel-barnett-v1",
-     "client": "Astotel",
-     "text": "Astotel Barnett : envoyer la V1",
-     "done": false,
-     "deadline": "2026-12-19",
-     "notes": "Petit montage : à faire en rentrant du tournage"
-    },
-    {
-     "id": "noam-tarifs-2027",
-     "client": "",
-     "text": "Tarifs : nouvelle grille de prix",
-     "done": false,
-     "perso": true,
-     "at": 1796996820398,
-     "sous": [
-      {
-       "id": "noam-tarifs-2027-1",
-       "text": "Journée 650 € (net 499 €)",
-       "done": false
-      },
-      {
-       "id": "noam-tarifs-2027-2",
-       "text": "Demi-journée 390 € (net 300 €)",
-       "done": false
-      },
-      {
-       "id": "noam-tarifs-2027-3",
-       "text": "Cession rushs : 20 % du tournage",
-       "done": false
-      },
-      {
-       "id": "noam-tarifs-2027-4",
-       "text": "Mettre les prix dans le Devis",
-       "done": false
-      }
-     ]
-    },
-    {
-     "id": "citadium-v1",
+     "id": "central-chapel-v1",
      "client": "Ensemble",
-     "text": "Ensemble Pop up Citadium : envoyer la V1",
+     "text": "Ensemble Central Chapel : envoyer la V1",
      "done": false,
-     "prio": 3,
-     "deadline": "2026-11-23",
-     "notes": "En pause (attente client)",
-     "perso": true,
-     "at": 1796468243424
-    },
-    {
-     "id": "kermes-last-race-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Kermes : envoyer la V1 The Last Race",
-     "done": true,
-     "prio": 3,
-     "deadline": "2026-11-16",
-     "notes": "En pause (attente client)"
-    },
-    {
-     "id": "ensemble-solum-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Solum : envoyer la V1",
-     "done": false,
+     "deadline": "2026-12-07",
      "prio": 2,
-     "deadline": "2026-11-20",
-     "notes": "En pause (attente client)",
      "perso": true,
-     "at": 1796468243424
-    }
-   ]
-  },
-  {
-   "date": "2026-12-15",
-   "jour": "Mardi 15 décembre",
-   "tasks": [
+     "at": 1797272684651
+    },
     {
      "id": "mich-printemps-v3",
      "client": "Michalak",
@@ -264,6 +205,73 @@
       }
      ]
     },
+    {
+     "id": "laduree-gravelle",
+     "client": "Ladurée",
+     "text": "Ladurée Pavillon Gravelle (novembre) : envoyer la V1 des vidéos",
+     "done": true,
+     "prio": 3,
+     "deadline": "2026-11-27",
+     "sous": [
+      {
+       "id": "laduree-gravelle-v1",
+       "text": "Le Pavillon (lieu)",
+       "done": true
+      },
+      {
+       "id": "laduree-gravelle-v1-lieu2",
+       "text": "La salle en détails",
+       "done": true
+      },
+      {
+       "id": "laduree-gravelle-v1-plats1",
+       "text": "The Most Difficult Choice",
+       "done": true
+      },
+      {
+       "id": "laduree-gravelle-v1-plats2",
+       "text": "Le dressage d'un plat",
+       "done": true
+      }
+     ],
+     "perso": true,
+     "at": 1796904950716
+    }
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "jour": "Mercredi 16 décembre",
+   "tasks": [
+    {
+     "id": "laduree-cm-inspis-ju",
+     "client": "Ladurée",
+     "text": "Ladurée CM : regarder les inspis salé de Ju",
+     "done": false,
+     "notes": "Demande de Ju · ven. 19h16",
+     "sous": [
+      {
+       "id": "s1",
+       "text": "Dire si une story sur The Fork est jouable (Ju, 17h22)",
+       "done": false
+      }
+     ],
+     "at": 1797272684651,
+     "perso": true
+    },
+    {
+     "id": "laduree-garance-rdv",
+     "client": "Ladurée",
+     "text": "14h · Ladurée CM : shooting",
+     "notes": "Garance · shooting de février avancé (Zac)",
+     "at": 1796904950716
+    }
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "jour": "Jeudi 17 décembre",
+   "tasks": [
     {
      "id": "sigma-club-v2",
      "client": "Sigma Club",
@@ -302,40 +310,26 @@
        "text": "À compléter · Garance : « début plus punchy, fin en fondu + \"rejoignez le club\" » (17h40)",
        "done": false
       }
-     ]
-    },
-    {
-     "id": "laduree-gravelle",
-     "client": "Ladurée",
-     "text": "Ladurée Pavillon Gravelle (novembre) : envoyer la V1 des vidéos",
-     "done": true,
-     "prio": 3,
-     "deadline": "2026-11-27",
-     "sous": [
-      {
-       "id": "laduree-gravelle-v1",
-       "text": "Le Pavillon (lieu)",
-       "done": true
-      },
-      {
-       "id": "laduree-gravelle-v1-lieu2",
-       "text": "La salle en détails",
-       "done": true
-      },
-      {
-       "id": "laduree-gravelle-v1-plats1",
-       "text": "The Most Difficult Choice",
-       "done": true
-      },
-      {
-       "id": "laduree-gravelle-v1-plats2",
-       "text": "Le dressage d'un plat",
-       "done": true
-      }
      ],
      "perso": true,
-     "at": 1796904950716
+     "at": 1797272684651
     },
+    {
+     "id": "astotel-barnett-v1",
+     "client": "Astotel",
+     "text": "Astotel Barnett : envoyer la V1",
+     "done": false,
+     "deadline": "2026-12-19",
+     "notes": "Petit montage : à faire en rentrant du tournage",
+     "perso": true,
+     "at": 1797272684651
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "jour": "Vendredi 18 décembre",
+   "tasks": [
     {
      "id": "marla-devis-600",
      "client": "Marla",
@@ -354,101 +348,31 @@
        "done": false
       }
      ],
-     "at": 1796904950716,
+     "at": 1797272684651,
      "perso": true
     },
     {
-     "id": "laduree-cm-inspis-ju",
-     "client": "Ladurée",
-     "text": "Ladurée CM : regarder les inspis salé de Ju",
-     "done": false,
-     "notes": "Demande de Ju · ven. 19h16",
-     "sous": [
-      {
-       "id": "s1",
-       "text": "Dire si une story sur The Fork est jouable (Ju, 17h22)",
-       "done": false
-      }
-     ],
-     "at": 1796904950716
-    },
-    {
-     "id": "noam-assurance",
-     "client": "",
-     "text": "Assurance : demander 2 devis RC Pro + matériel",
-     "done": false,
-     "perso": true,
-     "at": 1796996820398,
-     "notes": "Ne rien signer, comparer lundi"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-16",
-   "jour": "Mercredi 16 décembre",
-   "tasks": [
-    {
-     "id": "laduree-garance-rdv",
-     "client": "Ladurée",
-     "text": "14h · Ladurée CM : shooting",
-     "notes": "Garance · shooting de février avancé (Zac)",
-     "at": 1796904950716
-    },
-    {
-     "id": "noam-accord-zack",
-     "client": "",
-     "text": "Business : préparer le point accord écrit",
-     "done": false,
-     "perso": true,
-     "at": 1796996820398,
-     "notes": "En parler la semaine prochaine, de vive voix",
-     "sous": [
-      {
-       "id": "noam-accord-zack-1",
-       "text": "Commission 20 %",
-       "done": false
-      },
-      {
-       "id": "noam-accord-zack-2",
-       "text": "À qui sont les clients",
-       "done": false
-      },
-      {
-       "id": "noam-accord-zack-3",
-       "text": "Si on arrête de bosser ensemble",
-       "done": false
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "date": "2026-12-17",
-   "jour": "Jeudi 17 décembre",
-   "tasks": [
-    {
-     "id": "xenion-shoot-prep",
-     "client": "",
-     "text": "À compléter · « prépare le shoot du xenion, l'envoyer dimanche »",
-     "done": false,
-     "deadline": "2026-12-06",
-     "notes": "Promesse de Noam · ven. 19h50",
-     "at": 1796904950716
-    },
-    {
-     "id": "ensemble-maquettes-avis",
+     "id": "citadium-v1",
      "client": "Ensemble",
-     "text": "À compléter · Ensemble : « il manque les infos et des éléments 3D, tu me dis ! »",
+     "text": "Ensemble Pop up Citadium : envoyer la V1",
      "done": false,
-     "notes": "Demande de raf · 3h25",
-     "at": 1796904950716
-    }
-   ]
-  },
-  {
-   "date": "2026-12-18",
-   "jour": "Vendredi 18 décembre",
-   "tasks": [
+     "prio": 3,
+     "deadline": "2026-11-23",
+     "notes": "En pause (attente client)",
+     "perso": true,
+     "at": 1797272684651
+    },
+    {
+     "id": "ensemble-solum-v1",
+     "client": "Ensemble",
+     "text": "Ensemble Solum : envoyer la V1",
+     "done": false,
+     "prio": 2,
+     "deadline": "2026-11-20",
+     "notes": "En pause (attente client)",
+     "perso": true,
+     "at": 1797272684651
+    },
     {
      "id": "noam-prospection",
      "client": "",
@@ -500,7 +424,92 @@
   {
    "date": "2026-12-21",
    "jour": "Lundi 21 décembre",
-   "tasks": []
+   "tasks": [
+    {
+     "id": "noam-tarifs-2027",
+     "client": "",
+     "text": "Tarifs : nouvelle grille de prix",
+     "done": false,
+     "perso": true,
+     "at": 1797272684651,
+     "sous": [
+      {
+       "id": "noam-tarifs-2027-1",
+       "text": "Journée 650 € (net 499 €)",
+       "done": false
+      },
+      {
+       "id": "noam-tarifs-2027-2",
+       "text": "Demi-journée 390 € (net 300 €)",
+       "done": false
+      },
+      {
+       "id": "noam-tarifs-2027-3",
+       "text": "Cession rushs : 20 % du tournage",
+       "done": false
+      },
+      {
+       "id": "noam-tarifs-2027-4",
+       "text": "Mettre les prix dans le Devis",
+       "done": false
+      }
+     ]
+    },
+    {
+     "id": "noam-assurance",
+     "client": "",
+     "text": "Assurance : demander 2 devis RC Pro + matériel",
+     "done": false,
+     "perso": true,
+     "at": 1797272684651,
+     "notes": "Ne rien signer, comparer lundi"
+    },
+    {
+     "id": "noam-accord-zack",
+     "client": "",
+     "text": "Business : préparer le point accord écrit",
+     "done": false,
+     "perso": true,
+     "at": 1797272684651,
+     "notes": "En parler la semaine prochaine, de vive voix",
+     "sous": [
+      {
+       "id": "noam-accord-zack-1",
+       "text": "Commission 20 %",
+       "done": false
+      },
+      {
+       "id": "noam-accord-zack-2",
+       "text": "À qui sont les clients",
+       "done": false
+      },
+      {
+       "id": "noam-accord-zack-3",
+       "text": "Si on arrête de bosser ensemble",
+       "done": false
+      }
+     ]
+    },
+    {
+     "id": "xenion-shoot-prep",
+     "client": "",
+     "text": "À compléter · « prépare le shoot du xenion, l'envoyer dimanche »",
+     "done": false,
+     "deadline": "2026-12-06",
+     "notes": "Promesse de Noam · ven. 19h50",
+     "at": 1797272684651,
+     "perso": true
+    },
+    {
+     "id": "ensemble-maquettes-avis",
+     "client": "Ensemble",
+     "text": "À compléter · Ensemble : « il manque les infos et des éléments 3D, tu me dis ! »",
+     "done": false,
+     "notes": "Demande de raf · 3h25",
+     "at": 1797272684651,
+     "perso": true
+    }
+   ]
   }
  ],
  "supprimes": [
