@@ -1,20 +1,13 @@
 {
- "updated": "samedi 12 déc. à 19h52",
- "trello": "samedi 12 déc. à 19h52",
- "whatsapp": "samedi 12 déc. à 19h52",
+ "updated": "lundi 14 déc. à 19h20",
+ "trello": "lundi 14 déc. à 19h20",
+ "whatsapp": "lundi 14 déc. à 19h20",
  "auto": true,
  "days": [
   {
-   "date": "2026-12-12",
-   "jour": "Samedi 12 décembre",
+   "date": "2026-12-14",
+   "jour": "Lundi 14 décembre",
    "tasks": [
-    {
-     "id": "kito-tournage-12dec",
-     "client": "Kito",
-     "text": "13h · Kito : tournage",
-     "done": true,
-     "notes": "Équipe com (Alex, Sara…) · voir fiche production"
-    },
     {
      "id": "central-chapel-v1",
      "client": "Ensemble",
@@ -23,7 +16,7 @@
      "deadline": "2026-12-07",
      "prio": 2,
      "perso": true,
-     "at": 1797097735000
+     "at": 1797272355000
     },
     {
      "id": "mich-printemps-photos",
@@ -32,15 +25,7 @@
      "done": false,
      "deadline": "2026-12-11",
      "prio": 2,
-     "at": 1797097735000
-    },
-    {
-     "id": "mich-printemps-v2",
-     "client": "Michalak",
-     "text": "Michalak Printemps : envoyer la V2 Vitrines + Backstage",
-     "done": false,
-     "deadline": "2026-12-11",
-     "prio": 2
+     "at": 1797272355000
     },
     {
      "id": "nuance-versions-logo",
@@ -49,7 +34,7 @@
      "done": false,
      "prio": 1,
      "notes": "Retours de la cliente sur la V2 · mail de Zac du 8 déc. (+ 2 commentaires de Zac sur la V2 dans Frame.io, 7 déc.)",
-     "at": 1796905646914,
+     "at": 1797272355000,
      "sous": [
       {
        "id": "nv3-1",
@@ -105,6 +90,11 @@
        "id": "nv3-10",
        "text": "VDEF : envoyer les 4 versions logo",
        "done": false
+      },
+      {
+       "id": "nv3-12",
+       "text": "À compléter · Zac : photo envoyée, « jouable de renvoyer demain ? » (12h25)",
+       "done": false
       }
      ]
     },
@@ -142,7 +132,7 @@
       }
      ],
      "notes": "V1 envoyées (Frame) · Boxe, Salle, Food, Pilates = étalonnage seulement",
-     "at": 1797097735000
+     "at": 1797272355000
     },
     {
      "id": "laduree-shoot-agenda",
@@ -150,7 +140,7 @@
      "text": "Ladurée CM : carte Trello + calendrier · mer. 16 déc. 14h",
      "done": false,
      "notes": "Demande de Garance · jeu. 12h19",
-     "at": 1797097735000
+     "at": 1797272355000
     },
     {
      "id": "agenda-tournages",
@@ -158,7 +148,7 @@
      "text": "Ajouter les tournages au calendrier",
      "done": false,
      "perso": true,
-     "at": 1797097735000,
+     "at": 1797272355000,
      "sous": [
       {
        "id": "agenda-astotel",
@@ -167,23 +157,12 @@
       }
      ],
      "notes": "Avant lundi"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-13",
-   "jour": "Dimanche 13 décembre",
-   "tasks": []
-  },
-  {
-   "date": "2026-12-14",
-   "jour": "Lundi 14 décembre",
-   "tasks": [
+    },
     {
      "id": "astotel-barnett-tournage",
      "client": "Astotel",
      "text": "14h30 · Astotel Barnett : tournage",
-     "done": false,
+     "done": true,
      "notes": "Au Barnett"
     },
     {
@@ -454,6 +433,16 @@
   {
    "date": "2026-12-19",
    "jour": "Samedi 19 décembre",
+   "tasks": []
+  },
+  {
+   "date": "2026-12-20",
+   "jour": "Dimanche 20 décembre",
+   "tasks": []
+  },
+  {
+   "date": "2026-12-21",
+   "jour": "Lundi 21 décembre",
    "tasks": []
   }
  ],

@@ -1,6 +1,6 @@
 {
- "lu_le": "2026-12-01",
- "trello_vu": "2026-12-12T19:52",
+ "lu_le": "2026-12-14",
+ "trello_vu": "2026-12-14T19:20",
  "projets": [
   {
    "carte_id": "6b157454c6e260bdd99c4ab9",
@@ -17,11 +17,11 @@
    "videos": [
     {
      "nom": "Yoga",
-     "etat": "à faire"
+     "etat": "V1 envoyée"
     },
     {
      "nom": "Test performance",
-     "etat": "à faire"
+     "etat": "V1 envoyée"
     }
    ]
   },
@@ -531,12 +531,12 @@
    "nom": "Paris Select > Astotel Barnett - 250€",
    "montant": 250,
    "facture_a": "ZENJI (sur facture.net)",
-   "liste": "🎥 À tourner",
+   "liste": "🎬 En production",
    "etiquettes": [],
    "tournage": "2026-12-14",
    "heure": "14:30",
    "deadline": "",
-   "modif": "2026-12-10T13:08:31.871Z",
+   "modif": "2026-12-14T18:06:12.452Z",
    "videos": [
     {
      "nom": "Astotel Barnett",
@@ -571,7 +571,7 @@
     },
     {
      "nom": "Vitrines + Backstage",
-     "etat": "à faire"
+     "etat": "V2 envoyée"
     }
    ]
   }
