@@ -1,6 +1,6 @@
 {
  "lu_le": "2026-12-14",
- "trello_vu": "2026-12-14T19:20",
+ "trello_vu": "2026-12-14T18:53",
  "projets": [
   {
    "carte_id": "6b157454c6e260bdd99c4ab9",
@@ -9,11 +9,13 @@
    "montant": 600,
    "facture_a": "",
    "liste": "🎬 En production",
-   "etiquettes": [],
+   "etiquettes": [
+    "Faire Facture"
+   ],
    "tournage": "2026-12-08",
    "heure": "",
    "deadline": "",
-   "modif": "2026-12-11T14:56:32.729Z",
+   "modif": "2026-12-14T18:35:11.360Z",
    "videos": [
     {
      "nom": "Yoga",
@@ -100,7 +102,7 @@
    "tournage": "2026-11-30",
    "heure": "",
    "deadline": "2026-12-10",
-   "modif": "2026-12-10T13:08:11.000Z",
+   "modif": "2026-12-14T18:35:02.996Z",
    "videos": [
     {
      "nom": "Central Chapel",
@@ -248,7 +250,7 @@
    ],
    "tournage": "2026-11-03",
    "deadline": "",
-   "modif": "2026-12-10T13:13:31.220Z",
+   "modif": "2026-12-14T18:19:24.131Z",
    "videos": [
     {
      "nom": "photos",
@@ -374,13 +376,13 @@
    "nom": "Ensemble > Solum - 350€",
    "montant": 350,
    "facture_a": "",
-   "liste": "⏸️ En pause",
+   "liste": "🎬 En production",
    "etiquettes": [
-    "Attente info client"
+    "Faire Facture"
    ],
    "tournage": "",
    "deadline": "2026-11-20",
-   "modif": "2026-12-10T13:08:40.311Z",
+   "modif": "2026-12-14T18:34:44.164Z",
    "videos": [
     {
      "nom": "Solum",
@@ -414,14 +416,13 @@
    "nom": "Ensemble > Pop-up Citadium - 350€",
    "montant": 350,
    "facture_a": "",
-   "liste": "⏸️ En pause",
+   "liste": "🎬 En production",
    "etiquettes": [
-    "Paiement reçu",
-    "Attente info client"
+    "Paiement reçu"
    ],
    "tournage": "2026-06-18",
    "deadline": "2026-11-23",
-   "modif": "2026-12-10T13:08:42.203Z",
+   "modif": "2026-12-14T18:34:28.354Z",
    "videos": [
     {
      "nom": "Pop-up Citadium",
@@ -514,10 +515,12 @@
    "montant": 250,
    "facture_a": "ZENJI",
    "liste": "⏳ Attente retour client",
-   "etiquettes": [],
+   "etiquettes": [
+    "Faire Facture"
+   ],
    "tournage": "2026-10-08",
    "deadline": "",
-   "modif": "2026-12-03T12:01:53.546Z",
+   "modif": "2026-12-14T18:33:58.013Z",
    "videos": [
     {
      "nom": "Astair",
@@ -532,11 +535,13 @@
    "montant": 250,
    "facture_a": "ZENJI (sur facture.net)",
    "liste": "🎬 En production",
-   "etiquettes": [],
+   "etiquettes": [
+    "Faire Facture"
+   ],
    "tournage": "2026-12-14",
    "heure": "14:30",
    "deadline": "",
-   "modif": "2026-12-14T18:06:12.452Z",
+   "modif": "2026-12-14T18:35:27.938Z",
    "videos": [
     {
      "nom": "Astotel Barnett",
@@ -550,12 +555,12 @@
    "nom": "Michalak > Printemps · 4 déc. (3e ½ j de NOVEMBRE) - 0€",
    "montant": 0,
    "facture_a": "ZENJI",
-   "liste": "🎬 En production",
+   "liste": "⏸️ En pause",
    "etiquettes": [],
    "tournage": "2026-12-04",
    "heure": "09:30",
    "deadline": "",
-   "modif": "2026-12-14T18:23:01.229Z",
+   "modif": "2026-12-14T18:35:22.701Z",
    "videos": [
     {
      "nom": "Damien présente les bûches",

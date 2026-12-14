@@ -1,7 +1,7 @@
 {
- "updated": "lundi 14 déc. à 19h20",
- "trello": "lundi 14 déc. à 19h20",
- "whatsapp": "lundi 14 déc. à 19h20",
+ "updated": "lundi 14 déc. à 19h55",
+ "trello": "lundi 14 déc. à 19h55",
+ "whatsapp": "lundi 14 déc. à 19h55",
  "auto": true,
  "days": [
   {
@@ -378,7 +378,7 @@
      "done": false,
      "prio": 3,
      "deadline": "2026-11-23",
-     "notes": "En pause (attente client)",
+     "notes": "Débloqué (attente client levée)",
      "perso": true,
      "at": 1797272684651,
      "remis": 1797273030352
@@ -388,9 +388,9 @@
      "client": "Ensemble",
      "text": "Ensemble Solum : envoyer la V1",
      "done": false,
-     "prio": 2,
+     "prio": 3,
      "deadline": "2026-11-20",
-     "notes": "En pause (attente client)",
+     "notes": "Débloqué (attente client levée)",
      "perso": true,
      "at": 1797272684651,
      "remis": 1797273030352
