@@ -23,7 +23,7 @@
      "id": "astotel-barnett-tournage-ssd",
      "client": "Astotel",
      "text": "Astotel Barnett : demander à Claude de créer le projet (SSD + DaVinci, 1 séquence)",
-     "done": false,
+     "done": true,
      "notes": "Dis à Claude : crée le projet Astotel Barnett. Rushs dans 01 - Rush",
      "remis": 1797273030352
     },
