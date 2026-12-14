@@ -1493,6 +1493,8 @@ function svSeed(p, ti){
   var out = [], v = p.videos || [], i, j, e, m, ok, n, nm, inner, sv;
   for (i = 0; i < v.length; i++){
     e = svNorm(v[i].etat); m = /v\s*(\d+)/.exec(e); ok = /livr|vdef|valid/.test(e); n = m ? +m[1] : (ok ? 1 : 0);
+    /* « retours V2 » = la V2 est partie, les retours sont arrivés : c'est la V3 qui est à faire */
+    if (m && /retour/.test(e)) n++;
     /* « V2 envoyée » = V2 déjà envoyée, en attente (bug du 12/12/2026 : Printemps à 0 % avec 3 vidéos sur 4 envoyées) */
     sv = /envoy/.test(e) ? n : 0;
     nm = String(v[i].nom || 'vidéo');
