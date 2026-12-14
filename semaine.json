@@ -107,7 +107,7 @@
       {
        "id": "nv3-12",
        "text": "Ouvrir la photo de Zac (WhatsApp, lundi 12h25) : réponses pour Nuance",
-       "done": false
+       "done": true
       },
       {
        "id": "nv3-1",
@@ -126,7 +126,7 @@
       },
       {
        "id": "nv3-4",
-       "text": "Ajouter une outro",
+       "text": "Outro : logo Nuance + renvoi vers nuanceaudio.com/fr-fr/store-locator",
        "done": false
       },
       {
@@ -161,7 +161,7 @@
       },
       {
        "id": "nv3-13",
-       "text": "Musique : mettre celle choisie par la cliente (ta sélection Pixabay)",
+       "text": "Musique : mettre « Christmas Music » (Pixabay, lien dans la photo de Zac, lundi 12h25)",
        "done": false
       },
       {
