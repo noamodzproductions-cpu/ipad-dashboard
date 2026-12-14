@@ -12,51 +12,8 @@
      "id": "kito-tournage-12dec",
      "client": "Kito",
      "text": "13h · Kito : tournage",
-     "done": false,
+     "done": true,
      "notes": "Équipe com (Alex, Sara…) · voir fiche production"
-    },
-    {
-     "id": "cmc-beaute",
-     "client": "Marie Claire",
-     "text": "Café MC Beauté & Bien-être",
-     "done": false,
-     "notes": "1 Oraya sur Frame · l'autre promise aujourd'hui",
-     "deadline": "2026-11-30",
-     "perso": true,
-     "prio": 3,
-     "sous": [
-      {
-       "id": "cmc-beaute-s-oraya",
-       "text": "Faire la V2 Oraya (retours de Vincent de mardi)",
-       "done": false
-      },
-      {
-       "id": "cmc-beaute-s-oraya2",
-       "text": "Mettre la 2e vidéo Oraya sur Frame.io (promise à Vincent aujourd'hui)",
-       "done": false
-      }
-     ],
-     "at": 1797097735000
-    },
-    {
-     "id": "citadium-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Pop up Citadium : envoyer la V1",
-     "done": false,
-     "prio": 3,
-     "deadline": "2026-11-23",
-     "notes": "En pause (attente client)",
-     "perso": true,
-     "at": 1796468243424
-    },
-    {
-     "id": "kermes-last-race-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Kermes : envoyer la V1 The Last Race",
-     "done": false,
-     "prio": 3,
-     "deadline": "2026-11-16",
-     "notes": "En pause (attente client)"
     },
     {
      "id": "central-chapel-v1",
@@ -84,17 +41,6 @@
      "done": false,
      "deadline": "2026-12-11",
      "prio": 2
-    },
-    {
-     "id": "ensemble-solum-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Solum : envoyer la V1",
-     "done": false,
-     "prio": 2,
-     "deadline": "2026-11-20",
-     "notes": "En pause (attente client)",
-     "perso": true,
-     "at": 1796468243424
     },
     {
      "id": "nuance-versions-logo",
@@ -272,17 +218,6 @@
        "done": false
       }
      ]
-    },
-    {
-     "id": "cmc-lifestyle-lien",
-     "client": "Marie Claire",
-     "text": "Café Marie Claire Lifestyle : renvoyer le lien des vidéos",
-     "done": false,
-     "notes": "Vidéos du 13/10 introuvables",
-     "prio": 3,
-     "perso": true,
-     "at": 1796904950716,
-     "deadline": "2026-11-23"
     },
     {
      "id": "noam-tarifs-2027",
@@ -586,7 +521,12 @@
   "noam-ca-2026",
   "mich-voile-celine-call",
   "mich-19nov-v1",
-  "mich-0212-envois"
+  "mich-0212-envois",
+  "cmc-beaute",
+  "cmc-lifestyle-lien",
+  "citadium-v1",
+  "kermes-last-race-v1",
+  "ensemble-solum-v1"
  ],
  "gmail": "jeudi 3 déc. à 14h49"
 }

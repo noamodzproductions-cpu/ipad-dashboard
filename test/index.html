@@ -2653,6 +2653,7 @@ function tEd(){
   var e = data.tEdits || (data.tEdits = {}), k, n, lim = Date.now() - 14 * 86400000;
   for (n in {del:1, ren:1, mov:1, ord:1, add:1, meta:1}){
     if (!e[n] || typeof e[n] !== 'object') e[n] = {};
+    if (n === 'del') continue; /* une suppression est définitive : jamais oubliée */
     for (k in e[n]) if (e[n].hasOwnProperty(k) && !(e[n][k] && (e[n][k].at > lim || (n === 'add' && e[n][k].day >= isoDate(new Date(Date.now() - 86400000)))))) delete e[n][k];
   }
   if (!(data.tQ instanceof Array)) data.tQ = [];
@@ -2736,17 +2737,13 @@ function subMigrate(w){
   }
   if (moved) save();
 }
-function taskAt(w, id){
-  for (var a = 0; a < w.days.length; a++) for (var b = 0; b < w.days[a].tasks.length; b++) if (w.days[a].tasks[b].id === id) return w.days[a].tasks[b].at;
-  return 0;
-}
 function applyEdits(w){
   if (!w || !(w.days instanceof Array)) return w;
   subMigrate(w);
   var e = tEd(), k;
   for (k in e.add) if (e.add.hasOwnProperty(k)) applyOp(w, {op:'add', id:k, day:e.add[k].day, v:e.add[k].v});
-  /* suppression locale ignorée si Claude a remis la tâche depuis (champ "at" plus récent dans semaine.json) */
-  for (k in e.del) if (e.del.hasOwnProperty(k) && !(num(taskAt(w, k)) > num(e.del[k].at))) while (pullTask(w, k)) {}
+  /* une tâche supprimée par Noam ne revient JAMAIS, même si elle a été réécrite depuis (champ "at") */
+  for (k in e.del) if (e.del.hasOwnProperty(k)) while (pullTask(w, k)) {}
   if (w.supprimes instanceof Array) for (var i = 0; i < w.supprimes.length; i++) while (pullTask(w, w.supprimes[i])) {}
   for (k in e.ren) if (e.ren.hasOwnProperty(k)) applyOp(w, {op:'ren', id:k, v:e.ren[k].v, at:e.ren[k].at});
   for (k in e.mov) if (e.mov.hasOwnProperty(k)) applyOp(w, {op:'mov', id:k, v:e.mov[k].v, at:e.mov[k].at});
@@ -2786,7 +2783,11 @@ function queueEdit(op, delay){
 /* envoie les modifs en attente une par une dans semaine.json (après les coches) */
 function pushEdits(){
   tEd();
-  if (ghBusy || !ghToken() || !data.tQ.length) return;
+  if (ghBusy || !ghToken()) return;
+  /* modifs restées bloquées plus de 14 j (clé GitHub absente) : périmées, sauf les suppressions */
+  var old = Date.now() - 14 * 86400000;
+  data.tQ = data.tQ.filter(function(o){ return o.op === 'del' || o.at > old; });
+  if (!data.tQ.length) return;
   var op = data.tQ[0], wait = op.at - Date.now();
   if (wait > 0){ setTimeout(pushEdits, wait + 100); return; }
   ghBusy = true;
