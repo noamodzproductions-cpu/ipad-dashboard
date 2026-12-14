@@ -394,17 +394,17 @@
    "nom": "Ensemble > Kermes The Last Race - 350€",
    "montant": 350,
    "facture_a": "",
-   "liste": "⏸️ En pause",
+   "liste": "📝 Facture à faire",
    "etiquettes": [
     "Attente info client"
    ],
    "tournage": "2026-09-26",
    "deadline": "2026-11-16",
-   "modif": "2026-12-10T13:08:41.270Z",
+   "modif": "2026-12-14T18:20:43.482Z",
    "videos": [
     {
      "nom": "The Last Race",
-     "etat": "à faire"
+     "etat": "validée"
     }
    ]
   },
