@@ -1,7 +1,7 @@
 {
- "updated": "mardi 15 déc. à 13h44",
- "trello": "mardi 15 déc. à 13h44",
- "whatsapp": "mardi 15 déc. à 13h44",
+ "updated": "mardi 15 déc. à 14h54",
+ "trello": "mardi 15 déc. à 14h54",
+ "whatsapp": "mardi 15 déc. à 14h54",
  "auto": true,
  "days": [
   {
@@ -12,7 +12,7 @@
      "id": "nuance-versions-logo",
      "client": "Zack",
      "text": "Nuance Audio (Sophie Davant) : envoyer la V3",
-     "done": false,
+     "done": true,
      "prio": 1,
      "notes": "Promis pour mardi 15 · une fois validée : VDEF en 4 versions logo",
      "at": 1797338525000,
@@ -235,6 +235,22 @@
      "at": 1797275571104,
      "remis": 1797273030352,
      "perso": true
+    },
+    {
+     "id": "laduree-gravelle-janv-photos",
+     "client": "Ladurée",
+     "text": "Ladurée Pavillon Gravelle (janvier) : envoyer les photos du brunch de Noël",
+     "done": false,
+     "prio": 1,
+     "deadline": "2026-12-16",
+     "notes": "Urgent · brunch, pour mercredi soir"
+    },
+    {
+     "id": "laduree-gravelle-janv-ssd",
+     "client": "Ladurée",
+     "text": "Ladurée Pavillon Gravelle (janvier) : demander à Claude de créer le projet (SSD + DaVinci, 4 séquences)",
+     "done": false,
+     "notes": "Dis à Claude : crée le projet Ladurée Pavillon Gravelle (16 décembre 2026). Rushs dans 01 - Rush, photos dans 04 - Photos/Raw"
     }
    ]
   },
@@ -253,6 +269,13 @@
      "at": 1797272684651,
      "remis": 1797273030352,
      "titre": "Astotel - Barnett"
+    },
+    {
+     "id": "laduree-gravelle-janv-v1",
+     "client": "Ladurée",
+     "text": "Ladurée Pavillon Gravelle (janvier) : envoyer la V1",
+     "done": false,
+     "deadline": "2026-12-23"
     }
    ]
   },
@@ -287,6 +310,7 @@
      "text": "Ensemble Pop up Citadium : envoyer la V1",
      "done": false,
      "prio": 0,
+     "deadline": "2026-11-23",
      "perso": true,
      "at": 1797275146918,
      "remis": 1797273030352,
@@ -298,6 +322,7 @@
      "text": "Ensemble Solum : envoyer la V1",
      "done": false,
      "prio": 0,
+     "deadline": "2026-11-20",
      "perso": true,
      "at": 1797275146918,
      "remis": 1797273030352,

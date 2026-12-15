@@ -1,7 +1,38 @@
 {
  "lu_le": "2026-12-14",
- "trello_vu": "2026-12-15T13:44",
+ "trello_vu": "2026-12-15T14:54",
  "projets": [
+  {
+   "carte_id": "6b2141e25d029f608cb9759e",
+   "projet": "Ladurée Pavillon Gravelle",
+   "nom": "Ladurée Gravelle · Janvier - 500€",
+   "montant": 500,
+   "facture_a": "ZENJI",
+   "liste": "🎥 À tourner",
+   "etiquettes": [],
+   "tournage": "2026-12-16",
+   "heure": "14:00",
+   "deadline": "",
+   "modif": "2026-12-15T13:34:47.529Z",
+   "videos": [
+    {
+     "nom": "Vidéo 1",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Vidéo 2",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Vidéo 3",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Vidéo 4",
+     "etat": "à faire"
+    }
+   ]
+  },
   {
    "carte_id": "6b157454c6e260bdd99c4ab9",
    "projet": "Sigma Club",
