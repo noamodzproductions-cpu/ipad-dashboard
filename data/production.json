@@ -1,6 +1,6 @@
 {
   "lu_le": "2026-12-14",
-  "trello_vu": "2026-12-15T14:35",
+  "trello_vu": "2026-12-15T16:13",
   "projets": [
     {
       "carte_id": "6b2141e25d029f608cb9759e",
@@ -608,6 +608,29 @@
         {
           "nom": "Vitrines + Backstage",
           "etat": "retours V2"
+        }
+      ]
+    },
+    {
+      "carte_id": "6b21635355b7c6f766d494e9",
+      "projet": "Sigma Club · Shooting 17 déc.",
+      "nom": "Zack > Sigma Club · Shooting 17 déc. - 300€",
+      "montant": 300,
+      "facture_a": "ZENJI",
+      "liste": "🎥 À tourner",
+      "etiquettes": [],
+      "tournage": "2026-12-17",
+      "heure": "10:00",
+      "deadline": "",
+      "modif": "2026-12-15T15:57:07.317Z",
+      "videos": [
+        {
+          "nom": "Vidéo 1",
+          "etat": "à faire"
+        },
+        {
+          "nom": "Vidéo 2",
+          "etat": "à faire"
         }
       ]
     }
