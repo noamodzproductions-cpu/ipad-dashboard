@@ -1,7 +1,7 @@
 {
- "updated": "mardi 15 déc. à 17h13",
- "trello": "mardi 15 déc. à 17h13",
- "whatsapp": "mardi 15 déc. à 14h54",
+ "updated": "mardi 15 déc. à 19h53",
+ "trello": "mardi 15 déc. à 19h53",
+ "whatsapp": "mardi 15 déc. à 19h53",
  "auto": true,
  "days": [
   {
@@ -12,7 +12,7 @@
      "id": "noam-nuance-v3",
      "client": "Zack",
      "text": "URGENT · Nuance Audio (Sophie Davant) : envoyer la V3",
-     "done": false,
+     "done": true,
      "prio": 1,
      "notes": "Promis pour mardi 15 · une fois validée : VDEF en 4 versions logo",
      "at": 1797351291696,
@@ -84,7 +84,7 @@
      "perso": true,
      "at": 1797351206012,
      "deadline": "2026-12-15",
-     "notes": "Shooting demain 14h",
+     "notes": "Shooting demain 13h30",
      "sous": [
       {
        "id": "l16r-1",
@@ -102,6 +102,7 @@
      "id": "laduree-shoot-agenda",
      "client": "Ladurée",
      "text": "Ladurée Pavillon Gravelle : créer la carte Trello + ajouter au calendrier le shooting de février · mer. 16 déc. 14h",
+     "notes": "Confirmé 13h30 (pas 14h)",
      "done": false,
      "at": 1797338525000,
      "remis": 1797273030352,
@@ -111,14 +112,14 @@
      "id": "mich-printemps-v3",
      "client": "Michalak",
      "text": "Michalak Novembre Pt 2 : envoyer la V3",
-     "done": false,
+     "done": true,
      "prio": 2,
      "notes": "Retours du 14 déc. · Vitrines + Backstage : autorisation 50' Inside en attente (Céline)",
      "sous": [
       {
        "id": "mpv3-1",
        "text": "Bûche qui se découpe : ajouter un fondu à la fin",
-       "done": false
+       "done": true
       },
       {
        "id": "mpv3-2",
@@ -128,7 +129,7 @@
       {
        "id": "mpv3-3",
        "text": "Vitrines + Backstage : enlever les plans caméra, cameraman et 50' Inside (Noélie, 21h07)",
-       "done": false
+       "done": true
       }
      ],
      "remis": 1797273030352,
@@ -140,7 +141,7 @@
      "id": "mich-printemps-photos",
      "client": "Michalak",
      "text": "Michalak Novembre Pt 2 : mettre les photos sur le Drive",
-     "done": false,
+     "done": true,
      "prio": 2,
      "at": 1797275571104,
      "notes": "Noël en boutique · Noélie les redemande",
@@ -276,6 +277,7 @@
      "id": "laduree-garance-rdv",
      "client": "Ladurée",
      "text": "14h · Ladurée Pavillon Gravelle : shooting de février (avancé en décembre)",
+     "notes": "Confirmé 13h30 (Victoria)",
      "at": 1797275571104,
      "remis": 1797273030352,
      "perso": true
