@@ -9,13 +9,13 @@
    "jour": "Mardi 15 décembre",
    "tasks": [
     {
-     "id": "nuance-versions-logo",
+     "id": "noam-nuance-v3",
      "client": "Zack",
-     "text": "Nuance Audio (Sophie Davant) : envoyer la V3",
-     "done": true,
+     "text": "URGENT · Nuance Audio (Sophie Davant) : envoyer la V3",
+     "done": false,
      "prio": 1,
      "notes": "Promis pour mardi 15 · une fois validée : VDEF en 4 versions logo",
-     "at": 1797338525000,
+     "at": 1797351291696,
      "sous": [
       {
        "id": "nv3-5",
@@ -40,7 +40,6 @@
      ],
      "deadline": "2026-12-15",
      "perso": true,
-     "remis": 1797273030352,
      "titre": "Nuance Audio x Sophie Davant"
     },
     {
@@ -175,18 +174,6 @@
      "perso": true,
      "at": 1797275571104,
      "titre": "Michalak (en plus)"
-    },
-    {
-     "id": "central-chapel-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Central Chapel : envoyer la V1",
-     "done": false,
-     "deadline": "2026-12-07",
-     "prio": 3,
-     "perso": true,
-     "at": 1797272684651,
-     "remis": 1797273030352,
-     "titre": "Ensemble - Central Chapel"
     },
     {
      "id": "zulubang-trello",
@@ -325,6 +312,19 @@
      "notes": "2 vidéos à sortir"
     },
     {
+     "id": "ensemble-solum-v1",
+     "client": "Ensemble",
+     "text": "Ensemble Solum : envoyer la V1",
+     "done": false,
+     "prio": 0,
+     "deadline": "2026-11-20",
+     "perso": true,
+     "at": 1797351291696,
+     "remis": 1797273030352,
+     "titre": "Ensemble - Solum",
+     "notes": "Créneau 15h-19h"
+    },
+    {
      "id": "astotel-barnett-v1",
      "client": "Astotel",
      "text": "Astotel Barnett : envoyer la V1",
@@ -350,6 +350,32 @@
    "jour": "Vendredi 18 décembre",
    "tasks": [
     {
+     "id": "central-chapel-v1",
+     "client": "Ensemble",
+     "text": "Ensemble Central Chapel : envoyer la V1",
+     "done": false,
+     "deadline": "2026-12-07",
+     "prio": 3,
+     "perso": true,
+     "at": 1797351291696,
+     "remis": 1797273030352,
+     "titre": "Ensemble - Central Chapel",
+     "notes": "Créneau 9h30-13h"
+    },
+    {
+     "id": "citadium-v1",
+     "client": "Ensemble",
+     "text": "Ensemble Pop up Citadium : envoyer la V1",
+     "done": false,
+     "prio": 0,
+     "deadline": "2026-11-23",
+     "perso": true,
+     "at": 1797351291696,
+     "remis": 1797273030352,
+     "titre": "Ensemble - Pop up Citadium",
+     "notes": "Créneau 14h-18h"
+    },
+    {
      "id": "marla-devis-600",
      "client": "Marla",
      "text": "Marla : préparer le tournage des 3 vidéos",
@@ -369,30 +395,6 @@
      "at": 1797272684651,
      "perso": true,
      "remis": 1797273030352
-    },
-    {
-     "id": "citadium-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Pop up Citadium : envoyer la V1",
-     "done": false,
-     "prio": 0,
-     "deadline": "2026-11-23",
-     "perso": true,
-     "at": 1797275146918,
-     "remis": 1797273030352,
-     "titre": "Ensemble - Pop up Citadium"
-    },
-    {
-     "id": "ensemble-solum-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Solum : envoyer la V1",
-     "done": false,
-     "prio": 0,
-     "deadline": "2026-11-20",
-     "perso": true,
-     "at": 1797275146918,
-     "remis": 1797273030352,
-     "titre": "Ensemble - Solum"
     }
    ]
   },
@@ -495,7 +497,8 @@
   "noam-assurance",
   "noam-accord-zack",
   "xenion-shoot-prep",
-  "ensemble-maquettes-avis"
+  "ensemble-maquettes-avis",
+  "nuance-versions-logo"
  ],
  "gmail": "jeudi 3 déc. à 14h49"
 }
