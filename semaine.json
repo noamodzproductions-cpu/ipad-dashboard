@@ -1,12 +1,12 @@
 {
- "updated": "lundi 14 déc. à 19h55",
- "trello": "lundi 14 déc. à 19h55",
- "whatsapp": "lundi 14 déc. à 19h55",
+ "updated": "mardi 15 déc. à 13h31",
+ "trello": "mardi 15 déc. à 13h31",
+ "whatsapp": "mardi 15 déc. à 13h31",
  "auto": true,
  "days": [
   {
-   "date": "2026-12-14",
-   "jour": "Lundi 14 décembre",
+   "date": "2026-12-15",
+   "jour": "Mardi 15 décembre",
    "tasks": [
     {
      "id": "nuance-versions-logo",
@@ -15,7 +15,7 @@
      "done": false,
      "prio": 1,
      "notes": "Promis pour mardi 15 · une fois validée : VDEF en 4 versions logo",
-     "at": 1797275571104,
+     "at": 1797338525000,
      "sous": [
       {
        "id": "nv3-5",
@@ -73,86 +73,19 @@
       }
      ],
      "perso": true,
-     "at": 1797275146918,
+     "at": 1797338525000,
      "remis": 1797273030352,
      "titre": "Sigma Club Décembre"
-    },
-    {
-     "id": "astotel-barnett-tournage-ssd",
-     "client": "Astotel",
-     "text": "Astotel Barnett : demander à Claude de créer le projet (SSD + DaVinci, 1 séquence)",
-     "done": true,
-     "notes": "Dis à Claude : crée le projet Astotel Barnett. Rushs dans 01 - Rush",
-     "remis": 1797273030352
     },
     {
      "id": "laduree-shoot-agenda",
      "client": "Ladurée",
      "text": "Ladurée Pavillon Gravelle : créer la carte Trello + ajouter au calendrier le shooting de février · mer. 16 déc. 14h",
      "done": false,
-     "at": 1797275571104,
+     "at": 1797338525000,
      "remis": 1797273030352,
      "perso": true
     },
-    {
-     "id": "sigma-club-v1",
-     "client": "Sigma Club",
-     "text": "Sigma Club : envoyer la V1 des vidéos",
-     "done": true,
-     "deadline": "2026-12-15",
-     "sous": [
-      {
-       "id": "sigma-v1-yoga",
-       "text": "Yoga",
-       "done": true
-      },
-      {
-       "id": "sigma-v1-perf",
-       "text": "Test performance",
-       "done": true
-      }
-     ],
-     "notes": "V1 envoyées (Frame) · Boxe, Salle, Food, Pilates = étalonnage seulement",
-     "at": 1797272355000
-    },
-    {
-     "id": "agenda-tournages",
-     "client": "",
-     "text": "Ajouter les tournages au calendrier",
-     "done": true,
-     "perso": true,
-     "at": 1797272355000,
-     "sous": [
-      {
-       "id": "agenda-astotel",
-       "text": "Astotel Barnett · lun. 14 déc. 14h30",
-       "done": true
-      }
-     ],
-     "notes": "Avant lundi"
-    },
-    {
-     "id": "astotel-barnett-tournage",
-     "client": "Astotel",
-     "text": "14h30 · Astotel Barnett : tournage",
-     "done": true,
-     "notes": "Au Barnett"
-    },
-    {
-     "id": "kermes-last-race-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Kermes : envoyer la V1 The Last Race",
-     "done": true,
-     "prio": 3,
-     "deadline": "2026-11-16",
-     "notes": "En pause (attente client)"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-15",
-   "jour": "Mardi 15 décembre",
-   "tasks": [
     {
      "id": "mich-printemps-v3",
      "client": "Michalak",
@@ -169,6 +102,11 @@
       {
        "id": "mpv3-2",
        "text": "Vitrines + Backstage : demander à Zac si on enlève la caméra et le cameraman",
+       "done": true
+      },
+      {
+       "id": "mpv3-3",
+       "text": "Vitrines + Backstage : enlever les plans caméra, cameraman et 50' Inside (Noélie, 21h07)",
        "done": false
       }
      ],
@@ -222,11 +160,18 @@
      "text": "Ensemble Central Chapel : envoyer la V1",
      "done": false,
      "deadline": "2026-12-07",
-     "prio": 2,
+     "prio": 3,
      "perso": true,
      "at": 1797272684651,
      "remis": 1797273030352,
      "titre": "Ensemble - Central Chapel"
+    },
+    {
+     "id": "zulubang-trello",
+     "client": "Zulubang",
+     "text": "Zulubang : créer la carte Trello (projet déjà créé sur le SSD, 12 déc.)",
+     "done": false,
+     "notes": "Pas de carte Trello existante"
     },
     {
      "id": "laduree-gravelle",
@@ -373,6 +318,11 @@
   {
    "date": "2026-12-21",
    "jour": "Lundi 21 décembre",
+   "tasks": []
+  },
+  {
+   "date": "2026-12-22",
+   "jour": "Mardi 22 décembre",
    "tasks": []
   }
  ],
