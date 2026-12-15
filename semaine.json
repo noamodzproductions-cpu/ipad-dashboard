@@ -78,6 +78,28 @@
      "titre": "Sigma Club Décembre"
     },
     {
+     "id": "noam-laduree-16dec-refs",
+     "client": "Ladurée",
+     "text": "Ladurée Pavillon Gravelle : regarder des vidéos de référence pour le shooting des plats",
+     "done": false,
+     "perso": true,
+     "at": 1797351206012,
+     "deadline": "2026-12-15",
+     "notes": "Shooting demain 14h",
+     "sous": [
+      {
+       "id": "l16r-1",
+       "text": "Demander à Noélie la référence de la vidéo",
+       "done": false
+      },
+      {
+       "id": "l16r-2",
+       "text": "Regarder des vidéos de shooting de plats",
+       "done": false
+      }
+     ]
+    },
+    {
      "id": "laduree-shoot-agenda",
      "client": "Ladurée",
      "text": "Ladurée Pavillon Gravelle : créer la carte Trello + ajouter au calendrier le shooting de février · mer. 16 déc. 14h",
@@ -219,7 +241,24 @@
      "perso": true,
      "at": 1797350252161,
      "deadline": "2026-12-16",
-     "notes": "Shooting jeudi 10h"
+     "notes": "Shooting jeudi 10h",
+     "sous": [
+      {
+       "id": "s17p-1",
+       "text": "Vidéo claire : trouver l'idée et les plans",
+       "done": false
+      },
+      {
+       "id": "s17p-2",
+       "text": "Vidéo obscure : vidéo rouge avec Alec, caler l'idée et les plans",
+       "done": false
+      },
+      {
+       "id": "s17p-3",
+       "text": "Tout poser dans le Milanote",
+       "done": false
+      }
+     ]
     },
     {
      "id": "noam-sigma-17dec-agenda",
