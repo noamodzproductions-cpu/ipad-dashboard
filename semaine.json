@@ -212,6 +212,24 @@
    "jour": "Mercredi 16 décembre",
    "tasks": [
     {
+     "id": "noam-sigma-17dec-prepa",
+     "client": "Sigma Club",
+     "text": "Sigma Club (17 déc.) : préparer les 2 vidéos du shooting",
+     "done": false,
+     "perso": true,
+     "at": 1797350252161,
+     "deadline": "2026-12-16",
+     "notes": "Shooting jeudi 10h"
+    },
+    {
+     "id": "noam-sigma-17dec-agenda",
+     "client": "Sigma Club",
+     "text": "Sigma Club (17 déc.) : ajouter le tournage au calendrier · jeu. 17 déc. 10h",
+     "done": false,
+     "perso": true,
+     "at": 1797350252161
+    },
+    {
      "id": "laduree-cm-inspis-ju",
      "client": "Ladurée",
      "text": "Ladurée Pavillon Gravelle : regarder les inspis salé de Ju",
@@ -258,6 +276,15 @@
    "date": "2026-12-17",
    "jour": "Jeudi 17 décembre",
    "tasks": [
+    {
+     "id": "noam-sigma-17dec-shoot",
+     "client": "Sigma Club",
+     "text": "10h · Sigma Club (17 déc.) : shooting",
+     "done": false,
+     "perso": true,
+     "at": 1797350252161,
+     "notes": "2 vidéos à sortir"
+    },
     {
      "id": "astotel-barnett-v1",
      "client": "Astotel",
