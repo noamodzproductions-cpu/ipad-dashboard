@@ -1,7 +1,7 @@
 {
- "updated": "mercredi 16 déc. à 11h56",
- "trello": "mercredi 16 déc. à 11h56",
- "whatsapp": "mercredi 16 déc. à 11h56",
+ "updated": "mercredi 16 déc. à 12h53",
+ "trello": "mercredi 16 déc. à 12h53",
+ "whatsapp": "mercredi 16 déc. à 12h53",
  "auto": true,
  "days": [
   {
@@ -106,6 +106,13 @@
        "done": false
       }
      ]
+    },
+    {
+     "id": "kito-vocal-16dec",
+     "client": "Kito",
+     "text": "Kito : écouter le vocal de Camille et répondre",
+     "done": false,
+     "notes": "Demande de Camille · 12h49"
     }
    ]
   },
@@ -123,12 +130,39 @@
      "notes": "2 vidéos à sortir"
     },
     {
+     "id": "kito-call-jeudi",
+     "client": "Kito",
+     "text": "Kito : point avec Camille (call)",
+     "done": false,
+     "notes": "Confirmé jeudi (pas d'heure précisée)"
+    },
+    {
      "id": "laduree-gravelle-dec-photos",
      "client": "Ladurée",
      "text": "Ladurée Pavillon Gravelle (décembre) : envoyer les photos",
      "done": false,
      "prio": 3,
      "deadline": "2026-12-08"
+    },
+    {
+     "id": "mich-nov-pt2-v3",
+     "client": "Michalak",
+     "text": "Michalak Novembre Pt 2 : envoyer la V3",
+     "done": false,
+     "prio": 1,
+     "sous": [
+      {
+       "id": "mnp2-1",
+       "text": "Bûche qui se découpe : ajouter un fondu à la fin (Noélie, 14/12)",
+       "done": false
+      },
+      {
+       "id": "mnp2-2",
+       "text": "Vitrines + Backstage : enlever la caméra et le cameraman (Céline, 14/12)",
+       "done": false
+      }
+     ],
+     "notes": "Fichiers reçus (Zach, 16/12)"
     },
     {
      "id": "ensemble-solum-v1",
