@@ -1365,7 +1365,7 @@ function pipeItems(){
 }
 /* qui paie : « Facturé à » de la carte (ZENJI = Zac, qui regroupe Paris Select, Marie Claire, Michalak, Ladurée…), sinon le client du nom de carte */
 var PAYEURS = {zenji:'Zac', zac:'Zac', zack:'Zac', 'paris select':'Zac', 'marie claire':'Zac', michalak:'Zac', 'ladurée':'Zac', laduree:'Zac'};
-function payeurOf(fa, client){ var a = String(fa || '').trim(), c = String(client || '').trim(); return PAYEURS[a.toLowerCase()] || PAYEURS[c.toLowerCase()] || a || c || 'Autre'; }
+function payeurOf(fa, client){ var a = String(fa || '').replace(/\s*\([^)]*\)\s*$/, '').trim(), c = String(client || '').trim(); return PAYEURS[a.toLowerCase()] || PAYEURS[c.toLowerCase()] || a || c || 'Autre'; }
 /* « Pas encore touché » par client : [{nom, v, pct}], du plus gros au plus petit ; au-delà de 3, le reste va dans « Autres » */
 function pipeParClient(all){
   var it = pipeItems(), m = {}, L = [], tot = 0, i, k, r = facRows();
