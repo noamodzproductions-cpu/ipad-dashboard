@@ -1,7 +1,7 @@
 {
- "updated": "mercredi 16 déc. à 14h50",
- "trello": "mercredi 16 déc. à 14h50",
- "whatsapp": "mercredi 16 déc. à 14h50",
+ "updated": "mercredi 16 déc. à 19h53",
+ "trello": "mercredi 16 déc. à 19h53",
+ "whatsapp": "mercredi 16 déc. à 19h53",
  "auto": true,
  "days": [
   {
@@ -82,7 +82,7 @@
      "id": "laduree-gravelle-janv-ssd",
      "client": "Ladurée",
      "text": "Ladurée Pavillon Gravelle (janvier) : demander à Claude de créer le projet (SSD + DaVinci, 4 séquences)",
-     "done": false,
+     "done": true,
      "notes": "Dis à Claude : crée le projet Ladurée Pavillon Gravelle (16 décembre 2026). Rushs dans 01 - Rush, photos dans 04 - Photos/Raw"
     },
     {
@@ -113,6 +113,13 @@
      "text": "Kito : écouter le vocal de Camille et répondre",
      "done": true,
      "notes": "Demande de Camille · 12h49"
+    },
+    {
+     "id": "nuance-audio-v3",
+     "client": "Nuance Audio",
+     "text": "Nuance Audio : envoyer la V3 (retours de Zac)",
+     "done": false,
+     "notes": "Demande de Zac · mer. 18h33"
     }
    ]
   },
@@ -145,11 +152,24 @@
      "deadline": "2026-12-08"
     },
     {
+     "id": "ensemble-solum-v1",
+     "client": "Ensemble",
+     "text": "Ensemble Solum : envoyer la V1",
+     "done": false,
+     "prio": 3,
+     "deadline": "2026-11-20",
+     "perso": true,
+     "at": 1797351291696,
+     "remis": 1797273030352,
+     "titre": "Ensemble - Solum",
+     "notes": "Créneau 15h-19h"
+    },
+    {
      "id": "mich-nov-pt2-v3",
      "client": "Michalak",
      "text": "Michalak Novembre Pt 2 : envoyer la V3",
      "done": false,
-     "prio": 1,
+     "prio": 2,
      "sous": [
       {
        "id": "mnp2-1",
@@ -163,19 +183,6 @@
       }
      ],
      "notes": "Fichiers reçus (Zach, 16/12)"
-    },
-    {
-     "id": "ensemble-solum-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Solum : envoyer la V1",
-     "done": false,
-     "prio": 0,
-     "deadline": "2026-11-20",
-     "perso": true,
-     "at": 1797351291696,
-     "remis": 1797273030352,
-     "titre": "Ensemble - Solum",
-     "notes": "Créneau 15h-19h"
     },
     {
      "id": "astotel-barnett-v1",
@@ -220,34 +227,13 @@
      "client": "Ensemble",
      "text": "Ensemble Pop up Citadium : envoyer la V1",
      "done": false,
-     "prio": 0,
+     "prio": 3,
      "deadline": "2026-11-23",
      "perso": true,
      "at": 1797351291696,
      "remis": 1797273030352,
      "titre": "Ensemble - Pop up Citadium",
      "notes": "Créneau 14h-18h"
-    },
-    {
-     "id": "marla-devis-600",
-     "client": "Marla",
-     "text": "Marla : préparer le tournage des 3 vidéos",
-     "done": false,
-     "sous": [
-      {
-       "id": "marla-devis-600-s2",
-       "text": "Caler la date de tournage avec Nikola",
-       "done": false
-      },
-      {
-       "id": "marla-devis-600-s3",
-       "text": "Regarder la feuille de route de Nikola",
-       "done": false
-      }
-     ],
-     "at": 1797272684651,
-     "perso": true,
-     "remis": 1797273030352
     },
     {
      "id": "sigma-club-v2",
@@ -282,6 +268,27 @@
      "at": 1797378193370,
      "remis": 1797273030352,
      "titre": "Sigma Club Décembre"
+    },
+    {
+     "id": "marla-devis-600",
+     "client": "Marla",
+     "text": "Marla : préparer le tournage des 3 vidéos",
+     "done": false,
+     "sous": [
+      {
+       "id": "marla-devis-600-s2",
+       "text": "Caler la date de tournage avec Nikola",
+       "done": false
+      },
+      {
+       "id": "marla-devis-600-s3",
+       "text": "Regarder la feuille de route de Nikola",
+       "done": false
+      }
+     ],
+     "at": 1797272684651,
+     "perso": true,
+     "remis": 1797273030352
     }
    ]
   },
