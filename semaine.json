@@ -1,122 +1,9 @@
 {
- "updated": "mardi 15 déc. à 19h53",
- "trello": "mardi 15 déc. à 19h53",
- "whatsapp": "mardi 15 déc. à 19h53",
+ "updated": "mercredi 16 déc. à 11h56",
+ "trello": "mercredi 16 déc. à 11h56",
+ "whatsapp": "mercredi 16 déc. à 11h56",
  "auto": true,
  "days": [
-  {
-   "date": "2026-12-15",
-   "jour": "Mardi 15 décembre",
-   "tasks": [
-    {
-     "id": "noam-nuance-v3",
-     "client": "Zack",
-     "text": "URGENT · Nuance Audio (Sophie Davant) : envoyer la V3",
-     "done": true,
-     "prio": 1,
-     "notes": "Promis pour mardi 15 · une fois validée : VDEF en 4 versions logo",
-     "at": 1797351291696,
-     "sous": [
-      {
-       "id": "nv3-5",
-       "text": "Intro : la reprendre (coupée en pleine phrase)",
-       "done": false
-      },
-      {
-       "id": "nv3-1",
-       "text": "Générique : garder 2 plans, le sapin et l'ornement (de jour, sans l'hôtel)",
-       "done": false
-      },
-      {
-       "id": "nv3-13",
-       "text": "Musique : mettre « Christmas Music » (lien Pixabay dans le message de Zac)",
-       "done": false
-      },
-      {
-       "id": "nv3-4",
-       "text": "Outro : ajouter le logo Nuance + le lien nuanceaudio.com/fr-fr/store-locator",
-       "done": false
-      }
-     ],
-     "deadline": "2026-12-15",
-     "perso": true,
-     "titre": "Nuance Audio x Sophie Davant"
-    },
-    {
-     "id": "mich-printemps-v3",
-     "client": "Michalak",
-     "text": "Michalak Novembre Pt 2 : envoyer la V3",
-     "done": true,
-     "prio": 2,
-     "notes": "Retours du 14 déc. · Vitrines + Backstage : autorisation 50' Inside en attente (Céline)",
-     "sous": [
-      {
-       "id": "mpv3-1",
-       "text": "Bûche qui se découpe : ajouter un fondu à la fin",
-       "done": true
-      },
-      {
-       "id": "mpv3-2",
-       "text": "Vitrines + Backstage : demander à Zac si on enlève la caméra et le cameraman",
-       "done": true
-      },
-      {
-       "id": "mpv3-3",
-       "text": "Vitrines + Backstage : enlever les plans caméra, cameraman et 50' Inside (Noélie, 21h07)",
-       "done": true
-      }
-     ],
-     "remis": 1797273030352,
-     "perso": true,
-     "at": 1797275571104,
-     "titre": "Michalak Novembre Pt 2"
-    },
-    {
-     "id": "mich-printemps-photos",
-     "client": "Michalak",
-     "text": "Michalak Novembre Pt 2 : mettre les photos sur le Drive",
-     "done": true,
-     "prio": 2,
-     "at": 1797275571104,
-     "notes": "Noël en boutique · Noélie les redemande",
-     "remis": 1797273030352,
-     "perso": true,
-     "titre": "Michalak Novembre Pt 2"
-    },
-    {
-     "id": "laduree-gravelle",
-     "client": "Ladurée",
-     "text": "Ladurée Pavillon Gravelle (novembre) : envoyer la V1 des vidéos",
-     "done": true,
-     "prio": 3,
-     "deadline": "2026-11-27",
-     "sous": [
-      {
-       "id": "laduree-gravelle-v1",
-       "text": "Le Pavillon (lieu)",
-       "done": true
-      },
-      {
-       "id": "laduree-gravelle-v1-lieu2",
-       "text": "La salle en détails",
-       "done": true
-      },
-      {
-       "id": "laduree-gravelle-v1-plats1",
-       "text": "The Most Difficult Choice",
-       "done": true
-      },
-      {
-       "id": "laduree-gravelle-v1-plats2",
-       "text": "Le dressage d'un plat",
-       "done": true
-      }
-     ],
-     "perso": true,
-     "at": 1796904950716
-    }
-   ]
-  },
   {
    "date": "2026-12-16",
    "jour": "Mercredi 16 décembre",
@@ -236,6 +123,14 @@
      "notes": "2 vidéos à sortir"
     },
     {
+     "id": "laduree-gravelle-dec-photos",
+     "client": "Ladurée",
+     "text": "Ladurée Pavillon Gravelle (décembre) : envoyer les photos",
+     "done": false,
+     "prio": 3,
+     "deadline": "2026-12-08"
+    },
+    {
      "id": "ensemble-solum-v1",
      "client": "Ensemble",
      "text": "Ensemble Solum : envoyer la V1",
@@ -259,6 +154,13 @@
      "at": 1797272684651,
      "remis": 1797273030352,
      "titre": "Astotel - Barnett"
+    },
+    {
+     "id": "sigma-17dec-ssd",
+     "client": "Sigma Club",
+     "text": "Sigma Club (17 déc.) : demander à Claude de créer le projet (SSD + DaVinci, 2 séquences)",
+     "done": false,
+     "notes": "Dis à Claude : crée le projet Sigma Club (17 décembre 2026). Rushs dans 01 - Rush"
     }
    ]
   },
@@ -352,12 +254,68 @@
   {
    "date": "2026-12-19",
    "jour": "Samedi 19 décembre",
-   "tasks": []
+   "tasks": [
+    {
+     "id": "laduree-gravelle-dec-v1",
+     "client": "Ladurée",
+     "text": "Ladurée Pavillon Gravelle (décembre) : envoyer la V1 des vidéos",
+     "done": false,
+     "prio": 3,
+     "deadline": "2026-12-08",
+     "sous": [
+      {
+       "id": "ldgd-1",
+       "text": "Deck the Tree",
+       "done": false
+      },
+      {
+       "id": "ldgd-2",
+       "text": "Girls at Gravelle",
+       "done": false
+      },
+      {
+       "id": "ldgd-3",
+       "text": "Sleigh Ride",
+       "done": false
+      },
+      {
+       "id": "ldgd-4",
+       "text": "Swing Into Christmas",
+       "done": false
+      },
+      {
+       "id": "ldgd-5",
+       "text": "Under the Tree",
+       "done": false
+      }
+     ]
+    }
+   ]
   },
   {
    "date": "2026-12-20",
    "jour": "Dimanche 20 décembre",
-   "tasks": []
+   "tasks": [
+    {
+     "id": "sigma-17dec-v1",
+     "client": "Sigma Club",
+     "text": "Sigma Club (17 déc.) : envoyer la V1 des vidéos",
+     "done": false,
+     "deadline": "2026-12-24",
+     "sous": [
+      {
+       "id": "s17v-1",
+       "text": "Vidéo 1",
+       "done": false
+      },
+      {
+       "id": "s17v-2",
+       "text": "Vidéo 2",
+       "done": false
+      }
+     ]
+    }
+   ]
   },
   {
    "date": "2026-12-21",
@@ -425,6 +383,11 @@
      "perso": true
     }
    ]
+  },
+  {
+   "date": "2026-12-23",
+   "jour": "Mercredi 23 décembre",
+   "tasks": []
   }
  ],
  "supprimes": [
