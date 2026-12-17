@@ -1,7 +1,7 @@
 {
- "updated": "jeudi 17 déc. à 11h58",
- "trello": "jeudi 17 déc. à 11h58",
- "whatsapp": "jeudi 17 déc. à 11h58",
+ "updated": "jeudi 17 déc. à 13h45",
+ "trello": "jeudi 17 déc. à 13h45",
+ "whatsapp": "jeudi 17 déc. à 13h45",
  "auto": true,
  "days": [
   {
@@ -131,6 +131,13 @@
      "text": "Sigma Club (17 déc.) : demander à Claude de créer le projet (SSD + DaVinci, 2 séquences)",
      "done": false,
      "notes": "Dis à Claude : crée le projet Sigma Club (17 décembre 2026). Rushs dans 01 - Rush"
+    },
+    {
+     "id": "noelie-photos-sans-rush",
+     "client": "Noélie",
+     "text": "À compléter · Noélie : « pas besoin d'inventer des rushs, juste les photos »",
+     "done": false,
+     "notes": "Demande de Noélie · jeu. 12h40"
     }
    ]
   },
