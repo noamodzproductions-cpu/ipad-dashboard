@@ -1,48 +1,13 @@
 {
- "updated": "jeudi 17 déc. à 13h45",
- "trello": "jeudi 17 déc. à 13h45",
- "whatsapp": "jeudi 17 déc. à 13h45",
+ "updated": "jeudi 17 déc. à 14h48",
+ "trello": "jeudi 17 déc. à 14h48",
+ "whatsapp": "jeudi 17 déc. à 14h48",
  "auto": true,
  "days": [
   {
    "date": "2026-12-17",
    "jour": "Jeudi 17 décembre",
    "tasks": [
-    {
-     "id": "noam-sigma-17dec-prepa",
-     "client": "Sigma Club",
-     "text": "Sigma Club (17 déc.) : préparer les 2 vidéos du shooting",
-     "done": false,
-     "perso": true,
-     "at": 1797350252161,
-     "deadline": "2026-12-16",
-     "notes": "Shooting jeudi 10h",
-     "sous": [
-      {
-       "id": "s17p-1",
-       "text": "Vidéo claire : trouver l'idée et les plans",
-       "done": false
-      },
-      {
-       "id": "s17p-2",
-       "text": "Vidéo obscure : vidéo rouge avec Alec, caler l'idée et les plans",
-       "done": false
-      },
-      {
-       "id": "s17p-3",
-       "text": "Tout poser dans le Milanote",
-       "done": false
-      }
-     ]
-    },
-    {
-     "id": "noam-sigma-17dec-agenda",
-     "client": "Sigma Club",
-     "text": "Sigma Club (17 déc.) : ajouter le tournage au calendrier · jeu. 17 déc. 10h",
-     "done": false,
-     "perso": true,
-     "at": 1797350252161
-    },
     {
      "id": "laduree-cm-inspis-ju",
      "client": "Ladurée",
@@ -68,29 +33,6 @@
      "prio": 1,
      "deadline": "2026-12-18",
      "notes": "Demande de Noélie · jeu. 10h23"
-    },
-    {
-     "id": "kito-vocal-17dec",
-     "client": "Kito",
-     "text": "Kito : écouter le vocal de Camille et répondre",
-     "done": false,
-     "notes": "Demande de Camille · jeu. 10h47"
-    },
-    {
-     "id": "noam-sigma-17dec-shoot",
-     "client": "Sigma Club",
-     "text": "10h · Sigma Club (17 déc.) : shooting",
-     "done": false,
-     "perso": true,
-     "at": 1797350252161,
-     "notes": "2 vidéos à sortir"
-    },
-    {
-     "id": "kito-call-jeudi",
-     "client": "Kito",
-     "text": "Kito : point avec Camille (call)",
-     "done": false,
-     "notes": "Confirmé jeudi (pas d'heure précisée)"
     },
     {
      "id": "laduree-gravelle-dec-photos",
@@ -126,18 +68,27 @@
      "titre": "Astotel - Barnett"
     },
     {
-     "id": "sigma-17dec-ssd",
-     "client": "Sigma Club",
-     "text": "Sigma Club (17 déc.) : demander à Claude de créer le projet (SSD + DaVinci, 2 séquences)",
-     "done": false,
-     "notes": "Dis à Claude : crée le projet Sigma Club (17 décembre 2026). Rushs dans 01 - Rush"
-    },
-    {
      "id": "noelie-photos-sans-rush",
      "client": "Noélie",
      "text": "À compléter · Noélie : « pas besoin d'inventer des rushs, juste les photos »",
      "done": false,
      "notes": "Demande de Noélie · jeu. 12h40"
+    },
+    {
+     "id": "laduree-gravelle-janv-ssd",
+     "client": "Ladurée",
+     "text": "Ladurée Pavillon Gravelle (janvier) : demander à Claude de créer le projet (SSD + DaVinci, 4 séquences)",
+     "done": false,
+     "notes": "Dis à Claude : crée le projet Ladurée Pavillon Gravelle (janvier). Rushs dans 01 - Rush, photos dans 04 - Photos/Raw"
+    },
+    {
+     "id": "laduree-gravelle-janv-photos",
+     "client": "Ladurée",
+     "text": "Ladurée Pavillon Gravelle (janvier) : envoyer les photos",
+     "done": false,
+     "prio": 2,
+     "deadline": "2026-12-16",
+     "notes": "Pour le brunch de Noël, Garance les poste"
     }
    ]
   },
@@ -272,27 +223,7 @@
   {
    "date": "2026-12-20",
    "jour": "Dimanche 20 décembre",
-   "tasks": [
-    {
-     "id": "sigma-17dec-v1",
-     "client": "Sigma Club",
-     "text": "Sigma Club (17 déc.) : envoyer la V1 des vidéos",
-     "done": false,
-     "deadline": "2026-12-24",
-     "sous": [
-      {
-       "id": "s17v-1",
-       "text": "Vidéo 1",
-       "done": false
-      },
-      {
-       "id": "s17v-2",
-       "text": "Vidéo 2",
-       "done": false
-      }
-     ]
-    }
-   ]
+   "tasks": []
   },
   {
    "date": "2026-12-21",
@@ -353,9 +284,31 @@
     {
      "id": "laduree-gravelle-janv-v1",
      "client": "Ladurée",
-     "text": "Ladurée Pavillon Gravelle (janvier) : envoyer la V1",
+     "text": "Ladurée Pavillon Gravelle (janvier) : envoyer la V1 des vidéos",
      "done": false,
      "deadline": "2026-12-23",
+     "sous": [
+      {
+       "id": "ldgj-1",
+       "text": "Rush brunch de Noël",
+       "done": false
+      },
+      {
+       "id": "ldgj-2",
+       "text": "Préparation pâtes au homard",
+       "done": false
+      },
+      {
+       "id": "ldgj-3",
+       "text": "Dîner",
+       "done": false
+      },
+      {
+       "id": "ldgj-4",
+       "text": "À préciser",
+       "done": false
+      }
+     ],
      "at": 1797378193370,
      "perso": true
     }
@@ -451,7 +404,14 @@
   "noam-accord-zack",
   "xenion-shoot-prep",
   "ensemble-maquettes-avis",
-  "nuance-versions-logo"
+  "nuance-versions-logo",
+  "kito-call-jeudi",
+  "kito-vocal-17dec",
+  "noam-sigma-17dec-agenda",
+  "noam-sigma-17dec-prepa",
+  "noam-sigma-17dec-shoot",
+  "sigma-17dec-ssd",
+  "sigma-17dec-v1"
  ],
  "gmail": "jeudi 3 déc. à 14h49"
 }
