@@ -1,12 +1,12 @@
 {
- "updated": "mercredi 16 déc. à 19h53",
- "trello": "mercredi 16 déc. à 19h53",
- "whatsapp": "mercredi 16 déc. à 19h53",
+ "updated": "jeudi 17 déc. à 11h58",
+ "trello": "jeudi 17 déc. à 11h58",
+ "whatsapp": "jeudi 17 déc. à 11h58",
  "auto": true,
  "days": [
   {
-   "date": "2026-12-16",
-   "jour": "Mercredi 16 décembre",
+   "date": "2026-12-17",
+   "jour": "Jeudi 17 décembre",
    "tasks": [
     {
      "id": "noam-sigma-17dec-prepa",
@@ -61,72 +61,21 @@
      "remis": 1797273030352
     },
     {
-     "id": "laduree-garance-rdv",
-     "client": "Ladurée",
-     "text": "14h · Ladurée Pavillon Gravelle : shooting de février (avancé en décembre)",
-     "notes": "Confirmé 13h30 (Victoria)",
-     "at": 1797275571104,
-     "remis": 1797273030352,
-     "perso": true
-    },
-    {
-     "id": "laduree-gravelle-janv-photos",
-     "client": "Ladurée",
-     "text": "Ladurée Pavillon Gravelle (janvier) : envoyer les photos du brunch de Noël",
+     "id": "astotel-lorette-noelie-dimanche",
+     "client": "Astotel",
+     "text": "Astotel Lorette : envoyer la vidéo à Noélie (pour dimanche)",
      "done": false,
      "prio": 1,
-     "deadline": "2026-12-16",
-     "notes": "Urgent · brunch, pour mercredi soir"
+     "deadline": "2026-12-18",
+     "notes": "Demande de Noélie · jeu. 10h23"
     },
     {
-     "id": "laduree-gravelle-janv-ssd",
-     "client": "Ladurée",
-     "text": "Ladurée Pavillon Gravelle (janvier) : demander à Claude de créer le projet (SSD + DaVinci, 4 séquences)",
-     "done": true,
-     "notes": "Dis à Claude : crée le projet Ladurée Pavillon Gravelle (16 décembre 2026). Rushs dans 01 - Rush, photos dans 04 - Photos/Raw"
-    },
-    {
-     "id": "noam-laduree-16dec-refs",
-     "client": "Ladurée",
-     "text": "Ladurée Pavillon Gravelle : regarder des vidéos de référence pour le shooting des plats",
-     "done": false,
-     "perso": true,
-     "at": 1797378193370,
-     "deadline": "2026-12-15",
-     "notes": "Shooting demain 13h30",
-     "sous": [
-      {
-       "id": "l16r-1",
-       "text": "Demander à Noélie la référence de la vidéo",
-       "done": false
-      },
-      {
-       "id": "l16r-2",
-       "text": "Regarder des vidéos de shooting de plats",
-       "done": false
-      }
-     ]
-    },
-    {
-     "id": "kito-vocal-16dec",
+     "id": "kito-vocal-17dec",
      "client": "Kito",
      "text": "Kito : écouter le vocal de Camille et répondre",
-     "done": true,
-     "notes": "Demande de Camille · 12h49"
-    },
-    {
-     "id": "nuance-audio-v3",
-     "client": "Nuance Audio",
-     "text": "Nuance Audio : envoyer la V3 (retours de Zac)",
      "done": false,
-     "notes": "Demande de Zac · mer. 18h33"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-17",
-   "jour": "Jeudi 17 décembre",
-   "tasks": [
+     "notes": "Demande de Camille · jeu. 10h47"
+    },
     {
      "id": "noam-sigma-17dec-shoot",
      "client": "Sigma Club",
@@ -163,26 +112,6 @@
      "remis": 1797273030352,
      "titre": "Ensemble - Solum",
      "notes": "Créneau 15h-19h"
-    },
-    {
-     "id": "mich-nov-pt2-v3",
-     "client": "Michalak",
-     "text": "Michalak Novembre Pt 2 : envoyer la V3",
-     "done": false,
-     "prio": 2,
-     "sous": [
-      {
-       "id": "mnp2-1",
-       "text": "Bûche qui se découpe : ajouter un fondu à la fin (Noélie, 14/12)",
-       "done": false
-      },
-      {
-       "id": "mnp2-2",
-       "text": "Vitrines + Backstage : enlever la caméra et le cameraman (Céline, 14/12)",
-       "done": false
-      }
-     ],
-     "notes": "Fichiers reçus (Zach, 16/12)"
     },
     {
      "id": "astotel-barnett-v1",
@@ -428,6 +357,11 @@
   {
    "date": "2026-12-23",
    "jour": "Mercredi 23 décembre",
+   "tasks": []
+  },
+  {
+   "date": "2026-12-24",
+   "jour": "Jeudi 24 décembre",
    "tasks": []
   }
  ],

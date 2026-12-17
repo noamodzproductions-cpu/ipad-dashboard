@@ -1,6 +1,6 @@
 {
   "lu_le": "2026-12-14",
-  "trello_vu": "2026-12-16T19:53",
+  "trello_vu": "2026-12-17T11:58",
   "projets": [
     {
       "carte_id": "6b2141e25d029f608cb9759e",
@@ -13,7 +13,7 @@
       "tournage": "2026-12-16",
       "heure": "14:00",
       "deadline": "",
-      "modif": "2026-12-15T13:34:47.529Z",
+      "modif": "2026-12-16T20:10:59.409Z",
       "videos": [
         {
           "nom": "Vidéo 1",
@@ -129,11 +129,11 @@
       "montant": 400,
       "facture_a": "",
       "liste": "🎬 En production",
-      "etiquettes": [],
+      "etiquettes": ["Faire Facture"],
       "tournage": "2026-11-30",
       "heure": "",
       "deadline": "2026-12-10",
-      "modif": "2026-12-14T18:35:02.996Z",
+      "modif": "2026-12-16T20:18:33.059Z",
       "videos": [
         {
           "nom": "Central Chapel",
@@ -429,11 +429,11 @@
       "facture_a": "",
       "liste": "📝 Facture à faire",
       "etiquettes": [
-        "Attente info client"
+        "Faire Facture"
       ],
       "tournage": "2026-09-26",
       "deadline": "2026-11-16",
-      "modif": "2026-12-15T14:26:13.118Z",
+      "modif": "2026-12-16T20:18:57.552Z",
       "videos": [
         {
           "nom": "The Last Race",
@@ -586,12 +586,12 @@
       "nom": "Michalak > Novembre Pt 2 (4 déc.) - 0€",
       "montant": 0,
       "facture_a": "ZENJI",
-      "liste": "🎬 En production",
+      "liste": "✅ Payé & Archivé",
       "etiquettes": [],
       "tournage": "2026-12-04",
       "heure": "09:30",
       "deadline": "",
-      "modif": "2026-12-15T14:26:27.343Z",
+      "modif": "2026-12-16T20:18:43.572Z",
       "videos": [
         {
           "nom": "Damien présente les bûches",
