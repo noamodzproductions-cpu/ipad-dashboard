@@ -1,7 +1,7 @@
 {
- "updated": "vendredi 18 déc. à 14h52",
- "trello": "vendredi 18 déc. à 14h52",
- "whatsapp": "vendredi 18 déc. à 14h52",
+ "updated": "vendredi 18 déc. à 22h57",
+ "trello": "vendredi 18 déc. à 22h57",
+ "whatsapp": "vendredi 18 déc. à 22h57",
  "auto": true,
  "days": [
   {
@@ -119,7 +119,7 @@
      "id": "garance-video-julien",
      "client": "",
      "text": "À compléter · Garance : « faire une vidéo avec les rushs pour Julien »",
-     "done": false,
+     "done": true,
      "notes": "Demande de Garance · jeu. 17h07"
     }
    ]
