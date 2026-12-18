@@ -1,12 +1,12 @@
 {
- "updated": "jeudi 17 déc. à 16h25",
- "trello": "jeudi 17 déc. à 14h48",
- "whatsapp": "jeudi 17 déc. à 16h25",
- "auto": false,
+ "updated": "vendredi 18 déc. à 11h29",
+ "trello": "vendredi 18 déc. à 11h29",
+ "whatsapp": "vendredi 18 déc. à 11h29",
+ "auto": true,
  "days": [
   {
-   "date": "2026-12-17",
-   "jour": "Jeudi 17 décembre",
+   "date": "2026-12-18",
+   "jour": "Vendredi 18 décembre",
    "tasks": [
     {
      "id": "ensemble-solum-v1",
@@ -22,34 +22,6 @@
      "notes": "Créneau 15h-19h"
     },
     {
-     "id": "astotel-barnett-v1",
-     "client": "Astotel",
-     "text": "Astotel Barnett : envoyer la V1",
-     "done": true,
-     "deadline": "2026-12-19",
-     "notes": "Petit montage : à faire en rentrant du tournage",
-     "perso": true,
-     "at": 1797272684651,
-     "remis": 1797273030352,
-     "titre": "Astotel - Barnett"
-    },
-    {
-     "id": "noelie-photos-sans-rush",
-     "client": "Noélie",
-     "text": "À compléter · Noélie : « pas besoin d'inventer des rushs, juste les photos »",
-     "done": true,
-     "notes": "Demande de Noélie · jeu. 12h40"
-    },
-    {
-     "id": "laduree-gravelle-janv-photos",
-     "client": "Ladurée",
-     "text": "Ladurée Pavillon Gravelle (janvier) : envoyer les photos",
-     "done": true,
-     "prio": 2,
-     "deadline": "2026-12-16",
-     "notes": "Pour le brunch de Noël, Garance les poste"
-    },
-    {
      "id": "central-chapel-v1",
      "client": "Ensemble",
      "text": "Ensemble Central Chapel : envoyer la V1",
@@ -61,13 +33,7 @@
      "remis": 1797273030352,
      "titre": "Ensemble - Central Chapel",
      "notes": "Ce soir"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-18",
-   "jour": "Vendredi 18 décembre",
-   "tasks": [
+    },
     {
      "id": "astotel-lorette-noelie-dimanche",
      "client": "Astotel",
@@ -128,6 +94,27 @@
      "text": "Ladurée Pavillon Gravelle (janvier) : demander à Claude de créer le projet (SSD + DaVinci, 4 séquences)",
      "done": false,
      "notes": "Dis à Claude : crée le projet Ladurée Pavillon Gravelle (janvier). Rushs dans 01 - Rush, photos dans 04 - Photos/Raw"
+    },
+    {
+     "id": "creativeam-resume-noelie-18dec",
+     "client": "Ladurée",
+     "text": "À compléter · Noélie : « faire une vidéo avec les rushs qu'on a pour montrer l'effervescence en boutique et les achats, les boutiques remplies de monde »",
+     "done": false,
+     "notes": "Demande de Noélie · jeu. 17h32"
+    },
+    {
+     "id": "noelie-v3-dec-link",
+     "client": "Ladurée",
+     "text": "Ladurée Pavillon Gravelle (décembre) : renvoyer le lien de la V3 à Noélie (fondus manquants)",
+     "done": true,
+     "notes": "Demande de Noélie · 10h14"
+    },
+    {
+     "id": "garance-video-julien",
+     "client": "",
+     "text": "À compléter · Garance : « faire une vidéo avec les rushs pour Julien »",
+     "done": false,
+     "notes": "Demande de Garance · jeu. 17h07"
     }
    ]
   },
@@ -373,6 +360,11 @@
   {
    "date": "2026-12-24",
    "jour": "Jeudi 24 décembre",
+   "tasks": []
+  },
+  {
+   "date": "2026-12-25",
+   "jour": "Vendredi 25 décembre",
    "tasks": []
   }
  ],

@@ -1,6 +1,6 @@
 {
   "lu_le": "2026-12-14",
-  "trello_vu": "2026-12-17T14:48",
+  "trello_vu": "2026-12-18T11:29",
   "projets": [
     {
       "carte_id": "6b2141e25d029f608cb9759e",
@@ -13,7 +13,7 @@
       "tournage": "2026-12-16",
       "heure": "14:00",
       "deadline": "",
-      "modif": "2026-12-17T13:48:59.957Z",
+      "modif": "2026-12-17T16:23:45.675Z",
       "videos": [
         {
           "nom": "Rush brunch de Noël",
@@ -98,7 +98,7 @@
       "tournage": "2026-12-01",
       "heure": "10:30",
       "deadline": "",
-      "modif": "2026-12-11T15:00:57.546Z",
+      "modif": "2026-12-17T16:23:09.326Z",
       "videos": [
         {
           "nom": "Deck the Tree",
@@ -169,11 +169,11 @@
       ],
       "tournage": "2026-11-24",
       "deadline": "",
-      "modif": "2026-12-15T14:26:35.555Z",
+      "modif": "2026-12-17T16:23:15.573Z",
       "videos": [
         {
           "nom": "Nuance Audio x Sophie Davant",
-          "etat": "retours V2"
+          "etat": "validée"
         }
       ]
     },
@@ -473,7 +473,7 @@
       ],
       "tournage": "2026-11-12",
       "deadline": "",
-      "modif": "2026-12-10T13:16:07.831Z",
+      "modif": "2026-12-17T16:23:54.764Z",
       "videos": [
         {
           "nom": "Le Pavillon",
@@ -551,7 +551,7 @@
       ],
       "tournage": "2026-10-08",
       "deadline": "",
-      "modif": "2026-12-14T18:33:58.013Z",
+      "modif": "2026-12-17T16:23:11.469Z",
       "videos": [
         {
           "nom": "Astair",
@@ -564,7 +564,7 @@
       "projet": "Astotel Barnett",
       "nom": "Astotel > Barnett - 250€",
       "montant": 250,
-      "facture_a": "ZENJI (sur facture.net)",
+      "facture_a": "ZENJI",
       "liste": "🎬 En production",
       "etiquettes": [
         "Faire Facture"
@@ -572,7 +572,7 @@
       "tournage": "2026-12-14",
       "heure": "14:30",
       "deadline": "",
-      "modif": "2026-12-14T18:58:09.232Z",
+      "modif": "2026-12-17T16:23:02.101Z",
       "videos": [
         {
           "nom": "Astotel Barnett",
@@ -619,10 +619,10 @@
       "facture_a": "ZENJI",
       "liste": "⏸️ En pause",
       "etiquettes": [],
-      "tournage": "",
-      "heure": "",
+      "tournage": "2026-12-17",
+      "heure": "10:00",
       "deadline": "",
-      "modif": "2026-12-15T15:57:07.317Z",
+      "modif": "2026-12-17T13:40:55.870Z",
       "videos": [
         {
           "nom": "Vidéo 1",
