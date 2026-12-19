@@ -1,7 +1,7 @@
 {
- "updated": "samedi 19 déc. à 14h50",
- "trello": "samedi 19 déc. à 14h50",
- "whatsapp": "samedi 19 déc. à 14h50",
+ "updated": "samedi 19 déc. à 19h50",
+ "trello": "samedi 19 déc. à 19h50",
+ "whatsapp": "samedi 19 déc. à 19h50",
  "auto": true,
  "days": [
   {
@@ -129,6 +129,20 @@
        "done": false
       }
      ]
+    },
+    {
+     "id": "kito-trello",
+     "client": "Kito",
+     "text": "Kito Ébélé : créer la carte Trello",
+     "done": false,
+     "notes": "Demande de Camille · 19h28"
+    },
+    {
+     "id": "kito-agenda",
+     "client": "Kito",
+     "text": "Kito Ébélé : ajouter le tournage au calendrier · mer. 23 déc.",
+     "done": false,
+     "notes": "Demande de Camille · 19h28"
     }
    ]
   },
@@ -329,7 +343,22 @@
   {
    "date": "2026-12-23",
    "jour": "Mercredi 23 décembre",
-   "tasks": []
+   "tasks": [
+    {
+     "id": "kito-ebele-tournage",
+     "client": "Kito",
+     "text": "Kito Ébélé : tournage",
+     "done": false,
+     "notes": "Butte-aux-Cailles"
+    },
+    {
+     "id": "kito-ebele-ssd",
+     "client": "Kito",
+     "text": "Kito Ébélé : demander à Claude de créer le projet (SSD + DaVinci, 3 séquences)",
+     "done": false,
+     "notes": "Dis à Claude : crée le projet Kito Ébélé. Rushs dans 01 - Rush"
+    }
+   ]
   },
   {
    "date": "2026-12-24",
