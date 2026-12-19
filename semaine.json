@@ -1,19 +1,13 @@
 {
- "updated": "vendredi 18 déc. à 22h57",
- "trello": "vendredi 18 déc. à 22h57",
- "whatsapp": "vendredi 18 déc. à 22h57",
+ "updated": "samedi 19 déc. à 14h08",
+ "trello": "samedi 19 déc. à 14h08",
+ "whatsapp": "samedi 19 déc. à 14h08",
  "auto": true,
  "days": [
   {
-   "date": "2026-12-18",
-   "jour": "Vendredi 18 décembre",
+   "date": "2026-12-19",
+   "jour": "Samedi 19 décembre",
    "tasks": [
-    {
-     "id": "sigma-club-call-18dec",
-     "client": "Sigma Club",
-     "text": "14h15 · Sigma Club : call avec Adam, Zaccharie et Garance (vision globale)",
-     "done": false
-    },
     {
      "id": "ensemble-solum-v1",
      "client": "Ensemble",
@@ -45,7 +39,7 @@
      "client": "Astotel",
      "text": "Astotel Lorette : envoyer la vidéo à Noélie (pour dimanche)",
      "done": false,
-     "prio": 1,
+     "prio": 2,
      "deadline": "2026-12-18",
      "notes": "Demande de Noélie · jeu. 10h23 · à envoyer avant ven. midi",
      "sous": [
@@ -101,33 +95,6 @@
      "done": false,
      "notes": "Dis à Claude : crée le projet Ladurée Pavillon Gravelle (janvier). Rushs dans 01 - Rush, photos dans 04 - Photos/Raw"
     },
-    {
-     "id": "creativeam-resume-noelie-18dec",
-     "client": "Ladurée",
-     "text": "À compléter · Noélie : « faire une vidéo avec les rushs qu'on a pour montrer l'effervescence en boutique et les achats, les boutiques remplies de monde »",
-     "done": false,
-     "notes": "Demande de Noélie · jeu. 17h32"
-    },
-    {
-     "id": "noelie-v3-dec-link",
-     "client": "Ladurée",
-     "text": "Ladurée Pavillon Gravelle (décembre) : renvoyer le lien de la V3 à Noélie (fondus manquants)",
-     "done": true,
-     "notes": "Demande de Noélie · 10h14"
-    },
-    {
-     "id": "garance-video-julien",
-     "client": "",
-     "text": "À compléter · Garance : « faire une vidéo avec les rushs pour Julien »",
-     "done": true,
-     "notes": "Demande de Garance · jeu. 17h07"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-19",
-   "jour": "Samedi 19 décembre",
-   "tasks": [
     {
      "id": "laduree-gravelle-dec-v1",
      "client": "Ladurée",
@@ -241,6 +208,7 @@
      "client": "Astotel",
      "text": "Astotel Barnett : envoyer la V2",
      "notes": "Retours Frame.io de Kiran · jeu. 15h40",
+     "deadline": "2026-12-21",
      "sous": [
       {
        "id": "s1",
@@ -371,6 +339,11 @@
   {
    "date": "2026-12-25",
    "jour": "Vendredi 25 décembre",
+   "tasks": []
+  },
+  {
+   "date": "2026-12-26",
+   "jour": "Samedi 26 décembre",
    "tasks": []
   }
  ],
