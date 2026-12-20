@@ -1,12 +1,12 @@
 {
- "updated": "samedi 19 déc. à 19h50",
- "trello": "samedi 19 déc. à 19h50",
- "whatsapp": "samedi 19 déc. à 19h50",
+ "updated": "dimanche 20 déc. à 10h59",
+ "trello": "dimanche 20 déc. à 10h59",
+ "whatsapp": "dimanche 20 déc. à 10h59",
  "auto": true,
  "days": [
   {
-   "date": "2026-12-19",
-   "jour": "Samedi 19 décembre",
+   "date": "2026-12-20",
+   "jour": "Dimanche 20 décembre",
    "tasks": [
     {
      "id": "ensemble-solum-v1",
@@ -35,22 +35,6 @@
      "notes": "Ce soir"
     },
     {
-     "id": "astotel-lorette-noelie-dimanche",
-     "client": "Astotel",
-     "text": "Astotel Lorette : envoyer la vidéo à Noélie (pour dimanche)",
-     "done": false,
-     "prio": 2,
-     "deadline": "2026-12-18",
-     "notes": "Demande de Noélie · jeu. 10h23 · à envoyer avant ven. midi",
-     "sous": [
-      {
-       "id": "s1",
-       "text": "Monter avec les photos seulement, pas de rushs (Noélie, 12h40)",
-       "done": false
-      }
-     ]
-    },
-    {
      "id": "citadium-v1",
      "client": "Ensemble",
      "text": "Ensemble Pop up Citadium : envoyer la V1",
@@ -70,30 +54,6 @@
      "done": false,
      "prio": 3,
      "deadline": "2026-12-08"
-    },
-    {
-     "id": "laduree-cm-inspis-ju",
-     "client": "Ladurée",
-     "text": "Ladurée Pavillon Gravelle : regarder les inspis salé de Ju",
-     "done": false,
-     "notes": "Demande de Ju · ven. 19h16",
-     "sous": [
-      {
-       "id": "s1",
-       "text": "Dire si une story sur The Fork est jouable (Ju, 17h22)",
-       "done": false
-      }
-     ],
-     "at": 1797520489658,
-     "perso": true,
-     "remis": 1797273030352
-    },
-    {
-     "id": "laduree-gravelle-janv-ssd",
-     "client": "Ladurée",
-     "text": "Ladurée Pavillon Gravelle (janvier) : demander à Claude de créer le projet (SSD + DaVinci, 4 séquences)",
-     "done": false,
-     "notes": "Dis à Claude : crée le projet Ladurée Pavillon Gravelle (janvier). Rushs dans 01 - Rush, photos dans 04 - Photos/Raw"
     },
     {
      "id": "laduree-gravelle-dec-v1",
@@ -131,6 +91,46 @@
      ]
     },
     {
+     "id": "astotel-lorette-noelie-dimanche",
+     "client": "Astotel",
+     "text": "Astotel Lorette : envoyer la vidéo à Noélie (pour dimanche)",
+     "done": false,
+     "prio": 2,
+     "deadline": "2026-12-18",
+     "notes": "Demande de Noélie · jeu. 10h23 · à envoyer avant ven. midi",
+     "sous": [
+      {
+       "id": "s1",
+       "text": "Monter avec les photos seulement, pas de rushs (Noélie, 12h40)",
+       "done": false
+      }
+     ]
+    },
+    {
+     "id": "laduree-cm-inspis-ju",
+     "client": "Ladurée",
+     "text": "Ladurée Pavillon Gravelle : regarder les inspis salé de Ju",
+     "done": false,
+     "notes": "Demande de Ju · ven. 19h16",
+     "sous": [
+      {
+       "id": "s1",
+       "text": "Dire si une story sur The Fork est jouable (Ju, 17h22)",
+       "done": false
+      }
+     ],
+     "at": 1797520489658,
+     "perso": true,
+     "remis": 1797273030352
+    },
+    {
+     "id": "laduree-gravelle-janv-ssd",
+     "client": "Ladurée",
+     "text": "Ladurée Pavillon Gravelle (janvier) : demander à Claude de créer le projet (SSD + DaVinci, 4 séquences)",
+     "done": false,
+     "notes": "Dis à Claude : crée le projet Ladurée Pavillon Gravelle (janvier). Rushs dans 01 - Rush, photos dans 04 - Photos/Raw"
+    },
+    {
      "id": "kito-trello",
      "client": "Kito",
      "text": "Kito Ébélé : créer la carte Trello",
@@ -143,13 +143,15 @@
      "text": "Kito Ébélé : ajouter le tournage au calendrier · mer. 23 déc.",
      "done": false,
      "notes": "Demande de Camille · 19h28"
+    },
+    {
+     "id": "corsaro-moodboard",
+     "client": "Corsaro",
+     "text": "Corsaro : faire le moodboard d'inspis photos",
+     "done": false,
+     "notes": "Promis à Darius · ven. 20h17"
     }
    ]
-  },
-  {
-   "date": "2026-12-20",
-   "jour": "Dimanche 20 décembre",
-   "tasks": []
   },
   {
    "date": "2026-12-21",
@@ -373,6 +375,11 @@
   {
    "date": "2026-12-26",
    "jour": "Samedi 26 décembre",
+   "tasks": []
+  },
+  {
+   "date": "2026-12-27",
+   "jour": "Dimanche 27 décembre",
    "tasks": []
   }
  ],
