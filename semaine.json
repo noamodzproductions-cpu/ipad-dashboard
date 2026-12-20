@@ -1,7 +1,7 @@
 {
- "updated": "dimanche 20 déc. à 14h49",
- "trello": "dimanche 20 déc. à 14h49",
- "whatsapp": "dimanche 20 déc. à 14h49",
+ "updated": "dimanche 20 déc. à 20h06",
+ "trello": "dimanche 20 déc. à 20h06",
+ "whatsapp": "dimanche 20 déc. à 20h06",
  "auto": true,
  "days": [
   {
@@ -51,7 +51,7 @@
      "id": "laduree-gravelle-dec-photos",
      "client": "Ladurée",
      "text": "Ladurée Pavillon Gravelle (décembre) : envoyer les photos",
-     "done": false,
+     "done": true,
      "prio": 3,
      "deadline": "2026-12-08"
     },
@@ -59,34 +59,34 @@
      "id": "laduree-gravelle-dec-v1",
      "client": "Ladurée",
      "text": "Ladurée Pavillon Gravelle (décembre) : envoyer la V1 des vidéos",
-     "done": false,
+     "done": true,
      "prio": 3,
      "deadline": "2026-12-08",
      "sous": [
       {
        "id": "ldgd-1",
        "text": "Deck the Tree",
-       "done": false
+       "done": true
       },
       {
        "id": "ldgd-2",
        "text": "Girls at Gravelle",
-       "done": false
+       "done": true
       },
       {
        "id": "ldgd-3",
        "text": "Sleigh Ride",
-       "done": false
+       "done": true
       },
       {
        "id": "ldgd-4",
        "text": "Swing Into Christmas",
-       "done": false
+       "done": true
       },
       {
        "id": "ldgd-5",
        "text": "Under the Tree",
-       "done": false
+       "done": true
       }
      ]
     },
