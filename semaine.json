@@ -66,13 +66,6 @@
      ]
     },
     {
-     "id": "laduree-gravelle-janv-ssd",
-     "client": "Ladurée",
-     "text": "Ladurée Pavillon Gravelle (janvier) : demander à Claude de créer le projet (SSD + DaVinci, 4 séquences)",
-     "done": false,
-     "notes": "Dis à Claude : crée le projet Ladurée Pavillon Gravelle (janvier). Rushs dans 01 - Rush, photos dans 04 - Photos/Raw"
-    },
-    {
      "id": "kito-trello",
      "client": "Kito",
      "text": "Kito Ébélé : créer la carte Trello",
@@ -489,7 +482,8 @@
   "kito-tournage-12dec",
   "zac-studio-paris-select",
   "kito-fiche",
-  "laduree-cm-inspis-ju"
+  "laduree-cm-inspis-ju",
+  "laduree-gravelle-janv-ssd"
  ],
  "gmail": "jeudi 3 déc. à 14h49",
  "frameio": "jeudi 17 déc. à 16h25"
