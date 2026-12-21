@@ -3193,9 +3193,15 @@ function cardMain(tk, cls){
   if (!ti){ ti = act; act = ''; }
   return '<div class="t1"><span class="' + cls + '">' + esc(cap(ti)) + '</span></div>' + (act ? '<div class="t2">' + esc(act) + '</div>' : '');
 }
+/* retard de plus d'un mois = en mois, au demi-mois près (21/12/2026, Noam) : 51 j → « 1 mois et demi » */
+function retardTxt(n){
+  if (n <= 30) return n + ' j';
+  var m = Math.round(n / 30.44 * 2) / 2, e = Math.floor(m);
+  return e + ' mois' + (m > e ? ' et demi' : '');
+}
 function dlPill(tk){
   var d = dlInfo(tk); if (!d || d.left > 7) return '';
-  return '<div class="tdue num" style="color:' + d.col + '">' + (d.left < 0 ? 'Retard ' + (-d.left) + ' j' : d.left === 0 ? 'Aujourd’hui' : d.left === 1 ? 'Demain' : 'J-' + d.left) + '</div>';
+  return '<div class="tdue num" style="color:' + d.col + '">' + (d.left < 0 ? 'Retard ' + retardTxt(-d.left) : d.left === 0 ? 'Aujourd’hui' : d.left === 1 ? 'Demain' : 'J-' + d.left) + '</div>';
 }
 function tagsHtml(tk, urg){
   var p = prioOf(tk);
