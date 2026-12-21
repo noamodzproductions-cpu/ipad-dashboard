@@ -204,15 +204,6 @@
      "done": false,
      "deadline": "2026-12-21",
      "notes": "Mail de Noélie · dim. 20 déc. 20h22 (retours en capture d'écran) ; dire à Noélie quand c'est bon pour publier"
-    },
-    {
-     "id": "gm-brunch-photos",
-     "client": "Michalak",
-     "titre": "Michalak Brunch",
-     "text": "Michalak : envoyer à Noélie les photos retouchées du brunch",
-     "done": false,
-     "deadline": "2026-12-21",
-     "notes": "Mail de Noélie · dim. 20 déc. 20h24"
     }
    ]
   },
@@ -511,7 +502,8 @@
   "laduree-gravelle-janv-ssd",
   "zulubang-trello",
   "laduree-shoot-agenda",
-  "noam-sigma-photos-drive"
+  "noam-sigma-photos-drive",
+  "gm-brunch-photos"
  ],
  "gmail": "lundi 21 déc. à 12h10",
  "frameio": "jeudi 17 déc. à 16h25"
