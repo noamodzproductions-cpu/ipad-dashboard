@@ -23,13 +23,6 @@
      "notes": "Demande de Zac · lun. 10h51"
     },
     {
-     "id": "zac-studio-paris-select",
-     "client": "Paris Select",
-     "text": "À compléter · Zac : « et c'est bon le studio paris select »",
-     "done": false,
-     "notes": "Demande de Zac · lun. 11h08"
-    },
-    {
      "id": "kito-fiche",
      "client": "Kito",
      "text": "Kito Ébélé : regarder la fiche de production et le vocal de Camille",
@@ -556,7 +549,8 @@
   "noam-mxd7xoazm",
   "mich-printemps-photos",
   "kermes-last-race-v1",
-  "kito-tournage-12dec"
+  "kito-tournage-12dec",
+  "zac-studio-paris-select"
  ],
  "gmail": "jeudi 3 déc. à 14h49",
  "frameio": "jeudi 17 déc. à 16h25"
