@@ -1,14 +1,9 @@
 {
- "updated": "lundi 21 déc. à 12h51",
- "trello": "lundi 21 déc. à 12h51",
- "whatsapp": "lundi 21 déc. à 12h51",
+ "updated": "lundi 21 déc. à 14h51",
+ "trello": "lundi 21 déc. à 14h51",
+ "whatsapp": "lundi 21 déc. à 14h51",
  "auto": true,
  "days": [
-  {
-   "date": "2026-12-07",
-   "jour": "Lundi 7 décembre",
-   "tasks": []
-  },
   {
    "date": "2026-12-21",
    "jour": "Lundi 21 décembre",
@@ -203,6 +198,7 @@
      "text": "Michalak (en plus) : modifier le damier animé selon les retours de Céline",
      "done": false,
      "deadline": "2026-12-21",
+     "prio": 1,
      "notes": "Mail de Noélie · dim. 20 déc. 20h22 (retours en capture d'écran) ; dire à Noélie quand c'est bon pour publier"
     }
    ]
