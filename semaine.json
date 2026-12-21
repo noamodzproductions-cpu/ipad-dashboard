@@ -13,7 +13,7 @@
      "client": "Nuance",
      "titre": "Nuance Audio",
      "text": "Nuance Audio : envoyer à Zac les 2 autres vidéos (pour Ali)",
-     "done": false,
+     "done": true,
      "deadline": "2026-12-21",
      "notes": "Demande de Zac · lun. 10h51"
     },
@@ -488,7 +488,8 @@
   "noam-sigma-17dec-shoot",
   "sigma-17dec-ssd",
   "sigma-17dec-v1",
-  "astotel-lorette-noelie-dimanche"
+  "astotel-lorette-noelie-dimanche",
+  "astotel-lorette-photos"
  ],
  "gmail": "jeudi 3 déc. à 14h49",
  "frameio": "jeudi 17 déc. à 16h25"
