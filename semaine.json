@@ -5,6 +5,33 @@
  "auto": false,
  "days": [
   {
+   "date": "2026-12-07",
+   "jour": "Lundi 7 décembre",
+   "tasks": [
+    {
+     "id": "noam-mxd7xdx7ok",
+     "client": "",
+     "text": "Ajouter retour Nuance Audio",
+     "done": false,
+     "perso": true
+    },
+    {
+     "id": "noam-mxd7xiz9dc",
+     "client": "",
+     "text": "Ajouter retour cmc",
+     "done": false,
+     "perso": true
+    },
+    {
+     "id": "noam-mxd7xoazm",
+     "client": "",
+     "text": "Ajoute rretour michalak",
+     "done": false,
+     "perso": true
+    }
+   ]
+  },
+  {
    "date": "2026-12-21",
    "jour": "Lundi 21 décembre",
    "tasks": [
@@ -503,7 +530,9 @@
   "marla-devis",
   "sigma-call-1630",
   "mich-50min-tournage-ssd",
-  "mich-50min-tournage"
+  "mich-50min-tournage",
+  "cmc-evasion-pornic",
+  "agenda-tournages"
  ],
  "gmail": "jeudi 3 déc. à 14h49",
  "frameio": "jeudi 17 déc. à 16h25"
