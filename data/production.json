@@ -128,7 +128,7 @@
    "nom": "Ensemble > Central Chapel - 400€",
    "montant": 400,
    "facture_a": "",
-   "liste": "⏸️ En pause",
+   "liste": "🎬 En production",
    "etiquettes": [
     "Faire Facture"
    ],
@@ -409,7 +409,7 @@
    "nom": "Ensemble > Solum - 350€",
    "montant": 350,
    "facture_a": "",
-   "liste": "⏸️ En pause",
+   "liste": "🎬 En production",
    "etiquettes": [
     "Faire Facture"
    ],
@@ -449,7 +449,7 @@
    "nom": "Ensemble > Pop-up Citadium - 350€",
    "montant": 350,
    "facture_a": "",
-   "liste": "⏸️ En pause",
+   "liste": "🎬 En production",
    "etiquettes": [
     "Paiement reçu"
    ],
