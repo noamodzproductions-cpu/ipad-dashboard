@@ -839,14 +839,8 @@ function playMusic(){
       askConfirm('Le Mac ne répond pas (éteint ou en veille ?). Ouvrir le live sur l’iPad ?', 'Ouvrir', function(){ window.open(data.musicUrl || LOFI, '_blank'); });
     }
   }
-  setTimeout(function(){ end(false); }, 6000);
-  try {
-    var x = new XMLHttpRequest();
-    x.open('POST', MUSIC_RELAY, true);
-    x.onload = function(){ end(x.status >= 200 && x.status < 300); };
-    x.onerror = function(){ end(false); };
-    x.send(data.musicUrl || 'lofi');
-  } catch(e){ end(false); }
+  setTimeout(function(){ end(false); }, 20000);
+  relaisEnvoi(data.musicUrl || 'lofi', String(Date.now()), function(err){ end(!err); });
 }
 function ico(p, cls){ return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>'; }
 
@@ -3354,6 +3348,53 @@ function renderReglages(){
   alignGlass($('s-reglages'));
 }
 
+/* ---------- Relais de secours par GitHub (21/12/2026 : ntfy.sh injoignable depuis l'iPad, « Pas de connexion internet ») ----------
+   La demande est écrite dans commande.json sur la branche « relais » (pas main : aucune republication du site) ;
+   le Mac surveille cette branche et répond dans etat.json. Il faut la clé GitHub (Réglages > Projets & synchro). */
+function relaisReq(method, path, body, cb){
+  var fini = false;
+  function fin(st, j){ if (!fini){ fini = true; cb(st, j); } }
+  try {
+    var x = new XMLHttpRequest();
+    x.open(method, 'https://api.github.com/repos/' + GH.owner + '/' + GH.repo + '/contents/' + path + (method === 'GET' ? '?ref=relais&t=' + Date.now() : ''), true);
+    x.setRequestHeader('Authorization', 'token ' + ghToken());
+    x.setRequestHeader('Accept', 'application/vnd.github.v3+json');
+    if (body) x.setRequestHeader('Content-Type', 'application/json');
+    x.timeout = 12000;
+    x.onload = function(){ var j = null; try { j = JSON.parse(x.responseText); } catch(e){} fin(x.status, j); };
+    x.onerror = x.ontimeout = function(){ fin(0, null); };
+    x.send(body ? JSON.stringify(body) : null);
+  } catch(e){ fin(0, null); }
+}
+/* cb('') = demande déposée ; sinon la vraie raison, en clair */
+function relaisCmd(cmd, id, cb, essai){
+  if (!ghToken()){ cb('Relais injoignable depuis l’iPad. Colle la clé GitHub dans Réglages'); return; }
+  function echec(st){ cb(st === 0 ? 'Pas de connexion internet sur l’iPad' : (st === 401 || st === 403 ? 'Clé GitHub refusée (Réglages)' : 'GitHub ne répond pas (' + st + ')')); }
+  relaisReq('GET', 'commande.json', null, function(st, j){
+    if (st !== 200 && st !== 404){ echec(st); return; }
+    var b = {message:'iPad : ' + cmd.slice(0, 40), content:b64enc(JSON.stringify({cmd:cmd, id:id}) + '\n'), branch:'relais'};
+    if (st === 200 && j && j.sha) b.sha = j.sha;
+    relaisReq('PUT', 'commande.json', b, function(st2){
+      if (st2 >= 200 && st2 < 300) cb('');
+      else if (st2 === 409 && (essai || 0) < 3) setTimeout(function(){ relaisCmd(cmd, id, cb, (essai || 0) + 1); }, 1200);
+      else echec(st2);
+    });
+  });
+}
+/* ntfy.sh d'abord (instantané), GitHub si ntfy.sh ne passe pas. cb(erreur, parGithub) */
+function relaisEnvoi(cmd, id, cb){
+  var fini = false;
+  function secours(){ if (fini) return; fini = true; relaisCmd(cmd, id, function(err){ cb(err, true); }); }
+  try {
+    var x = new XMLHttpRequest();
+    x.open('POST', MUSIC_RELAY, true);
+    x.timeout = 8000;
+    x.onload = function(){ if (x.status >= 200 && x.status < 300){ if (!fini){ fini = true; cb('', false); } } else secours(); };
+    x.onerror = x.ontimeout = secours;
+    x.send(cmd);
+  } catch(e){ secours(); }
+}
+
 /* ---------- État des lectures Trello / WhatsApp (le Mac écrit sur le canal « -etat ») ---------- */
 var LECT_RELAY = MUSIC_RELAY + '-etat', lectTimer = null;
 function lectOf(k){ if (!data.lect) data.lect = {}; return data.lect[k] || {}; }
@@ -3389,6 +3430,22 @@ function lectPoll(){
   var ks = ['trello', 'whatsapp', 'gmail', 'frameio', 'facturenet', 'ssd'], since = 0, busy = false, i, o;
   for (i = 0; i < ks.length; i++){ o = lectOf(ks[i]); if (o.st === 'wait' || o.st === 'run'){ busy = true; if (!since || o.t0 < since) since = o.t0; } }
   if (!busy) return;
+  /* demandes passées par GitHub : la réponse est dans etat.json, reconnue par le numéro de la demande */
+  var gh = false, nt = false;
+  for (i = 0; i < ks.length; i++){ o = lectOf(ks[i]); if (o.st === 'wait' || o.st === 'run'){ if (o.gid) gh = true; else nt = true; } }
+  if (gh) relaisReq('GET', 'etat.json', null, function(st, j){
+    var E = null, k, q, r;
+    if (st === 200 && j && j.content){ try { E = JSON.parse(b64dec(j.content)); } catch(e){} }
+    if (E) for (k in E) if (E.hasOwnProperty(k)){
+      q = lectOf(k); r = E[k];
+      if (!q.gid || q.gid !== r.id || !(q.st === 'wait' || q.st === 'run')) continue;
+      if (r.st === 'en cours' && q.st === 'wait') lectSet(k, 'run', '');
+      else if (r.st === 'ok') lectSet(k, 'ok', r.msg);
+      else if (r.st === 'erreur') lectSet(k, 'err', r.msg || 'Erreur inconnue');
+    }
+    lectCheck(); if (!nt){ clearTimeout(lectTimer); lectTimer = setTimeout(lectPoll, 5000); }
+  });
+  if (!nt) return;
   var x = new XMLHttpRequest();
   x.open('GET', LECT_RELAY + '/json?poll=1&since=' + Math.floor(since / 1000 - 5), true);
   x.onload = function(){
@@ -3411,7 +3468,7 @@ function lectCheck(){
   var ks = ['trello', 'whatsapp', 'gmail', 'frameio', 'facturenet', 'ssd'], i, o, now = Date.now();
   for (i = 0; i < ks.length; i++){
     o = lectOf(ks[i]);
-    if (o.st === 'wait' && now - o.t0 > 45000) lectSet(ks[i], 'err', 'Le Mac ne répond pas (éteint ou en veille ?)');
+    if (o.st === 'wait' && now - o.t0 > (o.gid ? 90000 : 45000)) lectSet(ks[i], 'err', 'Le Mac ne répond pas (éteint ou en veille ?)');
     else if (o.st === 'run' && now - o.t0 > 17 * 60000) lectSet(ks[i], 'err', 'Pas de nouvelles du Mac depuis 17 min');
   }
 }
@@ -3480,7 +3537,7 @@ function handle(act, arg){
     case 'fstop':
       closeModal();
       var sk = LIRE_NOMS[arg] ? arg : 'facturenet';
-      var sx = new XMLHttpRequest(); sx.open('POST', MUSIC_RELAY, true); sx.send('stop-' + sk);
+      relaisEnvoi('stop-' + sk, String(Date.now()), function(){});
       data.lect[sk] = {st:'stop', t:Date.now()}; save(); busyOff('lect-' + sk);
       if (current === 'factures') renderFactures(); if (current === 'pipeline') renderPipeline(); if (current === 'taches') renderTaches();
       showToast('Lecture de ' + LIRE_NOMS[sk] + ' arrêtée', null); return;
@@ -3489,11 +3546,14 @@ function handle(act, arg){
       var lk = arg.replace('lire-', ''), lc = lectOf(lk);
       if (lc.st === 'wait' || lc.st === 'run') return;
       lectSet(lk, 'wait', 'Demande envoyée au Mac…');
-      var lx = new XMLHttpRequest();
-      lx.open('POST', MUSIC_RELAY, true);
-      lx.onload = function(){ if (lx.status >= 300) lectSet(lk, 'err', 'Le relais ne répond pas, réessaie'); else lectPoll(); };
-      lx.onerror = function(){ lectSet(lk, 'err', 'Pas de connexion internet sur l’iPad'); };
-      lx.send(arg); return;
+      var lid = String(Date.now());
+      relaisEnvoi(arg, lid, function(err, parGh){
+        if (lectOf(lk).st !== 'wait') return;
+        if (err){ lectSet(lk, 'err', err); return; }
+        if (parGh){ data.lect[lk].gid = lid; data.lect[lk].t0 = Date.now(); save(); }
+        lectPoll();
+      });
+      return;
     case 'reload':
       try { window.localStorage.setItem('noamdash-reopen', current); } catch(e){}
       busyOn('reload', '', 3000);

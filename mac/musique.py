@@ -91,6 +91,11 @@ ETAT_TOPIC = NTFY_TOPIC + "-etat"   # le Mac y écrit l'état des lectures, l'iP
 def etat(nom, st, msg=""):
     """Envoie « trello|en cours », « trello|ok|… » ou « trello|erreur|… » à l'iPad."""
     court = nom.replace("lire-", "")
+    if nom in demandes_gh:   # demande arrivée par GitHub : la réponse repart par GitHub
+        try:
+            gh_etat(court, st, msg)
+        except Exception as e:
+            print("état GitHub non envoyé :", e, flush=True)
     try:
         req = urllib.request.Request("https://ntfy.sh/" + ETAT_TOPIC,
                                      data=("%s|%s|%s" % (court, st, msg[:120])).encode("utf-8"), method="POST")
@@ -315,13 +320,42 @@ class H(BaseHTTPRequestHandler):
         pass
 
 
+def traiter(msg, gh_id=None):
+    """Exécute une demande de l'iPad (reçue par ntfy.sh, ou par GitHub avec gh_id)."""
+    if msg.startswith("stop-") and ("lire-" + msg[5:]) in LECTURES:
+        nom = "lire-" + msg[5:]
+        p = procs.get(nom)
+        if p:
+            annulees.add(nom)
+            p.kill()
+            etat(nom, "erreur", "Lecture annulée")
+        print("relais ->", msg, "->", "arrêtée" if p else "rien à arrêter", flush=True)
+    elif msg in LECTURES:
+        if msg not in procs:
+            if gh_id:
+                demandes_gh[msg] = gh_id
+            else:
+                demandes_gh.pop(msg, None)
+        print("relais ->", msg, "-> lancée" + (" (par GitHub)" if gh_id else ""), flush=True)
+        threading.Thread(target=lecture, args=(msg,), daemon=True).start()
+    elif msg == "lofi":
+        print("relais -> lofi ->", lancer(), flush=True)
+    elif AUTORISES.match(msg):
+        print("relais -> lien ->", lancer(msg), flush=True)
+    else:
+        print("relais -> ignoré (lien non autorisé)", flush=True)
+
+
+VIEUX = 300   # une demande de plus de 5 min (Mac en veille) n'est plus exécutée
+
+
 def ecouter_relais():
-    """Écoute ntfy.sh en continu (connexion longue) ; reconnecte tout seul si elle coupe."""
-    url = "https://ntfy.sh/%s/json" % NTFY_TOPIC
-    attente = 2
+    """Écoute ntfy.sh en continu ; reconnecte tout seul et rattrape les demandes arrivées pendant la coupure."""
+    base = "https://ntfy.sh/%s/json" % NTFY_TOPIC
+    attente, dernier = 2, None
     while True:
         try:
-            with urllib.request.urlopen(url, timeout=90) as flux:
+            with urllib.request.urlopen(base + ("?since=" + dernier if dernier else ""), timeout=90) as flux:
                 attente = 2
                 for ligne in flux:
                     try:
@@ -330,30 +364,90 @@ def ecouter_relais():
                         continue
                     if ev.get("event") != "message":
                         continue
-                    msg = ev.get("message", "").strip()
-                    if msg.startswith("stop-") and ("lire-" + msg[5:]) in LECTURES:
-                        nom = "lire-" + msg[5:]
-                        p = procs.get(nom)
-                        if p:
-                            annulees.add(nom)
-                            p.kill()
-                            etat(nom, "erreur", "Lecture annulée")
-                        print("relais ->", msg, "->", "arrêtée" if p else "rien à arrêter", flush=True)
-                    elif msg in LECTURES:
-                        print("relais ->", msg, "-> lancée", flush=True)
-                        threading.Thread(target=lecture, args=(msg,), daemon=True).start()
-                    elif msg == "lofi":
-                        print("relais -> lofi ->", lancer(), flush=True)
-                    elif AUTORISES.match(msg):
-                        print("relais -> lien ->", lancer(msg), flush=True)
-                    else:
-                        print("relais -> ignoré (lien non autorisé)", flush=True)
+                    dernier = ev.get("id") or dernier
+                    if time.time() - (ev.get("time") or 0) > VIEUX:
+                        continue
+                    try:
+                        traiter(ev.get("message", "").strip())
+                    except Exception as e:
+                        print("demande en erreur :", e, flush=True)
         except Exception as e:
             print("relais coupé :", e, flush=True)
             time.sleep(attente)
             attente = min(attente * 2, 60)
 
 
+# ---------- Relais de secours : branche « relais » du dépôt GitHub ----------
+# 21/12/2026 : l'iPad (iOS 12) n'arrivait plus à joindre ntfy.sh. Il écrit alors commande.json sur cette branche
+# (il faut sa clé GitHub, donc personne d'autre ne peut le faire) ; le Mac répond dans etat.json.
+# Tout passe par des objets git : le dossier de travail et la branche main ne sont jamais touchés.
+BRANCHE = "relais"
+REF = "refs/relais/tip"
+demandes_gh = {}   # lecture -> numéro de la demande GitHub en cours
+gh_verrou = threading.Lock()
+
+
+def git(*args, **kw):
+    r = subprocess.run(["git", "-C", DOSSIER] + list(args), capture_output=True, text=True, timeout=40, **kw)
+    if r.returncode != 0:
+        raise RuntimeError((r.stderr or "git").strip()[-200:])
+    return r.stdout.strip()
+
+
+def gh_fetch():
+    git("fetch", "-q", "--no-write-fetch-head", "origin", "+refs/heads/%s:%s" % (BRANCHE, REF))
+    return git("rev-parse", REF)
+
+
+def gh_lire(tip, fichier):
+    try:
+        return json.loads(git("show", "%s:%s" % (tip, fichier)))
+    except (RuntimeError, ValueError):
+        return {}
+
+
+def gh_etat(court, st, msg):
+    with gh_verrou:
+        for essai in range(4):
+            tip = gh_fetch()
+            e = gh_lire(tip, "etat.json")
+            e[court] = {"id": demandes_gh.get("lire-" + court), "st": st, "msg": msg[:120]}
+            blob = git("hash-object", "-w", "--stdin", input=json.dumps(e, ensure_ascii=False, indent=1) + "\n")
+            lignes = [l for l in git("ls-tree", tip).splitlines() if not l.endswith("\tetat.json")]
+            arbre = git("mktree", input="\n".join(lignes + ["100644 blob %s\tetat.json" % blob]) + "\n")
+            c = git("commit-tree", arbre, "-p", tip, "-m", "Mac : %s %s" % (court, st))
+            try:
+                git("push", "-q", "origin", "%s:refs/heads/%s" % (c, BRANCHE))
+                return
+            except RuntimeError:
+                if essai == 3:
+                    raise
+                time.sleep(1)
+
+
+def ecouter_github():
+    vu, fait, premier = None, None, True
+    while True:
+        try:
+            sha = git("ls-remote", "origin", "refs/heads/" + BRANCHE).split("\t")[0]
+            if sha and sha != vu:
+                with gh_verrou:
+                    tip = gh_fetch()
+                    c = gh_lire(tip, "commande.json")
+                    quand = git("log", "-1", "--format=%ct", tip, "--", "commande.json")
+                vu = tip
+                if c.get("id") and c["id"] != fait:
+                    fait = c["id"]
+                    if not premier and time.time() - int(quand or 0) < VIEUX:
+                        traiter(str(c.get("cmd", "")).strip(), str(c["id"]))
+            premier = False
+        except Exception as e:
+            print("relais GitHub :", e, flush=True)
+            time.sleep(20)
+        time.sleep(8)
+
+
 if __name__ == "__main__":
     threading.Thread(target=ecouter_relais, daemon=True).start()
+    threading.Thread(target=ecouter_github, daemon=True).start()
     HTTPServer(("0.0.0.0", PORT), H).serve_forever()
