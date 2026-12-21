@@ -504,7 +504,8 @@ textarea{height:auto;font-size:15px;font-weight:400;padding:12px;width:100%;font
 .tprog .tpb{position:relative;flex:1;height:12px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}
 .tprog .tpb i{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:6px;-webkit-transform-origin:0 0;transform-origin:0 0;transition:transform .6s cubic-bezier(.32,.72,0,1)}
 .tprog b{font-size:20px;font-weight:600;margin-left:14px;min-width:58px}
-.tdone{margin-top:56px;padding:12px 12px 0;border-radius:28px;background:rgba(255,255,255,.035)}
+.tdbtn{display:block;margin:40px auto 0;height:70px;padding:0 30px;border-radius:35px;font-size:20px;font-weight:600;color:rgba(255,255,255,.55);background:rgba(255,255,255,.06)}
+.tdone{margin-top:20px;padding:12px 12px 0;border-radius:28px;background:rgba(255,255,255,.035)}
 .tdone .task{background:#111112;border-color:rgba(255,255,255,.08)}
 .tdone .t-in{background:#111112}
 
@@ -969,7 +970,7 @@ function go(name){
   if (name === 'projets') renderProjets();
   if (name === 'suivi'){ renderSuivi(); loadPipe(); loadVersions(); loadSsd(); }
   if (name === 'reglages') renderReglages();
-  if (name === 'taches'){ tView = isoDate(new Date()); renderTaches(); loadTasks(function(){ if (current === 'taches') renderTaches(); }); }
+  if (name === 'taches'){ tView = isoDate(new Date()); tShowDone = false; renderTaches(); loadTasks(function(){ if (current === 'taches') renderTaches(); }); }
   tick();
 }
 
@@ -1596,11 +1597,11 @@ function svProjects(){
     var n = pr.vids.length, ok = 0, pts = 0;
     for (j = 0; j < n; j++){ if (pr.vids[j].ok){ ok++; pts += 1; } else if (pr.vids[j].sent) pts += 0.5; else if (pr.vids[j].v > 1) pts += 0.25; /* retours reçus : le travail déjà fait compte (14/12/2026) */ }
     pr.nok = ok; pr.pct = n ? Math.round(pts * 100 / n) : 0; pr.fini = n > 0 ? ok === n : !!pr.livre;
-    /* rien sur le SSD, pas de carte active, pas de vidéo : on ne l'affiche pas ; projet fini : retiré (Noam), sauf s'il vient
-       d'être validé sur l'iPad (24 h, pour pouvoir annuler) */
+    /* rien sur le SSD, pas de carte active, pas de vidéo : on ne l'affiche pas ; projet fini : gardé dans le groupe « Validé »
+       jusqu'à ce que la carte Trello soit payée / archivée */
     var stv = V[pr.key];
     /* en pause : toujours retiré (Noam 21/12 : Ensemble décalés ; Sigma Club 17 déc. restait affiché à cause de la tâche d'un autre Sigma) */
-    if ((!n && /^ssd:/.test(pr.key)) || (pr.fini && !(stv && num(stv.at) > Date.now() - 86400000)) || pr.pause){ out.splice(i, 1); i--; continue; }
+    if ((!n && /^ssd:/.test(pr.key)) || (pr.fini && !n) || pr.pause){ out.splice(i, 1); i--; continue; }
     if (!pr.quand && pr.ssd) pr.quand = svSsdDate(pr.ssd);
     if (pr.pt){ for (j = 0; j < n; j++) if (pr.vids[j].sent || pr.vids[j].ok) pr.pt = false; if (pr.ssd && pr.ssd.videos && pr.ssd.videos.length) pr.pt = false; }
   }
@@ -1836,8 +1837,8 @@ function renderSuivi(){
   for (i = 0; i < L.length; i++) if (L[i].key === data.suiviCli) sel = L[i];
   /* en attente = tout est envoyé (rien « à envoyer »), pas encore tout validé : rangé à part, replié (Noam : « je veux pas le revoir, que ça prenne pas de place ») */
   /* 3 parties (Noam 02/12) : EN COURS en haut ; ENVOYÉ (toutes les vidéos du projet envoyées) ; PAS TOURNÉ tout en bas. Les 2 dernières repliées. */
-  var C = [], W = [], T = [];
-  for (i = 0; i < L.length; i++){ L[i].att = svAtt(L[i]); (L[i].pt ? T : L[i].att ? W : C).push(L[i]); }
+  var C = [], W = [], T = [], F = []; /* F = finis : rangés dans « Validé », replié (Noam 21/12 : « il reste au plein milieu de tout le monde ») */
+  for (i = 0; i < L.length; i++){ L[i].att = svAtt(L[i]); (L[i].fini ? F : L[i].pt ? T : L[i].att ? W : C).push(L[i]); }
   if (!sel){ for (i = 0; i < C.length; i++) if (!C[i].fini){ sel = C[i]; break; } }
   if (!sel && L.length) sel = C[0] || L[0];
   var ls = lectOf('ssd'), lsb = ls.st === 'wait' || ls.st === 'run', lt = lectOf('trello'), ltb = lt.st === 'wait' || lt.st === 'run';
@@ -1848,7 +1849,7 @@ function renderSuivi(){
   for (i = 0; i < C.length; i++)
     h += '<button class="svl' + (C[i] === sel ? ' on' : '') + '" data-svk="' + esc(C[i].key) + '" data-act="svsel" data-arg="' + esc(C[i].key) + '">' +
       svRowIn(C[i], C[i].vids.length ? '<span class="svl-p num' + (C[i].fini ? ' ok' : '') + '"' + (C[i].fini ? '' : ' style="color:' + svCol(C[i].pct) + '"') + '>' + (C[i].fini ? 'Validé ✓' : C[i].pct + '%') + '</span>' : '') + svStep(C[i]) + '</button>';
-  h += svGroup('Envoyé', W, sel, data.svWait, 'svwt', true) + svGroup('Pas tourné', T, sel, data.svPt, 'svptt', false);
+  h += svGroup('Envoyé', W, sel, data.svWait, 'svwt', true) + svGroup('Validé', F, sel, data.svFin, 'svfin', false) + svGroup('Pas tourné', T, sel, data.svPt, 'svptt', false);
   h += '<button class="svlnk" data-act="svpnew">+ Projet</button>';
   h += '</div><div class="mat-r svcol">';
   if (sel) h += svProj(sel);
@@ -1973,6 +1974,7 @@ function svHandle(act, arg){
     case 'svvid': svVidSheet(key, id); return true;
     case 'svvm': if (modal && modal.kind === 'svvid'){ modal.v = Math.max(1, Math.min(30, modal.v + (+arg))); $('sv-v').textContent = 'V' + modal.v; } return true;
     case 'svwt': data.svWait = !data.svWait; save(); renderSuivi(); return true;
+    case 'svfin': data.svFin = !data.svFin; save(); renderSuivi(); return true;
     case 'svptt': data.svPt = !data.svPt; save(); renderSuivi(); return true;
     /* ↺ sur un projet en attente = retours reçus : chaque vidéo envoyée passe en V+1 à envoyer, le projet revient en cours (Annuler 5 s) */
     case 'svback':
@@ -2607,9 +2609,24 @@ function renderTaches(){
       }
       /* séparation nette : projets à faire en haut, projets validés en bas */
       /* épuré (Noam 10/12 : « ce qui est barré, enlève-le ») : les validés ne s'affichent plus (Annuler dans le bandeau) */
-      if (false && fait.length){
+    }
+    /* bouton « Terminées » (Noam 17/12 : revoir ce qui a été validé par erreur) : caché par défaut,
+       un appui = liste des tâches faites (ce jour d'abord, puis les autres jours) ; appui sur la case = remettre à faire */
+    var dn = [], nDone = 0;
+    if (day && fait.length){ dn.push({d:day, t:fait}); nDone += fait.length; }
+    for (j = days.length - 1; j >= 0; j--){
+      if (j === idx) continue;
+      var fj = []; for (i = 0; i < days[j].tasks.length; i++) if (isDoneTask(days[j].tasks[i])) fj.push(days[j].tasks[i]);
+      if (fj.length){ dn.push({d:days[j], t:fj}); nDone += fj.length; }
+    }
+    if (nDone){
+      h += '<button class="tdbtn" data-act="tdshow">' + (tShowDone ? 'Masquer les terminées' : 'Terminées (' + nDone + ')') + '</button>';
+      if (tShowDone){
         h += '<div class="tdone">';
-        for (i = 0; i < fait.length; i++) h += taskCard(fait[i], day.date);
+        for (j = 0; j < dn.length; j++){
+          if (dn[j].d !== day) h += '<div class="dh">' + esc(dn[j].d.jour || dn[j].d.date) + '</div>';
+          for (i = 0; i < dn[j].t.length; i++) h += taskCard(dn[j].t[i], dn[j].d.date);
+        }
         h += '</div>';
       }
     }
@@ -2634,7 +2651,7 @@ function renderTaches(){
   alignGlass($('s-taches'));
 }
 /* avancée de la journée : 1 tâche = 1 part ; une tâche avec sous-tâches avance au prorata (3/7 = 0,43 part), validée = 1 */
-var tProgLast = null;
+var tProgLast = null, tShowDone = false; /* liste « Terminées » ouverte ? */
 function dayProgFrac(day){
   if (!day || !day.tasks.length) return -1;
   var tot = 0, i, k, l, n;
@@ -3557,6 +3574,7 @@ function handle(act, arg){
       var oc = document.querySelector('#s-taches .task.open2');
       if (oc){ oc.classList.remove('open2'); return; }
       openTaskDetail(arg); return;
+    case 'tdshow': tShowDone = !tShowDone; renderTaches(); return;
     case 'tchk':
       var oc2 = document.querySelector('#s-taches .task.open2');
       if (oc2){ oc2.classList.remove('open2'); return; }
@@ -3680,7 +3698,7 @@ function handle(act, arg){
     case 'popen': pipeOpen(arg); return;
     case 'pcli': pipeCli = arg; renderPipeline(); var pcc = document.querySelector('#s-pipeline .content'); if (pcc) pcc.scrollTop = 0; return;
     case 'pback': pipeCli = null; renderPipeline(); return;
-    case 'svsel': case 'svsend': case 'svret': case 'svun': case 'svok': case 'svvid': case 'svvok': case 'svvm': case 'svwt': case 'svptt': case 'svback': case 'svvst': case 'svall': case 'svvdel': case 'svpnew': case 'svpok': svHandle(act, arg); return;
+    case 'svsel': case 'svsend': case 'svret': case 'svun': case 'svok': case 'svvid': case 'svvok': case 'svvm': case 'svwt': case 'svfin': case 'svptt': case 'svback': case 'svvst': case 'svall': case 'svvdel': case 'svpnew': case 'svpok': svHandle(act, arg); return;
     case 'fundo': facUndo(arg); return;
     case 'fdelai': facDelai(arg); return;
     case 'fla':
