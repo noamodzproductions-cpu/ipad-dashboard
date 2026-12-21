@@ -202,19 +202,6 @@
      "notes": "Mail de Noélie · dim. 20 déc. 20h22 (retours en capture d'écran) ; dire à Noélie quand c'est bon pour publier"
     },
     {
-     "id": "ensemble-solum-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Solum : envoyer la V1",
-     "done": false,
-     "prio": 3,
-     "deadline": "2026-10-31",
-     "perso": true,
-     "at": 1797351291696,
-     "remis": 1797273030352,
-     "titre": "Ensemble - Solum",
-     "notes": "Créneau 15h-19h"
-    },
-    {
      "id": "central-chapel-v1",
      "client": "Ensemble",
      "text": "Ensemble Central Chapel : envoyer la V1",
@@ -356,6 +343,19 @@
        "done": false
       }
      ]
+    },
+    {
+     "id": "ensemble-solum-v1",
+     "client": "Ensemble",
+     "text": "Ensemble Solum : envoyer la V1",
+     "done": false,
+     "prio": 3,
+     "deadline": "2026-10-31",
+     "perso": true,
+     "at": 1797351291696,
+     "remis": 1797273030352,
+     "titre": "Ensemble - Solum",
+     "notes": "Créneau 15h-19h"
     }
    ]
   },
