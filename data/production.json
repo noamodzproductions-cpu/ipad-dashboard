@@ -635,6 +635,33 @@
      "etat": "à faire"
     }
    ]
+  },
+  {
+   "carte_id": "6b2907936f732b53aa0ae878",
+   "projet": "Kito Ébélé",
+   "nom": "Kito > Ébélé",
+   "montant": 0,
+   "facture_a": "Kito",
+   "liste": "🎥 À tourner",
+   "etiquettes": [],
+   "tournage": "2026-12-23",
+   "heure": "",
+   "deadline": "",
+   "modif": "2026-12-21T11:04:23.000Z",
+   "videos": [
+    {
+     "nom": "Playback en marchant",
+     "etat": "à faire"
+    },
+    {
+     "nom": "La porte, changements de tenue",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Le boulevard, passants en accéléré",
+     "etat": "à faire"
+    }
+   ]
   }
  ]
 }

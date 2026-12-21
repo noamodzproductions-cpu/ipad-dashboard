@@ -292,13 +292,13 @@
      "client": "Kito",
      "text": "Kito Ébélé : tournage",
      "done": false,
-     "notes": "Butte-aux-Cailles"
+     "notes": "Butte-aux-Cailles puis boulevard · rushs dans 01 - Rush"
     },
     {
      "id": "kito-ebele-ssd",
      "client": "Kito",
      "text": "Kito Ébélé : demander à Claude de créer le projet (SSD + DaVinci, 3 séquences)",
-     "done": false,
+     "done": true,
      "notes": "Dis à Claude : crée le projet Kito Ébélé. Rushs dans 01 - Rush"
     }
    ]
@@ -306,7 +306,32 @@
   {
    "date": "2026-12-24",
    "jour": "Jeudi 24 décembre",
-   "tasks": []
+   "tasks": [
+    {
+     "id": "kito-ebele-v1",
+     "client": "Kito",
+     "text": "Kito Ébélé : envoyer la V1 des vidéos",
+     "done": false,
+     "deadline": "2026-12-30",
+     "sous": [
+      {
+       "id": "kiteb-1",
+       "text": "Playback en marchant",
+       "done": false
+      },
+      {
+       "id": "kiteb-2",
+       "text": "La porte, changements de tenue",
+       "done": false
+      },
+      {
+       "id": "kiteb-3",
+       "text": "Le boulevard, passants en accéléré",
+       "done": false
+      }
+     ]
+    }
+   ]
   },
   {
    "date": "2026-12-25",
