@@ -1,19 +1,7 @@
 {
- "updated": "jeudi 3 déc. à 21h05",
+ "updated": "lundi 21 déc. à 11h55",
  "source": "facture.net",
- "factures": [
-  {
-   "id": "F2600043",
-   "projet": "Multiwerscorp",
-   "brut": 400,
-   "reste": 400,
-   "entree": "2026-10-21",
-   "detail": "Clip « Onlyfan » · Ogynae",
-   "lignes": [
-    {"d": "Clip « Onlyfan » · Ogynae", "q": 1, "m": 400}
-   ]
-  }
- ],
+ "factures": [],
  "encaisses": [
   {
    "id": "F2600048",
@@ -22,15 +10,51 @@
    "date": "2026-12-03",
    "detail": "Marie Claire · Ladurée · Michalak · Nuance",
    "lignes": [
-    {"d": "Marie Claire · Beauté & Bien-être", "q": 1, "m": 800},
-    {"d": "Marie Claire · Lifestyle", "q": 1, "m": 800},
-    {"d": "Marie Claire · Évasion, Food", "q": 1, "m": 800},
-    {"d": "Ladurée · Octobre (Halloween)", "q": 1, "m": 500},
-    {"d": "Ladurée · Novembre", "q": 1, "m": 500},
-    {"d": "Michalak · tournage 30 oct.", "q": 1, "m": 1200},
-    {"d": "Michalak · forfait novembre", "q": 1, "m": 700},
-    {"d": "Nuance Audio × Sophie Davant", "q": 1, "m": 650},
-    {"d": "Astotel Lorette · tournage", "q": 1, "m": 250}
+    {
+     "d": "Marie Claire · Beauté & Bien-être",
+     "q": 1,
+     "m": 800
+    },
+    {
+     "d": "Marie Claire · Lifestyle",
+     "q": 1,
+     "m": 800
+    },
+    {
+     "d": "Marie Claire · Évasion, Food",
+     "q": 1,
+     "m": 800
+    },
+    {
+     "d": "Ladurée · Octobre (Halloween)",
+     "q": 1,
+     "m": 500
+    },
+    {
+     "d": "Ladurée · Novembre",
+     "q": 1,
+     "m": 500
+    },
+    {
+     "d": "Michalak · tournage 30 oct.",
+     "q": 1,
+     "m": 1200
+    },
+    {
+     "d": "Michalak · forfait novembre",
+     "q": 1,
+     "m": 700
+    },
+    {
+     "d": "Nuance Audio × Sophie Davant",
+     "q": 1,
+     "m": 650
+    },
+    {
+     "d": "Astotel Lorette · tournage",
+     "q": 1,
+     "m": 250
+    }
    ]
   },
   {
@@ -40,7 +64,11 @@
    "date": "2026-12-01",
    "detail": "Marla · 3 vidéos verticales",
    "lignes": [
-    {"d": "Marla · 3 vidéos verticales", "q": 1, "m": 250}
+    {
+     "d": "Marla · 3 vidéos verticales",
+     "q": 1,
+     "m": 250
+    }
    ]
   },
   {
@@ -50,7 +78,11 @@
    "date": "2026-11-26",
    "detail": "Mika · Maison de santé",
    "lignes": [
-    {"d": "Maison de santé · inauguration", "q": 1, "m": 450}
+    {
+     "d": "Maison de santé · inauguration",
+     "q": 1,
+     "m": 450
+    }
    ]
   },
   {
@@ -60,7 +92,11 @@
    "date": "2026-11-24",
    "detail": "Le Barranco",
    "lignes": [
-    {"d": "Le Barranco · tournage + montage", "q": 1, "m": 150}
+    {
+     "d": "Le Barranco · tournage + montage",
+     "q": 1,
+     "m": 150
+    }
    ]
   },
   {
@@ -70,7 +106,11 @@
    "date": "2026-11-02",
    "detail": "Luna in da club × Turn Uppers",
    "lignes": [
-    {"d": "Luna in da club × Turn Uppers", "q": 1, "m": 200}
+    {
+     "d": "Luna in da club × Turn Uppers",
+     "q": 1,
+     "m": 200
+    }
    ]
   }
  ]
