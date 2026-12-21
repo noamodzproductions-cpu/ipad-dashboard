@@ -105,23 +105,6 @@
      ]
     },
     {
-     "id": "laduree-cm-inspis-ju",
-     "client": "Ladurée",
-     "text": "Ladurée Pavillon Gravelle : regarder les inspis salé de Ju",
-     "done": false,
-     "notes": "Demande de Ju · ven. 19h16",
-     "sous": [
-      {
-       "id": "s1",
-       "text": "Dire si une story sur The Fork est jouable (Ju, 17h22)",
-       "done": false
-      }
-     ],
-     "at": 1797520489658,
-     "perso": true,
-     "remis": 1797273030352
-    },
-    {
      "id": "laduree-gravelle-janv-ssd",
      "client": "Ladurée",
      "text": "Ladurée Pavillon Gravelle (janvier) : demander à Claude de créer le projet (SSD + DaVinci, 4 séquences)",
@@ -544,7 +527,8 @@
   "kermes-last-race-v1",
   "kito-tournage-12dec",
   "zac-studio-paris-select",
-  "kito-fiche"
+  "kito-fiche",
+  "laduree-cm-inspis-ju"
  ],
  "gmail": "jeudi 3 déc. à 14h49",
  "frameio": "jeudi 17 déc. à 16h25"
