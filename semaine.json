@@ -213,19 +213,6 @@
      "remis": 1797273030352,
      "titre": "Ensemble - Central Chapel",
      "notes": "Ce soir"
-    },
-    {
-     "id": "citadium-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Pop up Citadium : envoyer la V1",
-     "done": false,
-     "prio": 3,
-     "deadline": "2026-06-25",
-     "perso": true,
-     "at": 1797351291696,
-     "remis": 1797273030352,
-     "titre": "Ensemble - Pop up Citadium",
-     "notes": "Créneau 14h-18h"
     }
    ]
   },
@@ -372,7 +359,21 @@
   {
    "date": "2026-12-27",
    "jour": "Dimanche 27 décembre",
-   "tasks": []
+   "tasks": [
+    {
+     "id": "citadium-v1",
+     "client": "Ensemble",
+     "text": "Ensemble Pop up Citadium : envoyer la V1",
+     "done": false,
+     "prio": 3,
+     "deadline": "2026-06-25",
+     "perso": true,
+     "at": 1797351291696,
+     "remis": 1797273030352,
+     "titre": "Ensemble - Pop up Citadium",
+     "notes": "Créneau 14h-18h"
+    }
+   ]
   },
   {
    "date": "2026-12-28",
