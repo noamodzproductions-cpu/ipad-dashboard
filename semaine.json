@@ -1,13 +1,36 @@
 {
- "updated": "dimanche 20 déc. à 20h06",
+ "updated": "lundi 21 déc. à 11h37",
  "trello": "dimanche 20 déc. à 20h06",
- "whatsapp": "dimanche 20 déc. à 20h06",
- "auto": true,
+ "whatsapp": "lundi 21 déc. à 11h37",
+ "auto": false,
  "days": [
   {
-   "date": "2026-12-20",
-   "jour": "Dimanche 20 décembre",
+   "date": "2026-12-21",
+   "jour": "Lundi 21 décembre",
    "tasks": [
+    {
+     "id": "nuance-videos-zac",
+     "client": "Nuance",
+     "titre": "Nuance Audio",
+     "text": "Nuance Audio : envoyer à Zac les 2 autres vidéos (pour Ali)",
+     "done": false,
+     "deadline": "2026-12-21",
+     "notes": "Demande de Zac · lun. 10h51"
+    },
+    {
+     "id": "zac-studio-paris-select",
+     "client": "Paris Select",
+     "text": "À compléter · Zac : « et c'est bon le studio paris select »",
+     "done": false,
+     "notes": "Demande de Zac · lun. 11h08"
+    },
+    {
+     "id": "kito-fiche",
+     "client": "Kito",
+     "text": "Kito Ébélé : regarder la fiche de production et le vocal de Camille",
+     "done": false,
+     "notes": "Promis à Camille · ven. 20h19"
+    },
     {
      "id": "ensemble-solum-v1",
      "client": "Ensemble",
@@ -149,14 +172,20 @@
      "client": "Corsaro",
      "text": "Corsaro : faire le moodboard d'inspis photos",
      "done": false,
-     "notes": "Promis à Darius · ven. 20h17"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-21",
-   "jour": "Lundi 21 décembre",
-   "tasks": [
+     "notes": "Promis à Darius · ven. 20h17",
+     "sous": [
+      {
+       "id": "s1",
+       "text": "Regarder les photos du lieu et les références de Darius (ven. 18h34)",
+       "done": false
+      },
+      {
+       "id": "s2",
+       "text": "Bloquer le 27 déc. dans le calendrier, provisoire (Darius, dim. 17h55)",
+       "done": false
+      }
+     ]
+    },
     {
      "id": "sigma-club-v2",
      "client": "Sigma Club",
@@ -380,6 +409,11 @@
   {
    "date": "2026-12-27",
    "jour": "Dimanche 27 décembre",
+   "tasks": []
+  },
+  {
+   "date": "2026-12-28",
+   "jour": "Lundi 28 décembre",
    "tasks": []
   }
  ],
