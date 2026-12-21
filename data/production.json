@@ -1,638 +1,640 @@
 {
-  "lu_le": "2026-12-14",
-  "trello_vu": "2026-12-21T11:38",
-  "projets": [
+ "lu_le": "2026-12-14",
+ "trello_vu": "2026-12-21T10:39",
+ "projets": [
+  {
+   "carte_id": "6b2141e25d029f608cb9759e",
+   "projet": "Ladurée Pavillon Gravelle",
+   "nom": "Ladurée Gravelle · Janvier - 500€",
+   "montant": 500,
+   "facture_a": "ZENJI",
+   "liste": "🎬 En production",
+   "etiquettes": [],
+   "tournage": "2026-12-16",
+   "heure": "14:00",
+   "deadline": "",
+   "modif": "2026-12-17T16:23:45.675Z",
+   "videos": [
     {
-      "carte_id": "6b2141e25d029f608cb9759e",
-      "projet": "Ladurée Pavillon Gravelle",
-      "nom": "Ladurée Gravelle · Janvier - 500€",
-      "montant": 500,
-      "facture_a": "ZENJI",
-      "liste": "🎬 En production",
-      "etiquettes": [],
-      "tournage": "2026-12-16",
-      "heure": "14:00",
-      "deadline": "",
-      "modif": "2026-12-17T16:23:45.675Z",
-      "videos": [
-        {
-          "nom": "Rush brunch de Noël",
-          "etat": "à faire"
-        },
-        {
-          "nom": "Préparation pâtes au homard",
-          "etat": "à faire"
-        },
-        {
-          "nom": "Dîner",
-          "etat": "à faire"
-        },
-        {
-          "nom": "À préciser",
-          "etat": "à faire"
-        }
-      ]
+     "nom": "Rush brunch de Noël",
+     "etat": "à faire"
     },
     {
-      "carte_id": "6b157454c6e260bdd99c4ab9",
-      "projet": "Sigma Club",
-      "nom": "Zack > Sigma Club - 600€",
-      "montant": 600,
-      "facture_a": "",
-      "liste": "⏳ Attente retour client",
-      "etiquettes": [
-        "Faire Facture"
-      ],
-      "tournage": "2026-12-08",
-      "heure": "",
-      "deadline": "",
-      "modif": "2026-12-15T14:26:33.178Z",
-      "videos": [
-        {
-          "nom": "Yoga",
-          "etat": "retours V1"
-        },
-        {
-          "nom": "Test performance",
-          "etat": "retours V1"
-        }
-      ]
+     "nom": "Préparation pâtes au homard",
+     "etat": "à faire"
     },
     {
-      "carte_id": "6b13ed0cd4b6f4771ba44648",
-      "projet": "Marla 3 vidéos Insta",
-      "nom": "Marla > 3 vidéos Insta - 600€",
-      "montant": 600,
-      "facture_a": "Marla",
-      "liste": "🎥 À tourner",
-      "etiquettes": [],
-      "tournage": "",
-      "heure": "",
-      "deadline": "",
-      "modif": "2026-12-07T15:41:23.676Z",
-      "videos": [
-        {
-          "nom": "Vidéo 1",
-          "etat": "à faire"
-        },
-        {
-          "nom": "Vidéo 2",
-          "etat": "à faire"
-        },
-        {
-          "nom": "Vidéo 3",
-          "etat": "à faire"
-        }
-      ]
+     "nom": "Dîner",
+     "etat": "à faire"
     },
     {
-      "carte_id": "6b0d485bd1eb11bd515f49eb",
-      "projet": "Ladurée Gravelle Décembre",
-      "nom": "Ladurée Gravelle · Décembre - 500€",
-      "montant": 500,
-      "facture_a": "ZENJI",
-      "liste": "📝 Facture à faire",
-      "etiquettes": [
-        "Faire Facture"
-      ],
-      "tournage": "2026-12-01",
-      "heure": "10:30",
-      "deadline": "",
-      "modif": "2026-12-17T16:23:09.326Z",
-      "videos": [
-        {
-          "nom": "Deck the Tree",
-          "etat": "à faire"
-        },
-        {
-          "nom": "Girls at Gravelle",
-          "etat": "à faire"
-        },
-        {
-          "nom": "Sleigh Ride",
-          "etat": "à faire"
-        },
-        {
-          "nom": "Swing Into Christmas",
-          "etat": "à faire"
-        },
-        {
-          "nom": "Under the Tree",
-          "etat": "à faire"
-        }
-      ]
-    },
-    {
-      "carte_id": "6b0cc9206af4c5cd391045a4",
-      "projet": "Ensemble Central Chapel",
-      "nom": "Ensemble > Central Chapel - 400€",
-      "montant": 400,
-      "facture_a": "",
-      "liste": "🎬 En production",
-      "etiquettes": ["Faire Facture"],
-      "tournage": "2026-11-30",
-      "heure": "",
-      "deadline": "2026-12-10",
-      "modif": "2026-12-16T20:18:33.059Z",
-      "videos": [
-        {
-          "nom": "Central Chapel",
-          "etat": "à faire"
-        }
-      ]
-    },
-    {
-      "carte_id": "6ae533d46ad8850dc3233292",
-      "projet": "Michalak",
-      "nom": "Michalak > Tournage 30 octobre - 1200€",
-      "montant": 1200,
-      "facture_a": "ZENJI",
-      "liste": "✅ Payé & Archivé",
-      "etiquettes": [
-        "Paiement reçu"
-      ],
-      "tournage": "2026-10-30",
-      "heure": "",
-      "deadline": "",
-      "modif": "2026-12-10T13:15:11.075Z",
-      "videos": []
-    },
-    {
-      "carte_id": "6aedf942b19fe58afdb7b249",
-      "projet": "Nuance Audio",
-      "nom": "Zack > Nuance Audio x Sophie Davant - 650€",
-      "montant": 650,
-      "facture_a": "ZENJI",
-      "liste": "⏳ Attente retour client",
-      "etiquettes": [
-        "Paiement reçu"
-      ],
-      "tournage": "2026-11-24",
-      "deadline": "",
-      "modif": "2026-12-17T16:23:15.573Z",
-      "videos": [
-        {
-          "nom": "Nuance Audio x Sophie Davant",
-          "etat": "validée"
-        }
-      ]
-    },
-    {
-      "carte_id": "6af4885301a3831f33aea6d8",
-      "projet": "Astotel - Lorette",
-      "nom": "Paris Select > Astotel Lorette - 250€",
-      "montant": 250,
-      "facture_a": "ZENJI",
-      "liste": "✅ Payé & Archivé",
-      "etiquettes": [
-        "Paiement reçu"
-      ],
-      "tournage": "2026-11-10",
-      "deadline": "",
-      "modif": "2026-12-10T13:15:02.012Z",
-      "videos": [
-        {
-          "nom": "photos",
-          "etat": "livrée"
-        },
-        {
-          "nom": "Astotel Lorette",
-          "etat": "V2 envoyée"
-        }
-      ]
-    },
-    {
-      "carte_id": "6ac4e90addd9a4ba5ccb0d0d",
-      "projet": "Café Marie Claire Beauté et bien-être",
-      "nom": "Marie Claire > Grand Café · Beauté & Bien-être - 800€",
-      "montant": 800,
-      "facture_a": "ZENJI",
-      "liste": "✅ Payé & Archivé",
-      "etiquettes": [
-        "Paiement reçu"
-      ],
-      "tournage": "2026-10-06",
-      "deadline": "",
-      "modif": "2026-12-10T13:15:00.260Z",
-      "videos": [
-        {
-          "nom": "LGC Beauté et bien-être",
-          "etat": "VDEF envoyée"
-        },
-        {
-          "nom": "Bloomie Paris",
-          "etat": "V2 envoyée"
-        },
-        {
-          "nom": "Boumy Paris",
-          "etat": "V2 envoyée"
-        },
-        {
-          "nom": "Claire Interview",
-          "etat": "V2 envoyée"
-        },
-        {
-          "nom": "Cloud Nineteen",
-          "etat": "V2 envoyée"
-        },
-        {
-          "nom": "Comptoir des Huiles",
-          "etat": "V2 envoyée"
-        },
-        {
-          "nom": "Inolab",
-          "etat": "V2 envoyée"
-        },
-        {
-          "nom": "KJ Locks",
-          "etat": "V2 envoyée"
-        },
-        {
-          "nom": "MiYé",
-          "etat": "V2 envoyée"
-        },
-        {
-          "nom": "Ojjon",
-          "etat": "V2 envoyée"
-        },
-        {
-          "nom": "ORAYA Marque",
-          "etat": "V2 envoyée"
-        },
-        {
-          "nom": "ORAYA Questions",
-          "etat": "V2 envoyée"
-        },
-        {
-          "nom": "Sanex",
-          "etat": "V2 envoyée"
-        }
-      ]
-    },
-    {
-      "carte_id": "6ae9e0634f253187fbde2950",
-      "projet": "Café Marie Claire Evasion, Food & Expérience",
-      "nom": "Marie Claire > Grand Café · Évasion, Food & Expérience - 800€",
-      "montant": 800,
-      "facture_a": "ZENJI",
-      "liste": "✅ Payé & Archivé",
-      "etiquettes": [
-        "Paiement reçu"
-      ],
-      "tournage": "2026-11-03",
-      "deadline": "",
-      "modif": "2026-12-14T18:19:24.131Z",
-      "videos": [
-        {
-          "nom": "photos",
-          "etat": "livrée"
-        },
-        {
-          "nom": "Évasion, Food & Expérience",
-          "etat": "V1 envoyée"
-        },
-        {
-          "nom": "Maison du Coco",
-          "etat": "à faire"
-        },
-        {
-          "nom": "Macéo",
-          "etat": "à faire"
-        },
-        {
-          "nom": "Evaneos",
-          "etat": "à faire"
-        },
-        {
-          "nom": "Domaine du Fougueyrat",
-          "etat": "à faire"
-        },
-        {
-          "nom": "Le Charbon Actif Français",
-          "etat": "à faire"
-        },
-        {
-          "nom": "Destination Pornic",
-          "etat": "à faire"
-        }
-      ]
-    },
-    {
-      "carte_id": "6ac66322fe99f29a96919c99",
-      "projet": "Ladurée Halloween",
-      "nom": "Paris Select > Ladurée Gravelle · Octobre - 500€",
-      "montant": 500,
-      "facture_a": "ZENJI",
-      "liste": "✅ Payé & Archivé",
-      "etiquettes": [
-        "Paiement reçu"
-      ],
-      "tournage": "2026-10-23",
-      "deadline": "",
-      "modif": "2026-12-10T13:15:10.238Z",
-      "videos": [
-        {
-          "nom": "Stop motion club",
-          "etat": "livrée"
-        },
-        {
-          "nom": "Duplicat macarons",
-          "etat": "livrée"
-        },
-        {
-          "nom": "Carte mode",
-          "etat": "livrée"
-        },
-        {
-          "nom": "Marie-Antoinette",
-          "etat": "livrée"
-        }
-      ]
-    },
-    {
-      "carte_id": "6aff6f7b4c4a2afaea94b88d",
-      "projet": "Michalak",
-      "nom": "Michalak > Novembre - 700€",
-      "montant": 700,
-      "facture_a": "ZENJI",
-      "liste": "✅ Payé & Archivé",
-      "etiquettes": [
-        "Paiement reçu"
-      ],
-      "tournage": "2026-11-19",
-      "deadline": "",
-      "modif": "2026-12-11T14:58:03.273Z",
-      "videos": [
-        {
-          "nom": "Dégustation à l'aveugle de nounours",
-          "etat": "livrée"
-        },
-        {
-          "nom": "Fast and Curious",
-          "etat": "livrée"
-        },
-        {
-          "nom": "POV lunettes",
-          "etat": "livrée"
-        },
-        {
-          "nom": "Éclair caméra",
-          "etat": "livrée"
-        },
-        {
-          "nom": "La voile",
-          "etat": "livrée"
-        },
-        {
-          "nom": "Le Nuage",
-          "etat": "livrée"
-        },
-        {
-          "nom": "Caméra de surveillance",
-          "etat": "livrée"
-        },
-        {
-          "nom": "Reel du chef (bûche)",
-          "etat": "livrée"
-        },
-        {
-          "nom": "Interview Damien",
-          "etat": "livrée"
-        }
-      ]
-    },
-    {
-      "carte_id": "6ade5ef2cb82481064a2c186",
-      "projet": "Ensemble Solum",
-      "nom": "Ensemble > Solum - 350€",
-      "montant": 350,
-      "facture_a": "",
-      "liste": "🎬 En production",
-      "etiquettes": [
-        "Faire Facture"
-      ],
-      "tournage": "",
-      "deadline": "2026-11-20",
-      "modif": "2026-12-14T18:34:44.164Z",
-      "videos": [
-        {
-          "nom": "Solum",
-          "etat": "à faire"
-        }
-      ]
-    },
-    {
-      "carte_id": "6aa7e210f599ee727297a430",
-      "projet": "Ensemble Kermes",
-      "nom": "Ensemble > Kermes The Last Race - 350€",
-      "montant": 350,
-      "facture_a": "",
-      "liste": "📝 Facture à faire",
-      "etiquettes": [
-        "Faire Facture"
-      ],
-      "tournage": "2026-09-26",
-      "deadline": "2026-11-16",
-      "modif": "2026-12-16T20:18:57.552Z",
-      "videos": [
-        {
-          "nom": "The Last Race",
-          "etat": "validée"
-        }
-      ]
-    },
-    {
-      "carte_id": "6aa7db137b62aa26bfe5f9b5",
-      "projet": "Ensemble Pop up Citadium",
-      "nom": "Ensemble > Pop-up Citadium - 350€",
-      "montant": 350,
-      "facture_a": "",
-      "liste": "🎬 En production",
-      "etiquettes": [
-        "Paiement reçu"
-      ],
-      "tournage": "2026-06-18",
-      "deadline": "2026-11-23",
-      "modif": "2026-12-14T18:34:28.354Z",
-      "videos": [
-        {
-          "nom": "Pop-up Citadium",
-          "etat": "à faire"
-        }
-      ]
-    },
-    {
-      "carte_id": "6af61713d978ea9b8b120b89",
-      "projet": "Ladurée Pavillon Gravelle",
-      "nom": "Paris Select > Ladurée Gravelle · Novembre - 500€",
-      "montant": 500,
-      "facture_a": "ZENJI",
-      "liste": "⏳ Attente retour client",
-      "etiquettes": [
-        "Paiement reçu"
-      ],
-      "tournage": "2026-11-12",
-      "deadline": "",
-      "modif": "2026-12-17T16:23:54.764Z",
-      "videos": [
-        {
-          "nom": "Le Pavillon",
-          "etat": "V1 envoyée"
-        },
-        {
-          "nom": "The Most Difficult Choice",
-          "etat": "V1 envoyée"
-        },
-        {
-          "nom": "La salle en détails",
-          "etat": "V1 envoyée"
-        },
-        {
-          "nom": "Le dressage d'un plat",
-          "etat": "V1 envoyée"
-        }
-      ]
-    },
-    {
-      "carte_id": "6aa7e25a40bb3b1f54c98267",
-      "projet": "Ogynae Clip Onlyfan",
-      "nom": "Ogynae > Clip Onlyfan - 700€",
-      "montant": 700,
-      "facture_a": "",
-      "liste": "🧾 Solde en attente",
-      "etiquettes": [
-        "Facture envoyée",
-        "Avance reçu"
-      ],
-      "tournage": "",
-      "heure": "",
-      "deadline": "",
-      "modif": "2026-12-03T12:02:25.157Z",
-      "videos": [
-        {
-          "nom": "Clip Onlyfan",
-          "etat": "livrée"
-        }
-      ]
-    },
-    {
-      "carte_id": "6ace3ee61137e1dafd173449",
-      "projet": "Café Marie Claire Lifestyle",
-      "nom": "Marie Claire > Grand Café · Lifestyle - 800€",
-      "montant": 800,
-      "facture_a": "ZENJI",
-      "liste": "✅ Payé & Archivé",
-      "etiquettes": [
-        "Paiement reçu"
-      ],
-      "tournage": "2026-10-13",
-      "deadline": "",
-      "modif": "2026-12-10T13:15:01.122Z",
-      "videos": [
-        {
-          "nom": "Récap vertical",
-          "etat": "V1 envoyée"
-        },
-        {
-          "nom": "Interviews",
-          "etat": "V1 envoyée"
-        }
-      ]
-    },
-    {
-      "carte_id": "6ac8e8a850802b8c01c54736",
-      "projet": "Paris Select Astair",
-      "nom": "Paris Select > Astair - 250€",
-      "montant": 250,
-      "facture_a": "ZENJI",
-      "liste": "⏳ Attente retour client",
-      "etiquettes": [
-        "Faire Facture"
-      ],
-      "tournage": "2026-10-08",
-      "deadline": "",
-      "modif": "2026-12-17T16:23:11.469Z",
-      "videos": [
-        {
-          "nom": "Astair",
-          "etat": "V1 envoyée"
-        }
-      ]
-    },
-    {
-      "carte_id": "6b1064fdf59cb690e8a17eb4",
-      "projet": "Astotel Barnett",
-      "nom": "Astotel > Barnett - 250€",
-      "montant": 250,
-      "facture_a": "ZENJI",
-      "liste": "🎬 En production",
-      "etiquettes": [
-        "Faire Facture"
-      ],
-      "tournage": "2026-12-14",
-      "heure": "14:30",
-      "deadline": "",
-      "modif": "2026-12-17T16:23:02.101Z",
-      "videos": [
-        {
-          "nom": "Astotel Barnett",
-          "etat": "à faire"
-        }
-      ]
-    },
-    {
-      "carte_id": "6b104f90d3264b506d7edc8a",
-      "projet": "Michalak Novembre Pt 2",
-      "nom": "Michalak > Novembre Pt 2 (4 déc.) - 0€",
-      "montant": 0,
-      "facture_a": "ZENJI",
-      "liste": "✅ Payé & Archivé",
-      "etiquettes": [],
-      "tournage": "2026-12-04",
-      "heure": "09:30",
-      "deadline": "",
-      "modif": "2026-12-16T20:18:43.572Z",
-      "videos": [
-        {
-          "nom": "Damien présente les bûches",
-          "etat": "V3 validée"
-        },
-        {
-          "nom": "Boîtes de chocolats",
-          "etat": "V2 envoyée"
-        },
-        {
-          "nom": "Bûche qui se découpe",
-          "etat": "retours V2"
-        },
-        {
-          "nom": "Vitrines + Backstage",
-          "etat": "retours V2"
-        }
-      ]
-    },
-    {
-      "carte_id": "6b21635355b7c6f766d494e9",
-      "projet": "Sigma Club · Shooting 17 déc.",
-      "nom": "Zack > Sigma Club · Shooting 17 déc. - 300€",
-      "montant": 300,
-      "facture_a": "ZENJI",
-      "liste": "⏸️ En pause",
-      "etiquettes": [],
-      "tournage": "2026-12-17",
-      "heure": "10:00",
-      "deadline": "",
-      "modif": "2026-12-17T13:40:55.870Z",
-      "videos": [
-        {
-          "nom": "Vidéo 1",
-          "etat": "à faire"
-        },
-        {
-          "nom": "Vidéo 2",
-          "etat": "à faire"
-        }
-      ]
+     "nom": "À préciser",
+     "etat": "à faire"
     }
-  ]
+   ]
+  },
+  {
+   "carte_id": "6b157454c6e260bdd99c4ab9",
+   "projet": "Sigma Club",
+   "nom": "Zack > Sigma Club - 600€",
+   "montant": 600,
+   "facture_a": "",
+   "liste": "⏳ Attente retour client",
+   "etiquettes": [
+    "Faire Facture"
+   ],
+   "tournage": "2026-12-08",
+   "heure": "",
+   "deadline": "",
+   "modif": "2026-12-15T14:26:33.178Z",
+   "videos": [
+    {
+     "nom": "Yoga",
+     "etat": "retours V1"
+    },
+    {
+     "nom": "Test performance",
+     "etat": "retours V1"
+    }
+   ]
+  },
+  {
+   "carte_id": "6b13ed0cd4b6f4771ba44648",
+   "projet": "Marla 3 vidéos Insta",
+   "nom": "Marla > 3 vidéos Insta - 600€",
+   "montant": 600,
+   "facture_a": "Marla",
+   "liste": "🎥 À tourner",
+   "etiquettes": [],
+   "tournage": "",
+   "heure": "",
+   "deadline": "",
+   "modif": "2026-12-07T15:41:23.676Z",
+   "videos": [
+    {
+     "nom": "Vidéo 1",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Vidéo 2",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Vidéo 3",
+     "etat": "à faire"
+    }
+   ]
+  },
+  {
+   "carte_id": "6b0d485bd1eb11bd515f49eb",
+   "projet": "Ladurée Gravelle Décembre",
+   "nom": "Ladurée Gravelle · Décembre - 500€",
+   "montant": 500,
+   "facture_a": "ZENJI",
+   "liste": "📝 Facture à faire",
+   "etiquettes": [
+    "Faire Facture"
+   ],
+   "tournage": "2026-12-01",
+   "heure": "10:30",
+   "deadline": "",
+   "modif": "2026-12-17T16:23:09.326Z",
+   "videos": [
+    {
+     "nom": "Deck the Tree",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Girls at Gravelle",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Sleigh Ride",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Swing Into Christmas",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Under the Tree",
+     "etat": "à faire"
+    }
+   ]
+  },
+  {
+   "carte_id": "6b0cc9206af4c5cd391045a4",
+   "projet": "Ensemble Central Chapel",
+   "nom": "Ensemble > Central Chapel - 400€",
+   "montant": 400,
+   "facture_a": "",
+   "liste": "🎬 En production",
+   "etiquettes": [
+    "Faire Facture"
+   ],
+   "tournage": "2026-11-30",
+   "heure": "",
+   "deadline": "2026-12-10",
+   "modif": "2026-12-16T20:18:33.059Z",
+   "videos": [
+    {
+     "nom": "Central Chapel",
+     "etat": "à faire"
+    }
+   ]
+  },
+  {
+   "carte_id": "6ae533d46ad8850dc3233292",
+   "projet": "Michalak",
+   "nom": "Michalak > Tournage 30 octobre - 1200€",
+   "montant": 1200,
+   "facture_a": "ZENJI",
+   "liste": "✅ Payé & Archivé",
+   "etiquettes": [
+    "Paiement reçu"
+   ],
+   "tournage": "2026-10-30",
+   "heure": "",
+   "deadline": "",
+   "modif": "2026-12-17T16:23:25.726Z",
+   "videos": []
+  },
+  {
+   "carte_id": "6aedf942b19fe58afdb7b249",
+   "projet": "Nuance Audio",
+   "nom": "Zack > Nuance Audio x Sophie Davant - 650€",
+   "montant": 650,
+   "facture_a": "ZENJI",
+   "liste": "⏳ Attente retour client",
+   "etiquettes": [
+    "Paiement reçu"
+   ],
+   "tournage": "2026-11-24",
+   "deadline": "",
+   "modif": "2026-12-17T16:23:15.573Z",
+   "videos": [
+    {
+     "nom": "Nuance Audio x Sophie Davant",
+     "etat": "validée"
+    }
+   ]
+  },
+  {
+   "carte_id": "6af4885301a3831f33aea6d8",
+   "projet": "Astotel - Lorette",
+   "nom": "Paris Select > Astotel Lorette - 250€",
+   "montant": 250,
+   "facture_a": "ZENJI",
+   "liste": "✅ Payé & Archivé",
+   "etiquettes": [
+    "Paiement reçu"
+   ],
+   "tournage": "2026-11-10",
+   "deadline": "",
+   "modif": "2026-12-17T16:23:31.794Z",
+   "videos": [
+    {
+     "nom": "photos",
+     "etat": "livrée"
+    },
+    {
+     "nom": "Astotel Lorette",
+     "etat": "V2 envoyée"
+    }
+   ]
+  },
+  {
+   "carte_id": "6ac4e90addd9a4ba5ccb0d0d",
+   "projet": "Café Marie Claire Beauté et bien-être",
+   "nom": "Marie Claire > Grand Café · Beauté & Bien-être - 800€",
+   "montant": 800,
+   "facture_a": "ZENJI",
+   "liste": "✅ Payé & Archivé",
+   "etiquettes": [
+    "Paiement reçu"
+   ],
+   "tournage": "2026-10-06",
+   "deadline": "",
+   "modif": "2026-12-17T16:23:38.363Z",
+   "videos": [
+    {
+     "nom": "LGC Beauté et bien-être",
+     "etat": "VDEF envoyée"
+    },
+    {
+     "nom": "Bloomie Paris",
+     "etat": "V2 envoyée"
+    },
+    {
+     "nom": "Boumy Paris",
+     "etat": "V2 envoyée"
+    },
+    {
+     "nom": "Claire Interview",
+     "etat": "V2 envoyée"
+    },
+    {
+     "nom": "Cloud Nineteen",
+     "etat": "V2 envoyée"
+    },
+    {
+     "nom": "Comptoir des Huiles",
+     "etat": "V2 envoyée"
+    },
+    {
+     "nom": "Inolab",
+     "etat": "V2 envoyée"
+    },
+    {
+     "nom": "KJ Locks",
+     "etat": "V2 envoyée"
+    },
+    {
+     "nom": "MiYé",
+     "etat": "V2 envoyée"
+    },
+    {
+     "nom": "Ojjon",
+     "etat": "V2 envoyée"
+    },
+    {
+     "nom": "ORAYA Marque",
+     "etat": "V2 envoyée"
+    },
+    {
+     "nom": "ORAYA Questions",
+     "etat": "V2 envoyée"
+    },
+    {
+     "nom": "Sanex",
+     "etat": "V2 envoyée"
+    }
+   ]
+  },
+  {
+   "carte_id": "6ae9e0634f253187fbde2950",
+   "projet": "Café Marie Claire Evasion, Food & Expérience",
+   "nom": "Marie Claire > Grand Café · Évasion, Food & Expérience - 800€",
+   "montant": 800,
+   "facture_a": "ZENJI",
+   "liste": "✅ Payé & Archivé",
+   "etiquettes": [
+    "Paiement reçu"
+   ],
+   "tournage": "2026-11-03",
+   "deadline": "",
+   "modif": "2026-12-17T16:23:18.915Z",
+   "videos": [
+    {
+     "nom": "photos",
+     "etat": "livrée"
+    },
+    {
+     "nom": "Évasion, Food & Expérience",
+     "etat": "V1 envoyée"
+    },
+    {
+     "nom": "Maison du Coco",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Macéo",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Evaneos",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Domaine du Fougueyrat",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Le Charbon Actif Français",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Destination Pornic",
+     "etat": "à faire"
+    }
+   ]
+  },
+  {
+   "carte_id": "6ac66322fe99f29a96919c99",
+   "projet": "Ladurée Halloween",
+   "nom": "Paris Select > Ladurée Gravelle · Octobre - 500€",
+   "montant": 500,
+   "facture_a": "ZENJI",
+   "liste": "✅ Payé & Archivé",
+   "etiquettes": [
+    "Paiement reçu"
+   ],
+   "tournage": "2026-10-23",
+   "deadline": "",
+   "modif": "2026-12-17T16:23:29.344Z",
+   "videos": [
+    {
+     "nom": "Stop motion club",
+     "etat": "livrée"
+    },
+    {
+     "nom": "Duplicat macarons",
+     "etat": "livrée"
+    },
+    {
+     "nom": "Carte mode",
+     "etat": "livrée"
+    },
+    {
+     "nom": "Marie-Antoinette",
+     "etat": "livrée"
+    }
+   ]
+  },
+  {
+   "carte_id": "6aff6f7b4c4a2afaea94b88d",
+   "projet": "Michalak",
+   "nom": "Michalak > Novembre - 700€",
+   "montant": 700,
+   "facture_a": "ZENJI",
+   "liste": "✅ Payé & Archivé",
+   "etiquettes": [
+    "Paiement reçu"
+   ],
+   "tournage": "2026-11-19",
+   "deadline": "",
+   "modif": "2026-12-17T16:23:23.408Z",
+   "videos": [
+    {
+     "nom": "Dégustation à l'aveugle de nounours",
+     "etat": "livrée"
+    },
+    {
+     "nom": "Fast and Curious",
+     "etat": "livrée"
+    },
+    {
+     "nom": "POV lunettes",
+     "etat": "livrée"
+    },
+    {
+     "nom": "Éclair caméra",
+     "etat": "livrée"
+    },
+    {
+     "nom": "La voile",
+     "etat": "livrée"
+    },
+    {
+     "nom": "Le Nuage",
+     "etat": "livrée"
+    },
+    {
+     "nom": "Caméra de surveillance",
+     "etat": "livrée"
+    },
+    {
+     "nom": "Reel du chef (bûche)",
+     "etat": "livrée"
+    },
+    {
+     "nom": "Interview Damien",
+     "etat": "livrée"
+    }
+   ]
+  },
+  {
+   "carte_id": "6ade5ef2cb82481064a2c186",
+   "projet": "Ensemble Solum",
+   "nom": "Ensemble > Solum - 350€",
+   "montant": 350,
+   "facture_a": "",
+   "liste": "🎬 En production",
+   "etiquettes": [
+    "Faire Facture"
+   ],
+   "tournage": "",
+   "deadline": "2026-11-20",
+   "modif": "2026-12-14T18:34:44.164Z",
+   "videos": [
+    {
+     "nom": "Solum",
+     "etat": "à faire"
+    }
+   ]
+  },
+  {
+   "carte_id": "6aa7e210f599ee727297a430",
+   "projet": "Ensemble Kermes",
+   "nom": "Ensemble > Kermes The Last Race - 350€",
+   "montant": 350,
+   "facture_a": "",
+   "liste": "📝 Facture à faire",
+   "etiquettes": [
+    "Faire Facture"
+   ],
+   "tournage": "2026-09-26",
+   "deadline": "2026-11-16",
+   "modif": "2026-12-16T20:18:57.552Z",
+   "videos": [
+    {
+     "nom": "The Last Race",
+     "etat": "validée"
+    }
+   ]
+  },
+  {
+   "carte_id": "6aa7db137b62aa26bfe5f9b5",
+   "projet": "Ensemble Pop up Citadium",
+   "nom": "Ensemble > Pop-up Citadium - 350€",
+   "montant": 350,
+   "facture_a": "",
+   "liste": "🎬 En production",
+   "etiquettes": [
+    "Paiement reçu"
+   ],
+   "tournage": "2026-06-18",
+   "deadline": "2026-11-23",
+   "modif": "2026-12-14T18:34:28.354Z",
+   "videos": [
+    {
+     "nom": "Pop-up Citadium",
+     "etat": "à faire"
+    }
+   ]
+  },
+  {
+   "carte_id": "6af61713d978ea9b8b120b89",
+   "projet": "Ladurée Pavillon Gravelle",
+   "nom": "Paris Select > Ladurée Gravelle · Novembre - 500€",
+   "montant": 500,
+   "facture_a": "ZENJI",
+   "liste": "⏳ Attente retour client",
+   "etiquettes": [
+    "Paiement reçu"
+   ],
+   "tournage": "2026-11-12",
+   "deadline": "",
+   "modif": "2026-12-17T16:23:54.764Z",
+   "videos": [
+    {
+     "nom": "Le Pavillon",
+     "etat": "V1 envoyée"
+    },
+    {
+     "nom": "The Most Difficult Choice",
+     "etat": "V1 envoyée"
+    },
+    {
+     "nom": "La salle en détails",
+     "etat": "V1 envoyée"
+    },
+    {
+     "nom": "Le dressage d'un plat",
+     "etat": "V1 envoyée"
+    }
+   ]
+  },
+  {
+   "carte_id": "6aa7e25a40bb3b1f54c98267",
+   "projet": "Ogynae Clip Onlyfan",
+   "nom": "Ogynae > Clip Onlyfan - 700€",
+   "montant": 700,
+   "facture_a": "",
+   "liste": "🧾 Solde en attente",
+   "etiquettes": [
+    "Facture envoyée",
+    "Avance reçu"
+   ],
+   "tournage": "",
+   "heure": "",
+   "deadline": "",
+   "modif": "2026-12-03T12:02:25.157Z",
+   "videos": [
+    {
+     "nom": "Clip Onlyfan",
+     "etat": "livrée"
+    }
+   ]
+  },
+  {
+   "carte_id": "6ace3ee61137e1dafd173449",
+   "projet": "Café Marie Claire Lifestyle",
+   "nom": "Marie Claire > Grand Café · Lifestyle - 800€",
+   "montant": 800,
+   "facture_a": "ZENJI",
+   "liste": "✅ Payé & Archivé",
+   "etiquettes": [
+    "Paiement reçu"
+   ],
+   "tournage": "2026-10-13",
+   "deadline": "",
+   "modif": "2026-12-17T16:23:34.480Z",
+   "videos": [
+    {
+     "nom": "Récap vertical",
+     "etat": "V1 envoyée"
+    },
+    {
+     "nom": "Interviews",
+     "etat": "V1 envoyée"
+    }
+   ]
+  },
+  {
+   "carte_id": "6ac8e8a850802b8c01c54736",
+   "projet": "Paris Select Astair",
+   "nom": "Paris Select > Astair - 250€",
+   "montant": 250,
+   "facture_a": "ZENJI",
+   "liste": "⏳ Attente retour client",
+   "etiquettes": [
+    "Faire Facture"
+   ],
+   "tournage": "2026-10-08",
+   "deadline": "",
+   "modif": "2026-12-17T16:23:11.469Z",
+   "videos": [
+    {
+     "nom": "Astair",
+     "etat": "V1 envoyée"
+    }
+   ]
+  },
+  {
+   "carte_id": "6b1064fdf59cb690e8a17eb4",
+   "projet": "Astotel Barnett",
+   "nom": "Astotel > Barnett - 250€",
+   "montant": 250,
+   "facture_a": "ZENJI",
+   "liste": "🎬 En production",
+   "etiquettes": [
+    "Faire Facture"
+   ],
+   "tournage": "2026-12-14",
+   "heure": "14:30",
+   "deadline": "",
+   "modif": "2026-12-17T16:23:02.101Z",
+   "videos": [
+    {
+     "nom": "Astotel Barnett",
+     "etat": "à faire"
+    }
+   ]
+  },
+  {
+   "carte_id": "6b104f90d3264b506d7edc8a",
+   "projet": "Michalak Novembre Pt 2",
+   "nom": "Michalak > Novembre Pt 2 (4 déc.) - 0€",
+   "montant": 0,
+   "facture_a": "ZENJI",
+   "liste": "✅ Payé & Archivé",
+   "etiquettes": [],
+   "tournage": "2026-12-04",
+   "heure": "09:30",
+   "deadline": "",
+   "modif": "2026-12-16T20:18:43.572Z",
+   "videos": [
+    {
+     "nom": "Damien présente les bûches",
+     "etat": "V3 validée"
+    },
+    {
+     "nom": "Boîtes de chocolats",
+     "etat": "V2 envoyée"
+    },
+    {
+     "nom": "Bûche qui se découpe",
+     "etat": "retours V2"
+    },
+    {
+     "nom": "Vitrines + Backstage",
+     "etat": "retours V2"
+    }
+   ]
+  },
+  {
+   "carte_id": "6b21635355b7c6f766d494e9",
+   "projet": "Sigma Club · Shooting 17 déc.",
+   "nom": "Zack > Sigma Club · Shooting 17 déc. - 300€",
+   "montant": 300,
+   "facture_a": "ZENJI",
+   "liste": "⏸️ En pause",
+   "etiquettes": [],
+   "tournage": "2026-12-17",
+   "heure": "10:00",
+   "deadline": "",
+   "modif": "2026-12-17T13:40:55.870Z",
+   "videos": [
+    {
+     "nom": "Vidéo 1",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Vidéo 2",
+     "etat": "à faire"
+    }
+   ]
+  }
+ ]
 }
