@@ -3,5 +3,10 @@
   "id": "1797850156392",
   "st": "en cours",
   "msg": ""
+ },
+ "facturenet": {
+  "id": "1797850167348",
+  "st": "erreur",
+  "msg": "Une autre lecture est déjà en cours, réessaie dans 2 min"
  }
 }
