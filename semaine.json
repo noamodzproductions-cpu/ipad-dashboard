@@ -143,15 +143,6 @@
      "titre": "Sigma Club Décembre"
     },
     {
-     "id": "noam-sigma-photos-drive",
-     "client": "Sigma Club",
-     "titre": "Sigma Club Décembre",
-     "text": "Sigma Club Décembre : mettre les photos sur le Drive",
-     "done": false,
-     "perso": true,
-     "at": 1797378193370
-    },
-    {
      "id": "noam-barnett-photos-drive",
      "client": "Astotel",
      "titre": "Astotel - Barnett",
@@ -519,7 +510,8 @@
   "laduree-cm-inspis-ju",
   "laduree-gravelle-janv-ssd",
   "zulubang-trello",
-  "laduree-shoot-agenda"
+  "laduree-shoot-agenda",
+  "noam-sigma-photos-drive"
  ],
  "gmail": "lundi 21 déc. à 12h10",
  "frameio": "jeudi 17 déc. à 16h25"
