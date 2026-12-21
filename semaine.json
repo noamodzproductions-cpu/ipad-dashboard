@@ -112,7 +112,7 @@
      "id": "sigma-club-v2",
      "client": "Sigma Club",
      "text": "Sigma Club : envoyer la V2 (Yoga + Test performance)",
-     "done": false,
+     "done": true,
      "prio": 2,
      "notes": "Retours d'Adam (call du lundi 14 déc.)",
      "sous": [
