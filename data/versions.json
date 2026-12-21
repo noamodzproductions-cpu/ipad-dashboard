@@ -540,6 +540,27 @@
     }
    ],
    "at": 1797851181000
+  },
+  "6b2141e25d029f608cb9759e": {
+   "client": "Ladurée",
+   "titre": "Gravelle · Janvier",
+   "vids": [
+    {
+     "id": "t:diner",
+     "src": "t:diner",
+     "nom": "Dîner",
+     "v": 1,
+     "sentv": 1
+    },
+    {
+     "id": "t:brunch noel rush",
+     "src": "t:brunch noel rush",
+     "nom": "Rush brunch de Noël",
+     "v": 1,
+     "sentv": 1
+    }
+   ],
+   "at": 1797863065495
   }
  }
 }
