@@ -9,13 +9,6 @@
    "jour": "Lundi 7 décembre",
    "tasks": [
     {
-     "id": "noam-mxd7xdx7ok",
-     "client": "",
-     "text": "Ajouter retour Nuance Audio",
-     "done": false,
-     "perso": true
-    },
-    {
      "id": "noam-mxd7xoazm",
      "client": "",
      "text": "Ajoute rretour michalak",
@@ -565,7 +558,8 @@
   "mich-50min-tournage",
   "cmc-evasion-pornic",
   "agenda-tournages",
-  "noam-mxd7xiz9dc"
+  "noam-mxd7xiz9dc",
+  "noam-mxd7xdx7ok"
  ],
  "gmail": "jeudi 3 déc. à 14h49",
  "frameio": "jeudi 17 déc. à 16h25"
