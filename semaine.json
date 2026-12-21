@@ -7,29 +7,7 @@
   {
    "date": "2026-12-07",
    "jour": "Lundi 7 décembre",
-   "tasks": [
-    {
-     "id": "noam-mxd7xdx7ok",
-     "client": "",
-     "text": "Ajouter retour Nuance Audio",
-     "done": false,
-     "perso": true
-    },
-    {
-     "id": "noam-mxd7xiz9dc",
-     "client": "",
-     "text": "Ajouter retour cmc",
-     "done": false,
-     "perso": true
-    },
-    {
-     "id": "noam-mxd7xoazm",
-     "client": "",
-     "text": "Ajoute rretour michalak",
-     "done": false,
-     "perso": true
-    }
-   ]
+   "tasks": []
   },
   {
    "date": "2026-12-21",
@@ -43,20 +21,6 @@
      "done": true,
      "deadline": "2026-12-21",
      "notes": "Demande de Zac · lun. 10h51"
-    },
-    {
-     "id": "zac-studio-paris-select",
-     "client": "Paris Select",
-     "text": "À compléter · Zac : « et c'est bon le studio paris select »",
-     "done": false,
-     "notes": "Demande de Zac · lun. 11h08"
-    },
-    {
-     "id": "kito-fiche",
-     "client": "Kito",
-     "text": "Kito Ébélé : regarder la fiche de production et le vocal de Camille",
-     "done": false,
-     "notes": "Promis à Camille · ven. 20h19"
     },
     {
      "id": "laduree-gravelle-dec-photos",
@@ -100,23 +64,6 @@
        "done": true
       }
      ]
-    },
-    {
-     "id": "laduree-cm-inspis-ju",
-     "client": "Ladurée",
-     "text": "Ladurée Pavillon Gravelle : regarder les inspis salé de Ju",
-     "done": false,
-     "notes": "Demande de Ju · ven. 19h16",
-     "sous": [
-      {
-       "id": "s1",
-       "text": "Dire si une story sur The Fork est jouable (Ju, 17h22)",
-       "done": false
-      }
-     ],
-     "at": 1797520489658,
-     "perso": true,
-     "remis": 1797273030352
     },
     {
      "id": "laduree-gravelle-janv-ssd",
@@ -532,7 +479,17 @@
   "mich-50min-tournage-ssd",
   "mich-50min-tournage",
   "cmc-evasion-pornic",
-  "agenda-tournages"
+  "agenda-tournages",
+  "noam-mxd7xiz9dc",
+  "noam-mxd7xdx7ok",
+  "kermes-v1",
+  "noam-mxd7xoazm",
+  "mich-printemps-photos",
+  "kermes-last-race-v1",
+  "kito-tournage-12dec",
+  "zac-studio-paris-select",
+  "kito-fiche",
+  "laduree-cm-inspis-ju"
  ],
  "gmail": "jeudi 3 déc. à 14h49",
  "frameio": "jeudi 17 déc. à 16h25"
