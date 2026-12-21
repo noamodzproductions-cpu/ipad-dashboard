@@ -23,13 +23,6 @@
      "notes": "Demande de Zac · lun. 10h51"
     },
     {
-     "id": "kito-fiche",
-     "client": "Kito",
-     "text": "Kito Ébélé : regarder la fiche de production et le vocal de Camille",
-     "done": false,
-     "notes": "Promis à Camille · ven. 20h19"
-    },
-    {
      "id": "ensemble-solum-v1",
      "client": "Ensemble",
      "text": "Ensemble Solum : envoyer la V1",
@@ -550,7 +543,8 @@
   "mich-printemps-photos",
   "kermes-last-race-v1",
   "kito-tournage-12dec",
-  "zac-studio-paris-select"
+  "zac-studio-paris-select",
+  "kito-fiche"
  ],
  "gmail": "jeudi 3 déc. à 14h49",
  "frameio": "jeudi 17 déc. à 16h25"
