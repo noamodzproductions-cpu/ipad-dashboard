@@ -16,13 +16,6 @@
      "perso": true
     },
     {
-     "id": "noam-mxd7xiz9dc",
-     "client": "",
-     "text": "Ajouter retour cmc",
-     "done": false,
-     "perso": true
-    },
-    {
      "id": "noam-mxd7xoazm",
      "client": "",
      "text": "Ajoute rretour michalak",
@@ -571,7 +564,8 @@
   "mich-50min-tournage-ssd",
   "mich-50min-tournage",
   "cmc-evasion-pornic",
-  "agenda-tournages"
+  "agenda-tournages",
+  "noam-mxd7xiz9dc"
  ],
  "gmail": "jeudi 3 déc. à 14h49",
  "frameio": "jeudi 17 déc. à 16h25"
