@@ -562,9 +562,23 @@
      "nom": "Rush brunch de Noël",
      "v": 1,
      "sentv": 1
+    },
+    {
+     "id": "t:homard pates preparation",
+     "src": "t:homard pates preparation",
+     "nom": "Préparation pâtes au homard",
+     "v": 1,
+     "vfix": 1,
+     "vb": 0,
+     "ok": false,
+     "okv": 0,
+     "sentv": 0
     }
    ],
-   "at": 1797865057699
+   "at": 1797865065075,
+   "del": {
+    "t:preciser": 1
+   }
   },
   "6b1064fdf59cb690e8a17eb4": {
    "client": "Astotel",
