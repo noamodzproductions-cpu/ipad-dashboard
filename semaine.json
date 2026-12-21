@@ -200,19 +200,6 @@
      "deadline": "2026-12-21",
      "prio": 1,
      "notes": "Mail de Noélie · dim. 20 déc. 20h22 (retours en capture d'écran) ; dire à Noélie quand c'est bon pour publier"
-    },
-    {
-     "id": "central-chapel-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Central Chapel : envoyer la V1",
-     "done": false,
-     "deadline": "2026-12-07",
-     "prio": 3,
-     "perso": true,
-     "at": 1797520489658,
-     "remis": 1797273030352,
-     "titre": "Ensemble - Central Chapel",
-     "notes": "Ce soir"
     }
    ]
   },
@@ -349,7 +336,21 @@
   {
    "date": "2026-12-25",
    "jour": "Vendredi 25 décembre",
-   "tasks": []
+   "tasks": [
+    {
+     "id": "central-chapel-v1",
+     "client": "Ensemble",
+     "text": "Ensemble Central Chapel : envoyer la V1",
+     "done": false,
+     "deadline": "2026-12-07",
+     "prio": 3,
+     "perso": true,
+     "at": 1797520489658,
+     "remis": 1797273030352,
+     "titre": "Ensemble - Central Chapel",
+     "notes": "Ce soir"
+    }
+   ]
   },
   {
    "date": "2026-12-26",
