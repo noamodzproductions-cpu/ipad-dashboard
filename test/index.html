@@ -575,7 +575,7 @@ textarea{height:auto;font-size:15px;font-weight:400;padding:12px;width:100%;font
 .svpill{color:rgba(255,255,255,.7);background:rgba(255,255,255,.1);display:inline-block;max-width:100%;padding:4px 11px;border-radius:10px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .svl-t{display:block;font-size:21px;line-height:1.25;white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .svl-p{margin-left:auto;padding-left:12px;font-size:20px;color:rgba(255,255,255,.45)}
-.svl-p.ok,.svh-p.ok{color:#4ade80}
+.svl-p.ok,.svh-p.ok{color:#4ade80;background:none;border:0}
 .svlnk{display:block;background:transparent;border:none;color:rgba(255,255,255,.4);font-size:21px;font-weight:600;padding:0 16px;height:70px;text-align:left}
 .svh{display:flex;align-items:flex-end;padding:4px 2px 0}
 .svh-c{font-size:16px;font-weight:600;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.5px}
@@ -1535,15 +1535,6 @@ function svSsdDate(sp){
   for (i = 0; i < (sp.videos || []).length; i++) if (sp.videos[i].le && (!le || sp.videos[i].le < le)) le = sp.videos[i].le;
   return le;
 }
-function svHasTask(pr){
-  var D = (data.tasksCache && data.tasksCache.days) || [], i, j, t, w, sc, k;
-  for (i = 0; i < D.length; i++) for (j = 0; j < (D[i].tasks || []).length; j++){
-    t = D[i].tasks[j]; if (t.done || (data.tasksDone || {})[t.id]) continue;
-    w = svWords((t.client || '') + ' ' + t.text); for (sc = 0, k = 0; k < w.length; k++) if ((pr.words || []).indexOf(w[k]) >= 0) sc++;
-    if (sc >= 2) return true;
-  }
-  return false;
-}
 /* deux cartes Trello = un seul projet (Noam 02/12 : « Damien + bûches de Noël, c'est le tournage Michalak du 19 novembre ») */
 /* projets que Noam ne fait plus (Noam 10/12 : Michalak décembre = Adam) : jamais dans Avancée ; aussi toute carte « … fait par Adam » */
 var SV_HIDE = {'6b1156e5281ba64a030fe597':1, '6b104f8eadd28dc88fa925af':1};
@@ -1608,8 +1599,8 @@ function svProjects(){
     /* rien sur le SSD, pas de carte active, pas de vidéo : on ne l'affiche pas ; projet fini : retiré (Noam), sauf s'il vient
        d'être validé sur l'iPad (24 h, pour pouvoir annuler) */
     var stv = V[pr.key];
-    /* en pause (grisé) : retiré (Noam : « enlève-moi les trucs grisés »), sauf s'il a une tâche pas faite au planning (Kermes) */
-    if ((!n && /^ssd:/.test(pr.key)) || (pr.fini && !(stv && num(stv.at) > Date.now() - 86400000)) || (pr.pause && !svHasTask(pr))){ out.splice(i, 1); i--; continue; }
+    /* en pause : toujours retiré (Noam 21/12 : Ensemble décalés ; Sigma Club 17 déc. restait affiché à cause de la tâche d'un autre Sigma) */
+    if ((!n && /^ssd:/.test(pr.key)) || (pr.fini && !(stv && num(stv.at) > Date.now() - 86400000)) || pr.pause){ out.splice(i, 1); i--; continue; }
     if (!pr.quand && pr.ssd) pr.quand = svSsdDate(pr.ssd);
     if (pr.pt){ for (j = 0; j < n; j++) if (pr.vids[j].sent || pr.vids[j].ok) pr.pt = false; if (pr.ssd && pr.ssd.videos && pr.ssd.videos.length) pr.pt = false; }
   }
@@ -1655,6 +1646,8 @@ function svMerge(pr, st){
     if (!e) for (j = 0; j < E.length; j++) if (!used[j] && en(E[j]) && svKey(en(E[j])) === bk && !(E[j].src && del[E[j].src])){ e = E[j]; used[j] = 1; break; }
     /* version choisie à la main dans Modifier (vfix) : elle passe avant celle du SSD, tant que le SSD n'a pas un export plus récent (vb = version SSD à ce moment-là) */
     var v = (e && e.vfix && b.v <= num(e.vb)) ? Math.max(1, num(e.v)) : Math.max(1, b.v, e ? num(e.v) : 0), okv = e && e.ok ? (num(e.okv) || num(e.v) || v) : 0, ok = b.def || (okv > 0 && okv >= v);
+    /* carte « Facture à faire » + validée sur l'iPad = ça reste validé, même si le SSD ou Trello annonce une autre version (Noam 21/12) */
+    if (pr.livre && okv > 0){ v = okv; ok = true; }
     /* envoyée = marquée sur l'iPad, ou écrite « V<n> envoyée » sur la carte (sauf si l'iPad a déjà un avis sur cette version) */
     var ex = !!e && e.sentv !== undefined, tsent = num(b.sv) >= v && (!ex || num(b.sv) > num(e.v));
     out.push({id:e ? (e.src || e.id) : b.src, nom:(e && e.nom) || b.nom, v:v, ok:ok, sent:ok || (e && num(e.sentv) >= v) || tsent, ex:ex, ssd:!!pr.ssd, bv:b.v});
@@ -1854,7 +1847,7 @@ function renderSuivi(){
   if (!C.length) h += '<div class="mhint">Rien en cours.</div>';
   for (i = 0; i < C.length; i++)
     h += '<button class="svl' + (C[i] === sel ? ' on' : '') + '" data-svk="' + esc(C[i].key) + '" data-act="svsel" data-arg="' + esc(C[i].key) + '">' +
-      svRowIn(C[i], C[i].vids.length ? '<span class="svl-p num' + (C[i].fini ? ' ok' : '') + '"' + (C[i].fini ? '' : ' style="color:' + svCol(C[i].pct) + '"') + '>' + (C[i].fini ? '✓' : C[i].pct + '%') + '</span>' : '') + svStep(C[i]) + '</button>';
+      svRowIn(C[i], C[i].vids.length ? '<span class="svl-p num' + (C[i].fini ? ' ok' : '') + '"' + (C[i].fini ? '' : ' style="color:' + svCol(C[i].pct) + '"') + '>' + (C[i].fini ? 'Validé ✓' : C[i].pct + '%') + '</span>' : '') + svStep(C[i]) + '</button>';
   h += svGroup('Envoyé', W, sel, data.svWait, 'svwt', true) + svGroup('Pas tourné', T, sel, data.svPt, 'svptt', false);
   h += '<button class="svlnk" data-act="svpnew">+ Projet</button>';
   h += '</div><div class="mat-r svcol">';
