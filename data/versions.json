@@ -550,7 +550,11 @@
      "src": "t:diner",
      "nom": "Dîner",
      "v": 1,
-     "sentv": 1
+     "sentv": 0,
+     "vfix": 1,
+     "vb": 0,
+     "ok": false,
+     "okv": 0
     },
     {
      "id": "t:brunch noel rush",
@@ -560,7 +564,7 @@
      "sentv": 1
     }
    ],
-   "at": 1797863065495
+   "at": 1797865055706
   },
   "6b1064fdf59cb690e8a17eb4": {
    "client": "Astotel",
