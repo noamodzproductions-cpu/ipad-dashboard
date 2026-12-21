@@ -5,6 +5,19 @@
  "auto": false,
  "days": [
   {
+   "date": "2026-12-07",
+   "jour": "Lundi 7 décembre",
+   "tasks": [
+    {
+     "id": "noam-mxd7xdx7ok",
+     "client": "",
+     "text": "Ajouter retour Nuance Audio",
+     "done": false,
+     "perso": true
+    }
+   ]
+  },
+  {
    "date": "2026-12-21",
    "jour": "Lundi 21 décembre",
    "tasks": [
