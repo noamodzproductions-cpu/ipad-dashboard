@@ -270,15 +270,6 @@
      "titre": "Michalak (en plus)"
     },
     {
-     "id": "zulubang-trello",
-     "client": "Zulubang",
-     "text": "Zulubang : créer la carte Trello (projet déjà créé sur le SSD, 12 déc.)",
-     "done": false,
-     "notes": "Pas de carte Trello existante",
-     "at": 1797378193370,
-     "perso": true
-    },
-    {
      "id": "laduree-gravelle-janv-v1",
      "client": "Ladurée",
      "text": "Ladurée Pavillon Gravelle (janvier) : envoyer la V1 des vidéos",
@@ -536,7 +527,8 @@
   "zac-studio-paris-select",
   "kito-fiche",
   "laduree-cm-inspis-ju",
-  "laduree-gravelle-janv-ssd"
+  "laduree-gravelle-janv-ssd",
+  "zulubang-trello"
  ],
  "gmail": "lundi 21 déc. à 12h10",
  "frameio": "jeudi 17 déc. à 16h25"
