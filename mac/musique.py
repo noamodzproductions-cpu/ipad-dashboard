@@ -29,7 +29,8 @@ tell application "Google Chrome"
       if (URL of tab ti of window wi) contains "%s" then
         set active tab index of window wi to ti
         set index of window wi to 1
-        return "deja"
+        reload tab ti of window 1 -- onglet en pause : le recharger relance la lecture
+        return "relance"
       end if
     end repeat
   end repeat
@@ -388,7 +389,8 @@ gh_verrou = threading.Lock()
 
 
 def git(*args, **kw):
-    r = subprocess.run(["git", "-C", DOSSIER] + list(args), capture_output=True, text=True, timeout=40, **kw)
+    kw.setdefault("timeout", 40)
+    r = subprocess.run(["git", "-C", DOSSIER] + list(args), capture_output=True, text=True, **kw)
     if r.returncode != 0:
         raise RuntimeError((r.stderr or "git").strip()[-200:])
     return r.stdout.strip()
@@ -429,7 +431,7 @@ def ecouter_github():
     vu, fait, premier = None, None, True
     while True:
         try:
-            sha = git("ls-remote", "origin", "refs/heads/" + BRANCHE).split("\t")[0]
+            sha = git("ls-remote", "origin", "refs/heads/" + BRANCHE, timeout=8).split("\t")[0]
             if sha and sha != vu:
                 with gh_verrou:
                     tip = gh_fetch()
@@ -443,8 +445,8 @@ def ecouter_github():
             premier = False
         except Exception as e:
             print("relais GitHub :", e, flush=True)
-            time.sleep(20)
-        time.sleep(8)
+            time.sleep(3)
+        time.sleep(2)
 
 
 if __name__ == "__main__":

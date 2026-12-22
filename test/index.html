@@ -3398,13 +3398,18 @@ function relaisCmd(cmd, id, cb, essai){
   });
 }
 /* ntfy.sh d'abord (instantané), GitHub si ntfy.sh ne passe pas. cb(erreur, parGithub) */
+/* ntfy.sh en échec : on le saute pendant 6 h (sinon chaque appui attend pour rien) */
+var ntfyKo = 0;
+try { ntfyKo = +localStorage.getItem('noamdash-ntfy-ko') || 0; } catch(e){}
+function ntfyNote(t){ ntfyKo = t; try { localStorage.setItem('noamdash-ntfy-ko', String(t)); } catch(e){} }
 function relaisEnvoi(cmd, id, cb){
   var fini = false;
-  function secours(){ if (fini) return; fini = true; relaisCmd(cmd, id, function(err){ cb(err, true); }); }
+  if (ghToken() && Date.now() - ntfyKo < 6 * 3600000){ relaisCmd(cmd, id, function(err){ if (err) ntfyNote(0); cb(err, true); }); return; }
+  function secours(){ if (fini) return; fini = true; ntfyNote(Date.now()); relaisCmd(cmd, id, function(err){ cb(err, true); }); }
   try {
     var x = new XMLHttpRequest();
     x.open('POST', MUSIC_RELAY, true);
-    x.timeout = 8000;
+    x.timeout = 4000;
     x.onload = function(){ if (x.status >= 200 && x.status < 300){ if (!fini){ fini = true; cb('', false); } } else secours(); };
     x.onerror = x.ontimeout = secours;
     x.send(cmd);
