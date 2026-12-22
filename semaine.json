@@ -11,10 +11,30 @@
     {
      "id": "corsaro-moodboard",
      "client": "Corsaro",
-     "text": "Corsaro : faire le moodboard d'inspis photos",
+     "text": "Corsaro : préparer le shooting (photos + vidéos)",
      "done": false,
      "notes": "Promis à Darius · ven. 20h17",
      "sous": [
+      {
+       "id": "corsaro-prep-1",
+       "text": "Photos : faire les tests ce soir",
+       "done": false
+      },
+      {
+       "id": "corsaro-prep-2",
+       "text": "Photos : faire le moodboard d'inspis",
+       "done": false
+      },
+      {
+       "id": "corsaro-prep-3",
+       "text": "Vidéos : lister les angles et les points de vue",
+       "done": false
+      },
+      {
+       "id": "corsaro-prep-4",
+       "text": "Vidéos : envoyer les rushs",
+       "done": false
+      },
       {
        "id": "s1",
        "text": "Regarder les photos du lieu et les références de Darius (ven. 18h34)",
@@ -26,6 +46,14 @@
        "done": false
       }
      ]
+    },
+    {
+     "id": "sigma-mannequins-adam",
+     "client": "Sigma Club",
+     "text": "Sigma Club : demander à Adam de trouver des mannequins",
+     "done": false,
+     "titre": "Sigma Club",
+     "notes": "Pour les vidéos avec les gens"
     },
     {
      "id": "marla-devis-600",
@@ -114,6 +142,36 @@
    "date": "2026-12-24",
    "jour": "Jeudi 24 décembre",
    "tasks": [
+    {
+     "id": "sigma-feuille-route-salles",
+     "client": "Sigma Club",
+     "text": "Sigma Club : faire la feuille de route sur Milanote",
+     "done": false,
+     "titre": "Sigma Club",
+     "notes": "1h30 par salle · arrivée vers 11h, à caler",
+     "sous": [
+      {
+       "id": "sigma-fdr-1",
+       "text": "Lister les vidéos : une par salle",
+       "done": false
+      },
+      {
+       "id": "sigma-fdr-2",
+       "text": "Lister les vidéos avec les gens",
+       "done": false
+      },
+      {
+       "id": "sigma-fdr-3",
+       "text": "Ordre : salles simples, compliquées en milieu de journée, simples pour finir",
+       "done": false
+      },
+      {
+       "id": "sigma-fdr-4",
+       "text": "Mettre les horaires, salle par salle",
+       "done": false
+      }
+     ]
+    },
     {
      "id": "kito-ebele-v1",
      "client": "Kito",
