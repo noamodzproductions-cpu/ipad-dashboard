@@ -825,23 +825,28 @@ var IC = {
 /* Safari bloque l'appel http direct au Mac depuis la page https : on passe par le relais https ntfy.sh */
 var MUSIC_RELAY = 'https://ntfy.sh/noam-musique-2ccbb2035061ec467497';
 var LOFI = 'https://www.youtube.com/watch?v=rFZHOHl-L8A';
+/* Dernier recours : page du Mac en direct par le Wi-Fi (sans internet). Une page https ne peut pas l'appeler en cachette,
+   mais elle peut l'ouvrir après un appui. */
+var MAC_LOCAL = 'http://MacBook-Pro-de-Noam.local:8765/musique';
 var musicBusy = false;
 function playMusic(){
   if (musicBusy) return;
   musicBusy = true;
   var tile = $('hm-tile'), fini = false;
   if (tile) tile.className = 'wtile wait';
-  function end(ok){
+  function end(ok, raison){
     if (fini) return; fini = true; musicBusy = false;
     var t = $('hm-tile');
     if (ok){ if (t){ t.className = 'wtile ok'; setTimeout(function(){ var u = $('hm-tile'); if (u) u.className = 'wtile'; }, 2500); } }
     else {
       if (t) t.className = 'wtile';
-      askConfirm('Le Mac ne répond pas (éteint ou en veille ?). Ouvrir le live sur l’iPad ?', 'Ouvrir', function(){ window.open(data.musicUrl || LOFI, '_blank'); });
+      askConfirm((raison || 'Demande non envoyée') + '. Lancer la musique directement par le Wi-Fi ?', 'Lancer', function(){
+        window.open(MAC_LOCAL + (data.musicUrl ? '?u=' + encodeURIComponent(data.musicUrl) : ''), '_blank');
+      });
     }
   }
-  setTimeout(function(){ end(false); }, 20000);
-  relaisEnvoi(data.musicUrl || 'lofi', String(Date.now()), function(err){ end(!err); });
+  setTimeout(function(){ end(false, 'Connexion trop lente sur l’iPad'); }, 25000);
+  relaisEnvoi(data.musicUrl || 'lofi', String(Date.now()), function(err){ end(!err, err); });
 }
 function ico(p, cls){ return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>'; }
 
@@ -3376,7 +3381,7 @@ function relaisReq(method, path, body, cb){
     x.setRequestHeader('Authorization', 'token ' + ghToken());
     x.setRequestHeader('Accept', 'application/vnd.github.v3+json');
     if (body) x.setRequestHeader('Content-Type', 'application/json');
-    x.timeout = 12000;
+    x.timeout = 8000;
     x.onload = function(){ var j = null; try { j = JSON.parse(x.responseText); } catch(e){} fin(x.status, j); };
     x.onerror = x.ontimeout = function(){ fin(0, null); };
     x.send(body ? JSON.stringify(body) : null);
@@ -3385,7 +3390,11 @@ function relaisReq(method, path, body, cb){
 /* cb('') = demande déposée ; sinon la vraie raison, en clair */
 function relaisCmd(cmd, id, cb, essai){
   if (!ghToken()){ cb('Relais injoignable depuis l’iPad. Colle la clé GitHub dans Réglages'); return; }
-  function echec(st){ cb(st === 0 ? 'Pas de connexion internet sur l’iPad' : (st === 401 || st === 403 ? 'Clé GitHub refusée (Réglages)' : 'GitHub ne répond pas (' + st + ')')); }
+  function echec(st){
+    /* coupure passagère : un 2e essai (même numéro, donc jamais exécuté deux fois par le Mac) */
+    if (st === 0 && !essai){ setTimeout(function(){ relaisCmd(cmd, id, cb, 1); }, 600); return; }
+    cb(st === 0 ? 'Pas de connexion internet sur l’iPad' : (st === 401 || st === 403 ? 'Clé GitHub refusée (Réglages)' : 'GitHub ne répond pas (' + st + ')'));
+  }
   relaisReq('GET', 'commande.json', null, function(st, j){
     if (st !== 200 && st !== 404){ echec(st); return; }
     var b = {message:'iPad : ' + cmd.slice(0, 40), content:b64enc(JSON.stringify({cmd:cmd, id:id}) + '\n'), branch:'relais'};
@@ -3403,17 +3412,26 @@ var ntfyKo = 0;
 try { ntfyKo = +localStorage.getItem('noamdash-ntfy-ko') || 0; } catch(e){}
 function ntfyNote(t){ ntfyKo = t; try { localStorage.setItem('noamdash-ntfy-ko', String(t)); } catch(e){} }
 function relaisEnvoi(cmd, id, cb){
-  var fini = false;
-  if (ghToken() && Date.now() - ntfyKo < 6 * 3600000){ relaisCmd(cmd, id, function(err){ if (err) ntfyNote(0); cb(err, true); }); return; }
-  function secours(){ if (fini) return; fini = true; ntfyNote(Date.now()); relaisCmd(cmd, id, function(err){ cb(err, true); }); }
+  var fini = false, ghErr = '';
+  /* GitHub d'abord si ntfy.sh vient d'échouer ; si GitHub échoue aussi, on retente ntfy.sh avant d'abandonner */
+  if (ghToken() && Date.now() - ntfyKo < 6 * 3600000){ relaisCmd(cmd, id, function(err){ if (!err){ cb('', true); return; } ghErr = err; parNtfy(); }); return; }
+  parNtfy();
+  function secours(){
+    if (fini) return; fini = true;
+    if (ghErr){ cb(ghErr, true); return; }
+    if (ghToken()) ntfyNote(Date.now());
+    relaisCmd(cmd, id, function(err){ cb(err, true); });
+  }
+  function parNtfy(){
   try {
     var x = new XMLHttpRequest();
     x.open('POST', MUSIC_RELAY, true);
     x.timeout = 4000;
-    x.onload = function(){ if (x.status >= 200 && x.status < 300){ if (!fini){ fini = true; cb('', false); } } else secours(); };
+    x.onload = function(){ if (x.status >= 200 && x.status < 300){ if (!fini){ fini = true; ntfyNote(0); cb('', false); } } else secours(); };
     x.onerror = x.ontimeout = secours;
     x.send(cmd);
   } catch(e){ secours(); }
+  }
 }
 
 /* ---------- État des lectures Trello / WhatsApp (le Mac écrit sur le canal « -etat ») ---------- */

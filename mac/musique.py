@@ -11,7 +11,8 @@ import subprocess
 import threading
 import time
 import urllib.request
-from http.server import BaseHTTPRequestHandler, HTTPServer
+import urllib.parse
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 PORT = 8765
 NTFY_TOPIC = "noam-musique-2ccbb2035061ec467497"
@@ -298,9 +299,35 @@ def lancer(url=URL):
     return r.stdout.strip()
 
 
+# Page ouverte par l'iPad en direct (Wi-Fi) quand internet ne passe pas
+PAGE = """<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Musique</title><style>body{margin:0;background:#0b0b0d;color:#fff;font-family:-apple-system,sans-serif;text-align:center;padding-top:28vh}
+h1{font-size:44px;margin:0 0 16px}p{font-size:24px;color:#aaa}</style></head><body><h1>%s</h1><p>%s</p></body></html>"""
+
+
 class H(BaseHTTPRequestHandler):
     def do_GET(self):
-        if self.path.startswith("/lofi"):
+        chemin, _, q = self.path.partition("?")
+        if chemin == "/musique":
+            url = (urllib.parse.parse_qs(q).get("u") or [URL])[0]
+            code = 200
+            try:
+                if url != URL and not AUTORISES.match(url):
+                    code, titre, texte = 400, "Lien refusé", "Seuls les liens YouTube sont acceptés."
+                else:
+                    print("wifi -> musique ->", lancer(url), flush=True)
+                    titre, texte = "Musique lancée ✓", "Tu peux revenir au dashboard."
+            except Exception as e:
+                print("wifi -> erreur :", e, flush=True)
+                code, titre, texte = 500, "Le Mac n'a pas réussi", "Chrome ne répond pas sur le Mac."
+            corps = (PAGE % (titre, texte)).encode("utf-8")
+            self.send_response(code)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(corps)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(corps)
+        elif self.path.startswith("/lofi"):
             try:
                 etat = lancer()
                 code = 200
@@ -452,4 +479,4 @@ def ecouter_github():
 if __name__ == "__main__":
     threading.Thread(target=ecouter_relais, daemon=True).start()
     threading.Thread(target=ecouter_github, daemon=True).start()
-    HTTPServer(("0.0.0.0", PORT), H).serve_forever()
+    ThreadingHTTPServer(("0.0.0.0", PORT), H).serve_forever()
