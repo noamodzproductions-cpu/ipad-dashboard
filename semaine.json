@@ -1,89 +1,13 @@
 {
- "updated": "lundi 21 déc. à 19h49",
- "trello": "lundi 21 déc. à 19h49",
- "whatsapp": "lundi 21 déc. à 19h49",
+ "updated": "mardi 22 déc. à 13h14",
+ "trello": "mardi 22 déc. à 13h14",
+ "whatsapp": "mardi 22 déc. à 13h14",
  "auto": true,
  "days": [
   {
-   "date": "2026-12-21",
-   "jour": "Lundi 21 décembre",
+   "date": "2026-12-22",
+   "jour": "Mardi 22 décembre",
    "tasks": [
-    {
-     "id": "gm-lorette-avant-apres",
-     "client": "Astotel",
-     "titre": "Astotel Lorette",
-     "text": "Astotel Lorette : ajouter les plans avant/après travaux dans la vidéo et l'envoyer à Noélie",
-     "done": true,
-     "deadline": "2026-12-21",
-     "prio": 1,
-     "notes": "Mail de Noélie · dim. 20 déc. 20h24 (le plus urgent) ; dossier Drive d'avant travaux : salle de restauration, accueil"
-    },
-    {
-     "id": "nuance-videos-zac",
-     "client": "Nuance",
-     "titre": "Nuance Audio",
-     "text": "Nuance Audio : envoyer à Zac les 2 autres vidéos (pour Ali)",
-     "done": true,
-     "deadline": "2026-12-21",
-     "notes": "Demande de Zac · lun. 10h51"
-    },
-    {
-     "id": "laduree-gravelle-dec-photos",
-     "client": "Ladurée",
-     "text": "Ladurée Pavillon Gravelle (décembre) : envoyer les photos",
-     "done": true,
-     "prio": 3,
-     "deadline": "2026-12-08"
-    },
-    {
-     "id": "laduree-gravelle-dec-v1",
-     "client": "Ladurée",
-     "text": "Ladurée Pavillon Gravelle (décembre) : envoyer la V1 des vidéos",
-     "done": true,
-     "prio": 3,
-     "deadline": "2026-12-08",
-     "sous": [
-      {
-       "id": "ldgd-1",
-       "text": "Deck the Tree",
-       "done": true
-      },
-      {
-       "id": "ldgd-2",
-       "text": "Girls at Gravelle",
-       "done": true
-      },
-      {
-       "id": "ldgd-3",
-       "text": "Sleigh Ride",
-       "done": true
-      },
-      {
-       "id": "ldgd-4",
-       "text": "Swing Into Christmas",
-       "done": true
-      },
-      {
-       "id": "ldgd-5",
-       "text": "Under the Tree",
-       "done": true
-      }
-     ]
-    },
-    {
-     "id": "kito-trello",
-     "client": "Kito",
-     "text": "Kito Ébélé : créer la carte Trello",
-     "done": true,
-     "notes": "Demande de Camille · 19h28"
-    },
-    {
-     "id": "kito-agenda",
-     "client": "Kito",
-     "text": "Kito Ébélé : ajouter le tournage au calendrier · mer. 23 déc.",
-     "done": true,
-     "notes": "Demande de Camille · 19h28"
-    },
     {
      "id": "corsaro-moodboard",
      "client": "Corsaro",
@@ -103,110 +27,6 @@
       }
      ]
     },
-    {
-     "id": "sigma-club-v2",
-     "client": "Sigma Club",
-     "text": "Sigma Club : envoyer la V2 (Yoga + Test performance)",
-     "done": true,
-     "prio": 2,
-     "notes": "Retours d'Adam (call du lundi 14 déc.)",
-     "sous": [
-      {
-       "id": "scv2-1",
-       "text": "Yoga + Test performance : refaire l'étalonnage (clair-obscur, pellicule, moins froid)",
-       "done": false
-      },
-      {
-       "id": "scv2-2",
-       "text": "Yoga + Test performance : zoomer plus, son plus sensoriel",
-       "done": false
-      },
-      {
-       "id": "scv2-3",
-       "text": "Test performance : ajouter un effet de tension",
-       "done": false
-      },
-      {
-       "id": "scv2-s7",
-       "text": "Déposer les vidéos sur le Drive Sigma",
-       "done": false
-      }
-     ],
-     "perso": true,
-     "at": 1797520489658,
-     "remis": 1797273030352,
-     "titre": "Sigma Club Décembre"
-    },
-    {
-     "id": "noam-barnett-photos-drive",
-     "client": "Astotel",
-     "titre": "Astotel - Barnett",
-     "text": "Astotel Barnett : mettre les photos sur le Drive",
-     "done": true,
-     "perso": true,
-     "at": 1797378193370
-    },
-    {
-     "id": "astotel-barnett-v2",
-     "client": "Astotel",
-     "text": "Astotel Barnett : envoyer la V2",
-     "notes": "Retours Frame.io de Kiran · jeu. 15h40 · Rappel de Noélie · dim. 20 déc. 20h24",
-     "deadline": "2026-12-21",
-     "sous": [
-      {
-       "id": "s1",
-       "text": "Étalonnage plus chaud, moins blanc (Kiran + Zaccharie)",
-       "done": false
-      },
-      {
-       "id": "s2",
-       "text": "11:07 effacer chargeur mur noir + monsieur du lobby",
-       "done": false
-      },
-      {
-       "id": "s3",
-       "text": "14:18 supprimer avec l'IA",
-       "done": false
-      },
-      {
-       "id": "s4",
-       "text": "28:00 coussin écrasé : plan où elle le remet (Zaccharie)",
-       "done": false
-      },
-      {
-       "id": "s5",
-       "text": "38:00 on te voit",
-       "done": false
-      },
-      {
-       "id": "s6",
-       "text": "55:14 couper : produits plus dispo",
-       "done": false
-      },
-      {
-       "id": "s7",
-       "text": "1:03:05 tables pas alignées",
-       "done": false
-      }
-     ],
-     "done": true
-    },
-    {
-     "id": "gm-damier-retours",
-     "client": "Michalak",
-     "titre": "Michalak (en plus)",
-     "text": "Michalak (en plus) : modifier le damier animé selon les retours de Céline",
-     "done": true,
-     "deadline": "2026-12-21",
-     "prio": 1,
-     "notes": "Mail de Noélie · dim. 20 déc. 20h22 (retours en capture d'écran) ; dire à Noélie quand c'est bon pour publier"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-22",
-   "jour": "Mardi 22 décembre",
-   "tasks": [
     {
      "id": "marla-devis-600",
      "client": "Marla",
@@ -379,6 +199,11 @@
   {
    "date": "2026-12-28",
    "jour": "Lundi 28 décembre",
+   "tasks": []
+  },
+  {
+   "date": "2026-12-29",
+   "jour": "Mardi 29 décembre",
    "tasks": []
   }
  ],
