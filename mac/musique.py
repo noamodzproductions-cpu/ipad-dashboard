@@ -23,19 +23,19 @@ GIF = b"GIF89a\x01\x00\x01\x00\x80\x00\x00\x00\x00\x00\xff\xff\xff!\xf9\x04\x01\
 SCRIPT = '''
 tell application "Google Chrome"
   activate
-  set nw to count of windows
-  repeat with wi from 1 to nw
-    set nt to count of tabs of window wi
-    repeat with ti from 1 to nt
-      if (URL of tab ti of window wi) contains "%s" then
-        set active tab index of window wi to ti
-        set index of window wi to 1
-        reload tab ti of window 1 -- onglet en pause : le recharger relance la lecture
+  repeat with w in (get id of windows)
+    set f to window id w
+    repeat with ti from 1 to (count of tabs of f)
+      if (URL of tab ti of f) contains "%s" then
+        set o to tab ti of f
+        set active tab index of f to ti
+        reload o -- onglet en pause : le recharger relance la lecture
+        set index of f to 1
         return "relance"
       end if
     end repeat
   end repeat
-  if nw = 0 then make new window
+  if (count of windows) = 0 then make new window
   tell front window to make new tab with properties {URL:"%s"}
   return "ouvert"
 end tell
@@ -293,6 +293,7 @@ def lancer(url=URL):
     cle = VIDEO if url == URL else url
     r = subprocess.run(["osascript", "-e", SCRIPT % (cle, url)], capture_output=True, text=True, timeout=20)
     if r.returncode != 0:
+        print("script Chrome en erreur :", (r.stderr or "").strip()[:200], flush=True)
         # pas de droit d'automatisation : on ouvre simplement le lien
         subprocess.run(["open", "-a", "Google Chrome", url])
         return "ouvert (open)"
