@@ -1,12 +1,12 @@
 {
- "updated": "mardi 22 déc. à 19h49",
- "trello": "mardi 22 déc. à 19h49",
- "whatsapp": "mardi 22 déc. à 19h49",
+ "updated": "mercredi 23 déc. à 19h09",
+ "trello": "mercredi 23 déc. à 19h09",
+ "whatsapp": "mercredi 23 déc. à 19h09",
  "auto": true,
  "days": [
   {
-   "date": "2026-12-22",
-   "jour": "Mardi 22 décembre",
+   "date": "2026-12-23",
+   "jour": "Mercredi 23 décembre",
    "tasks": [
     {
      "id": "corsaro-moodboard",
@@ -53,7 +53,14 @@
      "text": "Sigma Club : demander à Adam de trouver des mannequins",
      "done": false,
      "titre": "Sigma Club",
-     "notes": "Pour les vidéos avec les gens"
+     "notes": "Pour les vidéos avec les gens",
+     "sous": [
+      {
+       "id": "s1",
+       "text": "À compléter · « a quand cale-t-on le next step du coup ? » (Adam, 11h12)",
+       "done": false
+      }
+     ]
     },
     {
      "id": "marla-devis-600",
@@ -75,15 +82,6 @@
      "at": 1797520489658,
      "perso": true,
      "remis": 1797273030352
-    },
-    {
-     "id": "noam-michalak-damier",
-     "client": "Michalak",
-     "text": "Michalak (en plus) : faire la vidéo damier",
-     "done": true,
-     "perso": true,
-     "at": 1797378193370,
-     "titre": "Michalak (en plus)"
     },
     {
      "id": "laduree-gravelle-janv-v1",
@@ -115,13 +113,7 @@
      ],
      "at": 1797378193370,
      "perso": true
-    }
-   ]
-  },
-  {
-   "date": "2026-12-23",
-   "jour": "Mercredi 23 décembre",
-   "tasks": [
+    },
     {
      "id": "kito-ebele-tournage",
      "client": "Kito",
@@ -135,6 +127,27 @@
      "text": "Kito Ébélé : demander à Claude de créer le projet (SSD + DaVinci, 3 séquences)",
      "done": true,
      "notes": "Dis à Claude : crée le projet Kito Ébélé. Rushs dans 01 - Rush"
+    },
+    {
+     "id": "astotel-lorette-suivi",
+     "client": "Astotel",
+     "text": "Astotel Lorette : retrouver les photos, confirmer la vidéo",
+     "done": false,
+     "prio": 1,
+     "deadline": "2026-12-23",
+     "notes": "Demande de Noélie · mer. 15h15",
+     "sous": [
+      {
+       "id": "s1",
+       "text": "Retrouver et envoyer les photos (Noélie, 21/12 17h31)",
+       "done": false
+      },
+      {
+       "id": "s2",
+       "text": "Confirmer la vidéo envoyée (V3)",
+       "done": false
+      }
+     ]
     }
    ]
   },
@@ -250,7 +263,14 @@
      "at": 1797351291696,
      "remis": 1797273030352,
      "titre": "Ensemble - Pop up Citadium",
-     "notes": "Créneau 14h-18h"
+     "notes": "Créneau 14h-18h",
+     "sous": [
+      {
+       "id": "s1",
+       "text": "Demander une nouvelle musique",
+       "done": false
+      }
+     ]
     }
    ]
   },
@@ -262,6 +282,11 @@
   {
    "date": "2026-12-29",
    "jour": "Mardi 29 décembre",
+   "tasks": []
+  },
+  {
+   "date": "2026-12-30",
+   "jour": "Mercredi 30 décembre",
    "tasks": []
   }
  ],
