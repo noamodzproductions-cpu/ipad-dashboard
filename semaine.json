@@ -1,7 +1,7 @@
 {
- "updated": "jeudi 24 déc. à 15h16",
- "trello": "jeudi 24 déc. à 15h16",
- "whatsapp": "jeudi 24 déc. à 15h16",
+ "updated": "jeudi 24 déc. à 19h51",
+ "trello": "jeudi 24 déc. à 19h51",
+ "whatsapp": "jeudi 24 déc. à 19h51",
  "auto": true,
  "days": [
   {
@@ -98,12 +98,12 @@
       {
        "id": "ldgj-2",
        "text": "Préparation pâtes au homard",
-       "done": false
+       "done": true
       },
       {
        "id": "ldgj-3",
        "text": "Dîner",
-       "done": false
+       "done": true
       },
       {
        "id": "ldgj-4",
