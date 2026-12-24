@@ -1,12 +1,12 @@
 {
- "updated": "mercredi 23 déc. à 19h50",
- "trello": "mercredi 23 déc. à 19h50",
- "whatsapp": "mercredi 23 déc. à 19h50",
+ "updated": "jeudi 24 déc. à 15h16",
+ "trello": "jeudi 24 déc. à 15h16",
+ "whatsapp": "jeudi 24 déc. à 15h16",
  "auto": true,
  "days": [
   {
-   "date": "2026-12-23",
-   "jour": "Mercredi 23 décembre",
+   "date": "2026-12-24",
+   "jour": "Jeudi 24 décembre",
    "tasks": [
     {
      "id": "corsaro-moodboard",
@@ -115,47 +115,6 @@
      "perso": true
     },
     {
-     "id": "kito-ebele-tournage",
-     "client": "Kito",
-     "text": "14h30 · Kito Ébélé : tournage",
-     "done": false,
-     "notes": "Butte-aux-Cailles puis boulevard · rushs dans 01 - Rush"
-    },
-    {
-     "id": "kito-ebele-ssd",
-     "client": "Kito",
-     "text": "Kito Ébélé : demander à Claude de créer le projet (SSD + DaVinci, 3 séquences)",
-     "done": true,
-     "notes": "Dis à Claude : crée le projet Kito Ébélé. Rushs dans 01 - Rush"
-    },
-    {
-     "id": "astotel-lorette-suivi",
-     "client": "Astotel",
-     "text": "Astotel Lorette : retrouver les photos, confirmer la vidéo",
-     "done": false,
-     "prio": 1,
-     "deadline": "2026-12-23",
-     "notes": "Demande de Noélie · mer. 15h15",
-     "sous": [
-      {
-       "id": "s1",
-       "text": "Retrouver et envoyer les photos (Noélie, 21/12 17h31)",
-       "done": false
-      },
-      {
-       "id": "s2",
-       "text": "Confirmer la vidéo envoyée (V3)",
-       "done": false
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "date": "2026-12-24",
-   "jour": "Jeudi 24 décembre",
-   "tasks": [
-    {
      "id": "sigma-feuille-route-salles",
      "client": "Sigma Club",
      "text": "Sigma Club : faire la feuille de route sur Milanote",
@@ -246,7 +205,16 @@
   {
    "date": "2026-12-26",
    "jour": "Samedi 26 décembre",
-   "tasks": []
+   "tasks": [
+    {
+     "id": "astotel-barnett-v1",
+     "client": "Astotel",
+     "text": "Astotel Barnett : envoyer la V1",
+     "done": false,
+     "prio": 2,
+     "deadline": "2026-12-21"
+    }
+   ]
   },
   {
    "date": "2026-12-27",
@@ -287,6 +255,11 @@
   {
    "date": "2026-12-30",
    "jour": "Mercredi 30 décembre",
+   "tasks": []
+  },
+  {
+   "date": "2026-12-31",
+   "jour": "Jeudi 31 décembre",
    "tasks": []
   }
  ],
