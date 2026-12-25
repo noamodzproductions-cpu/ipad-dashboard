@@ -1,13 +1,39 @@
 {
- "updated": "jeudi 24 déc. à 19h51",
- "trello": "jeudi 24 déc. à 19h51",
- "whatsapp": "jeudi 24 déc. à 19h51",
+ "updated": "vendredi 25 déc. à 18h46",
+ "trello": "vendredi 25 déc. à 18h46",
+ "whatsapp": "vendredi 25 déc. à 18h46",
  "auto": true,
  "days": [
   {
-   "date": "2026-12-24",
-   "jour": "Jeudi 24 décembre",
+   "date": "2026-12-25",
+   "jour": "Vendredi 25 décembre",
    "tasks": [
+    {
+     "id": "ensemble-solum-v1",
+     "client": "Ensemble",
+     "text": "Ensemble Solum : envoyer la V1",
+     "done": false,
+     "prio": 3,
+     "deadline": "2026-10-31",
+     "perso": true,
+     "at": 1797351291696,
+     "remis": 1797273030352,
+     "titre": "Ensemble - Solum",
+     "notes": "Créneau 15h-19h"
+    },
+    {
+     "id": "central-chapel-v1",
+     "client": "Ensemble",
+     "text": "Ensemble Central Chapel : envoyer la V1",
+     "done": false,
+     "deadline": "2026-12-07",
+     "prio": 3,
+     "perso": true,
+     "at": 1797520489658,
+     "remis": 1797273030352,
+     "titre": "Ensemble - Central Chapel",
+     "notes": "Ce soir"
+    },
     {
      "id": "corsaro-moodboard",
      "client": "Corsaro",
@@ -167,38 +193,6 @@
        "done": false
       }
      ]
-    },
-    {
-     "id": "ensemble-solum-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Solum : envoyer la V1",
-     "done": false,
-     "prio": 3,
-     "deadline": "2026-10-31",
-     "perso": true,
-     "at": 1797351291696,
-     "remis": 1797273030352,
-     "titre": "Ensemble - Solum",
-     "notes": "Créneau 15h-19h"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-25",
-   "jour": "Vendredi 25 décembre",
-   "tasks": [
-    {
-     "id": "central-chapel-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Central Chapel : envoyer la V1",
-     "done": false,
-     "deadline": "2026-12-07",
-     "prio": 3,
-     "perso": true,
-     "at": 1797520489658,
-     "remis": 1797273030352,
-     "titre": "Ensemble - Central Chapel",
-     "notes": "Ce soir"
     }
    ]
   },
@@ -260,6 +254,11 @@
   {
    "date": "2026-12-31",
    "jour": "Jeudi 31 décembre",
+   "tasks": []
+  },
+  {
+   "date": "2027-01-01",
+   "jour": "Vendredi 1 janvier",
    "tasks": []
   }
  ],
