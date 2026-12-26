@@ -1,12 +1,12 @@
 {
- "updated": "vendredi 25 déc. à 19h50",
- "trello": "vendredi 25 déc. à 19h50",
- "whatsapp": "vendredi 25 déc. à 19h50",
+ "updated": "samedi 26 déc. à 17h15",
+ "trello": "samedi 26 déc. à 17h15",
+ "whatsapp": "samedi 26 déc. à 17h15",
  "auto": true,
  "days": [
   {
-   "date": "2026-12-25",
-   "jour": "Vendredi 25 décembre",
+   "date": "2026-12-26",
+   "jour": "Samedi 26 décembre",
    "tasks": [
     {
      "id": "ensemble-solum-v1",
@@ -33,6 +33,46 @@
      "remis": 1797273030352,
      "titre": "Ensemble - Central Chapel",
      "notes": "Ce soir"
+    },
+    {
+     "id": "astotel-barnett-v1",
+     "client": "Astotel",
+     "text": "Astotel Barnett : envoyer la V1",
+     "done": false,
+     "prio": 2,
+     "deadline": "2026-12-21"
+    },
+    {
+     "id": "laduree-gravelle-janv-v1",
+     "client": "Ladurée",
+     "text": "Ladurée Pavillon Gravelle (janvier) : envoyer la V1 des vidéos",
+     "done": false,
+     "deadline": "2026-12-23",
+     "prio": 2,
+     "sous": [
+      {
+       "id": "ldgj-1",
+       "text": "Rush brunch de Noël",
+       "done": false
+      },
+      {
+       "id": "ldgj-2",
+       "text": "Préparation pâtes au homard",
+       "done": true
+      },
+      {
+       "id": "ldgj-3",
+       "text": "Dîner",
+       "done": true
+      },
+      {
+       "id": "ldgj-4",
+       "text": "À préciser",
+       "done": false
+      }
+     ],
+     "at": 1797378193370,
+     "perso": true
     },
     {
      "id": "corsaro-moodboard",
@@ -69,6 +109,11 @@
       {
        "id": "s2",
        "text": "Bloquer le 27 déc. dans le calendrier, provisoire (Darius, dim. 17h55)",
+       "done": false
+      },
+      {
+       "id": "s3",
+       "text": "Lieu : 66 rue du général de Gaulle, Enghien-les-Bains (Darius, 15h11)",
        "done": false
       }
      ]
@@ -110,37 +155,6 @@
      "remis": 1797273030352
     },
     {
-     "id": "laduree-gravelle-janv-v1",
-     "client": "Ladurée",
-     "text": "Ladurée Pavillon Gravelle (janvier) : envoyer la V1 des vidéos",
-     "done": false,
-     "deadline": "2026-12-23",
-     "sous": [
-      {
-       "id": "ldgj-1",
-       "text": "Rush brunch de Noël",
-       "done": false
-      },
-      {
-       "id": "ldgj-2",
-       "text": "Préparation pâtes au homard",
-       "done": true
-      },
-      {
-       "id": "ldgj-3",
-       "text": "Dîner",
-       "done": true
-      },
-      {
-       "id": "ldgj-4",
-       "text": "À préciser",
-       "done": false
-      }
-     ],
-     "at": 1797378193370,
-     "perso": true
-    },
-    {
      "id": "sigma-feuille-route-salles",
      "client": "Sigma Club",
      "text": "Sigma Club : faire la feuille de route sur Milanote",
@@ -171,6 +185,13 @@
      ]
     },
     {
+     "id": "kito-ebele-ssd",
+     "client": "Kito",
+     "text": "Kito Ébélé : demander à Claude de créer le projet (SSD + DaVinci, 3 séquences)",
+     "done": false,
+     "notes": "Dis à Claude : crée le projet Kito Ébélé. Rushs dans 01 - Rush"
+    },
+    {
      "id": "kito-ebele-v1",
      "client": "Kito",
      "text": "Kito Ébélé : envoyer la V1 des vidéos",
@@ -193,20 +214,6 @@
        "done": false
       }
      ]
-    }
-   ]
-  },
-  {
-   "date": "2026-12-26",
-   "jour": "Samedi 26 décembre",
-   "tasks": [
-    {
-     "id": "astotel-barnett-v1",
-     "client": "Astotel",
-     "text": "Astotel Barnett : envoyer la V1",
-     "done": false,
-     "prio": 2,
-     "deadline": "2026-12-21"
     }
    ]
   },
@@ -259,6 +266,11 @@
   {
    "date": "2027-01-01",
    "jour": "Vendredi 1 janvier",
+   "tasks": []
+  },
+  {
+   "date": "2027-01-02",
+   "jour": "Samedi 2 janvier",
    "tasks": []
   }
  ],
