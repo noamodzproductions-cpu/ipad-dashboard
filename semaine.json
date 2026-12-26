@@ -1,7 +1,7 @@
 {
- "updated": "samedi 26 déc. à 17h17",
- "trello": "samedi 26 déc. à 17h17",
- "whatsapp": "samedi 26 déc. à 17h17",
+ "updated": "samedi 26 déc. à 19h49",
+ "trello": "samedi 26 déc. à 19h49",
+ "whatsapp": "samedi 26 déc. à 19h49",
  "auto": true,
  "days": [
   {
@@ -130,6 +130,11 @@
        "id": "s1",
        "text": "À compléter · « a quand cale-t-on le next step du coup ? » (Adam, 11h12)",
        "done": false
+      },
+      {
+       "id": "s2",
+       "text": "Envoyer à Adam la liste des lieux + le nombre de mannequins (Zac, 18h08)",
+       "done": false
       }
      ]
     },
@@ -240,6 +245,13 @@
        "done": false
       }
      ]
+    },
+    {
+     "id": "sigma-mail-garance",
+     "client": "Sigma Club",
+     "text": "Sigma Club : lire le mail de Garance (organisation du shooting)",
+     "done": false,
+     "notes": "Promis à Zac · sam. 18h09"
     }
    ]
   },
