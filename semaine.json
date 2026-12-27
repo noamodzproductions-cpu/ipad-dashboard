@@ -1,7 +1,7 @@
 {
- "updated": "dimanche 27 déc. à 15h27",
- "trello": "dimanche 27 déc. à 15h27",
- "whatsapp": "dimanche 27 déc. à 15h27",
+ "updated": "dimanche 27 déc. à 19h51",
+ "trello": "dimanche 27 déc. à 19h51",
+ "whatsapp": "dimanche 27 déc. à 19h51",
  "auto": true,
  "days": [
   {
@@ -75,6 +75,11 @@
        "id": "ldgj-4",
        "text": "À préciser",
        "done": false
+      },
+      {
+       "id": "ldgj-5",
+       "text": "Renvoyer les photos des plats à Garance (Garance, 17h46)",
+       "done": false
       }
      ],
      "at": 1797378193370,
@@ -84,7 +89,7 @@
      "id": "corsaro-moodboard",
      "client": "Corsaro",
      "text": "Corsaro : préparer le shooting (photos + vidéos)",
-     "done": false,
+     "done": true,
      "notes": "Promis à Darius · ven. 20h17",
      "sous": [
       {
