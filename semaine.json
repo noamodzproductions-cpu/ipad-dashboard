@@ -1,12 +1,12 @@
 {
- "updated": "samedi 26 déc. à 19h49",
- "trello": "samedi 26 déc. à 19h49",
- "whatsapp": "samedi 26 déc. à 19h49",
+ "updated": "dimanche 27 déc. à 10h29",
+ "trello": "dimanche 27 déc. à 10h29",
+ "whatsapp": "dimanche 27 déc. à 10h29",
  "auto": true,
  "days": [
   {
-   "date": "2026-12-26",
-   "jour": "Samedi 26 décembre",
+   "date": "2026-12-27",
+   "jour": "Dimanche 27 décembre",
    "tasks": [
     {
      "id": "ensemble-solum-v1",
@@ -115,6 +115,11 @@
        "id": "s3",
        "text": "Lieu : 66 rue du général de Gaulle, Enghien-les-Bains (Darius, 15h11)",
        "done": false
+      },
+      {
+       "id": "s4",
+       "text": "Voir si on décale (pluie annoncée, Darius · sam. 20h28)",
+       "done": false
       }
      ]
     },
@@ -193,7 +198,7 @@
      "id": "kito-ebele-ssd",
      "client": "Kito",
      "text": "Kito Ébélé : demander à Claude de créer le projet (SSD + DaVinci, 3 séquences)",
-     "done": false,
+     "done": true,
      "notes": "Dis à Claude : crée le projet Kito Ébélé. Rushs dans 01 - Rush"
     },
     {
@@ -219,13 +224,7 @@
        "done": false
       }
      ]
-    }
-   ]
-  },
-  {
-   "date": "2026-12-27",
-   "jour": "Dimanche 27 décembre",
-   "tasks": [
+    },
     {
      "id": "citadium-v1",
      "client": "Ensemble",
@@ -283,6 +282,11 @@
   {
    "date": "2027-01-02",
    "jour": "Samedi 2 janvier",
+   "tasks": []
+  },
+  {
+   "date": "2027-01-03",
+   "jour": "Dimanche 3 janvier",
    "tasks": []
   }
  ],
