@@ -1,6 +1,6 @@
 {
  "lu_le": "2026-12-23",
- "trello_vu": "2026-12-28T12:52",
+ "trello_vu": "2026-12-28T13:27",
  "projets": [
   {
    "carte_id": "6b2141e25d029f608cb9759e",
@@ -9,7 +9,9 @@
    "montant": 500,
    "facture_a": "ZENJI",
    "liste": "🎬 En production",
-   "etiquettes": [],
+   "etiquettes": [
+    "Faire Facture"
+   ],
    "tournage": "2026-12-16",
    "heure": "14:00",
    "deadline": "",
@@ -670,7 +672,9 @@
    "montant": 300,
    "facture_a": "",
    "liste": "🎬 En production",
-   "etiquettes": [],
+   "etiquettes": [
+    "Faire Facture"
+   ],
    "tournage": "2026-12-27",
    "heure": "",
    "deadline": "",
