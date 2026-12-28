@@ -52,7 +52,7 @@
      "id": "ensemble-solum-v1",
      "client": "Ensemble",
      "text": "Ensemble Solum : envoyer la V1",
-     "done": false,
+     "done": true,
      "prio": 3,
      "deadline": "2026-10-31",
      "perso": true,
