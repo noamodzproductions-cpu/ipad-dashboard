@@ -68,6 +68,15 @@
      "done": false,
      "deadline": "2026-12-28",
      "notes": "Demande d'Adam · ven. 23h41"
+    },
+    {
+     "id": "mich-france24-rushs",
+     "client": "Michalak",
+     "text": "Michalak Masterclass : envoyer à Céline des rushs de Damien (gestes techniques) pour France 24",
+     "done": false,
+     "titre": "Michalak Masterclass",
+     "deadline": "2027-01-02",
+     "notes": "Mail de Céline · mar. 22 déc. 8h45 (reportage du 2 janv.)"
     }
    ]
   },
@@ -450,6 +459,6 @@
   "noam-sigma-photos-drive",
   "gm-brunch-photos"
  ],
- "gmail": "lundi 21 déc. à 12h10",
+ "gmail": "lundi 28 déc. à 10h20",
  "frameio": "jeudi 17 déc. à 16h25"
 }
