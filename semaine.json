@@ -1,7 +1,7 @@
 {
- "updated": "lundi 28 déc. à 14h54",
- "trello": "lundi 28 déc. à 14h54",
- "whatsapp": "lundi 28 déc. à 14h54",
+ "updated": "lundi 28 déc. à 19h52",
+ "trello": "lundi 28 déc. à 19h52",
+ "whatsapp": "lundi 28 déc. à 19h52",
  "auto": true,
  "days": [
   {
@@ -170,7 +170,7 @@
      "id": "astotel-lorette-v3",
      "client": "Astotel",
      "text": "Astotel Lorette : envoyer la V3",
-     "done": false,
+     "done": true,
      "notes": "Rushs + photos dans le montage (Noélie)",
      "perso": true,
      "at": 1798466006520
@@ -273,6 +273,16 @@
       {
        "id": "sigma-fdr-4",
        "text": "Mettre les horaires, salle par salle",
+       "done": false
+      },
+      {
+       "id": "sigma-fdr-5",
+       "text": "Prendre les salles d'events manquantes en photo (Adam, 17h59)",
+       "done": false
+      },
+      {
+       "id": "sigma-fdr-6",
+       "text": "Filmer le matériel de sport du 4e étage, salle VIP cheval d'arçon (Adam, 17h59)",
        "done": false
       }
      ],
