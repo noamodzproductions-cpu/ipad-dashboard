@@ -1,7 +1,7 @@
 {
- "updated": "lundi 28 déc. à 10h15",
+ "updated": "lundi 28 déc. à 11h04",
  "trello": "lundi 28 déc. à 10h15",
- "whatsapp": "lundi 28 déc. à 10h14",
+ "whatsapp": "lundi 28 déc. à 11h04",
  "auto": false,
  "days": [
   {
@@ -98,7 +98,7 @@
       {
        "id": "ldgj-5",
        "text": "Renvoyer les photos des plats à Garance (Garance, 17h46)",
-       "done": false
+       "done": true
       },
       {
        "id": "ldgj-6",
