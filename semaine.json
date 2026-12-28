@@ -9,6 +9,46 @@
    "jour": "Lundi 28 décembre",
    "tasks": [
     {
+     "id": "sigma-mail-garance",
+     "client": "Sigma Club",
+     "text": "Sigma Club : lire le mail de Garance (organisation du shooting)",
+     "done": false,
+     "notes": "Promis à Zac · sam. 18h09"
+    },
+    {
+     "id": "sigma-mannequins-adam",
+     "client": "Sigma Club",
+     "text": "Sigma Club : demander à Adam de trouver des mannequins",
+     "done": false,
+     "titre": "Sigma Club",
+     "notes": "Pour les vidéos avec les gens",
+     "sous": [
+      {
+       "id": "s1",
+       "text": "À compléter · « a quand cale-t-on le next step du coup ? » (Adam, 11h12)",
+       "done": false
+      },
+      {
+       "id": "s2",
+       "text": "Envoyer à Adam la liste des lieux + le nombre de mannequins (Zac, 18h08)",
+       "done": false
+      },
+      {
+       "id": "s3",
+       "text": "Regarder la réf Instagram envoyée par Adam (Adam, 20h01)",
+       "done": false
+      }
+     ]
+    },
+    {
+     "id": "astotel-barnett-photos",
+     "client": "Astotel",
+     "text": "Astotel Barnett : envoyer les photos",
+     "done": false,
+     "prio": 2,
+     "deadline": "2026-12-21"
+    },
+    {
      "id": "ensemble-solum-v1",
      "client": "Ensemble",
      "text": "Ensemble Solum : envoyer la V1",
@@ -20,28 +60,13 @@
      "remis": 1797273030352,
      "titre": "Ensemble - Solum",
      "notes": "Créneau 15h-19h"
-    },
-    {
-     "id": "central-chapel-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Central Chapel : envoyer la V1",
-     "done": false,
-     "deadline": "2026-12-07",
-     "prio": 3,
-     "perso": true,
-     "at": 1797520489658,
-     "remis": 1797273030352,
-     "titre": "Ensemble - Central Chapel",
-     "notes": "Ce soir"
-    },
-    {
-     "id": "astotel-barnett-photos",
-     "client": "Astotel",
-     "text": "Astotel Barnett : envoyer les photos",
-     "done": false,
-     "prio": 2,
-     "deadline": "2026-12-21"
-    },
+    }
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "jour": "Mardi 29 décembre",
+   "tasks": [
     {
      "id": "laduree-gravelle-janv-v1",
      "client": "Ladurée",
@@ -81,55 +106,126 @@
        "done": false
       }
      ],
-     "at": 1797378193370,
+     "at": 1798448620618,
      "perso": true
     },
     {
-     "id": "sigma-mannequins-adam",
-     "client": "Sigma Club",
-     "text": "Sigma Club : demander à Adam de trouver des mannequins",
+     "id": "citadium-v1",
+     "client": "Ensemble",
+     "text": "Ensemble Pop up Citadium : envoyer la V1",
      "done": false,
-     "titre": "Sigma Club",
-     "notes": "Pour les vidéos avec les gens",
+     "prio": 3,
+     "deadline": "2026-06-25",
+     "perso": true,
+     "at": 1798448620618,
+     "remis": 1797273030352,
+     "titre": "Ensemble - Pop up Citadium",
+     "notes": "Créneau 14h-18h",
      "sous": [
       {
        "id": "s1",
-       "text": "À compléter · « a quand cale-t-on le next step du coup ? » (Adam, 11h12)",
-       "done": false
-      },
-      {
-       "id": "s2",
-       "text": "Envoyer à Adam la liste des lieux + le nombre de mannequins (Zac, 18h08)",
-       "done": false
-      },
-      {
-       "id": "s3",
-       "text": "Regarder la réf Instagram envoyée par Adam (Adam, 20h01)",
+       "text": "Demander une nouvelle musique",
        "done": false
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "jour": "Mercredi 30 décembre",
+   "tasks": [
     {
-     "id": "marla-devis-600",
-     "client": "Marla",
-     "text": "Marla : préparer le tournage des 3 vidéos",
+     "id": "kito-ebele-v1",
+     "client": "Kito",
+     "text": "Kito Ébélé : envoyer la V1 des vidéos",
      "done": false,
+     "deadline": "2026-12-30",
      "sous": [
       {
-       "id": "marla-devis-600-s2",
-       "text": "Caler la date de tournage avec Nikola",
+       "id": "kiteb-1",
+       "text": "Playback en marchant",
        "done": false
       },
       {
-       "id": "marla-devis-600-s3",
-       "text": "Regarder la feuille de route de Nikola",
+       "id": "kiteb-2",
+       "text": "La porte, changements de tenue",
+       "done": false
+      },
+      {
+       "id": "kiteb-3",
+       "text": "Le boulevard, passants en accéléré",
        "done": false
       }
      ],
-     "at": 1797520489658,
      "perso": true,
-     "remis": 1797273030352
+     "at": 1798448620618
+    }
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "jour": "Jeudi 31 décembre",
+   "tasks": [
+    {
+     "id": "central-chapel-v1",
+     "client": "Ensemble",
+     "text": "Ensemble Central Chapel : envoyer la V1",
+     "done": false,
+     "deadline": "2026-12-07",
+     "prio": 3,
+     "perso": true,
+     "at": 1798448620618,
+     "remis": 1797273030352,
+     "titre": "Ensemble - Central Chapel"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "jour": "Vendredi 1 janvier",
+   "tasks": []
+  },
+  {
+   "date": "2027-01-02",
+   "jour": "Samedi 2 janvier",
+   "tasks": [
+    {
+     "id": "corsaro-v1",
+     "client": "Corsaro",
+     "text": "Corsaro : envoyer la V1",
+     "done": false,
+     "deadline": "2027-01-03",
+     "sous": [
+      {
+       "id": "s1",
+       "text": "Vidéo 1",
+       "done": false
+      }
+     ],
+     "perso": true,
+     "at": 1798448620618
     },
+    {
+     "id": "corsaro-photos",
+     "client": "Corsaro",
+     "text": "Corsaro : envoyer les photos",
+     "done": false,
+     "deadline": "2027-01-03",
+     "perso": true,
+     "at": 1798448620618
+    }
+   ]
+  },
+  {
+   "date": "2027-01-03",
+   "jour": "Dimanche 3 janvier",
+   "tasks": []
+  },
+  {
+   "date": "2027-01-04",
+   "jour": "Lundi 4 janvier",
+   "tasks": [
     {
      "id": "sigma-feuille-route-salles",
      "client": "Sigma Club",
@@ -158,116 +254,32 @@
        "text": "Mettre les horaires, salle par salle",
        "done": false
       }
-     ]
-    },
-    {
-     "id": "kito-ebele-v1",
-     "client": "Kito",
-     "text": "Kito Ébélé : envoyer la V1 des vidéos",
-     "done": false,
-     "deadline": "2026-12-30",
-     "sous": [
-      {
-       "id": "kiteb-1",
-       "text": "Playback en marchant",
-       "done": false
-      },
-      {
-       "id": "kiteb-2",
-       "text": "La porte, changements de tenue",
-       "done": false
-      },
-      {
-       "id": "kiteb-3",
-       "text": "Le boulevard, passants en accéléré",
-       "done": false
-      }
-     ]
-    },
-    {
-     "id": "citadium-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Pop up Citadium : envoyer la V1",
-     "done": false,
-     "prio": 3,
-     "deadline": "2026-06-25",
+     ],
      "perso": true,
-     "at": 1797351291696,
-     "remis": 1797273030352,
-     "titre": "Ensemble - Pop up Citadium",
-     "notes": "Créneau 14h-18h",
+     "at": 1798448620618
+    },
+    {
+     "id": "marla-devis-600",
+     "client": "Marla",
+     "text": "Marla : préparer le tournage des 3 vidéos",
+     "done": false,
      "sous": [
       {
-       "id": "s1",
-       "text": "Demander une nouvelle musique",
+       "id": "marla-devis-600-s2",
+       "text": "Caler la date de tournage avec Nikola",
        "done": false
-      }
-     ]
-    },
-    {
-     "id": "sigma-mail-garance",
-     "client": "Sigma Club",
-     "text": "Sigma Club : lire le mail de Garance (organisation du shooting)",
-     "done": false,
-     "notes": "Promis à Zac · sam. 18h09"
-    },
-    {
-     "id": "corsaro-v1",
-     "client": "Corsaro",
-     "text": "Corsaro : envoyer la V1",
-     "done": false,
-     "deadline": "2027-01-03",
-     "sous": [
+      },
       {
-       "id": "s1",
-       "text": "Vidéo 1",
+       "id": "marla-devis-600-s3",
+       "text": "Regarder la feuille de route de Nikola",
        "done": false
       }
-     ]
-    },
-    {
-     "id": "corsaro-photos",
-     "client": "Corsaro",
-     "text": "Corsaro : envoyer les photos",
-     "done": false,
-     "deadline": "2027-01-03"
+     ],
+     "at": 1798448620618,
+     "perso": true,
+     "remis": 1797273030352
     }
    ]
-  },
-  {
-   "date": "2026-12-29",
-   "jour": "Mardi 29 décembre",
-   "tasks": []
-  },
-  {
-   "date": "2026-12-30",
-   "jour": "Mercredi 30 décembre",
-   "tasks": []
-  },
-  {
-   "date": "2026-12-31",
-   "jour": "Jeudi 31 décembre",
-   "tasks": []
-  },
-  {
-   "date": "2027-01-01",
-   "jour": "Vendredi 1 janvier",
-   "tasks": []
-  },
-  {
-   "date": "2027-01-02",
-   "jour": "Samedi 2 janvier",
-   "tasks": []
-  },
-  {
-   "date": "2027-01-03",
-   "jour": "Dimanche 3 janvier",
-   "tasks": []
-  },
-  {
-   "date": "2027-01-04",
-   "jour": "Lundi 4 janvier",
-   "tasks": []
   }
  ],
  "supprimes": [
