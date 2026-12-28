@@ -1,8 +1,8 @@
 {
- "updated": "lundi 28 déc. à 11h04",
- "trello": "lundi 28 déc. à 10h15",
- "whatsapp": "lundi 28 déc. à 11h04",
- "auto": false,
+ "updated": "lundi 28 déc. à 12h55",
+ "trello": "lundi 28 déc. à 12h52",
+ "whatsapp": "lundi 28 déc. à 12h52",
+ "auto": true,
  "days": [
   {
    "date": "2026-12-28",
@@ -60,13 +60,7 @@
      "remis": 1797273030352,
      "titre": "Ensemble - Solum",
      "notes": "Créneau 15h-19h"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-29",
-   "jour": "Mardi 29 décembre",
-   "tasks": [
+    },
     {
      "id": "laduree-gravelle-janv-v1",
      "client": "Ladurée",
@@ -104,11 +98,22 @@
        "id": "ldgj-6",
        "text": "Playlist musique proposée par Garance pour le montage (Garance, 15h43)",
        "done": false
+      },
+      {
+       "id": "ldgj-7",
+       "text": "Envoyer à Garance les rushs de la viande et du champagne (Garance, 12h01)",
+       "done": false
       }
      ],
-     "at": 1798448620618,
+     "at": 1798458718064,
      "perso": true
-    },
+    }
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "jour": "Mardi 29 décembre",
+   "tasks": [
     {
      "id": "citadium-v1",
      "client": "Ensemble",

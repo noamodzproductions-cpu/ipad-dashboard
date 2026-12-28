@@ -1,6 +1,6 @@
 {
  "lu_le": "2026-12-23",
- "trello_vu": "2026-12-28T09:15",
+ "trello_vu": "2026-12-28T12:52",
  "projets": [
   {
    "carte_id": "6b2141e25d029f608cb9759e",
@@ -13,7 +13,7 @@
    "tournage": "2026-12-16",
    "heure": "14:00",
    "deadline": "",
-   "modif": "2026-12-21T10:40:48.615Z",
+   "modif": "2026-12-28T09:34:02.520Z",
    "videos": [
     {
      "nom": "Rush brunch de Noël",
@@ -639,15 +639,15 @@
   {
    "carte_id": "6b2907936f732b53aa0ae878",
    "projet": "Kito Ébélé",
-   "nom": "Kito > Ébélé",
-   "montant": 0,
+   "nom": "Kito > Ébélé 400€",
+   "montant": 400,
    "facture_a": "Kito",
-   "liste": "🎥 À tourner",
+   "liste": "🎬 En production",
    "etiquettes": [],
    "tournage": "2026-12-23",
    "heure": "",
    "deadline": "",
-   "modif": "2026-12-21T11:04:23.681Z",
+   "modif": "2026-12-28T09:33:39.223Z",
    "videos": [
     {
      "nom": "Playback en marchant",
@@ -666,15 +666,15 @@
   {
    "carte_id": "6b3173973671a81bce052120",
    "projet": "Corsaro",
-   "nom": "Corsaro > Shooting",
-   "montant": 0,
+   "nom": "Corsaro > Shooting 300€",
+   "montant": 300,
    "facture_a": "",
    "liste": "🎬 En production",
    "etiquettes": [],
    "tournage": "2026-12-27",
    "heure": "",
    "deadline": "",
-   "modif": "2026-12-27T20:29:39.055Z",
+   "modif": "2026-12-28T09:34:06.768Z",
    "videos": [
     {
      "nom": "Vidéo 1",
