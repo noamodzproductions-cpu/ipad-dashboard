@@ -1,6 +1,6 @@
 {
  "lu_le": "2026-12-23",
- "trello_vu": "2026-12-28T13:27",
+ "trello_vu": "2026-12-28T13:54",
  "projets": [
   {
    "carte_id": "6b2141e25d029f608cb9759e",
@@ -664,6 +664,20 @@
      "etat": "à faire"
     }
    ]
+  },
+  {
+   "carte_id": "6b3263fafd0de897aabd22bc",
+   "projet": "Sigma Club Décembre Pt 2",
+   "nom": "Sigma club Decembre Pt 2 : 300€",
+   "montant": 300,
+   "facture_a": "",
+   "liste": "🎥 À tourner",
+   "etiquettes": [],
+   "tournage": "",
+   "heure": "",
+   "deadline": "",
+   "modif": "2026-12-28T13:28:26.724Z",
+   "videos": []
   },
   {
    "carte_id": "6b3173973671a81bce052120",

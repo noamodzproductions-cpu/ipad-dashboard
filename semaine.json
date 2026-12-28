@@ -1,7 +1,7 @@
 {
- "updated": "lundi 28 déc. à 14h27",
- "trello": "lundi 28 déc. à 14h27",
- "whatsapp": "lundi 28 déc. à 12h52",
+ "updated": "lundi 28 déc. à 14h54",
+ "trello": "lundi 28 déc. à 14h54",
+ "whatsapp": "lundi 28 déc. à 14h54",
  "auto": true,
  "days": [
   {
@@ -118,6 +118,14 @@
      "client": "Astotel",
      "text": "Astotel Barnett : envoyer les photos",
      "done": true,
+     "prio": 2,
+     "deadline": "2026-12-21"
+    },
+    {
+     "id": "astotel-barnett-v1",
+     "client": "Astotel",
+     "text": "Astotel Barnett : envoyer la V1",
+     "done": false,
      "prio": 2,
      "deadline": "2026-12-21"
     },
