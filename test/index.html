@@ -2471,7 +2471,36 @@ var TASKS_URL = '../semaine.json', tasksLoadedAt = 0, tView = null;
 /* Synchro des coches : avec une clé GitHub (Réglages), la page lit et écrit semaine.json via l'API GitHub.
    Sans clé : lecture via GitHub Pages, coches locales. La clé n'est jamais exportée (clé localStorage séparée). */
 var GH = {owner:'noamodzproductions-cpu', repo:'ipad-dashboard', path:'semaine.json'}, GH_KEY = 'noamdash-gh', ghBusy = false, ghErr = '';
-function ghToken(){ try { return window.localStorage.getItem(GH_KEY) || ''; } catch(e){ return ''; } }
+var ghMem = '';
+function ghToken(){ try { return window.localStorage.getItem(GH_KEY) || ghMem; } catch(e){ return ghMem; } }
+/* 28/12/2026 : l'iPad perdait la clé alors qu'elle était toujours valide sur GitHub. Elle est donc gardée à 3 endroits
+   DE CET IPAD (localStorage, Cache Storage, IndexedDB) et remise toute seule au démarrage si le premier est vide.
+   Elle ne quitte jamais l'iPad (sauf vers api.github.com) et n'est jamais exportée. */
+var GH_SAC = 'noamdash-cle', GH_URL = './cle-locale';
+function ghIdb(mode, fn, rate){
+  try {
+    var o = window.indexedDB.open(GH_SAC, 1);
+    o.onupgradeneeded = function(){ o.result.createObjectStore('k'); };
+    o.onerror = function(){ if (rate) rate(); };
+    o.onsuccess = function(){ try { fn(o.result.transaction('k', mode).objectStore('k')); } catch(e){ if (rate) rate(); } };
+  } catch(e){ if (rate) rate(); }
+}
+function ghKeep(tk){
+  ghMem = tk;
+  try { if (tk) window.localStorage.setItem(GH_KEY, tk); else window.localStorage.removeItem(GH_KEY); } catch(e){}
+  try { window.caches.open(GH_SAC).then(function(c){ return tk ? c.put(GH_URL, new Response(tk)) : c['delete'](GH_URL); })['catch'](function(){}); } catch(e){}
+  ghIdb('readwrite', function(st){ if (tk) st.put(tk, 'cle'); else st['delete']('cle'); });
+}
+function ghRestore(){
+  var tk = ghToken();
+  if (tk){ ghKeep(tk); return; }
+  function remet(v){
+    if (!v || ghToken()) return;
+    ghKeep(v); loadTasks(null); if (current === 'reglages') renderReglages();
+  }
+  try { window.caches.open(GH_SAC).then(function(c){ return c.match(GH_URL); }).then(function(x){ return x ? x.text() : ''; }).then(remet)['catch'](function(){}); } catch(e){}
+  ghIdb('readonly', function(st){ var g = st.get('cle'); g.onsuccess = function(){ remet(g.result); }; });
+}
 function b64dec(s){ return decodeURIComponent(escape(atob(String(s).replace(/\s/g, '')))); }
 function b64enc(s){ return btoa(unescape(encodeURIComponent(s))); }
 function ghReq(method, body, cb){ ghReqAt(GH.path, method, body, cb); }
@@ -3932,10 +3961,10 @@ function handle(act, arg){
     case 'ghsave':
       var tk = ($('gh-in').value || '').replace(/^\s+|\s+$/g, '');
       if (!tk) return;
-      try { window.localStorage.setItem(GH_KEY, tk); } catch(e){}
+      ghKeep(tk);
       renderReglages(); loadTasks(null); return;
     case 'ghclear':
-      try { window.localStorage.removeItem(GH_KEY); } catch(e){}
+      ghKeep('');
       renderReglages(); return;
     case 'pmonth': viewMonth = shiftMonth(viewMonth, +arg); renderProjets(); return;
     case 'padd': openProject(null); return;
@@ -4102,6 +4131,7 @@ load();
 var reopen = null;
 try { reopen = window.localStorage.getItem('noamdash-reopen'); window.localStorage.removeItem('noamdash-reopen'); } catch(e){}
 go(['taches','reglages','factures','materiel','devis','planning','listes','pipeline'].indexOf(reopen) >= 0 ? reopen : 'home');
+ghRestore();
 loadTasks(null);
 loadFactures();
 setInterval(tick, 500);
