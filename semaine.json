@@ -9,6 +9,79 @@
    "jour": "Lundi 28 décembre",
    "tasks": [
     {
+     "id": "kito-ebele-v1",
+     "client": "Kito",
+     "text": "Kito Ébélé : envoyer la V1 des vidéos",
+     "done": false,
+     "deadline": "2026-12-30",
+     "sous": [
+      {
+       "id": "kiteb-1",
+       "text": "Playback en marchant",
+       "done": false
+      },
+      {
+       "id": "kiteb-2",
+       "text": "La porte, changements de tenue",
+       "done": false
+      },
+      {
+       "id": "kiteb-3",
+       "text": "Le boulevard, passants en accéléré",
+       "done": false
+      }
+     ],
+     "perso": true,
+     "at": 1798465908261
+    },
+    {
+     "id": "laduree-gravelle-janv-v1",
+     "client": "Ladurée",
+     "text": "Ladurée Pavillon Gravelle (janvier) : envoyer la V1 des vidéos",
+     "done": false,
+     "deadline": "2026-12-23",
+     "prio": 2,
+     "sous": [
+      {
+       "id": "ldgj-1",
+       "text": "Rush brunch de Noël",
+       "done": false
+      },
+      {
+       "id": "ldgj-2",
+       "text": "Préparation pâtes au homard",
+       "done": true
+      },
+      {
+       "id": "ldgj-3",
+       "text": "Dîner",
+       "done": true
+      },
+      {
+       "id": "ldgj-4",
+       "text": "À préciser",
+       "done": false
+      },
+      {
+       "id": "ldgj-5",
+       "text": "Renvoyer les photos des plats à Garance (Garance, 17h46)",
+       "done": true
+      },
+      {
+       "id": "ldgj-6",
+       "text": "Playlist musique proposée par Garance pour le montage (Garance, 15h43)",
+       "done": false
+      },
+      {
+       "id": "ldgj-7",
+       "text": "Envoyer à Garance les rushs de la viande et du champagne (Garance, 12h01)",
+       "done": false
+      }
+     ],
+     "at": 1798458718064,
+     "perso": true
+    },
+    {
      "id": "sigma-mail-garance",
      "client": "Sigma Club",
      "text": "Sigma Club : lire le mail de Garance (organisation du shooting)",
@@ -60,117 +133,12 @@
      "remis": 1797273030352,
      "titre": "Ensemble - Solum",
      "notes": "Créneau 15h-19h"
-    },
-    {
-     "id": "laduree-gravelle-janv-v1",
-     "client": "Ladurée",
-     "text": "Ladurée Pavillon Gravelle (janvier) : envoyer la V1 des vidéos",
-     "done": false,
-     "deadline": "2026-12-23",
-     "prio": 2,
-     "sous": [
-      {
-       "id": "ldgj-1",
-       "text": "Rush brunch de Noël",
-       "done": false
-      },
-      {
-       "id": "ldgj-2",
-       "text": "Préparation pâtes au homard",
-       "done": true
-      },
-      {
-       "id": "ldgj-3",
-       "text": "Dîner",
-       "done": true
-      },
-      {
-       "id": "ldgj-4",
-       "text": "À préciser",
-       "done": false
-      },
-      {
-       "id": "ldgj-5",
-       "text": "Renvoyer les photos des plats à Garance (Garance, 17h46)",
-       "done": true
-      },
-      {
-       "id": "ldgj-6",
-       "text": "Playlist musique proposée par Garance pour le montage (Garance, 15h43)",
-       "done": false
-      },
-      {
-       "id": "ldgj-7",
-       "text": "Envoyer à Garance les rushs de la viande et du champagne (Garance, 12h01)",
-       "done": false
-      }
-     ],
-     "at": 1798458718064,
-     "perso": true
     }
    ]
   },
   {
    "date": "2026-12-29",
    "jour": "Mardi 29 décembre",
-   "tasks": [
-    {
-     "id": "citadium-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Pop up Citadium : envoyer la V1",
-     "done": false,
-     "prio": 3,
-     "deadline": "2026-06-25",
-     "perso": true,
-     "at": 1798448620618,
-     "remis": 1797273030352,
-     "titre": "Ensemble - Pop up Citadium",
-     "notes": "Créneau 14h-18h",
-     "sous": [
-      {
-       "id": "s1",
-       "text": "Demander une nouvelle musique",
-       "done": false
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "date": "2026-12-30",
-   "jour": "Mercredi 30 décembre",
-   "tasks": [
-    {
-     "id": "kito-ebele-v1",
-     "client": "Kito",
-     "text": "Kito Ébélé : envoyer la V1 des vidéos",
-     "done": false,
-     "deadline": "2026-12-30",
-     "sous": [
-      {
-       "id": "kiteb-1",
-       "text": "Playback en marchant",
-       "done": false
-      },
-      {
-       "id": "kiteb-2",
-       "text": "La porte, changements de tenue",
-       "done": false
-      },
-      {
-       "id": "kiteb-3",
-       "text": "Le boulevard, passants en accéléré",
-       "done": false
-      }
-     ],
-     "perso": true,
-     "at": 1798448620618
-    }
-   ]
-  },
-  {
-   "date": "2026-12-31",
-   "jour": "Jeudi 31 décembre",
    "tasks": [
     {
      "id": "central-chapel-v1",
@@ -180,9 +148,49 @@
      "deadline": "2026-12-07",
      "prio": 3,
      "perso": true,
-     "at": 1798448620618,
+     "at": 1798465908261,
      "remis": 1797273030352,
      "titre": "Ensemble - Central Chapel"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "jour": "Mercredi 30 décembre",
+   "tasks": [
+    {
+     "id": "astotel-lorette-v2",
+     "client": "Astotel",
+     "text": "Astotel Lorette : envoyer la V2",
+     "done": false,
+     "notes": "Rushs + photos dans le montage (Noélie)",
+     "perso": true,
+     "at": 1798465908261
+    }
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "jour": "Jeudi 31 décembre",
+   "tasks": [
+    {
+     "id": "citadium-v1",
+     "client": "Ensemble",
+     "text": "Ensemble Pop up Citadium : envoyer la V1",
+     "done": false,
+     "prio": 3,
+     "deadline": "2026-06-25",
+     "perso": true,
+     "at": 1798465908261,
+     "remis": 1797273030352,
+     "titre": "Ensemble - Pop up Citadium",
+     "sous": [
+      {
+       "id": "s1",
+       "text": "Demander une nouvelle musique",
+       "done": false
+      }
+     ]
     }
    ]
   },
