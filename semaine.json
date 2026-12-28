@@ -1,8 +1,8 @@
 {
- "updated": "lundi 28 déc. à 8h30",
+ "updated": "lundi 28 déc. à 10h14",
  "trello": "lundi 28 déc. à 8h30",
- "whatsapp": "lundi 28 déc. à 8h30",
- "auto": true,
+ "whatsapp": "lundi 28 déc. à 10h14",
+ "auto": false,
  "days": [
   {
    "date": "2026-12-28",
@@ -60,6 +60,14 @@
      "remis": 1797273030352,
      "titre": "Ensemble - Solum",
      "notes": "Créneau 15h-19h"
+    },
+    {
+     "id": "adam-photo-noelie",
+     "client": "",
+     "text": "Transmettre à Noélie la photo manquante d'Adam (lien SwissTransfer)",
+     "done": false,
+     "deadline": "2026-12-28",
+     "notes": "Demande d'Adam · ven. 23h41"
     }
    ]
   },
