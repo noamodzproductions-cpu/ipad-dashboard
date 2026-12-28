@@ -60,14 +60,6 @@
      "remis": 1797273030352,
      "titre": "Ensemble - Solum",
      "notes": "Créneau 15h-19h"
-    },
-    {
-     "id": "adam-photo-noelie",
-     "client": "",
-     "text": "Transmettre à Noélie la photo manquante d'Adam (lien SwissTransfer)",
-     "done": false,
-     "deadline": "2026-12-28",
-     "notes": "Demande d'Adam · ven. 23h41"
     }
    ]
   },
@@ -449,7 +441,8 @@
   "laduree-shoot-agenda",
   "noam-sigma-photos-drive",
   "gm-brunch-photos",
-  "mich-france24-rushs"
+  "mich-france24-rushs",
+  "adam-photo-noelie"
  ],
  "gmail": "lundi 28 déc. à 10h20",
  "frameio": "jeudi 17 déc. à 16h25"
