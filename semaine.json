@@ -44,7 +44,7 @@
      "id": "astotel-barnett-photos",
      "client": "Astotel",
      "text": "Astotel Barnett : envoyer les photos",
-     "done": false,
+     "done": true,
      "prio": 2,
      "deadline": "2026-12-21"
     },
