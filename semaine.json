@@ -279,7 +279,7 @@
      "id": "marla-devis-600",
      "client": "Marla",
      "text": "Marla : préparer le tournage des 3 vidéos",
-     "done": false,
+     "done": true,
      "sous": [
       {
        "id": "marla-devis-600-s2",
