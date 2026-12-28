@@ -159,13 +159,13 @@
    "jour": "Mercredi 30 décembre",
    "tasks": [
     {
-     "id": "astotel-lorette-v2",
+     "id": "astotel-lorette-v3",
      "client": "Astotel",
-     "text": "Astotel Lorette : envoyer la V2",
+     "text": "Astotel Lorette : envoyer la V3",
      "done": false,
      "notes": "Rushs + photos dans le montage (Noélie)",
      "perso": true,
-     "at": 1798465908261
+     "at": 1798466006520
     }
    ]
   },
@@ -455,7 +455,8 @@
   "noam-sigma-photos-drive",
   "gm-brunch-photos",
   "mich-france24-rushs",
-  "adam-photo-noelie"
+  "adam-photo-noelie",
+  "astotel-lorette-v2"
  ],
  "gmail": "lundi 28 déc. à 10h20",
  "frameio": "jeudi 17 déc. à 16h25"
