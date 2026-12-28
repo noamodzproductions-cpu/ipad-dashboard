@@ -1,6 +1,6 @@
 {
  "lu_le": "2026-12-23",
- "trello_vu": "2026-12-27T19:51",
+ "trello_vu": "2026-12-28T08:30",
  "projets": [
   {
    "carte_id": "6b2141e25d029f608cb9759e",
@@ -659,6 +659,25 @@
     },
     {
      "nom": "Le boulevard, passants en accéléré",
+     "etat": "à faire"
+    }
+   ]
+  },
+  {
+   "carte_id": "6b3173973671a81bce052120",
+   "projet": "Corsaro",
+   "nom": "Corsaro > Shooting",
+   "montant": 0,
+   "facture_a": "",
+   "liste": "🎬 En production",
+   "etiquettes": [],
+   "tournage": "2026-12-27",
+   "heure": "",
+   "deadline": "",
+   "modif": "2026-12-27T20:29:39.055Z",
+   "videos": [
+    {
+     "nom": "Vidéo 1",
      "etat": "à faire"
     }
    ]

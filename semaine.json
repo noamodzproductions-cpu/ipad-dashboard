@@ -1,12 +1,12 @@
 {
- "updated": "dimanche 27 déc. à 19h51",
- "trello": "dimanche 27 déc. à 19h51",
- "whatsapp": "dimanche 27 déc. à 19h51",
+ "updated": "lundi 28 déc. à 8h30",
+ "trello": "lundi 28 déc. à 8h30",
+ "whatsapp": "lundi 28 déc. à 8h30",
  "auto": true,
  "days": [
   {
-   "date": "2026-12-27",
-   "jour": "Dimanche 27 décembre",
+   "date": "2026-12-28",
+   "jour": "Lundi 28 décembre",
    "tasks": [
     {
      "id": "ensemble-solum-v1",
@@ -33,12 +33,6 @@
      "remis": 1797273030352,
      "titre": "Ensemble - Central Chapel",
      "notes": "Ce soir"
-    },
-    {
-     "id": "astotel-barnett-v1",
-     "client": "Astotel",
-     "text": "Astotel Barnett : envoyer la V2",
-     "done": true
     },
     {
      "id": "astotel-barnett-photos",
@@ -80,59 +74,15 @@
        "id": "ldgj-5",
        "text": "Renvoyer les photos des plats à Garance (Garance, 17h46)",
        "done": false
+      },
+      {
+       "id": "ldgj-6",
+       "text": "Playlist musique proposée par Garance pour le montage (Garance, 15h43)",
+       "done": false
       }
      ],
      "at": 1797378193370,
      "perso": true
-    },
-    {
-     "id": "corsaro-moodboard",
-     "client": "Corsaro",
-     "text": "Corsaro : préparer le shooting (photos + vidéos)",
-     "done": true,
-     "notes": "Promis à Darius · ven. 20h17",
-     "sous": [
-      {
-       "id": "corsaro-prep-1",
-       "text": "Photos : faire les tests ce soir",
-       "done": false
-      },
-      {
-       "id": "corsaro-prep-2",
-       "text": "Photos : faire le moodboard d'inspis",
-       "done": false
-      },
-      {
-       "id": "corsaro-prep-3",
-       "text": "Vidéos : lister les angles et les points de vue",
-       "done": false
-      },
-      {
-       "id": "corsaro-prep-4",
-       "text": "Vidéos : envoyer les rushs",
-       "done": false
-      },
-      {
-       "id": "s1",
-       "text": "Regarder les photos du lieu et les références de Darius (ven. 18h34)",
-       "done": false
-      },
-      {
-       "id": "s2",
-       "text": "Bloquer le 27 déc. dans le calendrier, provisoire (Darius, dim. 17h55)",
-       "done": false
-      },
-      {
-       "id": "s3",
-       "text": "Lieu : 66 rue du général de Gaulle, Enghien-les-Bains (Darius, 15h11)",
-       "done": false
-      },
-      {
-       "id": "s4",
-       "text": "Voir si on décale (pluie annoncée, Darius · sam. 20h28)",
-       "done": false
-      }
-     ]
     },
     {
      "id": "sigma-mannequins-adam",
@@ -150,6 +100,11 @@
       {
        "id": "s2",
        "text": "Envoyer à Adam la liste des lieux + le nombre de mannequins (Zac, 18h08)",
+       "done": false
+      },
+      {
+       "id": "s3",
+       "text": "Regarder la réf Instagram envoyée par Adam (Adam, 20h01)",
        "done": false
       }
      ]
@@ -206,13 +161,6 @@
      ]
     },
     {
-     "id": "kito-ebele-ssd",
-     "client": "Kito",
-     "text": "Kito Ébélé : demander à Claude de créer le projet (SSD + DaVinci, 3 séquences)",
-     "done": true,
-     "notes": "Dis à Claude : crée le projet Kito Ébélé. Rushs dans 01 - Rush"
-    },
-    {
      "id": "kito-ebele-v1",
      "client": "Kito",
      "text": "Kito Ébélé : envoyer la V1 des vidéos",
@@ -262,13 +210,29 @@
      "text": "Sigma Club : lire le mail de Garance (organisation du shooting)",
      "done": false,
      "notes": "Promis à Zac · sam. 18h09"
+    },
+    {
+     "id": "corsaro-v1",
+     "client": "Corsaro",
+     "text": "Corsaro : envoyer la V1",
+     "done": false,
+     "deadline": "2027-01-03",
+     "sous": [
+      {
+       "id": "s1",
+       "text": "Vidéo 1",
+       "done": false
+      }
+     ]
+    },
+    {
+     "id": "corsaro-photos",
+     "client": "Corsaro",
+     "text": "Corsaro : envoyer les photos",
+     "done": false,
+     "deadline": "2027-01-03"
     }
    ]
-  },
-  {
-   "date": "2026-12-28",
-   "jour": "Lundi 28 décembre",
-   "tasks": []
   },
   {
    "date": "2026-12-29",
@@ -298,6 +262,11 @@
   {
    "date": "2027-01-03",
    "jour": "Dimanche 3 janvier",
+   "tasks": []
+  },
+  {
+   "date": "2027-01-04",
+   "jour": "Lundi 4 janvier",
    "tasks": []
   }
  ],
