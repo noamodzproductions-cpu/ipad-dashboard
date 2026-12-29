@@ -1,12 +1,12 @@
 {
- "updated": "lundi 28 déc. à 19h52",
- "trello": "lundi 28 déc. à 19h52",
- "whatsapp": "lundi 28 déc. à 19h52",
+ "updated": "mardi 29 déc. à 13h20",
+ "trello": "mardi 29 déc. à 13h20",
+ "whatsapp": "mardi 29 déc. à 13h20",
  "auto": true,
  "days": [
   {
-   "date": "2026-12-28",
-   "jour": "Lundi 28 décembre",
+   "date": "2026-12-29",
+   "jour": "Mardi 29 décembre",
    "tasks": [
     {
      "id": "kito-ebele-v1",
@@ -114,40 +114,13 @@
      ]
     },
     {
-     "id": "astotel-barnett-photos",
-     "client": "Astotel",
-     "text": "Astotel Barnett : envoyer les photos",
-     "done": true,
-     "prio": 2,
-     "deadline": "2026-12-21"
-    },
-    {
      "id": "astotel-barnett-v1",
      "client": "Astotel",
      "text": "Astotel Barnett : envoyer la V1",
      "done": false,
-     "prio": 2,
+     "prio": 3,
      "deadline": "2026-12-21"
     },
-    {
-     "id": "ensemble-solum-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Solum : envoyer la V1",
-     "done": true,
-     "prio": 3,
-     "deadline": "2026-10-31",
-     "perso": true,
-     "at": 1797351291696,
-     "remis": 1797273030352,
-     "titre": "Ensemble - Solum",
-     "notes": "Créneau 15h-19h"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-29",
-   "jour": "Mardi 29 décembre",
-   "tasks": [
     {
      "id": "central-chapel-v1",
      "client": "Ensemble",
@@ -159,6 +132,49 @@
      "at": 1798465908261,
      "remis": 1797273030352,
      "titre": "Ensemble - Central Chapel"
+    },
+    {
+     "id": "laduree-gravelle-nov-v2",
+     "client": "Ladurée",
+     "text": "Ladurée Pavillon Gravelle (novembre) : envoyer la V2 des vidéos",
+     "done": false,
+     "notes": "Demande de Maxime · 13h10",
+     "sous": [
+      {
+       "id": "lgnv-1",
+       "text": "La salle en détails : retirer le macaron manquant en haut + le passage où Sydney essuie le verre",
+       "done": false
+      },
+      {
+       "id": "lgnv-2",
+       "text": "Le dressage d'un plat : revoir le rendu du velouté, pas convaincant",
+       "done": false
+      },
+      {
+       "id": "lgnv-3",
+       "text": "À compléter · « la ballottine de saumon, visuels trop brûlés »",
+       "done": false
+      }
+     ]
+    },
+    {
+     "id": "sigma-frame-call",
+     "client": "Sigma Club",
+     "text": "Sigma Club : vidéo sur Frame + appel prépa",
+     "done": false,
+     "notes": "Demande de Zac · 11h12",
+     "sous": [
+      {
+       "id": "sfc-1",
+       "text": "Mettre la vidéo envoyée par Zac sur Frame.io",
+       "done": false
+      },
+      {
+       "id": "sfc-2",
+       "text": "Appeler Zac pour préparer Sigma",
+       "done": false
+      }
+     ]
     }
    ]
   },
@@ -311,6 +327,11 @@
      "remis": 1797273030352
     }
    ]
+  },
+  {
+   "date": "2027-01-05",
+   "jour": "Mardi 5 janvier",
+   "tasks": []
   }
  ],
  "supprimes": [
