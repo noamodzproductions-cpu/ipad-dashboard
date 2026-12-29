@@ -12,7 +12,7 @@
      "id": "kito-ebele-v1",
      "client": "Kito",
      "text": "Kito Ébélé : envoyer la V1 des vidéos",
-     "done": false,
+     "done": true,
      "deadline": "2026-12-30",
      "sous": [
       {
