@@ -1,7 +1,7 @@
 {
- "updated": "mardi 29 déc. à 16h54",
- "trello": "mardi 29 déc. à 16h54",
- "whatsapp": "mardi 29 déc. à 14h54",
+ "updated": "mardi 29 déc. à 19h52",
+ "trello": "mardi 29 déc. à 19h52",
+ "whatsapp": "mardi 29 déc. à 19h52",
  "auto": true,
  "days": [
   {
@@ -85,6 +85,16 @@
        "id": "ldgj-7",
        "text": "Envoyer à Garance les rushs de la viande et du champagne (Garance, 12h01)",
        "done": false
+      },
+      {
+       "id": "ldgj-8",
+       "text": "Pâtes au homard : tester une autre musique, raccourcir (Garance, 17h48)",
+       "done": false
+      },
+      {
+       "id": "ldgj-9",
+       "text": "Dîner : voir les retours Frame.io de Garance (Garance, 17h47)",
+       "done": false
       }
      ],
      "at": 1798458718064,
@@ -166,6 +176,26 @@
      "text": "Moadon : envoyer la facture par mail",
      "done": true,
      "notes": "Demande de Wendy · 13h46"
+    },
+    {
+     "id": "kito-ebele-v2",
+     "client": "Kito",
+     "text": "Kito Ébélé : envoyer la V2",
+     "done": false,
+     "notes": "Demande de Camille · mar. 17h17",
+     "subFrom": ["kito-ebele-v1"],
+     "sous": [
+      {
+       "id": "s1",
+       "text": "Playback + accéléré : ajouter les lyrics (typo d'Alex)",
+       "done": false
+      },
+      {
+       "id": "s2",
+       "text": "Café : à 0:18, intégrer le refrain chanté",
+       "done": false
+      }
+     ]
     }
    ]
   },
