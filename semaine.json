@@ -38,7 +38,7 @@
      "id": "laduree-gravelle-janv-v1",
      "client": "Ladurée",
      "text": "Ladurée Pavillon Gravelle (janvier) : envoyer la V1 des vidéos",
-     "done": false,
+     "done": true,
      "deadline": "2026-12-23",
      "prio": 2,
      "sous": [
