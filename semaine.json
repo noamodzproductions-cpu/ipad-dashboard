@@ -1,6 +1,6 @@
 {
- "updated": "mardi 29 déc. à 14h54",
- "trello": "mardi 29 déc. à 14h54",
+ "updated": "mardi 29 déc. à 15h03",
+ "trello": "mardi 29 déc. à 15h03",
  "whatsapp": "mardi 29 déc. à 14h54",
  "auto": true,
  "days": [
@@ -196,7 +196,7 @@
      "id": "moadon-facture",
      "client": "Moadon",
      "text": "Moadon : envoyer la facture par mail",
-     "done": false,
+     "done": true,
      "notes": "Demande de Wendy · 13h46"
     }
    ]
