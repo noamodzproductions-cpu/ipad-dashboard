@@ -711,14 +711,18 @@ function hoursPrice(h, st){
 function hoursTier(h){ return h === 8 ? 'journée' : (h === 4 ? 'demi-journée' : ''); }
 function dayHours(day){ return day.heures !== undefined ? num(day.heures) : num(day.jour) * 8 + num(day.demi) * 4; }
 
+/* 29/12/2026, Noam : les tarifs des réglages = ce qu'il veut garder ; l'URSSAF est ajoutée dans le prix (80 € → 105 €, 80 € après 24 %).
+   Tournage, photo et montage seulement : la marge des frais (32 %) couvre déjà l'URSSAF. */
+function avecUrssaf(x, st){ return Math.round(num(x) / (1 - Math.min(90, num(st.urssaf)) / 100)); }
+
 function dayCalc(day, st){
   var base = day.heures === undefined ? num(day.demi) * num(st.demi) + num(day.jour) * num(st.jour) : hoursPrice(num(day.heures), st);
   var info = dayInfo(day.date);
   var maj = 0;
   if (info.ferie) maj += num(st.weekend) / 100; /* week-end = prix normal ; seul le férié est majoré (réglage « weekend ») */
   if (day.nuit) maj += num(st.nuit) / 100;
-  var prix = base * (1 + maj);
-  var photo = day.photo ? num(st.photo) : 0;
+  var prix = avecUrssaf(base * (1 + maj), st);
+  var photo = day.photo ? avecUrssaf(st.photo, st) : 0;
   return {base:base, maj:maj, prix:prix, photo:photo, total:prix + photo, info:info};
 }
 
@@ -726,8 +730,8 @@ function fraisBilled(reel, marge){ return num(reel) * (1 + num(marge) / 100); }
 
 function montageCalc(dv, st){
   var h = num(dv.heures);
-  var base = h * (1 + num(st.retours) / 100) * num(st.taux);
-  var urg = dv.urgence ? base * num(st.urgence) / 100 : 0;
+  var net = h * (1 + num(st.retours) / 100) * num(st.taux), base = avecUrssaf(net, st);
+  var urg = dv.urgence ? avecUrssaf(net * num(st.urgence) / 100, st) : 0;
   return {heures:h, base:base, urgence:urg, total:base + urg};
 }
 
@@ -2308,7 +2312,7 @@ function devisPage(p, dv, st, r){
     }
   } else if (p === 2){
     var mo = montageCalc(dv, st), coef = String(1 + num(st.retours) / 100).replace('.', ',');
-    h += '<div class="glass pp"><div class="pp-l">Montage (' + eur(num(st.taux) * (1 + num(st.retours) / 100)) + '/h)</div>' +
+    h += '<div class="glass pp"><div class="pp-l">Montage (' + eur(avecUrssaf(num(st.taux) * (1 + num(st.retours) / 100), st)) + '/h)</div>' +
       stepper('', num(dv.heures) + ' h', 'hstep', 'h') +
       '<div style="height:34px"></div>' + sw('Urgence', dv.urgence, 'urg') + '</div>';
   } else {
