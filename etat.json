@@ -6,8 +6,8 @@
  },
  "facturenet": {
   "id": "1798566316841",
-  "st": "en cours",
-  "msg": ""
+  "st": "erreur",
+  "msg": "connecte-toi à facture.net dans Chrome sur le Mac"
  },
  "gmail": {
   "id": "1797851121638",
