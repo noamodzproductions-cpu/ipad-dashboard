@@ -117,7 +117,7 @@
      "id": "astotel-barnett-v1",
      "client": "Astotel",
      "text": "Astotel Barnett : envoyer la V1",
-     "done": false,
+     "done": true,
      "prio": 3,
      "deadline": "2026-12-21"
     },
