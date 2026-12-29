@@ -575,7 +575,7 @@
      "src": "t:diner",
      "nom": "Dîner",
      "v": 1,
-     "sentv": 0
+     "sentv": 1
     },
     {
      "id": "t:homard pates preparation",
@@ -585,7 +585,7 @@
      "sentv": 1
     }
    ],
-   "at": 1798223843557
+   "at": 1798559573876
   },
   "6ade5ef2cb82481064a2c186": {
    "client": "Ensemble",
