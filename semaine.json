@@ -92,7 +92,7 @@
      "id": "sigma-mannequins-adam",
      "client": "Sigma Club",
      "text": "Sigma Club : demander à Adam de trouver des mannequins",
-     "done": false,
+     "done": true,
      "titre": "Sigma Club",
      "notes": "Pour les vidéos avec les gens",
      "sous": [
