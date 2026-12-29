@@ -190,7 +190,7 @@
      "id": "moadon-agenda",
      "client": "Moadon",
      "text": "Moadon : ajouter le tournage au calendrier · mer. 30 déc. 18h",
-     "done": false
+     "done": true
     },
     {
      "id": "moadon-facture",
