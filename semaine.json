@@ -139,35 +139,6 @@
      "titre": "Ensemble - Central Chapel"
     },
     {
-     "id": "laduree-gravelle-nov-v2",
-     "client": "Ladurée",
-     "text": "Ladurée Pavillon Gravelle (novembre) : envoyer la V2 des vidéos",
-     "done": false,
-     "notes": "Demande de Maxime · 13h10",
-     "sous": [
-      {
-       "id": "lgnv-1",
-       "text": "La salle en détails : retirer le macaron manquant en haut + le passage où Sydney essuie le verre",
-       "done": true
-      },
-      {
-       "id": "lgnv-2",
-       "text": "Le dressage d'un plat : revoir le rendu du velouté, pas convaincant",
-       "done": false
-      },
-      {
-       "id": "lgnv-3",
-       "text": "À compléter · « la ballottine de saumon, visuels trop brûlés »",
-       "done": true
-      },
-      {
-       "id": "lgnv-4",
-       "text": "Répondre à Garance : abandonner le réel dressage/velouté ou pas (Garance, 14h04)",
-       "done": false
-      }
-     ]
-    },
-    {
      "id": "sigma-frame-call",
      "client": "Sigma Club",
      "text": "Sigma Club : vidéo sur Frame + appel prépa",
@@ -538,7 +509,8 @@
   "gm-brunch-photos",
   "mich-france24-rushs",
   "adam-photo-noelie",
-  "astotel-lorette-v2"
+  "astotel-lorette-v2",
+  "laduree-gravelle-nov-v2"
  ],
  "gmail": "lundi 28 déc. à 10h20",
  "frameio": "jeudi 17 déc. à 16h25"
