@@ -14,7 +14,12 @@
    "heure": "18:00",
    "deadline": "",
    "modif": "2026-12-29T13:54:12.054Z",
-   "videos": []
+   "videos": [
+    {
+     "nom": "Photos",
+     "etat": "à faire"
+    }
+   ]
   },
   {
    "carte_id": "6b2141e25d029f608cb9759e",
@@ -670,7 +675,7 @@
      "etat": "à faire"
     },
     {
-     "nom": "La porte, changements de tenue",
+     "nom": "Café plan fixe",
      "etat": "à faire"
     },
     {
@@ -710,6 +715,10 @@
    "videos": [
     {
      "nom": "Vidéo 1",
+     "etat": "à faire"
+    },
+    {
+     "nom": "Photos",
      "etat": "à faire"
     }
    ]

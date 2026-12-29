@@ -1570,7 +1570,7 @@ function svProjects(){
   /* « Paris Select > Ladurée Gravelle · Novembre » → Ladurée · Gravelle · Novembre */
   function brand(t){ for (var b = 0; b < known.length; b++) if (svNorm(t).indexOf(svNorm(known[b]) + ' ') === 0) return {c:known[b], t:t.slice(known[b].length).replace(/^[\s·>–-]+/, '')}; return null; }
   for (i = 0; i < P.length; i++){
-    p = P[i]; if (/archiv/i.test(p.liste || '') || !p.carte_id || SV_HIDE[p.carte_id] || /fait par adam/i.test(p.nom || '') || /paiement re/i.test((p.etiquettes || []).join('|'))) continue; /* étiquette « Paiement reçu » = projet payé : plus dans Avancée (Noam 15/12) */
+    p = P[i]; if (/archiv/i.test(p.liste || '') || !p.carte_id || SV_HIDE[p.carte_id] || /fait par adam/i.test(p.nom || '') || (/paiement re/i.test((p.etiquettes || []).join('|')) && !/production|tourner/i.test(p.liste || ''))) continue; /* étiquette « Paiement reçu » = projet payé : plus dans Avancée (Noam 15/12), SAUF s'il est encore à tourner / en production (29/12 : Corsaro payé d'avance était caché) */
     nm = String(p.nom || p.projet || ''); m = /\s*-?\s*[\d\s.,]+\s*€\s*$/.exec(nm); if (m) nm = nm.slice(0, m.index);
     k = nm.indexOf(' > '); cn = k > 0 ? nm.slice(0, k) : ''; ti = k > 0 ? nm.slice(k + 3) : nm;
     br = brand(ti); if (br && br.t){ cn = br.c; ti = br.t; } else if (!cn){ br = brand(nm); if (br){ cn = br.c; ti = br.t; } }
