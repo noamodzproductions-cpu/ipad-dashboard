@@ -64,9 +64,7 @@
      "id": "ev5",
      "nom": "Le Charbon Actif Français",
      "v": 3,
-     "sentv": 3,
-     "ok": true,
-     "okv": 3
+     "sentv": 3
     },
     {
      "id": "ev6",
@@ -77,12 +75,11 @@
     {
      "id": "ev7",
      "nom": "Destination Pornic",
-     "v": 2,
-     "sentv": 2,
-     "ok": false
+     "v": 1,
+     "sentv": 1
     }
    ],
-   "at": 1796652715179,
+   "at": 1796507825969,
    "del": {
     "s1": 1,
     "s2": 1
@@ -173,15 +170,20 @@
      "okv": 2
     },
     {
+     "id": "f:oraya marque",
+     "src": "f:oraya marque",
+     "v": 1,
+     "sentv": 0,
+     "ok": false,
+     "okv": 0
+    },
+    {
      "id": "f:oraya questions",
      "src": "f:oraya questions",
-     "v": 2,
+     "v": 3,
      "sentv": 2,
-     "ok": true,
-     "okv": 2,
-     "nom": "ORAYA Questions",
-     "vfix": 1,
-     "vb": 2
+     "ok": false,
+     "okv": 0
     },
     {
      "id": "f:sanex",
@@ -190,20 +192,11 @@
      "sentv": 2,
      "ok": true,
      "okv": 2
-    },
-    {
-     "id": "mx81zlk5fkjk",
-     "nom": "Oraya Marque",
-     "v": 2,
-     "ok": false,
-     "okv": 0,
-     "sentv": 2
     }
    ],
-   "at": 1796332508280,
+   "at": 1795984298644,
    "del": {
-    "f:lgc deco et design": 1,
-    "f:oraya marque": 1
+    "f:lgc deco et design": 1
    }
   },
   "6af61713d978ea9b8b120b89": {
@@ -226,9 +219,7 @@
      "id": "b3",
      "nom": "The Most Difficult Choice",
      "v": 2,
-     "sentv": 2,
-     "ok": true,
-     "okv": 2
+     "sentv": 2
     },
     {
      "id": "b4",
@@ -243,7 +234,7 @@
     "s2": 1,
     "s3": 1
    },
-   "at": 1796296849800
+   "at": 1795984298644
   },
   "6b0d485bd1eb11bd515f49eb": {
    "client": "Ladurée",
@@ -253,9 +244,7 @@
      "id": "f:deck the tree",
      "src": "f:deck the tree",
      "v": 1,
-     "sentv": 1,
-     "ok": true,
-     "okv": 1
+     "sentv": 1
     },
     {
      "id": "f:girls at gravelle",
@@ -267,33 +256,42 @@
      "id": "f:sleigh ride",
      "src": "f:sleigh ride",
      "v": 1,
-     "sentv": 1,
-     "ok": true,
-     "okv": 1,
-     "nom": "Sleigh Ride",
-     "vfix": 1,
-     "vb": 1
+     "sentv": 1
     },
     {
      "id": "f:swing into christmas",
      "src": "f:swing into christmas",
      "v": 1,
-     "sentv": 1,
-     "ok": true,
-     "okv": 1
+     "sentv": 1
     },
     {
      "id": "f:under the tree",
      "src": "f:under the tree",
+     "v": 1,
+     "sentv": 1
+    },
+    {
+     "id": "t:deck tree",
+     "src": "t:deck tree",
+     "nom": "Deck the Tree",
      "v": 1,
      "sentv": 1,
      "ok": true,
      "okv": 1
     },
     {
-     "id": "t:tree under",
-     "src": "t:tree under",
-     "nom": "Under the Tree",
+     "id": "t:girls gravelle",
+     "src": "t:girls gravelle",
+     "nom": "Girls at Gravelle",
+     "v": 1,
+     "sentv": 1,
+     "ok": true,
+     "okv": 1
+    },
+    {
+     "id": "t:ride sleigh",
+     "src": "t:ride sleigh",
+     "nom": "Sleigh Ride",
      "v": 1,
      "sentv": 1,
      "ok": true,
@@ -309,25 +307,16 @@
      "okv": 1
     },
     {
-     "id": "t:girls gravelle",
-     "src": "t:girls gravelle",
-     "nom": "Girls at Gravelle",
-     "v": 2,
-     "sentv": 2,
-     "ok": true,
-     "okv": 2
-    },
-    {
-     "id": "t:deck tree",
-     "src": "t:deck tree",
-     "nom": "Deck the Tree",
+     "id": "t:tree under",
+     "src": "t:tree under",
+     "nom": "Under the Tree",
      "v": 1,
      "sentv": 1,
      "ok": true,
      "okv": 1
     }
    ],
-   "at": 1797850354448
+   "at": 1796578040941
   },
   "6af4885301a3831f33aea6d8": {
    "client": "Astotel",
@@ -349,8 +338,8 @@
     {
      "id": "f:nuance audio x sophie davant",
      "src": "f:nuance audio x sophie davant",
-     "v": 3,
-     "sentv": 2,
+     "v": 5,
+     "sentv": 5,
      "nom": "Nuance Audio X Sophie Davant",
      "vfix": 1,
      "vb": 3,
@@ -358,7 +347,7 @@
      "okv": 0
     }
    ],
-   "at": 1796905591811
+   "at": 1797456327987
   },
   "6ac8e8a850802b8c01c54736": {
    "client": "Paris Select",
@@ -389,7 +378,7 @@
      "id": "f:degustation a l'aveugle de nounours",
      "src": "f:degustation a l'aveugle de nounours",
      "v": 2,
-     "sentv": 2,
+     "sentv": 1,
      "ok": false
     },
     {
@@ -405,16 +394,15 @@
      "src": "f:le nuage",
      "v": 1,
      "sentv": 1,
-     "ok": true,
-     "okv": 1
+     "ok": false,
+     "okv": 0
     },
     {
      "id": "b5",
      "nom": "Fast and Curious",
      "v": 2,
-     "sentv": 2,
-     "ok": false,
-     "okv": 0
+     "sentv": 1,
+     "ok": false
     },
     {
      "id": "b6",
@@ -427,40 +415,10 @@
      "nom": "Éclair caméra",
      "v": 1,
      "sentv": 1
-    },
-    {
-     "id": "t:camera surveillance",
-     "src": "t:camera surveillance",
-     "nom": "Caméra de surveillance",
-     "v": 2,
-     "sentv": 2
-    },
-    {
-     "id": "t:nuage",
-     "src": "t:nuage",
-     "nom": "Le Nuage",
-     "v": 1,
-     "sentv": 1
-    },
-    {
-     "id": "t:voile",
-     "src": "t:voile",
-     "nom": "La voile",
-     "v": 3,
-     "sentv": 3
-    },
-    {
-     "id": "t:aveugle degustation nounours",
-     "src": "t:aveugle degustation nounours",
-     "nom": "Dégustation à l'aveugle de nounours",
-     "v": 1,
-     "sentv": 1
     }
    ],
-   "at": 1796658345071,
+   "at": 1796595002109,
    "del": {
-    "x0-s0": 1,
-    "x0-s1": 1,
     "x0-t:buche chef reel": 1,
     "x0-t:damien interview": 1
    }
@@ -473,52 +431,11 @@
      "id": "t:last race",
      "src": "t:last race",
      "nom": "The Last Race",
-     "v": 2,
-     "sentv": 2,
-     "ok": true,
-     "okv": 2
-    }
-   ],
-   "at": 1796661718848
-  },
-  "6b104f90d3264b506d7edc8a": {
-   "client": "Michalak",
-   "titre": "Printemps · 4 déc. (3e ½ j de NOVEMBRE)",
-   "vids": [
-    {
-     "id": "t:backstage vitrines",
-     "src": "t:backstage vitrines",
-     "nom": "Vitrines + Backstage",
      "v": 1,
      "sentv": 1
-    },
-    {
-     "id": "t:buche decoupe",
-     "src": "t:buche decoupe",
-     "nom": "Bûche qui se découpe",
-     "v": 2,
-     "sentv": 2
-    },
-    {
-     "id": "t:boites chocolats",
-     "src": "t:boites chocolats",
-     "nom": "Boîtes de chocolats",
-     "v": 2,
-     "sentv": 2,
-     "ok": true,
-     "okv": 2
-    },
-    {
-     "id": "t:buches damien presente",
-     "src": "t:buches damien presente",
-     "nom": "Damien présente les bûches",
-     "v": 2,
-     "sentv": 2,
-     "ok": true,
-     "okv": 2
     }
    ],
-   "at": 1796998313312
+   "at": 1797097438331
   },
   "6b157454c6e260bdd99c4ab9": {
    "client": "Zack",
@@ -539,46 +456,94 @@
      "sentv": 2
     }
    ],
-   "at": 1797851181000
+   "at": 1797343543983
   },
-  "6b2141e25d029f608cb9759e": {
-   "client": "Ladurée",
-   "titre": "Gravelle · Janvier",
+  "6b104f90d3264b506d7edc8a": {
+   "client": "Michalak",
+   "titre": "Printemps · 4 déc. (3e ½ j de NOVEMBRE)",
    "vids": [
     {
-     "id": "t:diner",
-     "src": "t:diner",
-     "nom": "Dîner",
+     "id": "t:buches damien presente",
+     "src": "t:buches damien presente",
+     "nom": "Damien présente les bûches",
+     "v": 2,
+     "sentv": 2
+    },
+    {
+     "id": "t:boites chocolats",
+     "src": "t:boites chocolats",
+     "nom": "Boîtes de chocolats",
+     "v": 2,
+     "sentv": 2
+    },
+    {
+     "id": "t:buche decoupe",
+     "src": "t:buche decoupe",
+     "nom": "Bûche qui se découpe",
+     "v": 3,
+     "sentv": 3
+    },
+    {
+     "id": "t:backstage vitrines",
+     "src": "t:backstage vitrines",
+     "nom": "Vitrines + Backstage",
+     "v": 3,
+     "sentv": 3
+    }
+   ],
+   "at": 1797345526720
+  },
+  "ssd:Michalak Novembre (19 novembre 2026)": {
+   "client": "Michalak",
+   "titre": "Tournage 19 novembre",
+   "vids": [
+    {
+     "id": "f:camera de surveillance",
+     "src": "f:camera de surveillance",
+     "nom": "Caméra de surveillance",
+     "v": 2,
+     "sentv": 2,
+     "ok": true,
+     "okv": 2
+    },
+    {
+     "id": "f:degustation a l'aveugle de nounours",
+     "src": "f:degustation a l'aveugle de nounours",
+     "nom": "Dégustation à l'aveugle de nounours",
      "v": 1,
-     "sentv": 0,
-     "vfix": 1,
-     "vb": 0,
+     "sentv": 1,
      "ok": false,
      "okv": 0
     },
     {
-     "id": "t:brunch noel rush",
-     "src": "t:brunch noel rush",
-     "nom": "Rush brunch de Noël",
+     "id": "f:fast and curious",
+     "src": "f:fast and curious",
+     "nom": "Fast and Curious",
      "v": 1,
-     "sentv": 1
+     "sentv": 1,
+     "ok": true,
+     "okv": 1
     },
     {
-     "id": "t:homard pates preparation",
-     "src": "t:homard pates preparation",
-     "nom": "Préparation pâtes au homard",
+     "id": "f:la voile",
+     "src": "f:la voile",
+     "nom": "La voile",
+     "v": 3,
+     "sentv": 3,
+     "ok": true,
+     "okv": 3
+    },
+    {
+     "id": "f:le nuage",
+     "src": "f:le nuage",
+     "nom": "Le Nuage",
      "v": 1,
-     "vfix": 1,
-     "vb": 0,
-     "ok": false,
-     "okv": 0,
-     "sentv": 0
+     "sentv": 1,
+     "ok": true,
+     "okv": 1
     }
    ],
-   "at": 1797865065075,
-   "del": {
-    "t:preciser": 1
-   }
+   "at": 1797182221416
   },
   "6b1064fdf59cb690e8a17eb4": {
    "client": "Astotel",
@@ -588,12 +553,74 @@
      "id": "t:astotel barnett",
      "src": "t:astotel barnett",
      "nom": "Astotel Barnett",
-     "v": 2,
-     "sentv": 2,
-     "ok": false
+     "v": 1,
+     "sentv": 1
     }
    ],
-   "at": 1797865043549
+   "at": 1797514938934
+  },
+  "6b2141e25d029f608cb9759e": {
+   "client": "Ladurée",
+   "titre": "Gravelle · Janvier",
+   "vids": [
+    {
+     "id": "t:brunch noel rush",
+     "src": "t:brunch noel rush",
+     "nom": "Rush brunch de Noël",
+     "v": 1,
+     "sentv": 1
+    },
+    {
+     "id": "t:diner",
+     "src": "t:diner",
+     "nom": "Dîner",
+     "v": 1,
+     "sentv": 0
+    },
+    {
+     "id": "t:homard pates preparation",
+     "src": "t:homard pates preparation",
+     "nom": "Préparation pâtes au homard",
+     "v": 1,
+     "sentv": 1
+    }
+   ],
+   "at": 1798223843557
+  },
+  "6ade5ef2cb82481064a2c186": {
+   "client": "Ensemble",
+   "titre": "Solum",
+   "vids": [
+    {
+     "id": "t:solum",
+     "src": "t:solum",
+     "nom": "Solum",
+     "v": 1,
+     "sentv": 1
+    }
+   ],
+   "at": 1798121254261
+  },
+  "6b2907936f732b53aa0ae878": {
+   "client": "Kito",
+   "titre": "Ébélé",
+   "vids": [
+    {
+     "id": "t:marchant playback",
+     "src": "t:marchant playback",
+     "nom": "Playback en marchant",
+     "v": 1,
+     "sentv": 1
+    },
+    {
+     "id": "t:accelere boulevard passants",
+     "src": "t:accelere boulevard passants",
+     "nom": "Le boulevard, passants en accéléré",
+     "v": 1,
+     "sentv": 1
+    }
+   ],
+   "at": 1798556809247
   }
  }
 }
