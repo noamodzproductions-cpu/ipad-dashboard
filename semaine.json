@@ -1,12 +1,12 @@
 {
- "updated": "mardi 29 déc. à 19h52",
- "trello": "mardi 29 déc. à 19h52",
- "whatsapp": "mardi 29 déc. à 19h52",
+ "updated": "mercredi 30 déc. à 23h22",
+ "trello": "mercredi 30 déc. à 23h22",
+ "whatsapp": "mercredi 30 déc. à 23h22",
  "auto": true,
  "days": [
   {
-   "date": "2026-12-29",
-   "jour": "Mardi 29 décembre",
+   "date": "2026-12-30",
+   "jour": "Mercredi 30 décembre",
    "tasks": [
     {
      "id": "corsaro-photos",
@@ -16,166 +16,6 @@
      "deadline": "2027-01-03",
      "perso": true,
      "at": 1798559656500
-    },
-    {
-     "id": "kito-ebele-v1",
-     "client": "Kito",
-     "text": "Kito Ébélé : envoyer la V1 des vidéos",
-     "done": true,
-     "deadline": "2026-12-30",
-     "sous": [
-      {
-       "id": "kiteb-1",
-       "text": "Playback en marchant",
-       "done": false
-      },
-      {
-       "id": "kiteb-2",
-       "text": "Café plan fixe",
-       "done": false
-      },
-      {
-       "id": "kiteb-3",
-       "text": "Le boulevard, passants en accéléré",
-       "done": false
-      }
-     ],
-     "perso": true,
-     "at": 1798465908261
-    },
-    {
-     "id": "laduree-gravelle-janv-v1",
-     "client": "Ladurée",
-     "text": "Ladurée Pavillon Gravelle (janvier) : envoyer la V1 des vidéos",
-     "done": true,
-     "deadline": "2026-12-23",
-     "prio": 2,
-     "sous": [
-      {
-       "id": "ldgj-1",
-       "text": "Rush brunch de Noël",
-       "done": false
-      },
-      {
-       "id": "ldgj-2",
-       "text": "Préparation pâtes au homard",
-       "done": true
-      },
-      {
-       "id": "ldgj-3",
-       "text": "Dîner",
-       "done": true
-      },
-      {
-       "id": "ldgj-4",
-       "text": "À préciser",
-       "done": false
-      },
-      {
-       "id": "ldgj-5",
-       "text": "Renvoyer les photos des plats à Garance (Garance, 17h46)",
-       "done": true
-      },
-      {
-       "id": "ldgj-6",
-       "text": "Playlist musique proposée par Garance pour le montage (Garance, 15h43)",
-       "done": false
-      },
-      {
-       "id": "ldgj-7",
-       "text": "Envoyer à Garance les rushs de la viande et du champagne (Garance, 12h01)",
-       "done": false
-      },
-      {
-       "id": "ldgj-8",
-       "text": "Pâtes au homard : tester une autre musique, raccourcir (Garance, 17h48)",
-       "done": false
-      },
-      {
-       "id": "ldgj-9",
-       "text": "Dîner : voir les retours Frame.io de Garance (Garance, 17h47)",
-       "done": false
-      }
-     ],
-     "at": 1798458718064,
-     "perso": true
-    },
-    {
-     "id": "sigma-mail-garance",
-     "client": "Sigma Club",
-     "text": "Sigma Club : lire le mail de Garance (organisation du shooting)",
-     "done": true,
-     "notes": "Promis à Zac · sam. 18h09"
-    },
-    {
-     "id": "sigma-mannequins-adam",
-     "client": "Sigma Club",
-     "text": "Sigma Club : demander à Adam de trouver des mannequins",
-     "done": true,
-     "titre": "Sigma Club",
-     "notes": "Pour les vidéos avec les gens",
-     "sous": [
-      {
-       "id": "s1",
-       "text": "À compléter · « a quand cale-t-on le next step du coup ? » (Adam, 11h12)",
-       "done": false
-      },
-      {
-       "id": "s2",
-       "text": "Envoyer à Adam la liste des lieux + le nombre de mannequins (Zac, 18h08)",
-       "done": false
-      },
-      {
-       "id": "s3",
-       "text": "Regarder la réf Instagram envoyée par Adam (Adam, 20h01)",
-       "done": false
-      },
-      {
-       "id": "s4",
-       "text": "Regarder la nouvelle réf Instagram envoyée par Adam (Adam, 14h50)",
-       "done": false
-      }
-     ]
-    },
-    {
-     "id": "astotel-barnett-v1",
-     "client": "Astotel",
-     "text": "Astotel Barnett : envoyer la V1",
-     "done": true,
-     "prio": 3,
-     "deadline": "2026-12-21"
-    },
-    {
-     "id": "sigma-frame-call",
-     "client": "Sigma Club",
-     "text": "Sigma Club : vidéo sur Frame + appel prépa",
-     "done": true,
-     "notes": "Demande de Zac · 11h12",
-     "sous": [
-      {
-       "id": "sfc-1",
-       "text": "Mettre la vidéo envoyée par Zac sur Frame.io",
-       "done": true
-      },
-      {
-       "id": "sfc-2",
-       "text": "Appeler Zac pour préparer Sigma",
-       "done": false
-      }
-     ]
-    },
-    {
-     "id": "moadon-agenda",
-     "client": "Moadon",
-     "text": "Moadon : ajouter le tournage au calendrier · mer. 30 déc. 18h",
-     "done": true
-    },
-    {
-     "id": "moadon-facture",
-     "client": "Moadon",
-     "text": "Moadon : envoyer la facture par mail",
-     "done": true,
-     "notes": "Demande de Wendy · 13h46"
     },
     {
      "id": "kito-ebele-v2",
@@ -196,13 +36,44 @@
        "done": false
       }
      ]
-    }
-   ]
-  },
-  {
-   "date": "2026-12-30",
-   "jour": "Mercredi 30 décembre",
-   "tasks": [
+    },
+    {
+     "id": "moadon-tournage",
+     "client": "Moadon",
+     "text": "18h · Moadon : tournage",
+     "done": false
+    },
+    {
+     "id": "laduree-gravelle-janv-finir",
+     "client": "Ladurée",
+     "text": "Ladurée Pavillon Gravelle (janvier) : finir l'envoi + retours de Garance",
+     "done": false,
+     "deadline": "2026-12-23",
+     "prio": 2,
+     "subFrom": ["laduree-gravelle-janv-v1"],
+     "sous": [
+      {
+       "id": "n1",
+       "text": "Playlist musique proposée par Garance pour le montage (Garance, 15h43)",
+       "done": false
+      },
+      {
+       "id": "n2",
+       "text": "Envoyer à Garance les rushs de la viande et du champagne (Garance, 12h01)",
+       "done": false
+      },
+      {
+       "id": "n3",
+       "text": "Pâtes au homard : tester une autre musique, raccourcir (Garance, 17h48)",
+       "done": false
+      },
+      {
+       "id": "n4",
+       "text": "Dîner : voir les retours Frame.io de Garance (Garance, 17h47)",
+       "done": false
+      }
+     ]
+    },
     {
      "id": "corsaro-v1",
      "client": "Corsaro",
@@ -220,12 +91,6 @@
      "at": 1798559656500
     },
     {
-     "id": "moadon-tournage",
-     "client": "Moadon",
-     "text": "18h · Moadon : tournage",
-     "done": false
-    },
-    {
      "id": "moadon-ssd",
      "client": "Moadon",
      "text": "Moadon : photos → SSD",
@@ -240,6 +105,12 @@
      "notes": "Rushs + photos dans le montage (Noélie)",
      "perso": true,
      "at": 1798466006520
+    },
+    {
+     "id": "sigma-dec2-agenda",
+     "client": "Sigma Club",
+     "text": "Sigma Club Décembre Pt 2 : ajouter le tournage au calendrier · mar. 5 janv. 9h",
+     "done": false
     }
    ]
   },
@@ -312,17 +183,17 @@
      "text": "Sigma Club : faire la feuille de route sur Milanote",
      "done": false,
      "titre": "Sigma Club",
-     "notes": "1h30 par salle · arrivée vers 11h, à caler",
+     "notes": "1h30 par salle · tournage mar. 5 janv. 9h",
      "sous": [
       {
        "id": "sigma-fdr-1",
        "text": "Lister les vidéos : une par salle",
-       "done": false
+       "done": true
       },
       {
        "id": "sigma-fdr-2",
        "text": "Lister les vidéos avec les gens",
-       "done": false
+       "done": true
       },
       {
        "id": "sigma-fdr-3",
@@ -374,6 +245,11 @@
   {
    "date": "2027-01-05",
    "jour": "Mardi 5 janvier",
+   "tasks": []
+  },
+  {
+   "date": "2027-01-06",
+   "jour": "Mercredi 6 janvier",
    "tasks": []
   }
  ],
