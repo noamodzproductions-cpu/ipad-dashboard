@@ -1,38 +1,56 @@
 {
- "updated": "jeudi 31 déc. à 23h50",
- "trello": "jeudi 31 déc. à 23h50",
- "whatsapp": "jeudi 31 déc. à 23h50",
+ "updated": "vendredi 1 janv. à 0h11",
+ "trello": "vendredi 1 janv. à 0h11",
+ "whatsapp": "vendredi 1 janv. à 0h11",
  "auto": true,
  "days": [
   {
-   "date": "2026-12-31",
-   "jour": "Jeudi 31 décembre",
+   "date": "2027-01-01",
+   "jour": "Vendredi 1 janvier",
    "tasks": [
     {
-     "id": "corsaro-photos",
-     "client": "Corsaro",
-     "text": "Corsaro : envoyer les photos",
+     "id": "central-chapel-v1",
+     "client": "Ensemble",
+     "text": "Ensemble Central Chapel : envoyer la V1",
      "done": false,
-     "deadline": "2027-01-03",
+     "deadline": "2026-12-07",
+     "prio": 3,
      "perso": true,
-     "at": 1798559656500
+     "at": 1798559656500,
+     "remis": 1797273030352,
+     "titre": "Ensemble - Central Chapel"
     },
     {
-     "id": "kito-ebele-v2",
-     "client": "Kito",
-     "text": "Kito Ébélé : envoyer la V2",
+     "id": "laduree-gravelle-dec-v1",
+     "client": "Ladurée",
+     "text": "Ladurée Pavillon Gravelle (décembre) : envoyer la V1 des vidéos",
      "done": false,
-     "notes": "Demande de Camille · mar. 17h17",
-     "subFrom": ["kito-ebele-v1"],
+     "deadline": "2026-12-08",
+     "prio": 3,
      "sous": [
       {
        "id": "s1",
-       "text": "Playback + accéléré : ajouter les lyrics (typo d'Alex)",
+       "text": "Deck the Tree",
        "done": false
       },
       {
        "id": "s2",
-       "text": "Café : à 0:18, intégrer le refrain chanté",
+       "text": "Girls at Gravelle",
+       "done": false
+      },
+      {
+       "id": "s3",
+       "text": "Sleigh Ride",
+       "done": false
+      },
+      {
+       "id": "s4",
+       "text": "Swing Into Christmas",
+       "done": false
+      },
+      {
+       "id": "s5",
+       "text": "Under the Tree",
        "done": false
       }
      ]
@@ -69,6 +87,35 @@
      ]
     },
     {
+     "id": "corsaro-photos",
+     "client": "Corsaro",
+     "text": "Corsaro : envoyer les photos",
+     "done": false,
+     "deadline": "2027-01-03",
+     "perso": true,
+     "at": 1798559656500
+    },
+    {
+     "id": "kito-ebele-v2",
+     "client": "Kito",
+     "text": "Kito Ébélé : envoyer la V2",
+     "done": false,
+     "notes": "Demande de Camille · mar. 17h17",
+     "subFrom": ["kito-ebele-v1"],
+     "sous": [
+      {
+       "id": "s1",
+       "text": "Playback + accéléré : ajouter les lyrics (typo d'Alex)",
+       "done": false
+      },
+      {
+       "id": "s2",
+       "text": "Café : à 0:18, intégrer le refrain chanté",
+       "done": false
+      }
+     ]
+    },
+    {
      "id": "corsaro-v1",
      "client": "Corsaro",
      "text": "Corsaro : envoyer la V1",
@@ -98,64 +145,11 @@
      "done": false
     },
     {
-     "id": "central-chapel-v1",
-     "client": "Ensemble",
-     "text": "Ensemble Central Chapel : envoyer la V1",
-     "done": false,
-     "deadline": "2026-12-07",
-     "prio": 3,
-     "perso": true,
-     "at": 1798559656500,
-     "remis": 1797273030352,
-     "titre": "Ensemble - Central Chapel"
-    },
-    {
      "id": "moadon-photos",
      "client": "Moadon",
      "text": "Moadon : envoyer les photos",
      "done": false,
      "deadline": "2027-01-06"
-    }
-   ]
-  },
-  {
-   "date": "2027-01-01",
-   "jour": "Vendredi 1 janvier",
-   "tasks": [
-    {
-     "id": "laduree-gravelle-dec-v1",
-     "client": "Ladurée",
-     "text": "Ladurée Pavillon Gravelle (décembre) : envoyer la V1 des vidéos",
-     "done": false,
-     "deadline": "2026-12-08",
-     "prio": 3,
-     "sous": [
-      {
-       "id": "s1",
-       "text": "Deck the Tree",
-       "done": false
-      },
-      {
-       "id": "s2",
-       "text": "Girls at Gravelle",
-       "done": false
-      },
-      {
-       "id": "s3",
-       "text": "Sleigh Ride",
-       "done": false
-      },
-      {
-       "id": "s4",
-       "text": "Swing Into Christmas",
-       "done": false
-      },
-      {
-       "id": "s5",
-       "text": "Under the Tree",
-       "done": false
-      }
-     ]
     }
    ]
   },
@@ -299,6 +293,11 @@
   {
    "date": "2027-01-07",
    "jour": "Jeudi 7 janvier",
+   "tasks": []
+  },
+  {
+   "date": "2027-01-08",
+   "jour": "Vendredi 8 janvier",
    "tasks": []
   }
  ],
